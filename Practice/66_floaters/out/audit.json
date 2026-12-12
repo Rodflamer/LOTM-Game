@@ -1,0 +1,35 @@
+{
+ "Panel": {
+  "game_tris": 12,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.0,
+   0.6,
+   0.05
+  ],
+  "budget": 12,
+  "over_budget": false,
+  "clean": true
+ },
+ "Rivets": {
+  "game_tris": 176,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.857,
+   0.5,
+   0.006
+  ],
+  "budget": 176,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 188
+}

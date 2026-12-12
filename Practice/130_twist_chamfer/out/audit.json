@@ -1,0 +1,20 @@
+{
+ "Arm_chamfer": {
+  "game_tris": 28,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   0.723,
+   0.878,
+   1.141
+  ],
+  "budget": 60,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 28
+}

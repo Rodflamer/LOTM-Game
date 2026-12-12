@@ -1,0 +1,1002 @@
+{
+ "objects": [
+  {
+   "name": "wypelnienie_low.002",
+   "parent": null,
+   "verts": 162,
+   "faces": 324,
+   "tris": 324,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 0,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "srodek.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.348,
+    0.209,
+    0.219
+   ],
+   "smooth_faces": 324
+  },
+  {
+   "name": "skrzydla_low.001",
+   "parent": null,
+   "verts": 128,
+   "faces": 224,
+   "tris": 224,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 136,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "dodatki top.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.586,
+    0.338,
+    0.157
+   ],
+   "smooth_faces": 224
+  },
+  {
+   "name": "wskazowka_low.001",
+   "parent": null,
+   "verts": 32,
+   "faces": 46,
+   "tris": 46,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 37,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "dodatki top.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.033,
+    0.033,
+    0.008
+   ],
+   "smooth_faces": 46
+  },
+  {
+   "name": "zegar_low.001",
+   "parent": null,
+   "verts": 310,
+   "faces": 545,
+   "tris": 545,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 287,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "dodatki top.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.206,
+    0.29,
+    0.108
+   ],
+   "smooth_faces": 545
+  },
+  {
+   "name": "oslonadloni2_low.001",
+   "parent": null,
+   "verts": 96,
+   "faces": 172,
+   "tris": 172,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 134,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "dodatki top.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.369,
+    0.144,
+    0.09
+   ],
+   "smooth_faces": 172
+  },
+  {
+   "name": "kciuk3_low.001",
+   "parent": null,
+   "verts": 76,
+   "faces": 142,
+   "tris": 142,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 102,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "kciuk i korba.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.178,
+    0.146,
+    0.18
+   ],
+   "smooth_faces": 142
+  },
+  {
+   "name": "kciuk2_low.001",
+   "parent": null,
+   "verts": 155,
+   "faces": 284,
+   "tris": 284,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 188,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "kciuk i korba.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.252,
+    0.171,
+    0.209
+   ],
+   "smooth_faces": 284
+  },
+  {
+   "name": "kciuk1_low.001",
+   "parent": null,
+   "verts": 80,
+   "faces": 118,
+   "tris": 118,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 70,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "kciuk i korba.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.14,
+    0.114,
+    0.079
+   ],
+   "smooth_faces": 118
+  },
+  {
+   "name": "palec43_low.001",
+   "parent": null,
+   "verts": 86,
+   "faces": 162,
+   "tris": 162,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 104,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec cztery.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.082,
+    0.074,
+    0.141
+   ],
+   "smooth_faces": 162
+  },
+  {
+   "name": "palec33_low.001",
+   "parent": null,
+   "verts": 86,
+   "faces": 162,
+   "tris": 162,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 104,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec trzy.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.082,
+    0.126,
+    0.146
+   ],
+   "smooth_faces": 162
+  },
+  {
+   "name": "palec23_low.001",
+   "parent": null,
+   "verts": 86,
+   "faces": 162,
+   "tris": 162,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 104,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec dwa.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.082,
+    0.147,
+    0.113
+   ],
+   "smooth_faces": 162
+  },
+  {
+   "name": "palec13_low.001",
+   "parent": null,
+   "verts": 86,
+   "faces": 162,
+   "tris": 162,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 104,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec jeden.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.082,
+    0.138,
+    0.073
+   ],
+   "smooth_faces": 162
+  },
+  {
+   "name": "palec42_low.001",
+   "parent": null,
+   "verts": 128,
+   "faces": 244,
+   "tris": 244,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 152,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec cztery.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.088,
+    0.129,
+    0.138
+   ],
+   "smooth_faces": 244
+  },
+  {
+   "name": "palec32_low.001",
+   "parent": null,
+   "verts": 128,
+   "faces": 244,
+   "tris": 244,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 161,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec trzy.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.088,
+    0.174,
+    0.146
+   ],
+   "smooth_faces": 244
+  },
+  {
+   "name": "palec22_low.001",
+   "parent": null,
+   "verts": 128,
+   "faces": 244,
+   "tris": 244,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 161,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec dwa.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.087,
+    0.178,
+    0.106
+   ],
+   "smooth_faces": 244
+  },
+  {
+   "name": "palec12_low.001",
+   "parent": null,
+   "verts": 128,
+   "faces": 244,
+   "tris": 244,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 161,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec jeden.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.088,
+    0.17,
+    0.07
+   ],
+   "smooth_faces": 244
+  },
+  {
+   "name": "palec41_low.001",
+   "parent": null,
+   "verts": 191,
+   "faces": 359,
+   "tris": 359,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 229,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec cztery.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.089,
+    0.238,
+    0.169
+   ],
+   "smooth_faces": 359
+  },
+  {
+   "name": "palec31_low.001",
+   "parent": null,
+   "verts": 191,
+   "faces": 359,
+   "tris": 359,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 228,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec trzy.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.089,
+    0.236,
+    0.125
+   ],
+   "smooth_faces": 359
+  },
+  {
+   "name": "palec21_low.001",
+   "parent": null,
+   "verts": 191,
+   "faces": 359,
+   "tris": 359,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 228,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec dwa.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.089,
+    0.229,
+    0.092
+   ],
+   "smooth_faces": 359
+  },
+  {
+   "name": "palec11_low.001",
+   "parent": null,
+   "verts": 135,
+   "faces": 253,
+   "tris": 253,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 171,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec jeden.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.089,
+    0.15,
+    0.084
+   ],
+   "smooth_faces": 253
+  },
+  {
+   "name": "klykiec4_low.001",
+   "parent": null,
+   "verts": 124,
+   "faces": 238,
+   "tris": 238,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 136,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec cztery.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.076,
+    0.115,
+    0.121
+   ],
+   "smooth_faces": 238
+  },
+  {
+   "name": "klykiec3_low.001",
+   "parent": null,
+   "verts": 124,
+   "faces": 238,
+   "tris": 238,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 136,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec trzy.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.076,
+    0.118,
+    0.121
+   ],
+   "smooth_faces": 238
+  },
+  {
+   "name": "klykiec2_low.001",
+   "parent": null,
+   "verts": 124,
+   "faces": 238,
+   "tris": 238,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 135,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec dwa.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.076,
+    0.131,
+    0.121
+   ],
+   "smooth_faces": 238
+  },
+  {
+   "name": "klykiec1_low.001",
+   "parent": null,
+   "verts": 124,
+   "faces": 238,
+   "tris": 238,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 136,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec jeden.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.076,
+    0.115,
+    0.121
+   ],
+   "smooth_faces": 238
+  },
+  {
+   "name": "korba_low.001",
+   "parent": null,
+   "verts": 243,
+   "faces": 437,
+   "tris": 437,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 209,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "kciuk i korba.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.429,
+    0.326,
+    0.058
+   ],
+   "smooth_faces": 437
+  },
+  {
+   "name": "dlon_low.001",
+   "parent": null,
+   "verts": 434,
+   "faces": 746,
+   "tris": 746,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 541,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "dlon.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.401,
+    0.372,
+    0.219
+   ],
+   "smooth_faces": 746
+  },
+  {
+   "name": "przedramie_low.001",
+   "parent": null,
+   "verts": 772,
+   "faces": 1418,
+   "tris": 1418,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 851,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "ramie.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.572,
+    0.78,
+    0.389
+   ],
+   "smooth_faces": 1418
+  },
+  {
+   "name": "klamra_low.001",
+   "parent": null,
+   "verts": 156,
+   "faces": 244,
+   "tris": 244,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 161,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "srodek.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.459,
+    0.238,
+    0.28
+   ],
+   "smooth_faces": 244
+  },
+  {
+   "name": "ozdobyramie_low.001",
+   "parent": null,
+   "verts": 95,
+   "faces": 96,
+   "tris": 96,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 80,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "dodatki top.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.452,
+    0.146,
+    0.343
+   ],
+   "smooth_faces": 96
+  },
+  {
+   "name": "oslonadloni1_low.001",
+   "parent": null,
+   "verts": 92,
+   "faces": 176,
+   "tris": 176,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 158,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "dodatki top.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.409,
+    0.134,
+    0.086
+   ],
+   "smooth_faces": 176
+  },
+  {
+   "name": "palec10_low.001",
+   "parent": null,
+   "verts": 56,
+   "faces": 106,
+   "tris": 106,
+   "quads": 0,
+   "ngons": 0,
+   "sharp_edges": 59,
+   "seams": 0,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "materials": [
+    "palec jeden.003"
+   ],
+   "modifiers": [],
+   "size": [
+    0.071,
+    0.128,
+    0.066
+   ],
+   "smooth_faces": 106
+  }
+ ],
+ "total_tris": 8984,
+ "bbox": [
+  0.74,
+  1.309,
+  0.522
+ ],
+ "other": [],
+ "textures": {
+  "rekawica_lowpoli_dlon_BaseColor.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_dlon_Emissive.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_dlon_Metallic.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_dlon_Normal.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_dlon_Roughness.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_dodatki_top_BaseColor.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_dodatki_top_Emissive.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_dodatki_top_Metallic.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_dodatki_top_Normal.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_dodatki_top_Roughness.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_kciuk_i_korba_BaseColor.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_kciuk_i_korba_Emissive.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_kciuk_i_korba_Metallic.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_kciuk_i_korba_Normal.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_kciuk_i_korba_Roughness.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_cztery_BaseColor.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_cztery_Emissive.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_cztery_Metallic.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_cztery_Normal.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_cztery_Roughness.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_dwa_BaseColor.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_dwa_Emissive.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_dwa_Metallic.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_dwa_Normal.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_dwa_Roughness.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_jeden_BaseColor.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_jeden_Emissive.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_jeden_Metallic.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_jeden_Normal.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_jeden_Roughness.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_trzy_BaseColor.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_trzy_Emissive.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_trzy_Metallic.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_trzy_Normal.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_palec_trzy_Roughness.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_ramie_BaseColor.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_ramie_Emissive.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_ramie_Metallic.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_ramie_Normal.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_ramie_Roughness.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_srodek_BaseColor.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_srodek_Emissive.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_srodek_Metallic.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_srodek_Normal.png": [
+   2048,
+   2048
+  ],
+  "rekawica_lowpoli_srodek_Roughness.png": [
+   2048,
+   2048
+  ]
+ },
+ "material_maps": {
+  "dlon.003": {
+   "BaseColor": "rekawica_lowpoli_dlon_BaseColor.png",
+   "Metallic": "rekawica_lowpoli_dlon_Metallic.png",
+   "Roughness": "rekawica_lowpoli_dlon_Roughness.png",
+   "Emissive": "rekawica_lowpoli_dlon_Emissive.png",
+   "Normal": "rekawica_lowpoli_dlon_Normal.png"
+  },
+  "dodatki top.003": {
+   "BaseColor": "rekawica_lowpoli_dodatki_top_BaseColor.png",
+   "Metallic": "rekawica_lowpoli_dodatki_top_Metallic.png",
+   "Roughness": "rekawica_lowpoli_dodatki_top_Roughness.png",
+   "Emissive": "rekawica_lowpoli_dodatki_top_Emissive.png",
+   "Normal": "rekawica_lowpoli_dodatki_top_Normal.png"
+  },
+  "kciuk i korba.003": {
+   "BaseColor": "rekawica_lowpoli_kciuk_i_korba_BaseColor.png",
+   "Metallic": "rekawica_lowpoli_kciuk_i_korba_Metallic.png",
+   "Roughness": "rekawica_lowpoli_kciuk_i_korba_Roughness.png",
+   "Emissive": "rekawica_lowpoli_kciuk_i_korba_Emissive.png",
+   "Normal": "rekawica_lowpoli_kciuk_i_korba_Normal.png"
+  },
+  "palec cztery.003": {
+   "BaseColor": "rekawica_lowpoli_palec_cztery_BaseColor.png",
+   "Metallic": "rekawica_lowpoli_palec_cztery_Metallic.png",
+   "Roughness": "rekawica_lowpoli_palec_cztery_Roughness.png",
+   "Emissive": "rekawica_lowpoli_palec_cztery_Emissive.png",
+   "Normal": "rekawica_lowpoli_palec_cztery_Normal.png"
+  },
+  "palec dwa.003": {
+   "BaseColor": "rekawica_lowpoli_palec_dwa_BaseColor.png",
+   "Metallic": "rekawica_lowpoli_palec_dwa_Metallic.png",
+   "Roughness": "rekawica_lowpoli_palec_dwa_Roughness.png",
+   "Emissive": "rekawica_lowpoli_palec_dwa_Emissive.png",
+   "Normal": "rekawica_lowpoli_palec_dwa_Normal.png"
+  },
+  "palec jeden.003": {
+   "BaseColor": "rekawica_lowpoli_palec_jeden_BaseColor.png",
+   "Metallic": "rekawica_lowpoli_palec_jeden_Metallic.png",
+   "Roughness": "rekawica_lowpoli_palec_jeden_Roughness.png",
+   "Emissive": "rekawica_lowpoli_palec_jeden_Emissive.png",
+   "Normal": "rekawica_lowpoli_palec_jeden_Normal.png"
+  },
+  "palec trzy.003": {
+   "BaseColor": "rekawica_lowpoli_palec_trzy_BaseColor.png",
+   "Metallic": "rekawica_lowpoli_palec_trzy_Metallic.png",
+   "Roughness": "rekawica_lowpoli_palec_trzy_Roughness.png",
+   "Emissive": "rekawica_lowpoli_palec_trzy_Emissive.png",
+   "Normal": "rekawica_lowpoli_palec_trzy_Normal.png"
+  },
+  "ramie.003": {
+   "BaseColor": "rekawica_lowpoli_ramie_BaseColor.png",
+   "Metallic": "rekawica_lowpoli_ramie_Metallic.png",
+   "Roughness": "rekawica_lowpoli_ramie_Roughness.png",
+   "Emissive": "rekawica_lowpoli_ramie_Emissive.png",
+   "Normal": "rekawica_lowpoli_ramie_Normal.png"
+  },
+  "srodek.003": {
+   "BaseColor": "rekawica_lowpoli_srodek_BaseColor.png",
+   "Metallic": "rekawica_lowpoli_srodek_Metallic.png",
+   "Roughness": "rekawica_lowpoli_srodek_Roughness.png",
+   "Emissive": "rekawica_lowpoli_srodek_Emissive.png",
+   "Normal": "rekawica_lowpoli_srodek_Normal.png"
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "LeafCard": {
+  "game_tris": 4,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 6,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.646,
+   0.0,
+   0.76
+  ],
+  "budget": 6,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 4
+}

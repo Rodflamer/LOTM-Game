@@ -1,0 +1,20 @@
+{
+ "Torus_24x8": {
+  "game_tris": 384,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   2.5,
+   2.5,
+   0.5
+  ],
+  "budget": 384,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 384
+}

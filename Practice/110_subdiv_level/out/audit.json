@@ -1,0 +1,20 @@
+{
+ "Cushion_L2": {
+  "game_tris": 192,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   0.84,
+   0.84,
+   0.252
+  ],
+  "budget": 400,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 192
+}

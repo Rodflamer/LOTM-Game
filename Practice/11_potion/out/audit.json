@@ -1,0 +1,51 @@
+{
+ "Bottle": {
+  "game_tris": 240,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.15,
+   0.15,
+   0.19
+  ],
+  "budget": 300,
+  "over_budget": false,
+  "clean": true
+ },
+ "Cork": {
+  "game_tris": 48,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.048,
+   0.048,
+   0.05
+  ],
+  "budget": 60,
+  "over_budget": false,
+  "clean": true
+ },
+ "Liquid": {
+  "game_tris": 120,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.144,
+   0.144,
+   0.087
+  ],
+  "budget": 200,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 408
+}

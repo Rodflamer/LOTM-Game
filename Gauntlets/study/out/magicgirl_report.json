@@ -1,0 +1,4507 @@
+{
+ "scene": {
+  "engine": "CYCLES",
+  "res": [
+   1920,
+   2333
+  ],
+  "view_transform": "Filmic",
+  "look": "None",
+  "frames": [
+   1,
+   250
+  ],
+  "world": "Studio World"
+ },
+ "objects": [
+  {
+   "name": "boot",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [
+    [
+     "ARMATURE",
+     null,
+     null
+    ]
+   ],
+   "materials": [
+    "boot"
+   ],
+   "verts": 5650,
+   "faces": 5750,
+   "eval_faces": 5750,
+   "shape_keys": 2,
+   "vgroups": 8
+  },
+  {
+   "name": "bra",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [
+    [
+     "ARMATURE",
+     null,
+     null
+    ]
+   ],
+   "materials": [
+    "bra"
+   ],
+   "verts": 861,
+   "faces": 702,
+   "eval_faces": 702,
+   "shape_keys": 2,
+   "vgroups": 13
+  },
+  {
+   "name": "chubby_body",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [
+    [
+     "ARMATURE",
+     null,
+     null
+    ],
+    [
+     "ARMATURE",
+     null,
+     null
+    ]
+   ],
+   "materials": [
+    "BODY"
+   ],
+   "verts": 28652,
+   "faces": 28781,
+   "eval_faces": 28781,
+   "shape_keys": 2,
+   "vgroups": 145
+  },
+  {
+   "name": "Corset",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [
+    [
+     "ARMATURE",
+     null,
+     null
+    ]
+   ],
+   "materials": [
+    "Corset"
+   ],
+   "verts": 5383,
+   "faces": 5099,
+   "eval_faces": 5099,
+   "shape_keys": 2,
+   "vgroups": 12
+  },
+  {
+   "name": "eyes_brow",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [
+    [
+     "ARMATURE",
+     null,
+     null
+    ],
+    [
+     "ARMATURE",
+     null,
+     null
+    ]
+   ],
+   "materials": [
+    "eyesbrow"
+   ],
+   "verts": 2128,
+   "faces": 1728,
+   "eval_faces": 1728,
+   "shape_keys": 2,
+   "vgroups": 173
+  },
+  {
+   "name": "eyes_L",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [
+    [
+     "ARMATURE",
+     null,
+     null
+    ],
+    [
+     "ARMATURE",
+     null,
+     null
+    ]
+   ],
+   "materials": [
+    "eyes"
+   ],
+   "verts": 770,
+   "faces": 800,
+   "eval_faces": 800,
+   "shape_keys": 2,
+   "vgroups": 86
+  },
+  {
+   "name": "eyes_lashes",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [
+    [
+     "ARMATURE",
+     null,
+     null
+    ],
+    [
+     "ARMATURE",
+     null,
+     null
+    ]
+   ],
+   "materials": [
+    "eyesbrow"
+   ],
+   "verts": 2232,
+   "faces": 1936,
+   "eval_faces": 1936,
+   "shape_keys": 2,
+   "vgroups": 173
+  },
+  {
+   "name": "eyes_R",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [
+    [
+     "ARMATURE",
+     null,
+     null
+    ],
+    [
+     "ARMATURE",
+     null,
+     null
+    ]
+   ],
+   "materials": [
+    "eyes"
+   ],
+   "verts": 770,
+   "faces": 800,
+   "eval_faces": 800,
+   "shape_keys": 2,
+   "vgroups": 86
+  },
+  {
+   "name": "FaceitRig",
+   "type": "ARMATURE",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [],
+   "materials": [],
+   "bones": 199
+  },
+  {
+   "name": "hair",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [],
+   "materials": [
+    "hair"
+   ],
+   "verts": 28724,
+   "faces": 27000,
+   "eval_faces": 27000,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "hat",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [],
+   "materials": [
+    "hat"
+   ],
+   "verts": 2297,
+   "faces": 2418,
+   "eval_faces": 2418,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "magic girl  pbr_Rigify",
+   "type": "ARMATURE",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "bones": 455
+  },
+  {
+   "name": "skirt",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [
+    [
+     "ARMATURE",
+     null,
+     null
+    ]
+   ],
+   "materials": [
+    "skirt"
+   ],
+   "verts": 644,
+   "faces": 641,
+   "eval_faces": 641,
+   "shape_keys": 0,
+   "vgroups": 61
+  },
+  {
+   "name": "teeth_down",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [
+    [
+     "ARMATURE",
+     null,
+     null
+    ],
+    [
+     "ARMATURE",
+     null,
+     null
+    ]
+   ],
+   "materials": [
+    "Mouth"
+   ],
+   "verts": 644,
+   "faces": 739,
+   "eval_faces": 739,
+   "shape_keys": 3,
+   "vgroups": 91
+  },
+  {
+   "name": "teeth_up",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [
+    [
+     "ARMATURE",
+     null,
+     null
+    ],
+    [
+     "ARMATURE",
+     null,
+     null
+    ]
+   ],
+   "materials": [
+    "Mouth"
+   ],
+   "verts": 667,
+   "faces": 800,
+   "eval_faces": 800,
+   "shape_keys": 3,
+   "vgroups": 91
+  },
+  {
+   "name": "tongue",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [
+    [
+     "ARMATURE",
+     null,
+     null
+    ],
+    [
+     "ARMATURE",
+     null,
+     null
+    ]
+   ],
+   "materials": [
+    "Mouth"
+   ],
+   "verts": 155,
+   "faces": 158,
+   "eval_faces": 158,
+   "shape_keys": 2,
+   "vgroups": 10
+  },
+  {
+   "name": "top",
+   "type": "MESH",
+   "parent": "magic girl  pbr_Rigify",
+   "mods": [
+    [
+     "ARMATURE",
+     null,
+     null
+    ]
+   ],
+   "materials": [
+    "top"
+   ],
+   "verts": 3708,
+   "faces": 3815,
+   "eval_faces": 3815,
+   "shape_keys": 2,
+   "vgroups": 13
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_breast.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_breast.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.B.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.B.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.B.L.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.B.L.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.B.L.004",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.B.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.B.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.B.R.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.B.R.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.B.R.004",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.T.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.T.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.T.L.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.T.L.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.T.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.T.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.T.R.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_brow.T.R.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_cheek.B.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_cheek.B.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_cheek.T.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_cheek.T.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_chest",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_chin",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_chin.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_chin.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_chin.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_chin.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_ear.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 24,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_ear.L.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_ear.L.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_ear.L.004",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_ear.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 24,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_ear.R.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_ear.R.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_ear.R.004",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_eye.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 24,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_eye.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 24,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_eyes",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 76,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_index.01.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_index.01.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_index.01.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_index.01.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_index.01_master.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 6,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_index.01_master.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 6,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_index.02.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_index.02.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_index.03.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_index.03.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_middle.01.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_middle.01.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_middle.01.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_middle.01.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_middle.01_master.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 6,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_middle.01_master.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 6,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_middle.02.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_middle.02.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_middle.03.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_middle.03.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_pinky.01.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_pinky.01.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_pinky.01.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_pinky.01.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_pinky.01_master.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 6,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_pinky.01_master.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 6,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_pinky.02.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_pinky.02.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_pinky.03.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_pinky.03.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_ring.01.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_ring.01.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_ring.01.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_ring.01.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_ring.01_master.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 6,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_ring.01_master.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 6,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_ring.02.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_ring.02.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_ring.03.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_f_ring.03.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_foot_fk.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_foot_fk.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_foot_heel_ik.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 52,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_foot_heel_ik.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 52,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_foot_ik.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [
+    [
+     "SUBSURF",
+     2,
+     2
+    ]
+   ],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_foot_ik.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [
+    [
+     "SUBSURF",
+     2,
+     2
+    ]
+   ],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_foot_spin_ik.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 52,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_foot_spin_ik.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 52,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_foot_tweak.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_foot_tweak.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_forearm_fk.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 34,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_forearm_fk.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 34,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_forearm_tweak.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_forearm_tweak.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_forearm_tweak.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_forearm_tweak.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_hand_fk.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_hand_fk.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_hand_ik.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [
+    [
+     "SUBSURF",
+     2,
+     2
+    ]
+   ],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_hand_ik.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [
+    [
+     "SUBSURF",
+     2,
+     2
+    ]
+   ],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_hand_tweak.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_hand_tweak.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_head",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_hips",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_jaw",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_jaw.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_jaw.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_jaw.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_jaw.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_jaw_master",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 20,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.B.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.B.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.B.L.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.B.L.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.B.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.B.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.B.R.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.B.R.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.T.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.T.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.T.L.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.T.L.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.T.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.T.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.T.R.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lid.T.R.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lip.B",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lip.B.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lip.B.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lip.T",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lip.T.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lip.T.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lips.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_lips.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_master_eye.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 4,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_master_eye.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 4,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_neck",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_nose",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_nose.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_nose.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_nose.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_nose.004",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_nose.005",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_nose.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_nose.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_nose.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_nose.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_nose_master",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 4,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_palm.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [
+    [
+     "SUBSURF",
+     2,
+     2
+    ]
+   ],
+   "materials": [],
+   "verts": 16,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_palm.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [
+    [
+     "SUBSURF",
+     2,
+     2
+    ]
+   ],
+   "materials": [],
+   "verts": 16,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_root",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_shin_fk.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 34,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_shin_fk.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 34,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_shin_tweak.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_shin_tweak.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_shin_tweak.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_shin_tweak.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_shoulder.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 34,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_shoulder.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 34,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_spine_fk",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_spine_fk.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_spine_fk.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_spine_fk.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_teeth.B",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 26,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_teeth.T",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 26,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thigh_fk.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 34,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thigh_fk.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 34,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thigh_ik.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 14,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thigh_ik.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 14,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thigh_ik_target.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thigh_ik_target.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thigh_parent.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thigh_parent.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thigh_tweak.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thigh_tweak.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thigh_tweak.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thigh_tweak.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thumb.01.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thumb.01.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thumb.01.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thumb.01.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thumb.01_master.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 6,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thumb.01_master.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 6,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thumb.02.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thumb.02.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thumb.03.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_thumb.03.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_toe_fk.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_toe_fk.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_toe_ik.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_toe_ik.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 32,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_tongue",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_tongue.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_tongue.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_tongue.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_tongue_master",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 20,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_torso",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_tweak_spine",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_tweak_spine.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_tweak_spine.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_tweak_spine.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_tweak_spine.004",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_tweak_spine.005",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_upper_arm_fk.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 34,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_upper_arm_fk.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 34,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_upper_arm_ik.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 14,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_upper_arm_ik.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 14,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_upper_arm_ik_target.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_upper_arm_ik_target.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_upper_arm_parent.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_upper_arm_parent.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_upper_arm_tweak.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_upper_arm_tweak.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_upper_arm_tweak.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_upper_arm_tweak.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 48,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_VIS_thigh_ik_pole.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 2,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_VIS_thigh_ik_pole.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 2,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_VIS_upper_arm_ik_pole.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 2,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-magic girl  pbr_rig_VIS_upper_arm_ik_pole.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 2,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.B.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.B.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.B.L.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.B.L.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.B.L.004",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.B.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.B.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.B.R.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.B.R.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.B.R.004",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.T.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.T.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.T.L.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.T.L.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.T.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.T.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.T.R.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_brow.T.R.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_cheek.B.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_cheek.B.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_cheek.T.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_cheek.T.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_chin",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_chin.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_chin.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_chin.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_chin.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_eye.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 24,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_eye.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 24,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_eyes",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 76,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_jaw",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_jaw.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_jaw.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_jaw.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_jaw.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_jaw_master",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 20,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.B.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.B.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.B.L.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.B.L.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.B.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.B.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.B.R.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.B.R.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.T.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.T.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.T.L.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.T.L.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.T.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.T.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.T.R.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lid.T.R.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lip.B",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lip.B.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lip.B.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lip.T",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lip.T.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lip.T.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lips.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_lips.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_master_eye.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 4,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_master_eye.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 4,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_nose",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_nose.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_nose.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_nose.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_nose.004",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_nose.005",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_nose.L",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_nose.L.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_nose.R",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_nose.R.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_nose_master",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 4,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_tongue",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_tongue.001",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_tongue.002",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_tongue.003",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 8,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT-rig_tongue_master",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 20,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "WGT_rig_teeth",
+   "type": "MESH",
+   "parent": null,
+   "mods": [],
+   "materials": [],
+   "verts": 16,
+   "faces": 0,
+   "eval_faces": 0,
+   "shape_keys": 0,
+   "vgroups": 0
+  }
+ ],
+ "materials": {
+  "BODY": {
+   "nodes": {
+    "ShaderNodeOutputMaterial": 1,
+    "ShaderNodeTexImage": 5,
+    "ShaderNodeNormalMap": 1,
+    "ShaderNodeBsdfPrincipled": 1
+   },
+   "groups": [],
+   "users": 1
+  },
+  "boot": {
+   "nodes": {
+    "ShaderNodeOutputMaterial": 1,
+    "ShaderNodeNormalMap": 1,
+    "ShaderNodeTexImage": 4,
+    "ShaderNodeBsdfPrincipled": 1
+   },
+   "groups": [],
+   "users": 1
+  },
+  "bra": {
+   "nodes": {
+    "ShaderNodeOutputMaterial": 1,
+    "ShaderNodeNormalMap": 1,
+    "ShaderNodeTexImage": 4,
+    "ShaderNodeBsdfPrincipled": 1
+   },
+   "groups": [],
+   "users": 1
+  },
+  "Corset": {
+   "nodes": {
+    "ShaderNodeOutputMaterial": 1,
+    "ShaderNodeNormalMap": 1,
+    "ShaderNodeTexImage": 5,
+    "ShaderNodeBsdfPrincipled": 1
+   },
+   "groups": [],
+   "users": 1
+  },
+  "Dots Stroke": {
+   "nodes": {
+    "NodeFrame": 1,
+    "ShaderNodeOutputMaterial": 2,
+    "ShaderNodeBsdfPrincipled": 1,
+    "ShaderNodeBsdfDiffuse": 1
+   },
+   "groups": [],
+   "users": 2
+  },
+  "eyes": {
+   "nodes": {
+    "ShaderNodeOutputMaterial": 1,
+    "ShaderNodeBsdfPrincipled": 1,
+    "ShaderNodeTexImage": 2
+   },
+   "groups": [],
+   "users": 2
+  },
+  "eyesbrow": {
+   "nodes": {
+    "ShaderNodeOutputMaterial": 1,
+    "ShaderNodeNormalMap": 1,
+    "ShaderNodeTexImage": 3,
+    "ShaderNodeBsdfPrincipled": 1
+   },
+   "groups": [],
+   "users": 2
+  },
+  "hair": {
+   "nodes": {
+    "ShaderNodeOutputMaterial": 1,
+    "ShaderNodeBsdfPrincipled": 1,
+    "ShaderNodeTexImage": 2
+   },
+   "groups": [],
+   "users": 1
+  },
+  "hat": {
+   "nodes": {
+    "ShaderNodeOutputMaterial": 1,
+    "ShaderNodeNormalMap": 1,
+    "ShaderNodeTexImage": 5,
+    "ShaderNodeBsdfPrincipled": 1
+   },
+   "groups": [],
+   "users": 1
+  },
+  "Mouth": {
+   "nodes": {
+    "ShaderNodeOutputMaterial": 1,
+    "ShaderNodeNormalMap": 1,
+    "ShaderNodeTexImage": 5,
+    "ShaderNodeBsdfPrincipled": 1
+   },
+   "groups": [],
+   "users": 3
+  },
+  "skirt": {
+   "nodes": {
+    "ShaderNodeOutputMaterial": 1,
+    "ShaderNodeTexImage": 4,
+    "ShaderNodeBsdfPrincipled": 1,
+    "ShaderNodeNormalMap": 2,
+    "ShaderNodeVectorMath": 1,
+    "ShaderNodeMapping": 1,
+    "ShaderNodeTexCoord": 1
+   },
+   "groups": [],
+   "users": 1
+  },
+  "top": {
+   "nodes": {
+    "ShaderNodeOutputMaterial": 1,
+    "ShaderNodeNormalMap": 1,
+    "ShaderNodeTexImage": 5,
+    "ShaderNodeBsdfPrincipled": 1
+   },
+   "groups": [],
+   "users": 1
+  }
+ },
+ "node_type_counts": {
+  "ShaderNodeTexImage": 44,
+  "ShaderNodeOutputMaterial": 13,
+  "ShaderNodeBsdfPrincipled": 12,
+  "ShaderNodeNormalMap": 10,
+  "NodeFrame": 1,
+  "ShaderNodeBsdfDiffuse": 1,
+  "ShaderNodeVectorMath": 1,
+  "ShaderNodeMapping": 1,
+  "ShaderNodeTexCoord": 1
+ },
+ "images": [
+  [
+   "Abstract 13.jpg",
+   [
+    3072,
+    1536
+   ],
+   "C:\\Users\\Admin\\AppData\\Roaming\\Blender Foundation\\Blender\\4.0\\scripts\\addons\\pro_lighting_studio\\textures\\Abstract 13.jpg"
+  ],
+  [
+   "boot_basecolor.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\boot_basecolor.png"
+  ],
+  [
+   "boot_metallic.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\boot_metallic.png"
+  ],
+  [
+   "boot_normal.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\boot_normal.png"
+  ],
+  [
+   "boot_roughness.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\boot_roughness.png"
+  ],
+  [
+   "Bra_Albedo.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Bra_Albedo.png"
+  ],
+  [
+   "Bra_Normal.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Bra_Normal.png"
+  ],
+  [
+   "Bra_Roughness.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Bra_Roughness.png"
+  ],
+  [
+   "Bra_Specular.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Bra_Specular.png"
+  ],
+  [
+   "chubby_basecolor_1.png",
+   [
+    8192,
+    8192
+   ],
+   "//textures\\chubby_basecolor_1.png"
+  ],
+  [
+   "chubby_normal.png.001",
+   [
+    8192,
+    8192
+   ],
+   "//textures\\chubby_normal.png"
+  ],
+  [
+   "chubby_roughness.png",
+   [
+    8192,
+    8192
+   ],
+   "//textures\\chubby_roughness.png"
+  ],
+  [
+   "chubby_Specular.png.001",
+   [
+    8192,
+    8192
+   ],
+   "//textures\\chubby_Specular.png"
+  ],
+  [
+   "chubby_sss_map.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\chubby_sss_map.png"
+  ],
+  [
+   "Concrete 1.jpg",
+   [
+    3072,
+    3072
+   ],
+   "C:\\Users\\Admin\\AppData\\Roaming\\Blender Foundation\\Blender\\4.0\\scripts\\addons\\pro_lighting_studio\\textures\\Concrete 1.jpg"
+  ],
+  [
+   "Corset_alpha.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Corset_alpha.png"
+  ],
+  [
+   "Corset_basecolor.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Corset_basecolor.png"
+  ],
+  [
+   "Corset_Metallic.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Corset_Metallic.png"
+  ],
+  [
+   "Corset_Normal.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Corset_Normal.png"
+  ],
+  [
+   "Corset_Roughness.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Corset_Roughness.png"
+  ],
+  [
+   "detail.dds",
+   [
+    256,
+    256
+   ],
+   "//textures\\detail.dds"
+  ],
+  [
+   "Eye_BaseColor.tga.001",
+   [
+    2048,
+    2048
+   ],
+   "//textures\\Eye_BaseColor.png"
+  ],
+  [
+   "Eye_Roughness.tga",
+   [
+    2048,
+    2048
+   ],
+   "//textures\\Eye_Roughness.png"
+  ],
+  [
+   "Eyebrows_normal .png",
+   [
+    2048,
+    2048
+   ],
+   "//textures\\Eyebrows_normal .png"
+  ],
+  [
+   "eyes_brow_alpha.png",
+   [
+    512,
+    512
+   ],
+   "//textures\\eyes_brow_alpha.png"
+  ],
+  [
+   "eyesbrows_basecolor.png",
+   [
+    1024,
+    1024
+   ],
+   "//textures\\eyesbrows_basecolor.png"
+  ],
+  [
+   "hair_alpha.png.001",
+   [
+    2048,
+    2048
+   ],
+   "//textures\\hair_alpha.png"
+  ],
+  [
+   "hair_basecolor.png.001",
+   [
+    64,
+    8
+   ],
+   "//textures\\hair_basecolor.png"
+  ],
+  [
+   "hat_alpha.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\hat_alpha.png"
+  ],
+  [
+   "hat_basecolor.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\hat_basecolor.png"
+  ],
+  [
+   "hat_metallic.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\hat_metallic.png"
+  ],
+  [
+   "hat_normal.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\hat_normal.png"
+  ],
+  [
+   "hat_roughness.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\hat_roughness.png"
+  ],
+  [
+   "Horizontal Gradient Mask 2.jpg",
+   [
+    3072,
+    3072
+   ],
+   "C:\\Users\\Admin\\AppData\\Roaming\\Blender Foundation\\Blender\\4.0\\scripts\\addons\\pro_lighting_studio\\textures\\Horizontal Gradient Mask 2.jpg"
+  ],
+  [
+   "Mouth_Base_Color.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Mouth_Base_Color.png"
+  ],
+  [
+   "Mouth_Normal.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Mouth_Normal.png"
+  ],
+  [
+   "Mouth_Roughness.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Mouth_Roughness.png"
+  ],
+  [
+   "Mouth_Specular.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Mouth_Specular.png"
+  ],
+  [
+   "Mouth_SSS_Strength.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Mouth_SSS_Strength.png"
+  ],
+  [
+   "Render Result",
+   [
+    0,
+    0
+   ],
+   ""
+  ],
+  [
+   "skirt_basecolor-2.jpg",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\skirt_basecolor-2.jpg"
+  ],
+  [
+   "skirt_normal-2.jpg",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\skirt_normal-2.jpg"
+  ],
+  [
+   "skirt_roughness-2.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\skirt_roughness-2.png"
+  ],
+  [
+   "Top_alpha.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Top_alpha.png"
+  ],
+  [
+   "Top_basecolor.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Top_basecolor.png"
+  ],
+  [
+   "Top_Metallic.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Top_Metallic.png"
+  ],
+  [
+   "Top_Normal.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Top_Normal.png"
+  ],
+  [
+   "Top_Roughness.png",
+   [
+    4096,
+    4096
+   ],
+   "//textures\\Top_Roughness.png"
+  ]
+ ],
+ "node_groups": {}
+}

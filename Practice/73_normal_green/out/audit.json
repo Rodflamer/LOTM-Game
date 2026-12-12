@@ -1,0 +1,19 @@
+{
+ "Panel": {
+  "game_tris": 2,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 4,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.0,
+   1.0,
+   0.0
+  ],
+  "budget": 2,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 2
+}

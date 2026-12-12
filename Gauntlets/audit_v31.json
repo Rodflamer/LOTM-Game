@@ -1,0 +1,110 @@
+{
+ "Base_Glove": {
+  "tris": 352,
+  "quads": 7806,
+  "ngons": 167,
+  "poles6": 0,
+  "nonmanifold": 368,
+  "slivers": 0,
+  "zero_area": 0,
+  "doubles": 0,
+  "game_tris": 17274,
+  "defects": 887
+ },
+ "Base_Core": {
+  "tris": 0,
+  "quads": 232,
+  "ngons": 4,
+  "poles6": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "zero_area": 0,
+  "doubles": 0,
+  "game_tris": 568,
+  "defects": 4
+ },
+ "Base_Cuff": {
+  "tris": 48,
+  "quads": 4526,
+  "ngons": 85,
+  "poles6": 8,
+  "nonmanifold": 200,
+  "slivers": 0,
+  "zero_area": 0,
+  "doubles": 0,
+  "game_tris": 9690,
+  "defects": 341
+ },
+ "Base_CuffCore": {
+  "tris": 0,
+  "quads": 84,
+  "ngons": 2,
+  "poles6": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "zero_area": 0,
+  "doubles": 0,
+  "game_tris": 212,
+  "defects": 2
+ },
+ "Awk_Glove": {
+  "tris": 352,
+  "quads": 7466,
+  "ngons": 175,
+  "poles6": 4,
+  "nonmanifold": 368,
+  "slivers": 6,
+  "zero_area": 0,
+  "doubles": 0,
+  "game_tris": 16622,
+  "defects": 905
+ },
+ "Awk_Core": {
+  "tris": 0,
+  "quads": 232,
+  "ngons": 4,
+  "poles6": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "zero_area": 0,
+  "doubles": 0,
+  "game_tris": 568,
+  "defects": 4
+ },
+ "Awk_Cuff": {
+  "tris": 64,
+  "quads": 8498,
+  "ngons": 93,
+  "poles6": 0,
+  "nonmanifold": 200,
+  "slivers": 0,
+  "zero_area": 0,
+  "doubles": 0,
+  "game_tris": 17682,
+  "defects": 357
+ },
+ "Awk_CuffCore": {
+  "tris": 0,
+  "quads": 240,
+  "ngons": 6,
+  "poles6": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "zero_area": 0,
+  "doubles": 0,
+  "game_tris": 612,
+  "defects": 6
+ },
+ "TOTAL": {
+  "tris": 816,
+  "quads": 29084,
+  "ngons": 536,
+  "poles6": 12,
+  "nonmanifold": 1136,
+  "slivers": 6,
+  "zero_area": 0,
+  "doubles": 0,
+  "game_tris": 63228,
+  "defects": 2506
+ }
+}

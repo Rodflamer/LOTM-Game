@@ -1,0 +1,29 @@
+-- VoidOrbCharge: exported from R15_Rigify.blend (5 keyframes)
+local folder = game.ReplicatedStorage:FindFirstChild("CustomAnims") or Instance.new("Folder")
+folder.Name = "CustomAnims"; folder.Parent = game.ReplicatedStorage
+local old = folder:FindFirstChild("VoidOrbCharge"); if old then old:Destroy() end
+local kfs = Instance.new("KeyframeSequence"); kfs.Name = "VoidOrbCharge"; kfs.Loop = true; kfs.Priority = Enum.AnimationPriority.Action
+local function pose(parent, name, c)
+	local p = Instance.new("Pose"); p.Name = name; p.Weight = 1
+	p.EasingStyle = Enum.PoseEasingStyle.Cubic; p.EasingDirection = Enum.PoseEasingDirection.InOut
+	if c then p.CFrame = CFrame.new(table.unpack(c)) end
+	p.Parent = parent; return p
+end
+local K = {
+	{0.0, {UpperTorso={0,0,0,1.0,0,0,0,0.9997,-0.0262,0,0.0262,0.9997}, Head={0,0,0,1.0,0,0,0,0.9367,-0.3502,0,0.3502,0.9367}, LeftUpperArm={0,0,0,-0.8006,0.3397,0.4936,-0.2829,-0.9405,0.1883,0.5282,0.0112,0.849}, LeftLowerArm={0,0,0,0.9786,-0.2054,-0.0074,0.2051,0.9782,-0.0325,0.0139,0.0303,0.9994}, RightUpperArm={0,0,0,-0.8007,-0.3396,-0.4935,0.2829,-0.9405,0.1882,-0.5281,0.0111,0.8491}, RightLowerArm={0,0,0,0.9786,0.2054,0.0074,-0.2051,0.9782,-0.0325,-0.0139,0.0303,0.9994}, LeftUpperLeg={0,0,0,0.9813,0.1926,-0.0042,-0.1925,0.9792,-0.064,-0.0082,0.0636,0.9979}, LeftLowerLeg={0,0,0,1.0,-0.0029,0,0.0029,0.9945,0.1045,-0.0003,-0.1045,0.9945}, RightUpperLeg={0,0,0,0.982,-0.1875,-0.0226,0.1887,0.9793,0.0729,0.0084,-0.0758,0.9971}, RightLowerLeg={0,0,0,1.0,0.0029,0,-0.0029,0.9945,0.1045,0.0003,-0.1045,0.9945}}},
+	{0.5, {UpperTorso={0,0,0,1.0,0,0,0,0.9992,-0.0393,0,0.0393,0.9992}, Head={0,0,0,1.0,0,0,0,0.9288,-0.3706,0,0.3706,0.9288}, LeftUpperArm={0,0,0,-0.7734,0.3991,0.4925,-0.3668,-0.9154,0.1659,0.5171,-0.0524,0.8543}, LeftLowerArm={0,0,0,0.9621,-0.2724,-0.0084,0.2718,0.9614,-0.0436,0.0199,0.0396,0.999}, RightUpperArm={0,0,0,-0.7735,-0.3991,-0.4925,0.3668,-0.9154,0.1657,-0.5169,-0.0525,0.8544}, RightLowerArm={0,0,0,0.9621,0.2724,0.0084,-0.2718,0.9614,-0.0435,-0.0199,0.0396,0.999}, LeftUpperLeg={0,0,0,0.9813,0.1926,-0.0042,-0.1925,0.9792,-0.064,-0.0082,0.0636,0.9979}, LeftLowerLeg={0,0,0,1.0,-0.0029,0,0.0029,0.9945,0.1045,-0.0003,-0.1045,0.9945}, RightUpperLeg={0,0,0,0.982,-0.1875,-0.0226,0.1887,0.9793,0.0729,0.0084,-0.0758,0.9971}, RightLowerLeg={0,0,0,1.0,0.0029,0,-0.0029,0.9945,0.1045,0.0003,-0.1045,0.9945}}},
+	{1.0, {UpperTorso={0,0,0,1.0,0,0,0,0.9997,-0.0262,0,0.0262,0.9997}, Head={0,0,0,1.0,0,0,0,0.9367,-0.3502,0,0.3502,0.9367}, LeftUpperArm={0,0,0,-0.8006,0.3397,0.4936,-0.2829,-0.9405,0.1883,0.5282,0.0112,0.849}, LeftLowerArm={0,0,0,0.9786,-0.2054,-0.0074,0.2051,0.9782,-0.0325,0.0139,0.0303,0.9994}, RightUpperArm={0,0,0,-0.8007,-0.3396,-0.4935,0.2829,-0.9405,0.1882,-0.5281,0.0111,0.8491}, RightLowerArm={0,0,0,0.9786,0.2054,0.0074,-0.2051,0.9782,-0.0325,-0.0139,0.0303,0.9994}, LeftUpperLeg={0,0,0,0.9813,0.1926,-0.0042,-0.1925,0.9792,-0.064,-0.0082,0.0636,0.9979}, LeftLowerLeg={0,0,0,1.0,-0.0029,0,0.0029,0.9945,0.1045,-0.0003,-0.1045,0.9945}, RightUpperLeg={0,0,0,0.982,-0.1875,-0.0226,0.1887,0.9793,0.0729,0.0084,-0.0758,0.9971}, RightLowerLeg={0,0,0,1.0,0.0029,0,-0.0029,0.9945,0.1045,0.0003,-0.1045,0.9945}}},
+	{1.5, {UpperTorso={0,0,0,1.0,0,0,0,0.9992,-0.0393,0,0.0393,0.9992}, Head={0,0,0,1.0,0,0,0,0.9288,-0.3706,0,0.3706,0.9288}, LeftUpperArm={0,0,0,-0.7734,0.3991,0.4925,-0.3668,-0.9154,0.1659,0.5171,-0.0524,0.8543}, LeftLowerArm={0,0,0,0.9621,-0.2724,-0.0084,0.2718,0.9614,-0.0436,0.0199,0.0396,0.999}, RightUpperArm={0,0,0,-0.7735,-0.3991,-0.4925,0.3668,-0.9154,0.1657,-0.5169,-0.0525,0.8544}, RightLowerArm={0,0,0,0.9621,0.2724,0.0084,-0.2718,0.9614,-0.0435,-0.0199,0.0396,0.999}, LeftUpperLeg={0,0,0,0.9813,0.1926,-0.0042,-0.1925,0.9792,-0.064,-0.0082,0.0636,0.9979}, LeftLowerLeg={0,0,0,1.0,-0.0029,0,0.0029,0.9945,0.1045,-0.0003,-0.1045,0.9945}, RightUpperLeg={0,0,0,0.982,-0.1875,-0.0226,0.1887,0.9793,0.0729,0.0084,-0.0758,0.9971}, RightLowerLeg={0,0,0,1.0,0.0029,0,-0.0029,0.9945,0.1045,0.0003,-0.1045,0.9945}}},
+	{2.0, {UpperTorso={0,0,0,1.0,0,0,0,0.9997,-0.0262,0,0.0262,0.9997}, Head={0,0,0,1.0,0,0,0,0.9367,-0.3502,0,0.3502,0.9367}, LeftUpperArm={0,0,0,-0.8006,0.3397,0.4936,-0.2829,-0.9405,0.1883,0.5282,0.0112,0.849}, LeftLowerArm={0,0,0,0.9786,-0.2054,-0.0074,0.2051,0.9782,-0.0325,0.0139,0.0303,0.9994}, RightUpperArm={0,0,0,-0.8007,-0.3396,-0.4935,0.2829,-0.9405,0.1882,-0.5281,0.0111,0.8491}, RightLowerArm={0,0,0,0.9786,0.2054,0.0074,-0.2051,0.9782,-0.0325,-0.0139,0.0303,0.9994}, LeftUpperLeg={0,0,0,0.9813,0.1926,-0.0042,-0.1925,0.9792,-0.064,-0.0082,0.0636,0.9979}, LeftLowerLeg={0,0,0,1.0,-0.0029,0,0.0029,0.9945,0.1045,-0.0003,-0.1045,0.9945}, RightUpperLeg={0,0,0,0.982,-0.1875,-0.0226,0.1887,0.9793,0.0729,0.0084,-0.0758,0.9971}, RightLowerLeg={0,0,0,1.0,0.0029,0,-0.0029,0.9945,0.1045,0.0003,-0.1045,0.9945}}},
+}
+for _, k in ipairs(K) do
+	local kf = Instance.new("Keyframe"); kf.Time = k[1]
+	local function build(parent, name)
+		local p = pose(parent, name, k[2][name])
+		for _, child in ipairs(({["HumanoidRootPart"] = {"LowerTorso"}, ["LowerTorso"] = {"UpperTorso", "LeftUpperLeg", "RightUpperLeg"}, ["UpperTorso"] = {"Head", "LeftUpperArm", "RightUpperArm"}, ["LeftUpperArm"] = {"LeftLowerArm"}, ["LeftLowerArm"] = {"LeftHand"}, ["RightUpperArm"] = {"RightLowerArm"}, ["RightLowerArm"] = {"RightHand"}, ["LeftUpperLeg"] = {"LeftLowerLeg"}, ["LeftLowerLeg"] = {"LeftFoot"}, ["RightUpperLeg"] = {"RightLowerLeg"}, ["RightLowerLeg"] = {"RightFoot"}})[name] or {}) do build(p, child) end
+	end
+	build(kf, "HumanoidRootPart")
+	kf.Parent = kfs
+end
+kfs.Parent = folder
+return "built VoidOrbCharge: " .. #kfs:GetKeyframes() .. " keyframes, " .. kfs:GetKeyframes()[#kfs:GetKeyframes()].Time .. " s"

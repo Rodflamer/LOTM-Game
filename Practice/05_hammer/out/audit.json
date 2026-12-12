@@ -1,0 +1,83 @@
+{
+ "Haft": {
+  "game_tris": 44,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.033,
+   0.033,
+   0.95
+  ],
+  "budget": 80,
+  "over_budget": false,
+  "clean": true
+ },
+ "Head": {
+  "game_tris": 28,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.106,
+   0.197,
+   0.12
+  ],
+  "budget": 120,
+  "over_budget": false,
+  "clean": true
+ },
+ "Spikes": {
+  "game_tris": 12,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.062,
+   0.24,
+   0.201
+  ],
+  "budget": 60,
+  "over_budget": false,
+  "clean": true
+ },
+ "Pommel": {
+  "game_tris": 44,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.048,
+   0.048,
+   0.035
+  ],
+  "budget": 50,
+  "over_budget": false,
+  "clean": true
+ },
+ "Wraps": {
+  "game_tris": 112,
+  "ngons": 8,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.038,
+   0.038,
+   0.29
+  ],
+  "budget": 140,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 240
+}

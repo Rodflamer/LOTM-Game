@@ -1,0 +1,19 @@
+{
+ "Pipe_hole_quadring": {
+  "game_tris": 24,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 24,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.038,
+   0.383,
+   0.4
+  ],
+  "budget": 60,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 24
+}

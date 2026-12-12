@@ -1,0 +1,35 @@
+{
+ "Pipe16": {
+  "game_tris": 60,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.12,
+   0.12,
+   0.5
+  ],
+  "budget": 96,
+  "over_budget": false,
+  "clean": true
+ },
+ "Pipe8": {
+  "game_tris": 28,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.12,
+   0.12,
+   0.5
+  ],
+  "budget": 48,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 88
+}

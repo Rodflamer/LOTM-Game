@@ -1,0 +1,51 @@
+{
+ "Pipe": {
+  "game_tris": 36,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.095,
+   0.1,
+   0.6
+  ],
+  "budget": 40,
+  "over_budget": false,
+  "clean": true
+ },
+ "Barrel": {
+  "game_tris": 84,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.594,
+   0.6,
+   0.6
+  ],
+  "budget": 88,
+  "over_budget": false,
+  "clean": true
+ },
+ "Tower": {
+  "game_tris": 212,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   3.993,
+   4.0,
+   4.0
+  ],
+  "budget": 216,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 332
+}

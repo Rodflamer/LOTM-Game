@@ -1,0 +1,24 @@
+{
+ "Coin": {
+  "game_tris": 80,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 0,
+  "max_quad_dev_m": 0.0,
+  "warped_quads_dev": 0,
+  "max_quad_fold": 0.0,
+  "poles6": 2,
+  "size_m": [
+   1.0,
+   1.0,
+   0.1
+  ],
+  "budget": 80,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 80
+}

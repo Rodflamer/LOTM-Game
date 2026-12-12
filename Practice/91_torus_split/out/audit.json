@@ -1,0 +1,19 @@
+{
+ "Tyre": {
+  "game_tris": 576,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.4,
+   1.4,
+   0.4
+  ],
+  "budget": 600,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 576
+}

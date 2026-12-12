@@ -1,0 +1,83 @@
+{
+ "Body": {
+  "game_tris": 12,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.9,
+   0.56,
+   0.42
+  ],
+  "budget": 24,
+  "over_budget": false,
+  "clean": true
+ },
+ "Lid": {
+  "game_tris": 28,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.9,
+   0.56,
+   0.273
+  ],
+  "budget": 64,
+  "over_budget": false,
+  "clean": true
+ },
+ "BandsBody": {
+  "game_tris": 48,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.77,
+   0.582,
+   0.395
+  ],
+  "budget": 96,
+  "over_budget": false,
+  "clean": true
+ },
+ "BandsLid": {
+  "game_tris": 120,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.77,
+   0.582,
+   0.284
+  ],
+  "budget": 140,
+  "over_budget": false,
+  "clean": true
+ },
+ "Lock": {
+  "game_tris": 12,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.1,
+   0.012,
+   0.12
+  ],
+  "budget": 24,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 220
+}

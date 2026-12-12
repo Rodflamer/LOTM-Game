@@ -1,0 +1,20 @@
+{
+ "Trefoil": {
+  "game_tris": 1600,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   1.88,
+   1.751,
+   0.831
+  ],
+  "budget": 1600,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 1600
+}

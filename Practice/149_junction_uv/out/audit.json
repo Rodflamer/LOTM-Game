@@ -1,0 +1,45 @@
+{
+ "UV_smart": {
+  "game_tris": 162,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 10,
+  "max_quad_dev_m": 0.0027,
+  "warped_quads_dev": 0,
+  "max_quad_fold": 15.1,
+  "poles6": 0,
+  "size_m": [
+   1.033,
+   0.4,
+   2.0
+  ],
+  "budget": 200,
+  "over_budget": false,
+  "clean": true
+ },
+ "UV_seams": {
+  "game_tris": 162,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 10,
+  "max_quad_dev_m": 0.0027,
+  "warped_quads_dev": 0,
+  "max_quad_fold": 15.1,
+  "poles6": 0,
+  "size_m": [
+   1.033,
+   0.4,
+   2.0
+  ],
+  "budget": 200,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 324
+}

@@ -1,0 +1,19 @@
+{
+ "Bush_star3_top": {
+  "game_tris": 8,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 16,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "budget": 8,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 8
+}

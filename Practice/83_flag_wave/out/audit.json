@@ -1,0 +1,19 @@
+{
+ "Flag": {
+  "game_tris": 64,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 36,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   2.0,
+   0.0,
+   1.2
+  ],
+  "budget": 64,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 64
+}

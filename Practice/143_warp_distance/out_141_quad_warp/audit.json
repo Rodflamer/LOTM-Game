@@ -1,0 +1,108 @@
+{
+ "Twist_0": {
+  "game_tris": 8,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 10,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 0,
+  "max_quad_dev_m": 0.0,
+  "warped_quads_dev": 0,
+  "max_quad_fold": 0.0,
+  "poles6": 0,
+  "size_m": [
+   0.3,
+   1.0,
+   0.0
+  ],
+  "budget": 8,
+  "over_budget": false,
+  "clean": false
+ },
+ "Twist_2": {
+  "game_tris": 8,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 10,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 0,
+  "max_quad_dev_m": 0.0026,
+  "warped_quads_dev": 0,
+  "max_quad_fold": 3.1,
+  "poles6": 0,
+  "size_m": [
+   0.3,
+   1.0,
+   0.042
+  ],
+  "budget": 8,
+  "over_budget": false,
+  "clean": false
+ },
+ "Twist_5": {
+  "game_tris": 8,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 10,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 4,
+  "max_quad_dev_m": 0.0065,
+  "warped_quads_dev": 4,
+  "max_quad_fold": 7.8,
+  "poles6": 0,
+  "size_m": [
+   0.3,
+   1.0,
+   0.103
+  ],
+  "budget": 8,
+  "over_budget": false,
+  "clean": false
+ },
+ "Twist_10": {
+  "game_tris": 8,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 10,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 4,
+  "max_quad_dev_m": 0.0131,
+  "warped_quads_dev": 4,
+  "max_quad_fold": 15.5,
+  "poles6": 0,
+  "size_m": [
+   0.3,
+   1.0,
+   0.193
+  ],
+  "budget": 8,
+  "over_budget": false,
+  "clean": false
+ },
+ "Twist_20": {
+  "game_tris": 8,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 10,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 4,
+  "max_quad_dev_m": 0.026,
+  "warped_quads_dev": 4,
+  "max_quad_fold": 30.5,
+  "poles6": 0,
+  "size_m": [
+   0.3,
+   1.0,
+   0.295
+  ],
+  "budget": 8,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 40
+}

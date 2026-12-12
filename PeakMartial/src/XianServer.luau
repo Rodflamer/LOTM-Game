@@ -1,0 +1,390 @@
+-- XianServer v10.0
+-- Handles: Leaderboards (donators, reinc, realm), Gamepass ownership, Auto-refresh
+-- Also handles ALL MarketplaceService.ProcessReceipt (merged from GachaServer to avoid overwrite).
+-- All single-line strings. No raw newlines inside string literals.
+
+local Players = game:GetService("Players")
+local DataStoreService = game:GetService("DataStoreService")
+local MarketplaceService = game:GetService("MarketplaceService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+-- ============================================================
+-- CREATE XIANREMOTES FOLDER FIRST  -  before any require() calls
+-- GachaServer WaitForChild("XianRemotes") depends on this existing ASAP.
+-- ============================================================
+local remotes = ReplicatedStorage:FindFirstChild("XianRemotes") or Instance.new("Folder")
+remotes.Name = "XianRemotes"
+remotes.Parent = ReplicatedStorage
+print("XianServer v10.0 loaded. XianRemotes folder created first. Unified ProcessReceipt active.")
+
+local function getOrCreate(parent, className, name)
+	return parent:FindFirstChild(name) or (function()
+		local obj = Instance.new(className)
+		obj.Name = name
+		obj.Parent = parent
+		return obj
+	end)()
+end
+
+-- Create GachaRollGranted remote now so ProcessReceipt can fire it immediately
+local rollGranted = getOrCreate(remotes, "RemoteEvent", "GachaRollGranted")
+
+-- Now require modules (these can take time  -  folder already exists above)
+local XianData = require(ReplicatedStorage.XianData)
+local XianSystems = require(ReplicatedStorage:WaitForChild("XianSystems"))
+local LeaderboardUpdate = ReplicatedStorage.LeaderboardUpdate
+local GetLeaderboard = ReplicatedStorage.GetLeaderboard
+
+-- DataStores
+local donatorStore   = DataStoreService:GetDataStore("XianDonators_v1")
+local reincStore     = DataStoreService:GetDataStore("XianReinc_v1")
+local realmStore     = DataStoreService:GetDataStore("XianRealm_v1")
+local gamepassStore  = DataStoreService:GetDataStore("XianGamepasses_v1")
+
+-- ============================================================
+-- LEADERBOARD HELPERS
+-- ============================================================
+local function getTopEntries(store, count)
+	local ok, pages = pcall(function()
+		return store:GetSortedAsync(false, count)
+	end)
+	if not ok then return {} end
+	local ok2, data = pcall(function() return pages:GetCurrentPage() end)
+	if not ok2 then return {} end
+	local result = {}
+	for _, entry in ipairs(data) do
+		local name = "[unknown]"
+		local ok3, n = pcall(function()
+			return Players:GetNameFromUserIdAsync(entry.key)
+		end)
+		if ok3 then name = n end
+		table.insert(result, {name=name, value=entry.value, userId=entry.key})
+	end
+	return result
+end
+
+-- Cached leaderboard data
+local cachedLeaderboards = {
+	donators = {},
+	reinc = {},
+	realm = {},
+	nirvana = {},
+}
+
+local function refreshLeaderboards()
+	local donatorSorted = DataStoreService:GetOrderedDataStore("XianDonatorsSorted_v1")
+	local reincSorted   = DataStoreService:GetOrderedDataStore("XianReincSorted_v1")
+	local realmSorted   = DataStoreService:GetOrderedDataStore("XianRealmSorted_v1")
+	local nirvanaSorted = DataStoreService:GetOrderedDataStore("XianNirvanaSorted_v1")
+
+	cachedLeaderboards.donators = getTopEntries(donatorSorted, 20)
+	cachedLeaderboards.reinc    = getTopEntries(reincSorted, 20)
+	cachedLeaderboards.realm    = getTopEntries(realmSorted, 20)
+	cachedLeaderboards.nirvana  = getTopEntries(nirvanaSorted, 20)
+	for _, player in ipairs(Players:GetPlayers()) do
+		LeaderboardUpdate:FireClient(player, cachedLeaderboards)
+	end
+	print("XianServer: Leaderboards refreshed and broadcast to "..#Players:GetPlayers().." players.")
+end
+
+-- Auto-refresh every 10 minutes
+task.spawn(function()
+	while true do
+		local ok, err = pcall(refreshLeaderboards)
+		if not ok then warn("XianServer: Leaderboard refresh error: "..tostring(err)) end
+		task.wait(600)
+	end
+end)
+
+-- ============================================================
+-- UNIFIED PURCHASE HANDLER
+-- Handles: gacha roll developer products AND donation gamepasses.
+-- Only ONE ProcessReceipt may exist per server  -  this is it.
+-- ============================================================
+MarketplaceService.ProcessReceipt = function(receiptInfo)
+	local userId = receiptInfo.PlayerId
+	local productId = receiptInfo.ProductId
+	local player = Players:GetPlayerByUserId(userId)
+
+	-- ── Gacha roll developer product ─────────────────────────
+	if productId == XianSystems.ROLL_PRODUCT_ID and XianSystems.ROLL_PRODUCT_ID ~= 0 then
+		if player then
+			local element = XianSystems.rollElement()
+			rollGranted:FireClient(player, element)
+		end
+		return Enum.ProductPurchaseDecision.PurchaseGranted
+	end
+
+	-- ── Donation gamepass check ───────────────────────────────
+	local isDonation = false
+	local donateAmt = 0
+	for _, gp in pairs(XianData.GAMEPASSES) do
+		if gp.id == productId and gp.donate then
+			isDonation = true
+			donateAmt = gp.donateAmt or 0
+			break
+		end
+	end
+
+	if isDonation and donateAmt > 0 then
+		local donatorSorted = DataStoreService:GetOrderedDataStore("XianDonatorsSorted_v1")
+		local ok, current = pcall(function() return donatorSorted:GetAsync(tostring(userId)) end)
+		local prev = (ok and type(current) == "number") and current or 0
+		pcall(function() donatorSorted:SetAsync(tostring(userId), prev + donateAmt) end)
+		pcall(function()
+			donatorStore:SetAsync(tostring(userId), {
+				userId = userId,
+				name = player and player.Name or "unknown",
+				total = prev + donateAmt,
+			})
+		end)
+		print("XianServer: Donation recorded for "..tostring(userId).." amt="..donateAmt)
+	end
+
+	-- Record gamepass ownership
+	pcall(function()
+		local key = "gp_"..tostring(userId).."_"..tostring(productId)
+		gamepassStore:SetAsync(key, true)
+	end)
+
+	return Enum.ProductPurchaseDecision.PurchaseGranted
+end
+
+-- ============================================================
+-- PLAYER JOIN: SEND CURRENT LEADERBOARD
+-- ============================================================
+Players.PlayerAdded:Connect(function(player)
+	task.wait(1)
+	LeaderboardUpdate:FireClient(player, cachedLeaderboards)
+end)
+
+-- ============================================================
+-- GET LEADERBOARD REMOTE FUNCTION (on-demand request)
+-- ============================================================
+GetLeaderboard.OnServerInvoke = function(player, category)
+	return cachedLeaderboards[category] or {}
+end
+
+-- ============================================================
+-- PLAYER STAT TRACKING (called by client via RemoteEvent)
+-- ============================================================
+local TrackStat = getOrCreate(ReplicatedStorage, "RemoteEvent", "TrackStat")
+
+TrackStat.OnServerEvent:Connect(function(player, statType, value)
+	if type(value) ~= "number" then return end
+	local uid = tostring(player.UserId)
+	if statType == "reinc" then
+		local s = DataStoreService:GetOrderedDataStore("XianReincSorted_v1")
+		local ok, prev = pcall(function() return s:GetAsync(uid) end)
+		if value > ((ok and type(prev)=="number") and prev or 0) then
+			pcall(function() s:SetAsync(uid, math.floor(value)) end)
+		end
+	elseif statType == "realm" then
+		local s = DataStoreService:GetOrderedDataStore("XianRealmSorted_v1")
+		local ok, prev = pcall(function() return s:GetAsync(uid) end)
+		if value > ((ok and type(prev)=="number") and prev or 0) then
+			pcall(function() s:SetAsync(uid, math.floor(value)) end)
+		end
+	elseif statType == "nirvana" then
+		local s = DataStoreService:GetOrderedDataStore("XianNirvanaSorted_v1")
+		local ok, prev = pcall(function() return s:GetAsync(uid) end)
+		if value > ((ok and type(prev)=="number") and prev or 0) then
+			pcall(function() s:SetAsync(uid, math.floor(value)) end)
+		end
+	end
+end)
+
+-- ============================================================
+-- ADMIN PANEL REMOTE SYSTEM
+-- Only tyrengramm (root) can grant/revoke. Root cannot lose panel.
+-- ============================================================
+local ADMIN_ROOT = "tyrengramm"
+local adminSet = {[ADMIN_ROOT]=true}
+
+local function getOrCreateRemote(cls, name)
+	local r = ReplicatedStorage:FindFirstChild(name)
+	if not r then r = Instance.new(cls); r.Name = name; r.Parent = ReplicatedStorage end
+	return r
+end
+
+local AdminGrant  = getOrCreateRemote("RemoteEvent", "AdminGrant")
+local AdminRevoke = getOrCreateRemote("RemoteEvent", "AdminRevoke")
+local AdminShow   = getOrCreateRemote("RemoteEvent", "AdminShow")
+local AdminHide   = getOrCreateRemote("RemoteEvent", "AdminHide")
+
+AdminGrant.OnServerEvent:Connect(function(sender, targetName)
+	if sender.Name ~= ADMIN_ROOT then return end
+	if type(targetName) ~= "string" or #targetName < 1 then return end
+	adminSet[targetName] = true
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p.Name == targetName then AdminShow:FireClient(p); break end
+	end
+	print("XianServer [ADMIN] Granted admin to: "..targetName)
+end)
+
+AdminRevoke.OnServerEvent:Connect(function(sender, targetName)
+	if sender.Name ~= ADMIN_ROOT then return end
+	if type(targetName) ~= "string" then return end
+	if targetName == ADMIN_ROOT then return end
+	adminSet[targetName] = nil
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p.Name == targetName then AdminHide:FireClient(p); break end
+	end
+	print("XianServer [ADMIN] Revoked admin from: "..targetName)
+end)
+
+Players.PlayerAdded:Connect(function(player)
+	task.wait(3)
+	if adminSet[player.Name] then
+		AdminShow:FireClient(player)
+	end
+end)
+
+-- ============================================================
+-- ADMIN GIVE ELEMENT: relay an element to a target player
+-- Fired by admin client: AdminGiveElement:FireServer(targetName, elementId)
+-- Server validates sender is admin, finds target, fires element grant to their client
+-- ============================================================
+local AdminGiveElement = getOrCreate(ReplicatedStorage, "RemoteEvent", "AdminGiveElement")
+local AdminReceiveElement = getOrCreate(ReplicatedStorage, "RemoteEvent", "AdminReceiveElement")
+
+AdminGiveElement.OnServerEvent:Connect(function(sender, targetName, elementId)
+	-- Only admins can fire this
+	if not adminSet[sender.Name] then
+		warn("XianServer [ADMIN] Unauthorised AdminGiveElement from: "..sender.Name)
+		return
+	end
+	if type(targetName) ~= "string" or type(elementId) ~= "string" then return end
+	for _, player in ipairs(Players:GetPlayers()) do
+		if player.Name == targetName then
+			-- Fire to that player's client so their local G.elements table gets updated
+			AdminReceiveElement:FireClient(player, elementId)
+			print("XianServer [ADMIN] Gave element '"..elementId.."' to "..targetName.." (from "..sender.Name..")")
+			return
+		end
+	end
+	warn("XianServer [ADMIN] Target player not found: "..targetName)
+end)
+
+
+-- ============================================================
+-- PLAYER DATA STORE  -  XianSave_v1
+-- Saves/loads the full G table for each player.
+-- Client fires XianSaveData:FireServer(serialisedG) to save.
+-- Server fires XianLoadData:FireClient(player, data) on join.
+-- Auto-save every 60s. Save on PlayerRemoving.
+-- ============================================================
+local playerDataStore = DataStoreService:GetDataStore("XianPlayerData_v1")
+local XianSaveData    = getOrCreate(remotes, "RemoteEvent", "XianSaveData")
+local XianLoadData    = getOrCreate(remotes, "RemoteEvent", "XianLoadData")
+
+-- Which G fields to persist (whitelist avoids bloating with UI-only state)
+local SAVE_KEYS = {
+	"qi","qiMax","hp","hpMax","insight","insightMax","karma",
+	"spiritStones","majorRealm","minorRealm","qiMultiplier",
+	"path","talent","talentMult","reincarnations","nirvanas",
+	"upgradeMultBonus","artifactMultBonus","questMultBonus","reincMultBonus",
+	"qiMultFromIncome","abodeLevel","abodeQiBonus",
+	"elements","bloodline","clan","sect","gamepasses","weapon",
+	"body","incomeUpgrades","abodeUpgrades","workUpgrades",
+	"reincTreeLevels","reincTreeNodes","reincRP","totalRP",
+	"flags","redeemedCodes","elementRerolls","bloodlineRerolls",
+	"clanRerolls","elementPityCount","questsDone",
+	"hybridPath","hybridPathData",
+	"ancestorMaxInsight","nirvanaMinTalentBonus","nirvanaQiBonus",
+	"taintBreakthroughs","taintDebuffMult","atk","atkMult",
+	"alchemy","sectWork","insightLearned","friendBonus",
+	"constitution",  -- granted body refinements, persist through reincarnation
+	"elementAffinity",
+	"inventory",     -- items from quests/story
+	"quests",        -- active/completed/notifications/sectCooldowns
+	"storyFlow",     -- visited/revealed nodes for the Story Flow tab
+}
+
+-- Safe recursive copy (avoids instances/functions which can't be DataStore-saved)
+local function safeSerialise(val, depth)
+	depth = depth or 0
+	if depth > 8 then return nil end
+	local t = type(val)
+	if t == "number" or t == "string" or t == "boolean" then return val end
+	if t == "table" then
+		local out = {}
+		for k, v in pairs(val) do
+			if type(k) == "string" or type(k) == "number" then
+				local sv = safeSerialise(v, depth+1)
+				if sv ~= nil then out[k] = sv end
+			end
+		end
+		return out
+	end
+	return nil  -- drop instances, functions, etc.
+end
+
+local playerDataCache = {}  -- userId -> last saved data table
+local function savePlayerData(player, rawG)
+	if type(rawG) ~= "table" then return end
+	local userId = tostring(player.UserId)
+	local save = {}
+	for _, key in ipairs(SAVE_KEYS) do
+		if rawG[key] ~= nil then
+			save[key] = safeSerialise(rawG[key])
+		end
+	end
+	playerDataCache[userId] = save
+	local ok, err = pcall(function()
+		playerDataStore:SetAsync("player_"..userId, save)
+	end)
+	if not ok then warn("XianServer [DATA] Save error for "..player.Name..": "..tostring(err)) end
+end
+
+local function loadPlayerData(player)
+	local userId = tostring(player.UserId)
+	local data
+	local ok, err = pcall(function()
+		data = playerDataStore:GetAsync("player_"..userId)
+	end)
+	if not ok then
+		warn("XianServer [DATA] Load error for "..player.Name..": "..tostring(err))
+		data = nil
+	end
+	playerDataCache[userId] = data or {}
+	XianLoadData:FireClient(player, data)
+end
+
+-- Client sends G table to save
+XianSaveData.OnServerEvent:Connect(function(player, rawG)
+	savePlayerData(player, rawG)
+end)
+
+-- Load on join
+Players.PlayerAdded:Connect(function(player)
+	task.spawn(loadPlayerData, player)
+end)
+
+-- Save on leave
+Players.PlayerRemoving:Connect(function(player)
+	local userId = tostring(player.UserId)
+	local cached = playerDataCache[userId]
+	if cached then
+		pcall(function() playerDataStore:SetAsync("player_"..userId, cached) end)
+		playerDataCache[userId] = nil
+	end
+end)
+
+-- Auto-save every 60 seconds
+task.spawn(function()
+	while true do
+		task.wait(60)
+		for _, player in ipairs(Players:GetPlayers()) do
+			local cached = playerDataCache[tostring(player.UserId)]
+			if cached then
+				pcall(function() playerDataStore:SetAsync("player_"..tostring(player.UserId), cached) end)
+			end
+		end
+	end
+end)
+
+-- Also load data for any players already in-game when script starts
+for _, player in ipairs(Players:GetPlayers()) do
+	task.spawn(loadPlayerData, player)
+end

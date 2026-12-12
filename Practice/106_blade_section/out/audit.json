@@ -1,0 +1,20 @@
+{
+ "Blade_lenticular4": {
+  "game_tris": 30,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 1,
+  "size_m": [
+   0.06,
+   0.009,
+   0.92
+  ],
+  "budget": 40,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 30
+}

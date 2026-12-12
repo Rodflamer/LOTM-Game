@@ -1,0 +1,19 @@
+{
+ "Arch": {
+  "game_tris": 132,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   2.728,
+   0.5,
+   3.95
+  ],
+  "budget": 400,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 132
+}

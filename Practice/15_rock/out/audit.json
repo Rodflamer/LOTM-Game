@@ -1,0 +1,51 @@
+{
+ "Rock_LOD0": {
+  "game_tris": 320,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.333,
+   1.069,
+   0.788
+  ],
+  "budget": 1300,
+  "over_budget": false,
+  "clean": true
+ },
+ "Rock_LOD1": {
+  "game_tris": 160,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.34,
+   1.069,
+   0.784
+  ],
+  "budget": 650,
+  "over_budget": false,
+  "clean": true
+ },
+ "Rock_LOD2": {
+  "game_tris": 48,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.352,
+   1.078,
+   0.783
+  ],
+  "budget": 200,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 528
+}

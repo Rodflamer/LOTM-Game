@@ -1,0 +1,19 @@
+{
+ "Bracket_kit": {
+  "game_tris": 384,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   6.7,
+   7.0,
+   2.0
+  ],
+  "budget": 460,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 384
+}

@@ -1,0 +1,20 @@
+{
+ "Rim_overlap": {
+  "game_tris": 160,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   2.0,
+   2.0,
+   0.2
+  ],
+  "budget": 160,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 160
+}

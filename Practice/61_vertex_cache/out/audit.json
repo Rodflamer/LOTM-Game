@@ -1,0 +1,19 @@
+{
+ "CacheGrid": {
+  "game_tris": 1800,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 120,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   2.0,
+   2.0,
+   0.0
+  ],
+  "budget": 1800,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 1800
+}

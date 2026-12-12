@@ -1,0 +1,54 @@
+{
+ "Tree_overlap": {
+  "game_tris": 72,
+  "ngons": 4,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   0.872,
+   0.4,
+   2.0
+  ],
+  "budget": 300,
+  "over_budget": false,
+  "clean": true
+ },
+ "Tree_boolean": {
+  "game_tris": 76,
+  "ngons": 5,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   0.872,
+   0.4,
+   2.0
+  ],
+  "budget": 300,
+  "over_budget": false,
+  "clean": true
+ },
+ "Tree_bool_clean": {
+  "game_tris": 76,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 8,
+  "doubles": 0,
+  "poles6": 12,
+  "size_m": [
+   0.872,
+   0.4,
+   2.0
+  ],
+  "budget": 300,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 224
+}

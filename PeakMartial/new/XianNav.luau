@@ -1,0 +1,200 @@
+-- XianNav v13: the clean shell. Six groups instead of twenty-one loose tabs, a quiet sidebar, the log on demand.
+local RS, Players, Tween = game:GetService("ReplicatedStorage"), game:GetService("Players"), game:GetService("TweenService")
+local Core, P = require(RS:WaitForChild("XianCore")), require(RS:WaitForChild("XianPanels"))
+local K = P.kit
+local mk, text, button, bar, round, line = K.mk, K.text, K.button, K.bar, K.round, K.line
+local N = {}
+local V2, U, C3 = Vector2.new, UDim2.new, Color3.fromRGB
+local BOLD, REG = Enum.Font.GothamBold, Enum.Font.Gotham
+local GOLD, GREEN, RED, DIM, INK = C3(255, 205, 90), C3(110, 230, 150), C3(235, 95, 90), C3(150, 142, 170), C3(232, 226, 242)
+local BG1, BG2 = C3(12, 11, 18), C3(17, 15, 25)
+N.GROUPS = {
+	{ "Cultivate", C3(150, 120, 255), { { "cultivate", "Cultivate" }, { "realms", "Realms" }, { "body", "Body" }, { "incomeugrade", "Meridians" }, { "abode", "Abode" }, { "forest", "Forest" }, { "alchemy", "Alchemy" } } },
+	{ "Story", C3(255, 190, 90), { { "story", "Journey" }, { "storyflow", "Story map" }, { "library", "Secrets" } } },
+	{ "Quests", C3(110, 220, 150), { { "quest", "Quests" }, { "sect", "Sect" }, { "jobs", "Work" } } },
+	{ "Fortune", C3(255, 130, 150), { { "gacha", "Rolls" }, { "artifact", "Arsenal" } } },
+	{ "Rebirth", C3(200, 120, 255), { { "reincarnation", "Rebirth" }, { "reinctree", "Path tree" }, { "hybrid", "Hybrid" } } },
+	{ "Self", C3(110, 200, 230), { { "stats", "Cultivator" }, { "inventory", "Inventory" }, { "leaderboard", "Ranks" }, { "store", "Store" }, { "updates", "Updates" } } },
+}
+function N.build(ctx, Shared)
+	local G, panels = ctx.G, ctx.tabPanels
+	local content = panels.cultivate.Parent
+	local main = content.Parent
+	local old = main:FindFirstChild("Tab_cultivate", true)
+	local outer = old and old.Parent.Parent
+	if outer then for _, c in ipairs(outer:GetChildren()) do if c:IsA("Frame") and c:FindFirstChild("Tab_cultivate") or c:IsA("Frame") and c:FindFirstChild("Tab_gacha") then c.Visible = false end end end
+	for _, d in ipairs(main:GetDescendants()) do if d:IsA("TextButton") and d.Text == "x Mults" then d.Visible = false end end
+	-- ───────── top bar
+	local top = mk("Frame", main, { Name = "XNav", Size = U(1, 0, 0, 92), BackgroundColor3 = BG1, BorderSizePixel = 0, ZIndex = 40 })
+	for _, d in ipairs(main:GetDescendants()) do if d:IsA("TextButton") and d.Text == "Settings" then d.ZIndex = 60; d.AnchorPoint = V2(1, 0); d.Position = U(1, -12, 0, 12); d.Size = U(0, 84, 0, 30); d.BackgroundColor3 = BG2; d.Parent = top end end
+	pcall(function() require(game:GetService("ReplicatedStorage"):WaitForChild("XianChat")).build(ctx, top) end)
+	if outer then
+		for _, d in ipairs(outer:GetChildren()) do          -- the Settings sheet lived inside the hidden bar
+			if d:IsA("Frame") and d:FindFirstChildOfClass("UIListLayout") and d.AutomaticSize == Enum.AutomaticSize.Y and d.Size.X.Offset == 240 then
+				d.Parent = main; d.AnchorPoint = V2(1, 0); d.Position = U(1, -12, 0, 50); d.Size = U(0, 280, 0, 0)
+				d.ZIndex = 90; for _, x in ipairs(d:GetDescendants()) do if x:IsA("GuiObject") then x.ZIndex = 91 end end
+				for _, x in ipairs(d:GetDescendants()) do if x:IsA("TextLabel") and x.Text == "tap to enter code..." then x:GetPropertyChangedSignal("Visible"):Connect(function() x.Visible = false end); x.Visible = false end end
+				local function opt(s, o) return button(d, s, C3(90, 84, 120), nil, { Size = U(1, 0, 0, 34), TextSize = 13, ZIndex = 91, LayoutOrder = o }) end
+				local q = opt("", -2); local function qt() q.Text = "Pop-up messages   " .. ((G.flags or {}).quiet and "OFF" or "ON") end; qt()
+				q.MouseButton1Click:Connect(function() G.flags = G.flags or {}; G.flags.quiet = not G.flags.quiet or nil; qt(); pcall(ctx.saveG) end)
+				opt("How to play", -1).MouseButton1Click:Connect(function() d.Visible = false; P.tutorial(true) end)
+				for _, x in ipairs(d:GetChildren()) do if x:IsA("TextLabel") and x.Text == "SETTINGS" then x.LayoutOrder = -3; x.Text = "Settings"; x.TextColor3 = Color3.new(1, 1, 1) end end
+				for _, x in ipairs(d:GetDescendants()) do if x:IsA("TextLabel") and (x.Text == "Compact Tab Bar" or x.Text == "Show Event Log") then x.Parent:Destroy() end end
+			end
+		end
+		outer.Visible = false
+	end
+	mk("Frame", top, { Size = U(1, 0, 0, 1), Position = U(0, 0, 1, -1), BackgroundColor3 = C3(44, 40, 58), BorderSizePixel = 0, ZIndex = 9 })
+	local gr = mk("Frame", top, { BackgroundTransparency = 1, Size = U(1, -100, 0, 46), Position = U(0, 12, 0, 4), ZIndex = 9 }); mk("UIListLayout", gr, { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder, VerticalAlignment = Enum.VerticalAlignment.Center })
+	local sr = mk("ScrollingFrame", top, { ScrollBarThickness = 0, ScrollingDirection = Enum.ScrollingDirection.X, CanvasSize = U(), AutomaticCanvasSize = Enum.AutomaticSize.X, BorderSizePixel = 0, BackgroundTransparency = 1, Size = U(1, -24, 0, 34), Position = U(0, 12, 0, 52), ZIndex = 9 }); mk("UIListLayout", sr, { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, VerticalAlignment = Enum.VerticalAlignment.Center })
+	local gb, owner, lastIn, curG, curT = {}, {}, {}, nil, nil
+	for i, g in ipairs(N.GROUPS) do for _, t in ipairs(g[3]) do owner[t[1]] = i end end
+	local dots = {}
+	local function badge(id)
+		if id == "quest" then if Shared.miles and Shared.miles.ready() > 0 then return true end; for _, v in pairs(G.quests and G.quests.notifications or {}) do if v then return true end end
+		elseif id == "sect" then for _, q in ipairs(G.sectDuties and G.sectDuties.list or {}) do if q.have >= q.need and not q.claimed then return true end end
+		elseif id == "gacha" then return (G.elementRerolls or 0) + (G.bloodlineRerolls or 0) + (G.weaponRerolls or 0) + (G.clanRerolls or 0) > 0
+		elseif id == "forest" then return G.forest ~= nil and (G.forest.e or 0) >= 30 elseif id == "abode" then return (Core.canUpgradeHouse(G)) elseif id == "reinctree" then return (G.reincPoints or 0) > 0 end
+		return false
+	end
+	local function drawSub()
+		sr.CanvasPosition = V2(0, 0)
+		for _, c in ipairs(sr:GetChildren()) do if c:IsA("GuiObject") then c:Destroy() end end
+		local g = N.GROUPS[curG]; dots = {}
+		for _, t in ipairs(g[3]) do
+			local on = t[1] == curT
+			local b = round(mk("TextButton", sr, { AutoButtonColor = false, BackgroundColor3 = on and g[2]:Lerp(C3(0, 0, 0), 0.62) or BG2, BorderSizePixel = 0, Size = U(0, 0, 0, 28), AutomaticSize = Enum.AutomaticSize.X, Font = BOLD, TextSize = 13, TextColor3 = on and Color3.new(1, 1, 1) or DIM, Text = t[2], ZIndex = 10 }), 14)
+			mk("UIPadding", b, { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) })
+			if on then line(b, g[2], 1.2) end
+			local d = round(mk("Frame", b, { AnchorPoint = V2(0.5, 0.5), Position = U(1, 8, 0, 6), Size = U(0, 7, 0, 7), BackgroundColor3 = RED, BorderSizePixel = 0, ZIndex = 11, Visible = false }), 9); dots[t[1]] = d
+			b.MouseButton1Click:Connect(function() ctx.switchTab(t[1]) end)
+		end
+	end
+	local gd = {}
+	for i, g in ipairs(N.GROUPS) do
+		local b = round(mk("TextButton", gr, { AutoButtonColor = false, BackgroundTransparency = 1, BorderSizePixel = 0, Size = U(0, 0, 1, 0), AutomaticSize = Enum.AutomaticSize.X, Font = BOLD, TextSize = 16, TextColor3 = DIM, Text = g[1], ZIndex = 10 }), 8)
+		mk("UIPadding", b, { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12) })
+		local u = mk("Frame", b, { AnchorPoint = V2(0.5, 1), Position = U(0.5, 0, 1, 0), Size = U(0, 0, 0, 3), BackgroundColor3 = g[2], BorderSizePixel = 0, ZIndex = 10 }); round(u, 2)
+		local d = round(mk("Frame", b, { AnchorPoint = V2(0.5, 0.5), Position = U(1, 4, 0, 14), Size = U(0, 7, 0, 7), BackgroundColor3 = RED, BorderSizePixel = 0, ZIndex = 11, Visible = false }), 9)
+		gb[i] = { b = b, u = u }; gd[i] = d
+		local function open() ctx.switchTab(lastIn[i] or g[3][1][1]) end
+		b.MouseButton1Click:Connect(open); P.hot[i] = open
+	end
+	local function sync(id)
+		local i = owner[id]; if not i then return end
+		curT = id; lastIn[i] = id
+		if i ~= curG then curG = i end
+		for j, x in ipairs(gb) do x.b.TextColor3 = j == i and Color3.new(1, 1, 1) or DIM; Tween:Create(x.u, TweenInfo.new(0.18), { Size = U(j == i and 0.7 or 0, 0, 0, 3) }):Play() end
+		drawSub()
+	end
+	for id in pairs(owner) do local pn = panels[id]; if pn then pn:GetPropertyChangedSignal("Visible"):Connect(function() if pn.Visible then sync(id) end end); if pn.Visible then sync(id) end end end
+	if not curG then sync("cultivate") end
+	content.Position = U(0, 0, 0, 92); content.Size = U(1, 0, 1, -92)
+	content:GetPropertyChangedSignal("Position"):Connect(function() if content.Position.Y.Offset ~= 92 then content.Position = U(0, 0, 0, 92); content.Size = U(1, 0, 1, -92) end end)
+	for _, p in pairs(panels) do if p:IsA("ScrollingFrame") then p.BackgroundTransparency = 1; p.ScrollBarImageColor3 = C3(70, 64, 92); local pd = p:FindFirstChildOfClass("UIPadding"); if pd then pd.PaddingLeft, pd.PaddingRight, pd.PaddingTop, pd.PaddingBottom = UDim.new(0, 20), UDim.new(0, 20), UDim.new(0, 16), UDim.new(0, 60) end end end
+	-- ───────── sidebar
+	local side = ctx.BG:FindFirstChild("Sidebar")
+	if side then
+		for _, c in ipairs(side:GetChildren()) do if c:IsA("GuiObject") then c.Visible = false; c:GetPropertyChangedSignal("Visible"):Connect(function() if c.Name ~= "XSide" and c.Visible then c.Visible = false end end) end end
+		side.BackgroundColor3 = BG1
+		local s = mk("Frame", side, { Name = "XSide", Size = U(1, 0, 1, 0), BackgroundTransparency = 1, ZIndex = 20 })
+		mk("UIPadding", s, { PaddingTop = UDim.new(0, 14), PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14), PaddingBottom = UDim.new(0, 12) }); mk("UIListLayout", s, { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder })
+		local function T(str, sz, col, f) return text(s, str, sz, col, f, { ZIndex = 21 }) end
+		local realm, stage = T("", 18, INK, BOLD), T("", 12, DIM)
+		local L = {}
+		local function stat(key, name, col)
+			local r = mk("Frame", s, { BackgroundTransparency = 1, Size = U(1, 0, 0, 34), ZIndex = 21 })
+			text(r, name, 11, DIM, BOLD, { ZIndex = 21, Size = U(0.4, 0, 0, 16), AutomaticSize = Enum.AutomaticSize.None })
+			local v = text(r, "", 13, INK, BOLD, { ZIndex = 21, Size = U(0.8, 0, 0, 16), Position = U(0.2, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.None, TextXAlignment = Enum.TextXAlignment.Right })
+			local h = mk("Frame", r, { BackgroundTransparency = 1, Position = U(0, 0, 0, 22), Size = U(1, 0, 0, 6), ZIndex = 21 }); local f = bar(h, col, 6); f.ZIndex = 22; f.Parent.ZIndex = 21
+			L[key] = { v = v, f = f }
+		end
+		stat("qi", "QI", C3(150, 120, 255)); stat("hp", "VITALITY", GREEN); stat("ins", "INSIGHT", C3(110, 180, 255)); stat("kar", "KARMA", GOLD)
+		mk("Frame", s, { Size = U(1, 0, 0, 1), BackgroundColor3 = C3(44, 40, 58), BorderSizePixel = 0, ZIndex = 21 })
+		local rows = {}
+		for _, n in ipairs({ "Spirit Stones", "Qi multiplier", "Attack", "Path", "Sect" }) do
+			local r = mk("Frame", s, { BackgroundTransparency = 1, Size = U(1, 0, 0, 18), ZIndex = 21 })
+			text(r, n, 12, DIM, REG, { ZIndex = 21, Size = U(0.5, 0, 1, 0), AutomaticSize = Enum.AutomaticSize.None }); rows[n] = text(r, "", 12, INK, BOLD, { ZIndex = 21, Size = U(0.65, 0, 1, 0), Position = U(0.35, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.None, TextXAlignment = Enum.TextXAlignment.Right, TextTruncate = Enum.TextTruncate.AtEnd })
+		end
+		local foot = mk("Frame", side, { Name = "XSide", AnchorPoint = V2(0, 1), Position = U(0, 12, 1, -12), Size = U(1, -24, 0, 96), BackgroundTransparency = 1, ZIndex = 22 }); mk("UIListLayout", foot, { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder, VerticalAlignment = Enum.VerticalAlignment.Bottom })
+		local gg = Players.LocalPlayer.PlayerGui:FindFirstChild("XianGoals"); local gbtn = gg and gg:FindFirstChildOfClass("TextButton")
+		if gbtn then gbtn.AnchorPoint = V2(0, 0); gbtn.Position = U(); gbtn.Size = U(1, 0, 0, 52); gbtn.ZIndex = 23; for _, d in ipairs(gbtn:GetDescendants()) do if d:IsA("GuiObject") then d.ZIndex = 24 end end; gbtn.Parent = foot end
+		local want = false
+		local sentIdx, sentAt = -1, 0
+		local lg = ctx.logFrame
+		local lb = button(foot, "Event log", C3(70, 64, 92), function() want = not want; if lg then lg.Visible = want end end, { ZIndex = 23, Size = U(1, 0, 0, 30), LayoutOrder = 2, TextSize = 12 })
+		if lg then lg.Visible = false; lg.AnchorPoint = V2(0, 1); lg.Position = U(0, side.AbsoluteSize.X + 16, 1, -12); lg.Size = U(0, 420, 0, 190); lg.BackgroundColor3 = BG2; lg:GetPropertyChangedSignal("Visible"):Connect(function() if lg.Visible and not want then lg.Visible = false elseif not lg.Visible then want = false end end) end
+		task.spawn(function()
+			while s.Parent do
+				local need = Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0); local a = Core.align(G.karma)
+				realm.Text = (ctx.MAJOR_REALMS[(G.majorRealm or 0) + 1] or { name = "?" }).name; stage.Text = (ctx.MINOR_STAGES[(G.minorRealm or 0) + 1] or "") .. ((G.minorRealm or 0) >= 9 and ("     tribulation %.0f%%"):format(Core.breakChance(G) * 100) or "")
+				local function set(k, v, f, col) L[k].v.Text = v; L[k].f.Size = U(math.clamp(f, 0, 1), 0, 1, 0); if col then L[k].f.BackgroundColor3 = col; L[k].v.TextColor3 = col end end
+				set("qi", Core.fmt(G.qi or 0) .. " / " .. Core.fmt(need), (G.qi or 0) / need); set("hp", Core.fmt(G.hp or 0) .. " / " .. Core.fmt(G.hpMax or 1), (G.hp or 0) / math.max(1, G.hpMax or 1)); set("ins", math.floor(G.insight or 0) .. " / " .. (G.insightMax or 50), (G.insight or 0) / math.max(1, G.insightMax or 50)); set("kar", a.name, math.abs(G.karma or 0) / 250, Color3.fromRGB(a.col[1], a.col[2], a.col[3]))
+				G.atk = Core.atk(G.majorRealm, G.minorRealm, G.talent, G.body and G.body.strength); rows["Spirit Stones"].Text = Core.fmt(G.spiritStones or 0); rows["Qi multiplier"].Text = "x" .. Core.fmt(G.qiMultiplier or 1); rows.Attack.Text = Core.fmt(G.atk or 0); rows.Path.Text = (G.hybridPath and Core.HYBRIDS[G.hybridPath] and Core.HYBRIDS[G.hybridPath].name) or (G.path or "none"):gsub("^%l", string.upper); rows.Sect.Text = G.sect and G.sect.name or "None"
+				for i, g in ipairs(N.GROUPS) do local any = false; for _, t in ipairs(g[3]) do local b = badge(t[1]); any = any or b; if dots[t[1]] and i == curG then dots[t[1]].Visible = b end end; gd[i].Visible = any end
+				local idx = (G.majorRealm or 0) * 15 + (G.minorRealm or 0)          -- nothing ever sent the realm to Ranks
+				if Shared.loaded and idx > 0 and idx ~= sentIdx and os.clock() - sentAt > 20 then sentIdx, sentAt = idx, os.clock(); pcall(function() game:GetService("ReplicatedStorage").TrackStat:FireServer("realm", idx) end) end
+				task.wait(0.3)
+			end
+		end)
+	end
+	-- every page: same title, and room under the last card
+	for id in pairs(owner) do local pn = panels[id]; if pn then
+		for _, c in ipairs(pn:GetChildren()) do
+			if c:IsA("TextLabel") and c.TextSize >= 18 and c.TextXAlignment == Enum.TextXAlignment.Center then c.TextXAlignment = Enum.TextXAlignment.Left; c.TextSize = 22; c.TextColor3 = Color3.fromRGB(232, 226, 242); c.Text = (c.Text:lower():gsub("^%l", string.upper):gsub(" %l", string.upper)) end
+		end
+		local pad = pn:FindFirstChildOfClass("UIPadding"); if pad and id ~= "storyflow" and pad.PaddingBottom.Offset < 40 then pad.PaddingBottom = UDim.new(0, 44) end
+	end end
+	-- Journey: the page is the story, not its headings
+	local st = panels.story
+	for _, c in ipairs(st:GetChildren()) do
+		if c:IsA("TextLabel") then c.Visible = false
+		elseif c:IsA("Frame") and c.AutomaticSize == Enum.AutomaticSize.None and c.Size.Y.Offset <= 54 and c.Size.Y.Scale == 0 then c.Visible = false end
+	end
+	-- Cultivate: what the sidebar already says goes away
+	local drop = { "SPIRIT CURRENCY", "All 30 Realms", "Qi ", "ATK " }
+	for _, c in ipairs(panels.cultivate:GetChildren()) do
+		if c:IsA("GuiObject") and not (c:IsA("TextButton") and c.Text == "CULTIVATE") then
+			local l = c:IsA("TextLabel") and c or c:IsA("TextButton") and c or c:FindFirstChildWhichIsA("TextLabel", true)
+			local tx = l and l.Text or ""
+			for _, d in ipairs(drop) do if tx:find(d, 1, true) and c.AbsoluteSize.Y < 60 then c.Visible = false; c:GetPropertyChangedSignal("Visible"):Connect(function() if c.Visible then c.Visible = false end end) end end
+		end
+	end
+	local adm = Players.LocalPlayer.PlayerGui:FindFirstChild("XianAdmin11")
+	N.ctx = ctx
+end
+-- ───────── start: returning players continue; only a new life chooses a path
+function N.start(ctx, Shared, again)          -- again: after Nirvana, choose a path without rejoining
+	local G = ctx.G
+	local gui = ctx.gui
+	local sm = gui:FindFirstChild("StartMenu"); if not again and G._gameHasStarted then return end
+	if sm and not again then sm.Visible = false; sm:GetPropertyChangedSignal("Visible"):Connect(function() if sm.Visible then sm.Visible = false end end) end
+	local f = mk("Frame", gui, { Name = "XStart", Size = U(1, 0, 1, 0), BackgroundColor3 = C3(8, 7, 13), BorderSizePixel = 0, ZIndex = 200 })
+	mk("UIGradient", f, { Color = ColorSequence.new(C3(255, 255, 255), C3(150, 130, 210)), Rotation = 90 })
+	local box = mk("Frame", f, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.5, 0), Size = U(0, 620, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, ZIndex = 201 }); mk("UIListLayout", box, { Padding = UDim.new(0, 12), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center })
+	local c = { TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 202 }
+	text(box, "仙道", 64, C3(190, 160, 255), BOLD, c); text(box, "PEAK MARTIAL", 26, INK, BOLD, c); local subt = text(box, "Opening your life...", 14, DIM, REG, c)
+	local t0 = os.clock(); while not Shared.loaded and os.clock() - t0 < 12 do task.wait(0.1) end
+	local function go(path)
+		if path then G.path = path; G.stageV = 10 end
+		G._gameHasStarted = true; ctx.BG.Visible = true; pcall(ctx.recalcMult); pcall(ctx.recalcHp); pcall(ctx.updateArt); pcall(ctx.updateSidebar)
+		if path then ctx.addLog("PATH OF " .. path:upper() .. ": your journey begins."); pcall(ctx.saveG) end
+		if Shared.storyRender then pcall(Shared.storyRender) end; ctx.switchTab("story")
+		Tween:Create(f, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play(); box:Destroy(); task.wait(0.5); f:Destroy(); if sm then sm:Destroy() end
+		if path and not again then P.tutorial(false) end
+	end
+	if G.path and G.path ~= "none" then
+		subt.Text = ((G.hybridPath and Core.HYBRIDS[G.hybridPath] and Core.HYBRIDS[G.hybridPath].name) or G.path:gsub("^%l", string.upper)) .. "     " .. (ctx.MAJOR_REALMS[(G.majorRealm or 0) + 1] or { name = "" }).name .. ", " .. (ctx.MINOR_STAGES[(G.minorRealm or 0) + 1] or "") .. "     life " .. ((G.reincarnations or 0) + 1)
+		button(box, "CONTINUE", GOLD, function() go() end, { Size = U(0, 320, 0, 52), TextSize = 18, ZIndex = 202 })
+	else
+		subt.Text = (G.nirvanas or 0) > 0 and "You are ash. Choose what to become." or (G.reincarnations or 0) > 0 and "A new life. Choose its path." or "Choose your path. You will walk it for a whole life."
+		local r = mk("Frame", box, { BackgroundTransparency = 1, Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, ZIndex = 202 }); mk("UIListLayout", r, { FillDirection = Enum.FillDirection.Horizontal, Wraps = true, Padding = UDim.new(0, 12), HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder })
+		for _, x in ipairs(ctx.XianData.PATHS) do if (G.reincarnations or 0) >= (x.unlockReinc or 0) then
+			local b = round(mk("TextButton", r, { AutoButtonColor = false, Text = "", BackgroundColor3 = x.color:Lerp(C3(0, 0, 0), 0.75), BorderSizePixel = 0, Size = U(0, 190, 0, 190), ZIndex = 202 }), 12); line(b, x.color, 1.4)
+			mk("UIPadding", b, { PaddingTop = UDim.new(0, 14), PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) }); mk("UIListLayout", b, { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
+			text(b, x.icon or "", 34, x.color, BOLD, c); text(b, x.id:gsub("^%l", string.upper), 18, INK, BOLD, c); text(b, (x.shortDesc or x.desc), 12, DIM, REG, c)
+			b.MouseButton1Click:Connect(function() go(x.id) end)
+		end end
+	end
+end
+return N

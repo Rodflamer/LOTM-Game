@@ -1,0 +1,67 @@
+{
+ "Body": {
+  "game_tris": 188,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.58,
+   0.05,
+   0.58
+  ],
+  "budget": 220,
+  "over_budget": false,
+  "clean": true
+ },
+ "Rim": {
+  "game_tris": 192,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.612,
+   0.028,
+   0.612
+  ],
+  "budget": 220,
+  "over_budget": false,
+  "clean": true
+ },
+ "Boss": {
+  "game_tris": 94,
+  "ngons": 1,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.17,
+   0.066,
+   0.17
+  ],
+  "budget": 110,
+  "over_budget": false,
+  "clean": true
+ },
+ "Straps": {
+  "game_tris": 48,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.36,
+   0.044,
+   0.282
+  ],
+  "budget": 60,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 522
+}

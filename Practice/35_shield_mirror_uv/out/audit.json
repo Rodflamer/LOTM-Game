@@ -1,0 +1,19 @@
+{
+ "Shield": {
+  "game_tris": 360,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.992,
+   0.11,
+   1.329
+  ],
+  "budget": 400,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 360
+}

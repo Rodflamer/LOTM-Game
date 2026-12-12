@@ -1,0 +1,19 @@
+{
+ "Forearm_capped": {
+  "game_tris": 62,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.08,
+   0.08,
+   0.302
+  ],
+  "budget": 120,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 62
+}

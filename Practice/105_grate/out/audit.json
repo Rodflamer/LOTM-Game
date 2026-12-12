@@ -1,0 +1,20 @@
+{
+ "Grate_lattice": {
+  "game_tris": 460,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   2.0,
+   2.0,
+   0.05
+  ],
+  "budget": 460,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 460
+}

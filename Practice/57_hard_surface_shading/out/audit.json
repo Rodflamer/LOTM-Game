@@ -1,0 +1,19 @@
+{
+ "Box_bevel1_weighted": {
+  "game_tris": 44,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "budget": 44,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 44
+}

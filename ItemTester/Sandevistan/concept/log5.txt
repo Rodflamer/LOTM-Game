@@ -1,0 +1,24 @@
+C:\Users\tyren\OneDrive\Documents\RobloxAssets\ItemTester\Sandevistan\concept\make_kairos_v3.py:13: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+00:02.719  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+C:\Users\tyren\OneDrive\Documents\RobloxAssets\ItemTester\Sandevistan\concept\make_kairos_v3.py:190: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("w"); S.world = w; w.use_nodes = True; bg = w.node_tree.nodes["Background"]; bg.inputs[0].default_value = (.025, .028, .03, 1); bg.inputs[1].default_value = 1
+00:10.406  render           | Saved: 'C:\Users\tyren\OneDrive\Documents\RobloxAssets\ItemTester\Sandevistan\concept\renders_v3\hero.png'
+00:16.141  render           | Saved: 'C:\Users\tyren\OneDrive\Documents\RobloxAssets\ItemTester\Sandevistan\concept\renders_v3\back.png'
+00:20.938  render           | Saved: 'C:\Users\tyren\OneDrive\Documents\RobloxAssets\ItemTester\Sandevistan\concept\renders_v3\side.png'
+00:27.531  render           | Saved: 'C:\Users\tyren\OneDrive\Documents\RobloxAssets\ItemTester\Sandevistan\concept\renders_v3\close.png'
+00:33.484  render           | Saved: 'C:\Users\tyren\OneDrive\Documents\RobloxAssets\ItemTester\Sandevistan\concept\renders_v3\idle.png'
+00:39.547  render           | Saved: 'C:\Users\tyren\OneDrive\Documents\RobloxAssets\ItemTester\Sandevistan\concept\renders_v3\active.png'
+Reloading external rigs...
+Reloading external metarigs...
+KAIROS2 tris {'Body': 644, 'Vertebra': 5220, 'VertebraArmour': 180, 'VertebraGlow': 432, 'Scar': 180, 'Flange': 900, 'Conduit': 1944, 'Wire': 608, 'Module': 616, 'ModuleGlow': 96}
+DONE hero
+DONE back
+DONE side
+DONE close
+DONE idle
+DONE active
+Info: Saved as "KairosSpine_v2.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

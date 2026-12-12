@@ -1,0 +1,19 @@
+{
+ "Surface": {
+  "game_tris": 72,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 24,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   2.0,
+   2.0,
+   0.7
+  ],
+  "budget": 72,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 72
+}

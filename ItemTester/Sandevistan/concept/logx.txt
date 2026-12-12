@@ -1,0 +1,50 @@
+make_kairos_v3.py:13: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+Reloading external rigs...
+Reloading external metarigs...
+KAIROS4 tris {'Body': 644, 'Vertebra': 5220, 'VertebraArmour': 180, 'VertebraGlow': 432, 'Flange': 900, 'Conduit': 1944, 'Wire': 608, 'Module': 616, 'ModuleGlow': 96, 'PlateUpper': 1360, 'PlateLower': 220, 'PlateTrim': 1960, 'PlateGlow': 48, 'ScarEdge': 176, 'Fibre': 320, 'SkinLines': 456}
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+15:39:41 | INFO: Starting glTF 2.0 export
+15:39:41 | INFO: Extracting primitive: m.009
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: m.006
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: m.005
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: m.001
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: m
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: RefL
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: RefU
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: m.008
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: m.007
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: m.011
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: m.010
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: m.004
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: m.003
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Finished glTF 2.0 export in 0.10066485404968262 s
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+PIECE PlateU 1362 [1.72, 0.056, 1.49]
+PIECE PlateL 280 [1.72, 0.044, 0.36]
+PIECE TrimU 1624 [1.742, 0.063, 1.53]
+PIECE TrimL 368 [1.742, 0.04, 0.371]
+PIECE GlowU 44 [1.44, 0.01, 1.48]
+PIECE GlowL 20 [0.38, 0.01, 0.36]
+PIECE ScarU 116 [1.843, 0.01, 1.554]
+PIECE ScarL 64 [1.837, 0.01, 0.424]
+PIECE FibreU 320 [1.607, 0.029, 0.427]
+PIECE SeamU 384 [1.999, 0.403, 1.558]
+PIECE SeamL 72 [1.984, 0.05, 0.271]
+PIECE RefU 12 [0.1, 0.1, 0.1]
+PIECE RefL 12 [0.1, 0.1, 0.1]

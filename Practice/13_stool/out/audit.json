@@ -1,0 +1,19 @@
+{
+ "Stool": {
+  "game_tris": 130,
+  "ngons": 1,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.392,
+   0.388,
+   0.488
+  ],
+  "budget": 300,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 130
+}

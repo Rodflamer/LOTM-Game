@@ -1,0 +1,22 @@
+make_kairos_v3.py:13: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+00:02.532  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+C:\Users\tyren\OneDrive\Documents\RobloxAssets\ItemTester\Sandevistan\concept\make_kairos_v4.py:130: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("w"); S.world = w; w.use_nodes = True; bg = w.node_tree.nodes["Background"]; bg.inputs[0].default_value = (.025, .028, .03, 1); bg.inputs[1].default_value = 1
+00:04.766  render           | Saved: 'C:\Users\tyren\OneDrive\Documents\RobloxAssets\ItemTester\Sandevistan\concept\renders_v4\hero.png'
+00:06.454  render           | Saved: 'C:\Users\tyren\OneDrive\Documents\RobloxAssets\ItemTester\Sandevistan\concept\renders_v4\back.png'
+00:08.016  render           | Saved: 'C:\Users\tyren\OneDrive\Documents\RobloxAssets\ItemTester\Sandevistan\concept\renders_v4\side.png'
+00:09.766  render           | Saved: 'C:\Users\tyren\OneDrive\Documents\RobloxAssets\ItemTester\Sandevistan\concept\renders_v4\close.png'
+00:11.391  render           | Saved: 'C:\Users\tyren\OneDrive\Documents\RobloxAssets\ItemTester\Sandevistan\concept\renders_v4\shoulder.png'
+Reloading external rigs...
+Reloading external metarigs...
+KAIROS4 tris {'Body': 644, 'Vertebra': 5220, 'VertebraArmour': 180, 'VertebraGlow': 432, 'Flange': 900, 'Conduit': 1944, 'Wire': 608, 'Module': 616, 'ModuleGlow': 96, 'PlateUpper': 1360, 'PlateLower': 220, 'PlateTrim': 1960, 'PlateGlow': 48, 'ScarEdge': 176, 'Fibre': 320, 'SkinLines': 456}
+DONE hero
+DONE back
+DONE side
+DONE close
+DONE shoulder
+Info: Saved as "KairosSpine_v4.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

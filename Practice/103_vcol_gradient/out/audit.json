@@ -1,0 +1,20 @@
+{
+ "Pillar_adaptive": {
+  "game_tris": 112,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 2,
+  "size_m": [
+   0.5,
+   0.5,
+   2.0
+  ],
+  "budget": 200,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 112
+}

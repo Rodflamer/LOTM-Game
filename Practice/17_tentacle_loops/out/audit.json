@@ -1,0 +1,19 @@
+{
+ "Tentacle": {
+  "game_tris": 174,
+  "ngons": 1,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.2,
+   0.85,
+   0.757
+  ],
+  "budget": 220,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 174
+}

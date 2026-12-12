@@ -1,0 +1,20 @@
+{
+ "GS_Merged": {
+  "game_tris": 154,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   0.9,
+   0.2,
+   4.09
+  ],
+  "budget": 200,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 154
+}

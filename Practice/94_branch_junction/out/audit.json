@@ -1,0 +1,19 @@
+{
+ "Branch_patch": {
+  "game_tris": 202,
+  "ngons": 3,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.047,
+   0.462,
+   2.0
+  ],
+  "budget": 260,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 202
+}

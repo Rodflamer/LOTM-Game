@@ -1,0 +1,19 @@
+{
+ "Rock": {
+  "game_tris": 60,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.989,
+   1.65,
+   1.122
+  ],
+  "budget": 90,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 60
+}

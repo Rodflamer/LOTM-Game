@@ -1,0 +1,20 @@
+{
+ "Capsule_16x4": {
+  "game_tris": 256,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 2,
+  "size_m": [
+   1.0,
+   1.0,
+   2.0
+  ],
+  "budget": 256,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 256
+}

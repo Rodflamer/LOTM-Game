@@ -1,0 +1,83 @@
+{
+ "Base": {
+  "game_tris": 60,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.157,
+   0.157,
+   0.04
+  ],
+  "budget": 70,
+  "over_budget": false,
+  "clean": true
+ },
+ "Glass": {
+  "game_tris": 28,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.102,
+   0.102,
+   0.16
+  ],
+  "budget": 50,
+  "over_budget": false,
+  "clean": true
+ },
+ "Roof": {
+  "game_tris": 46,
+  "ngons": 1,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.157,
+   0.157,
+   0.075
+  ],
+  "budget": 70,
+  "over_budget": false,
+  "clean": true
+ },
+ "Posts": {
+  "game_tris": 48,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.111,
+   0.111,
+   0.16
+  ],
+  "budget": 50,
+  "over_budget": false,
+  "clean": true
+ },
+ "Ring": {
+  "game_tris": 68,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.102,
+   0.012,
+   0.051
+  ],
+  "budget": 100,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 250
+}

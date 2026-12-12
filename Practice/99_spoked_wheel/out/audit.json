@@ -1,0 +1,19 @@
+{
+ "Wheel_connected": {
+  "game_tris": 220,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.975,
+   1.975,
+   0.2
+  ],
+  "budget": 240,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 220
+}

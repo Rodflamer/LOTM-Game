@@ -1,0 +1,19 @@
+{
+ "Panel_dissolved": {
+  "game_tris": 210,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 50,
+  "doubles": 0,
+  "size_m": [
+   1.0,
+   0.6,
+   0.15
+  ],
+  "budget": 200,
+  "over_budget": true,
+  "clean": false
+ },
+ "TOTAL_TRIS": 210
+}

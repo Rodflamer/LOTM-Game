@@ -1,0 +1,67 @@
+{
+ "Wall": {
+  "game_tris": 20,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.12,
+   0.28,
+   2.24
+  ],
+  "budget": 40,
+  "over_budget": false,
+  "clean": true
+ },
+ "Doorway": {
+  "game_tris": 44,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   2.24,
+   0.28,
+   2.24
+  ],
+  "budget": 80,
+  "over_budget": false,
+  "clean": true
+ },
+ "Corner": {
+  "game_tris": 24,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.26,
+   1.26,
+   2.24
+  ],
+  "budget": 60,
+  "over_budget": false,
+  "clean": true
+ },
+ "WallB": {
+  "game_tris": 20,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.12,
+   0.28,
+   2.24
+  ],
+  "budget": null,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 108
+}

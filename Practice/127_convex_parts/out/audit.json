@@ -1,0 +1,20 @@
+{
+ "Ring": {
+  "game_tris": 256,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   1.2,
+   1.2,
+   0.2
+  ],
+  "budget": 300,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 256
+}

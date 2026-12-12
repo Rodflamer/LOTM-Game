@@ -1,0 +1,19 @@
+{
+ "Stump": {
+  "game_tris": 828,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.905,
+   0.978,
+   0.9
+  ],
+  "budget": 2000,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 828
+}

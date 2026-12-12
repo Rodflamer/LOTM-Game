@@ -1,0 +1,19 @@
+{
+ "Lamp": {
+  "game_tris": 106,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 44,
+  "slivers": 40,
+  "doubles": 0,
+  "size_m": [
+   1.2,
+   0.5,
+   3.2
+  ],
+  "budget": 900,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 106
+}

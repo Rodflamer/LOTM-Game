@@ -1,0 +1,24 @@
+{
+ "Frustum_sector2": {
+  "game_tris": 32,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 32,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 0,
+  "max_quad_dev_m": 0,
+  "warped_quads_dev": 0,
+  "max_quad_fold": 0,
+  "poles6": 0,
+  "size_m": [
+   1.0,
+   1.0,
+   0.6
+  ],
+  "budget": 64,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 32
+}

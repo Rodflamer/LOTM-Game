@@ -1,0 +1,19 @@
+{
+ "Chain": {
+  "game_tris": 1248,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.038,
+   0.074,
+   0.324
+  ],
+  "budget": 2600,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 1248
+}

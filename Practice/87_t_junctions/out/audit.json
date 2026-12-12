@@ -1,0 +1,19 @@
+{
+ "WallKit": {
+  "game_tris": 44,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   4.0,
+   0.2,
+   2.0
+  ],
+  "budget": 80,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 44
+}

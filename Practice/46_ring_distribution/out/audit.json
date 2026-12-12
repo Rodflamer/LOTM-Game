@@ -1,0 +1,19 @@
+{
+ "Pipe": {
+  "game_tris": 288,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.36,
+   1.36,
+   0.12
+  ],
+  "budget": 400,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 288
+}

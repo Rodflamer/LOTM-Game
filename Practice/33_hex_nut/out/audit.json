@@ -1,0 +1,19 @@
+{
+ "HexNut": {
+  "game_tris": 192,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.0,
+   0.866,
+   0.35
+  ],
+  "budget": 300,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 192
+}

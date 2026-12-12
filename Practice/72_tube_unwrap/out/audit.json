@@ -1,0 +1,19 @@
+{
+ "Tube_quads": {
+  "game_tris": 384,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 16,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.9,
+   0.45,
+   0.1
+  ],
+  "budget": 384,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 384
+}

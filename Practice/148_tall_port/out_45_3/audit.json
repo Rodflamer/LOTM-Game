@@ -1,0 +1,24 @@
+{
+ "Tree_port": {
+  "game_tris": 196,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 14,
+  "max_quad_dev_m": 0.0086,
+  "warped_quads_dev": 3,
+  "max_quad_fold": 84.6,
+  "poles6": 0,
+  "size_m": [
+   1.031,
+   0.4,
+   2.0
+  ],
+  "budget": 240,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 196
+}

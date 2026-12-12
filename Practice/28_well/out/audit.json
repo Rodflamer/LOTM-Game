@@ -1,0 +1,19 @@
+{
+ "Well": {
+  "game_tris": 208,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 16,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.5,
+   1.5,
+   2.4
+  ],
+  "budget": 900,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 208
+}

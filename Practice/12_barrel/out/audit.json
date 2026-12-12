@@ -1,0 +1,35 @@
+{
+ "Barrel": {
+  "game_tris": 140,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.64,
+   0.64,
+   0.75
+  ],
+  "budget": 340,
+  "over_budget": false,
+  "clean": true
+ },
+ "Hoops": {
+  "game_tris": 192,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.618,
+   0.618,
+   0.56
+  ],
+  "budget": 200,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 332
+}

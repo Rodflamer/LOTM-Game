@@ -1,0 +1,19 @@
+{
+ "Cable": {
+  "game_tris": 384,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   2.602,
+   1.809,
+   0.218
+  ],
+  "budget": 400,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 384
+}

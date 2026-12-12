@@ -1,0 +1,531 @@
+-- XianStoryX v11: the branching story engine. Draws the Story tab and decides what the player can do in every part.
+--  LOOPS     have goals; progress is saved per part. Reaching goals opens instant actions, choices and the way forward.
+--  INSTANTS  happen once and cannot be undone. Some close choices in the same part: the card says so BEFORE you press it.
+--  CHOICES   show their requirement when locked (alignment rank, path, realm, loop goals, earlier deeds) instead of hiding.
+--  ARCS      (XianArcs) interrupt the road depending on who you are and what you have done, then return you to it.
+-- The old steps (XianStory..XianStory133) all run through this, so every part has loops, instants and consequences.
+local RS = game:GetService("ReplicatedStorage")
+local X = {}
+local Core
+local function core() Core = Core or require(RS:WaitForChild("XianCore")); return Core end
+local NL = string.char(10)
+
+-- ───────────────────────────── state
+function X.prog(G, id)
+	G.storyProg = G.storyProg or {}
+	local p = G.storyProg[id]; if type(p) ~= "table" then p = {}; G.storyProg[id] = p end
+	p.loops = p.loops or {}; p.inst = p.inst or {}; p.closed = p.closed or {}
+	return p
+end
+function X.deeds(G) G.deeds = G.deeds or {}; return G.deeds end
+function X.deed(G, tag, n) if tag then local d = X.deeds(G); d[tag] = (d[tag] or 0) + (n or 1) end end
+function X.kind(G) return G.hybridPath and "hybrid" or ((G.path and G.path ~= "none") and G.path or "none") end
+
+-- ───────────────────────────── loop library: what you could DO in a place
+-- kind: qi, stones, insight, hp, body, mastery, herbs, sect, karma+ / karma-
+local L = {
+	town = { { "Work the market stalls", "Haul, weigh, haggle. Honest coin.", "stones", 5 }, { "Listen in the teahouse", "Every rumour costs one cup.", "insight", 4 }, { "Patrol the lanes at night", "Someone should.", "karma+", 4 }, { "Collect debts for the broker", "Nobody asks how.", "karma-", 4 }, { "Spar with the town guard", "They are slow. You are learning.", "mastery", 6 } },
+	temple = { { "Sit with the bell", "Breathe in when it rings. Breathe out when it stops.", "qi", 6 }, { "Copy the faded sutras", "Your hand learns before you do.", "insight", 6 }, { "Sweep the thousand steps", "The dust always returns. So do you.", "body", 5 }, { "Tend the sick at the gate", "They come before dawn.", "karma+", 4 } },
+	wild = { { "Track the spirit herd", "Read broken grass like scripture.", "mastery", 5 }, { "Breathe with the forest", "Qi moves in sap and stone.", "qi", 6 }, { "Gather wild herbs", "Bitter roots, sweet profit.", "herbs", 5 }, { "Climb the wind ridge", "Hands bleed. Then they do not.", "body", 5 }, { "Hunt without mercy", "Leave nothing for the crows.", "karma-", 4 } },
+	ruin = { { "Clear the fallen halls", "Stone by stone.", "body", 5 }, { "Decipher the wall script", "Half of it argues with the other half.", "insight", 6 }, { "Draw on the leyline crack", "It tastes of iron and old rain.", "qi", 6 }, { "Sift the rubble for relics", "Mostly nails. Not always.", "stones", 5 }, { "Feed the sealed thing", "It asks for very little. At first.", "karma-", 3 } },
+	war = { { "Hold the line", "Nobody remembers the ones who stood.", "mastery", 6 }, { "Carry the wounded", "Both banners. Same blood.", "karma+", 4 }, { "Strip the fallen", "They will not need it.", "karma-", 4 }, { "Study both generals' maps", "One of them is wrong.", "insight", 5 }, { "Harden your body in the mud", "Drill until you stop counting.", "body", 5 } },
+	throne = { { "Withstand the pressure", "The air here has weight.", "hp", 6 }, { "Circulate against the seal", "Push. Rest. Push.", "qi", 7 }, { "Read the warden's marks", "Each scratch is a year.", "insight", 6 }, { "Temper your weapon in seal-light", "It sings, very quietly.", "mastery", 6 }, { "Whisper to the prisoner", "It knows your name already.", "karma-", 4 }, { "Mend the broken wards", "Yours will not be the last hands.", "karma+", 4 } },
+	archive = { { "Walk the index", "Nine thousand drawers. One is warm.", "insight", 6 }, { "Transcribe a dying scroll", "It ends when you lift the brush.", "karma+", 4 }, { "Meditate on a single character", "Today: 'return'.", "qi", 6 }, { "Trade copies to collectors", "Knowledge wants to be paid for.", "stones", 5 }, { "Burn what frightens you", "The ash has an opinion.", "karma-", 3 } },
+	road = { { "March until the stars turn", "Distance is a kind of training.", "body", 5 }, { "Guard the caravan", "Wolves first. Then men.", "stones", 5 }, { "Share the fire with strangers", "Stories weigh nothing.", "karma+", 4 }, { "Rob the rich wagons", "Rich is a matter of opinion.", "karma-", 4 }, { "Circulate on the move", "One breath, eight steps.", "qi", 6 } },
+	cave = { { "Breathe the deep Qi", "Cold, thick, very old.", "qi", 7 }, { "Mine the spirit vein", "It pulses when you hit it.", "stones", 6 }, { "Go without light", "Your skin learns to see.", "insight", 5 }, { "Fight what crawls", "Something always crawls.", "mastery", 6 }, { "Endure the cold springs", "Count to a thousand. Again.", "hp", 5 } },
+}
+local PLACE = {}
+for kind, words in pairs({ town = "town inn market shop outpost village city docks ferry", temple = "temple peak shrine monast", wild = "outskirts valley wild forest territor", ruin = "ruin abandoned cursed formation waystone", war = "war battle", throne = "throne", archive = "archive library", road = "road caravan pilgrim", cave = "cave shaft ravine abyss" }) do
+	for w in words:gmatch("%S+") do table.insert(PLACE, { w, kind }) end
+end
+function X.place(loc)
+	loc = tostring(loc or ""):lower()
+	for _, p in ipairs(PLACE) do if loc:find(p[1], 1, true) then return p[2] end end
+	return "wild"
+end
+local REWARD = { qi = "Qi", stones = "Spirit Stones", insight = "Insight", hp = "Vitality restored", body = "Body training", mastery = "Weapon mastery", herbs = "Herbs", sect = "Contribution", ["karma+"] = "+Karma", ["karma-"] = "-Karma, Qi" }
+
+-- ───────────────────────────── instant library: who you are decides what you can do here
+-- { id, title, text, who, need = loops finished, align = {min,max}, closes = "kind"|"cruel"|nil, fx = {...}, tag }
+local I = {
+	{ id = "b_mark", who = "beast", title = "Mark this ground as yours", text = "Claw, scent and will. Anything that hunts here now hunts by your leave.", need = 1, closes = "kind", fx = { qi = 0.25, karma = -4 }, tag = "wild" },
+	{ id = "b_pack", who = "beast", title = "Call the pack", text = "You do not command them. You simply do not stop until they follow.", need = 2, fx = { qi = 0.15, hp = 1, karma = 2 }, tag = "bond" },
+	{ id = "b_spare", who = "beast", title = "Let the weak one run", text = "The kill was certain. You watch it go, and something older than hunger approves.", need = 1, align = { 1, 7 }, closes = "cruel", fx = { insight = 4, karma = 6 }, tag = "mercy" },
+	{ id = "b_devour", who = "beast", title = "Devour the strongest heart here", text = "You take its strength the old way.", need = 2, align = { -7, -1 }, closes = "kind", fx = { qi = 0.5, story = 0.01, karma = -10 }, tag = "hunger" },
+	{ id = "d_seal", who = "demon", title = "Leave a blood seal", text = "A promise written where it cannot be washed off. You will be able to find this place again. So will what you promised.", need = 1, fx = { qi = 0.2, karma = -5 }, tag = "pact" },
+	{ id = "d_take", who = "demon", title = "Take what they would not give", text = "They said no. It made the taking quicker.", need = 1, closes = "kind", fx = { stones = 3, qi = 0.2, karma = -9 }, tag = "ruthless" },
+	{ id = "d_restrain", who = "demon", title = "Hold the hunger down", text = "It costs more than any fight. It also buys something no fight can.", need = 2, align = { -3, 7 }, closes = "cruel", fx = { insight = 5, story = 0.01, karma = 8 }, tag = "control" },
+	{ id = "d_feast", who = "demon", title = "Drink the fear in this place", text = "Every shut door is a cup.", need = 3, align = { -7, -4 }, closes = "kind", fx = { qi = 0.9, story = 0.015, karma = -14 }, tag = "hunger" },
+	{ id = "h_aid", who = "human", title = "Offer your hands", text = "Not your power. Your hands. They need a wall mended.", need = 1, closes = "cruel", fx = { insight = 3, karma = 6 }, tag = "mercy" },
+	{ id = "h_study", who = "human", title = "Ask who came before you", text = "Someone stood here with the same question. You find their answer, and the place it was crossed out.", need = 2, fx = { insight = 6, qi = 0.1 }, tag = "knowledge" },
+	{ id = "h_law", who = "human", title = "Pass judgement", text = "They ask you to decide. You decide. Nobody leaves the same.", need = 2, align = { 2, 7 }, closes = "cruel", fx = { karma = 5, story = 0.01 }, tag = "order" },
+	{ id = "h_use", who = "human", title = "Use them, politely", text = "You smile. You keep every promise exactly as worded.", need = 2, align = { -7, 0 }, closes = "kind", fx = { stones = 4, karma = -7 }, tag = "guile" },
+	{ id = "y_both", who = "hybrid", title = "Let both halves answer", text = "For one breath nothing in you argues.", need = 2, fx = { qi = 0.35, harmony = 1 }, tag = "harmony" },
+	{ id = "y_first", who = "hybrid", title = "Give in to the first blood", text = "The older half moves before you think.", need = 1, closes = "kind", fx = { qi = 0.4, harmony = -1, karma = -6 }, tag = "hunger" },
+	{ id = "y_second", who = "hybrid", title = "Give in to the second nature", text = "You choose, coldly, to be gentle.", need = 1, closes = "cruel", fx = { insight = 5, harmony = -1, karma = 6 }, tag = "control" },
+	{ id = "y_reveal", who = "hybrid", title = "Show them what you are", text = "Two shadows, one body. Some kneel. Some run. You remember which.", need = 3, fx = { story = 0.015, harmony = 1 }, tag = "truth" },
+	{ id = "t_line", who = "architect", title = "Shift one line", text = "You move a stone the width of a finger. The whole place sits differently afterwards.", need = 1, fx = { qi = 0.25, insight = 2 }, tag = "order" },
+	{ id = "t_seal", who = "architect", title = "Seal the place", text = "Nothing comes in now. Nothing goes out, either.", need = 2, closes = "kind", fx = { qi = 0.5, karma = -6 }, tag = "dominion" },
+	{ id = "t_shelter", who = "architect", title = "Draw them a shelter", text = "Four strokes. The rain stops at the edge of them.", need = 1, closes = "cruel", fx = { insight = 3, karma = 6 }, tag = "mercy" },
+	{ id = "t_read", who = "architect", title = "Read the foundations", text = "You learn who built it, and what they were afraid of.", need = 2, fx = { insight = 7 }, tag = "knowledge" },
+	{ id = "w_look", who = "weaver", title = "Look at their threads", text = "Short, short, long. You wish you had not counted.", need = 1, fx = { insight = 6 }, tag = "knowledge" },
+	{ id = "w_tug", who = "weaver", title = "Tug one thread", text = "Only a little. Somebody far away changes their mind.", need = 1, closes = "kind", fx = { qi = 0.35, karma = -5 }, tag = "guile" },
+	{ id = "w_knot", who = "weaver", title = "Tie two together", text = "They will meet. They will never know it was arranged.", need = 2, closes = "cruel", fx = { insight = 4, karma = 6 }, tag = "bond" },
+	{ id = "w_own", who = "weaver", title = "Spend a little of your own", text = "An inch. You hardly feel it. They will feel it for years.", need = 2, fx = { karma = 9, story = 0.01 }, tag = "sacrifice" },
+	{ id = "n_watch", who = "none", title = "Watch without acting", text = "You let the moment finish by itself. You learn what it does when nobody helps.", need = 1, fx = { insight = 3 }, tag = "knowledge" },
+	{ id = "n_step", who = "none", title = "Step in anyway", text = "You have no path, no sect and no reason. You step in.", need = 1, closes = "cruel", fx = { karma = 4, qi = 0.1 }, tag = "mercy" },
+	{ id = "n_grab", who = "none", title = "Pocket the advantage", text = "It was lying there. Nobody was looking. You were.", need = 1, closes = "kind", fx = { stones = 3, karma = -4 }, tag = "guile" },
+	{ id = "a_saint", who = "any", title = "Lay down your merit", text = "You spend virtue like water on cracked ground. It drinks all of it.", need = 2, align = { 5, 7 }, closes = "cruel", fx = { qi = 0.6, karma = -6, story = 0.02 }, tag = "sacrifice" },
+	{ id = "a_tyrant", who = "any", title = "Make them kneel", text = "You do not raise your voice. The floor does it for you.", need = 2, align = { -7, -5 }, closes = "kind", fx = { qi = 0.6, stones = 5, karma = 4, story = 0.02 }, tag = "dominion" },
+	{ id = "s_bribe", who = "any", title = "Buy the truth", text = "Spirit Stones change hands. So does a story.", need = 0, cost = 1, fx = { insight = 5 }, tag = "guile" },
+}
+local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i)) % 2147483647 end return h end
+
+-- ───────────────────────────── requirement check -> ok, reason
+function X.check(G, req, step)
+	if not req then return true end
+	local C = core()
+	local a = C.align(G.karma).rank
+	if req.path then
+		local k, ok = X.kind(G), false
+		for p in req.path:gmatch("%a+") do if p == k or (p == G.path) then ok = true end end
+		if not ok then return false, "Only the " .. req.path:gsub(" ", " or ") .. " path walks here" end
+	end
+	if req.align and (a < req.align[1] or a > req.align[2]) then
+		if a < req.align[1] then return false, "Alignment: " .. C.alignName(req.align[1]) .. (req.align[2] < 7 and " to " .. C.alignName(req.align[2]) or " or higher") end
+		return false, "Alignment: " .. C.alignName(req.align[2]) .. (req.align[1] > -7 and " to " .. C.alignName(req.align[1]) or " or darker")
+	end
+	if req.realm and (G.majorRealm or 0) < req.realm then return false, "Major realm " .. (req.realm + 1) end
+	if req.atk and (G.atk or 0) < req.atk then return false, "Attack " .. C.fmt(req.atk) end
+	if req.weapon and C.weaponRank(G) < req.weapon then return false, C.RARITIES[req.weapon] .. " weapon soul" end
+	if req.blood and C.bloodRank(G) < req.blood then return false, C.RARITIES[req.blood] .. " bloodline" end
+	if req.mastery and C.weaponData(G).mastery < req.mastery then return false, "Weapon mastery " .. req.mastery end
+	if req.house and C.abode(G).level < req.house then return false, C.HOUSES[req.house].name end
+	if req.work and C.work(G).level < req.work then return false, "Work mastery " .. req.work end
+	if req.harmony and (G.hybridLevel or 0) < req.harmony then return false, "Hybrid harmony " .. req.harmony end
+	if req.reinc and (G.reincarnations or 0) < req.reinc then return false, "A soul that has lived " .. (req.reinc + 1) .. " lives" end
+	if req.nirvana and (G.nirvanas or 0) < req.nirvana then return false, "One who has passed through Nirvana" .. (req.nirvana > 1 and (" " .. req.nirvana .. " times") or "") end
+	if req.flag and not (G.flags and G.flags[req.flag]) then return false, req.flagText or "A deed you have not done" end
+	if req.notFlag and G.flags and G.flags[req.notFlag] then return false, req.notText or "Closed by something you did" end
+	if req.deed then for t, n in pairs(req.deed) do if (X.deeds(G)[t] or 0) < n then return false, ("Deeds of %s (%d/%d)"):format(t, X.deeds(G)[t] or 0, n) end end end
+	if req.stones and (G.spiritStones or 0) < req.stones then return false, C.fmt(req.stones) .. " Spirit Stones" end
+	if step and (req.loops or req.loop) then
+		local done, total = X.loopsDone(G, step)
+		if req.loops and done < math.min(req.loops, total) then return false, ("Finish %d loop action%s (%d done)"):format(math.min(req.loops, total), req.loops > 1 and "s" or "", done) end
+		if req.loop then local p = X.prog(G, step.id); for _, lp in ipairs(X.loops(G, step)) do if lp.key == req.loop and (p.loops[lp.key] or 0) < lp.goal then return false, "Finish: " .. lp.title end end end
+	end
+	return true
+end
+
+-- ───────────────────────────── loops / instants of a step
+local cacheL = {}
+function X.loops(G, step)
+	local key = step.id .. X.kind(G)
+	if cacheL[key] then return cacheL[key] end
+	local out, seen = {}, {}
+	for i, lp in ipairs(step.loops or {}) do
+		local k = lp.id or lp.title or ("l" .. i)
+		table.insert(out, { key = k, title = lp.title, desc = lp.desc, reward = lp.reward, interval = lp.interval or 4, onTick = lp.onTick, goal = lp.goal or (4 + hash(k) % 4), kind = lp.kind }); seen[lp.title or k] = true
+	end
+	if not step.noLoops and step.id ~= "pregame" and step.id ~= "loading" and step.location ~= "void" and step.location ~= "real_world" then
+		local want = step.loopCount or (step.isHub and 6) or (step.major and 5) or (3 + hash(step.id) % 3)       -- 3 to 5 in a normal part, 6 in a hub
+		local lib = L[X.place(step.location)]
+		local h = hash(step.id)
+		for j = 0, #lib - 1 do
+			if #out >= want then break end
+			local d = lib[(h + j * 7) % #lib + 1]
+			if not seen[d[1]] then seen[d[1]] = true; table.insert(out, { key = "g_" .. d[1], title = d[1], desc = d[2], kind = d[3], goal = d[4] + (step.long and 4 or 0), interval = 2.5 + (hash(d[1]) % 4) * 0.5, reward = REWARD[d[3]] }) end
+		end
+	end
+	cacheL[key] = out
+	return out
+end
+function X.loopsDone(G, step)
+	local p, n, list = X.prog(G, step.id), 0, X.loops(G, step)
+	for _, lp in ipairs(list) do if (p.loops[lp.key] or 0) >= lp.goal then n += 1 end end
+	return n, #list
+end
+-- how many loop goals open the way forward (linear steps): authored, or 1-3 by length
+function X.gateOf(G, step)
+	if step.gateLoops then return step.gateLoops end
+	local n = #X.loops(G, step)
+	if n == 0 or step.isHub or step.location == "void" or step.location == "real_world" then return 0 end
+	return step.long and math.min(4, n) or (hash(step.id) % 3 == 0 and 2 or 1)
+end
+function X.instants(G, step)
+	local out = {}
+	for _, i in ipairs(step.instants or {}) do table.insert(out, i) end
+	for _, e in ipairs(X.echoesOf(G, step)) do table.insert(out, { id = e.id, title = e.title, text = e.text, fx = e.fx, tag = e.tag, need = 0, echo = e.line }) end
+	local have = #out
+	if step.noInstants or step.id == "pregame" or step.location == "void" or step.location == "real_world" then return out end
+	local k, pool = X.kind(G), {}
+	for _, i in ipairs(I) do if i.who == k or i.who == "any" then table.insert(pool, i) end end
+	local h = hash(step.id)
+	local want = math.max(0, (step.isHub and 4 or 2 + h % 2) - math.max(0, have - #X.echoesOf(G, step)))
+	for j = 0, #pool - 1 do
+		if want <= 0 then break end
+		local i = pool[(h + j) % #pool + 1]
+		if (h + j * 3) % 2 == 0 or #pool - j <= want then table.insert(out, i); want -= 1 end
+	end
+	return out
+end
+-- echoes: up to two of your earlier deeds notice you in this chapter (each once per life)
+function X.echoesOf(G, step)
+	if step.arcTitle or step.location == "void" or step.location == "real_world" or not X.arcs then return {} end
+	G.echoSeen = G.echoSeen or {}
+	local kind, out = X.place(step.location), {}
+	for _, e in ipairs(X.arcs.echoes or {}) do if G.echoSeen[e.id] == step.id then table.insert(out, e) end end
+	if #out == 0 then
+		local pool = {}
+		for _, e in ipairs(X.arcs.echoes or {}) do if G.flags and G.flags[e.flag] and not G.echoSeen[e.id] and (e.places == "any" or (" " .. e.places .. " "):find(" " .. kind .. " ", 1, true)) then table.insert(pool, e) end end
+		local n = #pool > 4 and 2 or 1
+		local h = hash(step.id)
+		if #pool > 0 and (step.isHub or h % 2 == 0 or #pool > 6) then for i = 0, math.min(n, #pool) - 1 do local e = pool[(h + i * 3) % #pool + 1]; if G.echoSeen[e.id] == nil then G.echoSeen[e.id] = step.id; table.insert(out, e) end end end
+	end
+	return out
+end
+-- which choices an instant closes: "kind" = the kindest, "cruel" = the cruellest, or an explicit list of titles
+function X.closing(step, inst)
+	local out, ch = {}, step.choices or {}
+	if type(inst.closes) == "table" then for _, t in ipairs(inst.closes) do out[t] = true end return out end
+	if not inst.closes or #ch < 3 then return out end          -- never closes a choice when fewer than three exist
+	local pick
+	for _, c in ipairs(ch) do
+		local k = c.karma or 0
+		if inst.closes == "kind" and k > 0 and (not pick or k > (pick.karma or 0)) then pick = c end
+		if inst.closes == "cruel" and k < 0 and (not pick or k < (pick.karma or 0)) then pick = c end
+	end
+	if pick then out[pick.title] = true end
+	return out
+end
+
+-- ───────────────────────────── effects
+function X.apply(G, fx, S)
+	local C, got = core(), {}
+	local need = C.qiNeed(G.majorRealm or 0, G.minorRealm or 0)
+	if fx.qi then local q = need * fx.qi; G.qi = math.clamp((G.qi or 0) + q, 0, need); table.insert(got, "+" .. C.fmt(q) .. " Qi") end
+	if fx.stones then local n = math.floor(fx.stones * 60 * 2.2 ^ math.min(G.majorRealm or 0, 20) * C.incomeMult(G)); G.spiritStones = math.max(0, (G.spiritStones or 0) + n); table.insert(got, (n >= 0 and "+" or "") .. C.fmt(n) .. " Spirit Stones") end
+	if fx.insight then G.insight = math.clamp((G.insight or 0) + fx.insight, 0, G.insightMax or 50); table.insert(got, "+" .. fx.insight .. " Insight") end
+	if fx.hp then G.hp = G.hpMax; table.insert(got, "Vitality restored") end
+	if fx.karma then G.karma = math.clamp((G.karma or 0) + fx.karma, -250, 250); table.insert(got, (fx.karma > 0 and "+" or "") .. fx.karma .. " Karma") end
+	if fx.story then G.storyQi = math.clamp((G.storyQi or 0) + fx.story, -0.5, 3); table.insert(got, ("%+.1f%% Qi, permanent"):format(fx.story * 100)) end
+	if fx.harmony and G.hybridPath and C.Life then if fx.harmony > 0 then for _ = 1, math.max(1, math.floor(fx.harmony)) do C.Life.feedLowest(G) end end; table.insert(got, fx.harmony > 0 and "Harmony deepens" or "Harmony strained") end
+	if fx.body then G.body = G.body or {}; local st = ({ "strength", "agility", "endurance", "perception", "spiritRes", "qiAffinity" })[math.random(1, 6)]; G.body[st] = (G.body[st] or 1) + fx.body; table.insert(got, "+" .. fx.body .. " " .. st) end
+	if fx.mastery and G.weapon then C.addMastery(G, fx.mastery); table.insert(got, "+" .. fx.mastery .. " weapon mastery") end
+	if fx.herbs then G.alchemy = G.alchemy or { pillsCrafted = 0, ingredients = {} }; local h = ({ "Spirit Herb", "Fire Root", "Ice Petal", "Void Essence", "Dragon Tear" })[math.min(5, 1 + math.floor(math.random() ^ 2 * 5))]; G.alchemy.ingredients = G.alchemy.ingredients or {}; G.alchemy.ingredients[h] = (G.alchemy.ingredients[h] or 0) + fx.herbs; table.insert(got, "+" .. fx.herbs .. " " .. h) end
+	if fx.rolls then for _, r in ipairs(fx.rolls) do G[r] = (G[r] or 0) + 1; table.insert(got, "+1 " .. r:gsub("Rerolls", " reroll")) end end
+	if fx.flag then G.flags[fx.flag] = true end
+	if fx.breakPill then G.breakPill = (G.breakPill or 0) + fx.breakPill; table.insert(got, ("+%d%% next breakthrough"):format(fx.breakPill * 100)) end
+	if S then pcall(S.recalcMult); pcall(S.recalcHp); pcall(S.updateArt); pcall(S.updateSidebar) end
+	return table.concat(got, "   ")
+end
+local TICK = { qi = { qi = 0.03 }, stones = { stones = 0.5 }, insight = { insight = 0.5 }, hp = { hp = 1, qi = 0.008 }, body = { qi = 0.01 }, mastery = { mastery = 2, qi = 0.008 }, herbs = { qi = 0.006 }, ["karma+"] = { karma = 0.5, insight = 0.2 }, ["karma-"] = { karma = -0.5, qi = 0.035 } }
+function X.tick(G, lp, S, firstTime)
+	if lp.onTick then pcall(lp.onTick, G, core().qiNeed(G.majorRealm or 0, G.minorRealm or 0), G.qiMultiplier or 1) end
+	local fx = lp.kind and TICK[lp.kind]
+	if fx then X.apply(G, fx) end
+	if lp.kind == "body" and math.random() < 0.06 then X.apply(G, { body = 1 }) end
+	if lp.kind == "herbs" and math.random() < 0.4 then X.apply(G, { herbs = 1 }) end
+	G.qi = math.min(G.qi or 0, core().qiNeed(G.majorRealm or 0, G.minorRealm or 0))
+end
+
+-- may this choice be taken? (one rule, used by the screen and by the tests)
+function X.allowed(G, c, step)
+	local _, total = X.loopsDone(G, step)
+	local ok, why = X.check(G, c.req, step)
+	if not c.req and c.major and total > 0 then ok, why = X.check(G, { loops = 2 }, step) end              -- a major choice always asks you to have lived here a little
+	if not c.req and ok and math.abs(c.karma or 0) >= 20 then ok, why = X.check(G, { align = (c.karma > 0) and { -2, 7 } or { -7, 2 } }, step) end   -- extremes are out of character for the other extreme
+	return ok, why
+end
+-- nobody may ever be stuck: with every loop goal met and nothing open, the mildest choice opens
+function X.fallback(G, step)
+	if step.nextStep or step.isHub or step.isVariantNode then return nil end
+	local p = X.prog(G, step.id)
+	local done, total = X.loopsDone(G, step); if done < total then return nil end
+	local best
+	for _, c in ipairs(step.choices or {}) do
+		local g = not c.gate or select(2, pcall(c.gate, G)) == true
+		if g and not p.closed[c.title] and X.allowed(G, c, step) then return nil end
+		if c.leadsTo and (not best or math.abs(c.karma or 0) < math.abs(best.karma or 0)) then best = c end
+	end
+	return best
+end
+
+-- ───────────────────────────── arcs: the road bends according to who walks it
+function X.nextArc(G, targetId)
+	local A = X.arcs; if not A then return nil end
+	G.arcSeen = G.arcSeen or {}
+	G.arcClock = (G.arcClock or 0) + 1
+	if G.arcClock < 2 then return nil end                       -- at least two decisions between arcs
+	local k, best = X.kind(G), nil
+	for _, arc in ipairs(A.list) do
+		if not G.arcSeen[arc.id] and (arc.who == k or arc.who == "any") and X.check(G, arc.req) then
+			local score = (arc.prio or 0) + (arc.who == k and 2 or 0) + hash(arc.id .. (G.reincarnations or 0)) % 10 / 10
+			if not best or score > best.s then best = { arc = arc, s = score } end
+		end
+	end
+	if best then G.arcClock = 0; G.arcSeen[best.arc.id] = true; G.flags.arcReturn = targetId; return best.arc.start end
+end
+
+-- ───────────────────────────── drawing
+-- S = helpers from XianGame: G,C,instCol,loopCol,choiceCol,STEPS,VARIANTS,mkInfo,mkAction,mkChoice,mkLocked,clearCol,updateBadge,
+--     addLog,addLogEntry,saveG,recalcMult,recalcHp,updateArt,updateSidebar,doBreakthrough,getXianRevealText,corner,stroke,lbl,tw,MAJOR_REALMS
+local running
+local function txt(par, s, size, col, font)
+	local t = Instance.new("TextLabel"); t.BackgroundTransparency = 1; t.Size = UDim2.new(1, 0, 0, 0); t.AutomaticSize = Enum.AutomaticSize.Y; t.TextWrapped = true
+	t.TextXAlignment = Enum.TextXAlignment.Left; t.Font = font or Enum.Font.Gotham; t.TextSize = size; t.TextColor3 = col; t.Text = s; t.Parent = par
+	return t
+end
+local function box(S, par, ac, thick, shade)
+	local f = Instance.new("Frame"); f.Size = UDim2.new(1, 0, 0, 0); f.AutomaticSize = Enum.AutomaticSize.Y; f.BackgroundColor3 = ac:Lerp(Color3.new(0, 0, 0), shade or 0.82); f.BorderSizePixel = 0
+	S.corner(f, 8); S.stroke(f, ac:Lerp(Color3.new(0, 0, 0), 0.3), thick or 1.2); f.Parent = par
+	local p = Instance.new("UIPadding"); p.PaddingTop = UDim.new(0, 10); p.PaddingBottom = UDim.new(0, 10); p.PaddingLeft = UDim.new(0, 11); p.PaddingRight = UDim.new(0, 11); p.Parent = f
+	local l = Instance.new("UIListLayout"); l.Padding = UDim.new(0, 4); l.SortOrder = Enum.SortOrder.LayoutOrder; l.Parent = f
+	return f
+end
+local GREEN, RED, AMBER, GREY = Color3.fromRGB(110, 230, 150), Color3.fromRGB(235, 95, 90), Color3.fromRGB(255, 190, 90), Color3.fromRGB(120, 112, 140)
+
+local function go(S, id, why)
+	local G = S.G
+	if running then running.stop = true; running = nil end
+	if id == "__return" then id = G.flags.arcReturn or "ongoing_cultivation"; G.flags.arcReturn = nil end
+	if not S.STEPS[id] then S.addLog("The road there is not written yet."); return end
+	G.flags.storyStep = id
+	local st = S.STEPS[id]
+	G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.visited = G.storyFlow.visited or {}; G.storyFlow.visited[id] = true
+	if st.location then G.flags.storyLocation = st.location end
+	S.addLogEntry(st.logTitle or st.title or "", X.text(G, st))
+	if st.fx then local r = X.apply(G, st.fx, S); if r ~= "" then S.addLogEntry("Consequence", r, GREEN) end end
+	if st.deed then X.deed(G, st.deed) end
+	pcall(S.saveG); X.render(S)
+end
+-- texts may carry per-path / per-alignment endings: step.tail = { beast = "...", good = "...", evil = "..." }
+function X.text(G, st)
+	local t = st.logText or st.desc or ""
+	if st.tail then
+		local a = core().align(G.karma).rank
+		local add = st.tail[X.kind(G)] or (a >= 3 and st.tail.good) or (a <= -3 and st.tail.evil)
+		if add then t = t .. NL .. NL .. add end
+	end
+	return t
+end
+
+local function loopCard(S, step, lp)
+	local G, LA = S.G, Color3.fromRGB(80, 210, 145)
+	local p = X.prog(G, step.id)
+	local f = Instance.new("TextButton"); f.Text = ""; f.AutoButtonColor = false; f.Size = UDim2.new(1, 0, 0, 0); f.AutomaticSize = Enum.AutomaticSize.Y; f.BorderSizePixel = 0
+	f.BackgroundColor3 = LA:Lerp(Color3.new(0, 0, 0), 0.84); S.corner(f, 8); S.stroke(f, LA:Lerp(Color3.new(0, 0, 0), 0.4), 1.3); f.Parent = S.loopCol
+	local pd = Instance.new("UIPadding"); pd.PaddingTop = UDim.new(0, 9); pd.PaddingBottom = UDim.new(0, 9); pd.PaddingLeft = UDim.new(0, 10); pd.PaddingRight = UDim.new(0, 10); pd.Parent = f
+	local l = Instance.new("UIListLayout"); l.Padding = UDim.new(0, 4); l.SortOrder = Enum.SortOrder.LayoutOrder; l.Parent = f
+	local st = txt(f, "", 11, GREY, Enum.Font.GothamBold)
+	txt(f, lp.title or "", 15, LA, Enum.Font.GothamBold); txt(f, lp.desc or "", 12, Color3.fromRGB(190, 184, 205))
+	if lp.reward and lp.reward ~= "" then txt(f, "Each time: " .. lp.reward, 11, Color3.fromRGB(120, 230, 145), Enum.Font.GothamBold) end
+	local track = Instance.new("Frame"); track.Size = UDim2.new(1, 0, 0, 6); track.BackgroundColor3 = Color3.fromRGB(20, 16, 36); track.BorderSizePixel = 0; S.corner(track, 3); track.Parent = f
+	local fill = Instance.new("Frame"); fill.Size = UDim2.new(0, 0, 1, 0); fill.BackgroundColor3 = LA; fill.BorderSizePixel = 0; S.corner(fill, 3); fill.Parent = track
+	local goalT = Instance.new("Frame"); goalT.Size = UDim2.new(1, 0, 0, 4); goalT.BackgroundColor3 = Color3.fromRGB(20, 16, 36); goalT.BorderSizePixel = 0; S.corner(goalT, 2); goalT.Parent = f
+	local goalF = fill:Clone(); goalF.BackgroundColor3 = AMBER; goalF.Parent = goalT
+	local function show(on)
+		local n = math.min(p.loops[lp.key] or 0, lp.goal)
+		st.Text = (on and "RUNNING" or "IDLE") .. "   " .. (n >= lp.goal and "GOAL REACHED" or ("goal " .. n .. " / " .. lp.goal))
+		st.TextColor3 = n >= lp.goal and AMBER or on and GREEN or GREY
+		goalF.Size = UDim2.fromScale(n / lp.goal, 1)
+		f.BackgroundColor3 = LA:Lerp(Color3.new(0, 0, 0), on and 0.62 or 0.84)
+	end
+	show(running and running.key == lp.key and running.step == step.id)
+	f.MouseButton1Click:Connect(function()
+		if running and running.key == lp.key then running.stop = true; running = nil; show(false); fill.Size = UDim2.new(0, 0, 1, 0); return end
+		if running then running.stop = true; if running.off then running.off() end end                  -- one loop at a time: your attention is a choice too
+		local me = { key = lp.key, step = step.id, off = function() if f.Parent then show(false); fill.Size = UDim2.new(0, 0, 1, 0) end end }
+		running = me; show(true)
+		task.spawn(function()
+			while not me.stop and f.Parent do
+				local t = 0
+				while t < lp.interval and not me.stop and f.Parent do t += task.wait(); fill.Size = UDim2.fromScale(math.min(1, t / lp.interval), 1) end
+				if me.stop or not f.Parent then break end
+				local before = p.loops[lp.key] or 0
+				p.loops[lp.key] = before + 1
+				X.tick(G, lp, S)
+				pcall(S.updateArt); pcall(S.updateSidebar)
+				if before + 1 == lp.goal then S.addLog("Goal reached: " .. lp.title); pcall(function() require(RS.XianPanels).count("loop") end); me.keep = true; X.render(S, me); break end       -- opens whatever this unlocks
+				show(true)
+				if (G.qi or 0) >= core().qiNeed(G.majorRealm or 0, G.minorRealm or 0) and (G.majorRealm or 0) < 30 then task.spawn(S.doBreakthrough) end
+			end
+			if running == me and not me.keep then running = nil end
+			if f.Parent then show(false) end
+		end)
+	end)
+end
+
+local function confirm(S, par, title, body, col, yes)
+	local f = box(S, par, col, 2, 0.7); f.LayoutOrder = -5
+	txt(f, title, 14, col, Enum.Font.GothamBold); txt(f, body, 12, Color3.fromRGB(230, 220, 230))
+	local row = Instance.new("Frame"); row.BackgroundTransparency = 1; row.Size = UDim2.new(1, 0, 0, 30); row.Parent = f
+	for i, d in ipairs({ { "Do it", col }, { "Not yet", GREY } }) do
+		local b = Instance.new("TextButton"); b.Size = UDim2.new(0.5, -4, 1, 0); b.Position = UDim2.new((i - 1) * 0.5, (i - 1) * 4, 0, 0); b.BackgroundColor3 = d[2]:Lerp(Color3.new(0, 0, 0), 0.55); b.TextColor3 = Color3.new(1, 1, 1)
+		b.Font = Enum.Font.GothamBold; b.TextSize = 13; b.Text = d[1]; b.BorderSizePixel = 0; S.corner(b, 6); b.Parent = row
+		b.MouseButton1Click:Connect(function() f:Destroy(); if i == 1 then yes() end end)
+	end
+	return f
+end
+
+function X.render(S, keepLoop)
+	local G = S.G
+	if not (S.instCol and S.loopCol and S.choiceCol) then return end
+	X.VARIANTS = S.VARIANTS; X.STEPS = S.STEPS
+	G.flags = G.flags or {}
+	if running and running ~= keepLoop then running.stop = true end
+	running = nil
+	S.clearCol(S.instCol); S.clearCol(S.loopCol); S.clearCol(S.choiceCol)
+	for _, c in ipairs({ S.instCol, S.loopCol, S.choiceCol }) do local l = c:FindFirstChildOfClass("UIListLayout"); if l then l.SortOrder = Enum.SortOrder.LayoutOrder end end
+	local IA, CA, GD = Color3.fromRGB(255, 185, 80), Color3.fromRGB(205, 145, 255), Color3.fromRGB(255, 220, 130)
+	local id = G.flags.storyStep or "pregame"
+	local step = S.STEPS[id] or S.STEPS.pregame
+	if not step then S.mkInfo(S.instCol, "Loading the story", "One moment.", IA); return end
+	step.id = step.id or id
+	local k = G.karma or 0
+	if k >= 30 and S.STEPS[id .. "_good"] then step = S.STEPS[id .. "_good"] elseif k <= -30 and S.STEPS[id .. "_evil"] then step = S.STEPS[id .. "_evil"] end
+	step.id = step.id or id
+	S.updateBadge()
+	-- gate
+	local need = { realm = step.realmReq, atk = step.atkReq }
+	local ok, why = X.check(G, need, step)
+	if ok and step.hpReq and (G.hpMax or 50) < step.hpReq then ok, why = false, "Vitality " .. core().fmt(step.hpReq) end
+	if ok and step.flagReq and not G.flags[step.flagReq] then ok, why = false, "Something you have not done yet" end
+	if ok and step.clanTier and (G.clan and G.clan.tier or 0) < step.clanTier then ok, why = false, "A greater clan" end
+	if ok and step.bloodline and not ((G.bloodline and G.bloodline.name or ""):lower():find(step.bloodline:lower(), 1, true)) then ok, why = false, "Another bloodline" end
+	local prog = X.prog(G, step.id)
+	local done, total = X.loopsDone(G, step)
+	-- banner + text
+	local b = box(S, S.instCol, IA, 1.8, 0.74)
+	txt(b, (step.arcTitle and ("PERSONAL ARC   " .. step.arcTitle) or (step.act and "ACT " .. step.act or "YOUR STORY")) .. "   |   " .. tostring(step.location or ""):gsub("_", " "):upper(), 10, S.C.gold, Enum.Font.GothamBold)
+	txt(b, step.branchName or step.title or "", 18, Color3.fromRGB(255, 236, 180), Enum.Font.GothamBold)
+	if step.long then txt(b, "A long chapter: it takes more than three loop actions to see all of it.", 11, AMBER) end
+	if step.isHub then txt(b, "You may linger here as long as you like.", 11, GREEN) end
+	local body = X.text(G, step)
+	if step.id == "xian_path_reveal" or step.id2 == "PATH_REVEAL" then body = S.getXianRevealText() end
+	for _, e in ipairs(X.echoesOf(G, step)) do body = body .. NL .. NL .. e.line end
+	if body ~= "" then local t = txt(S.instCol, body, 13, Color3.fromRGB(214, 206, 230)); t.LineHeight = 1.15 end
+	if not ok then
+		S.mkLocked(S.instCol, IA, "Locked: " .. why)
+		for _, lp in ipairs(X.loops(G, step)) do loopCard(S, step, lp) end
+		return
+	end
+	-- variants (the first fork)
+	if step.isVariantNode then
+		for _, v in ipairs((G.hybridPath and S.VARIANTS.hybrid) or S.VARIANTS[G.path or "none"] or S.VARIANTS.none) do
+			S.mkAction(S.instCol, v.title, v.desc .. NL .. "Closes the other four roads for this life.", IA, function()
+				G.flags.storyVariant = v.id; if (v.karma or 0) ~= 0 then G.karma = math.clamp((G.karma or 0) + v.karma, -250, 250) end
+				X.deed(G, (v.karma or 0) > 0 and "mercy" or (v.karma or 0) < 0 and "ruthless" or "knowledge")
+				if v.consequence == "sect_pact" and S.sectPact then S.sectPact() end
+				go(S, v.nextStep)
+			end)
+		end
+	end
+	-- instants
+	local insts = X.instants(G, step)
+	if #insts > 0 then
+		txt(S.instCol, "INSTANT ACTIONS", 12, IA, Enum.Font.GothamBold)
+		if #(step.choices or {}) > 2 then txt(S.instCol, "These cannot be undone. Some close a choice in this chapter; the card tells you which.", 11, AMBER) end
+		for _, i in ipairs(insts) do
+			local key = i.id or i.title
+			if prog.inst[key] then
+				local f = box(S, S.instCol, GREY, 1, 0.86); txt(f, "Done: " .. i.title, 12, GREY, Enum.Font.GothamBold)
+			else
+				local req = i.req or {}; local r = { loops = i.need, align = i.align, path = req.path, realm = req.realm, flag = req.flag, deed = req.deed, weapon = req.weapon, blood = req.blood, loop = req.loop, harmony = req.harmony, mastery = req.mastery }
+				local cost = i.cost and math.floor(i.cost * 120 * 2.2 ^ math.min(G.majorRealm or 0, 20)) or nil
+				r.stones = cost
+				local iok, iwhy = X.check(G, r, step)
+				local shut = {}
+				for t in pairs(X.closing(step, i)) do if not prog.closed[t] then table.insert(shut, t) end end
+				if not iok then
+					local f = box(S, S.instCol, GREY, 1, 0.88); txt(f, i.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. iwhy, 11, AMBER)
+				else
+					local d = (i.echo and ("Because of what you did before." .. NL) or "") .. (i.text or i.desc or "")
+					local fx = {}; for n, v in pairs(i.fx or {}) do if n == "karma" then table.insert(fx, (v > 0 and "+" or "") .. v .. " Karma") end end
+					if cost then table.insert(fx, "Costs " .. core().fmt(cost) .. " stones") end
+					if #fx > 0 then d = d .. NL .. table.concat(fx, "   ") end
+					if #shut > 0 then d = d .. NL .. "WARNING: closes the choice \"" .. table.concat(shut, "\", \"") .. "\"" end
+					local function act()
+						prog.inst[key] = true
+						if cost then G.spiritStones = math.max(0, (G.spiritStones or 0) - cost) end
+						for _, t in ipairs(shut) do prog.closed[t] = i.title end
+						X.deed(G, i.tag)
+						local res = X.apply(G, i.fx or {}, S)
+						S.addLog("Instant: " .. i.title); S.addLogEntry(i.title, (i.text or "") .. NL .. NL .. res, GD)
+						if i.leadsTo then go(S, i.leadsTo) else pcall(S.saveG); X.render(S) end
+					end
+					local card; card = S.mkAction(S.instCol, i.title, d, #shut > 0 and Color3.fromRGB(255, 130, 90) or IA, function()
+						if #shut > 0 then local c = confirm(S, S.instCol, "This cannot be undone", "It closes: " .. table.concat(shut, ", ") .. ". You will not be offered it again in this life.", RED, act) else act() end
+					end)
+				end
+			end
+		end
+	end
+	-- the way forward
+	local nxt = step.nextStep and S.STEPS[step.nextStep]
+	if nxt and not step.isVariantNode then
+		local g = X.gateOf(G, step)
+		if done < g then S.mkLocked(S.instCol, IA, ("The way on opens after %d loop action%s reach their goal (%d / %d)."):format(g, g > 1 and "s" or "", done, g))
+		else
+			S.mkAction(S.instCol, "Continue:  " .. (nxt.title or ""), nxt.desc or "", S.C.gold, function()
+				local arc = (step.choices and #step.choices > 0) and nil or X.nextArc(G, step.nextStep)
+				go(S, arc or step.nextStep)
+			end)
+		end
+	elseif not nxt and #(step.choices or {}) == 0 and not step.isHub and not step.isVariantNode then S.mkLocked(S.instCol, IA, "This road ends here for now. Reincarnate to walk another.") end
+	-- loops
+	local loops = X.loops(G, step)
+	if #loops == 0 then S.mkLocked(S.loopCol, Color3.fromRGB(80, 210, 145), "Nothing to repeat here. Read on.")
+	else
+		txt(S.loopCol, ("LOOP ACTIONS   %d / %d goals"):format(done, total), 12, Color3.fromRGB(80, 210, 145), Enum.Font.GothamBold)
+		for _, lp in ipairs(loops) do loopCard(S, step, lp) end
+	end
+	-- choices
+	local ch = step.choices or {}
+	if #ch > 0 then
+		txt(S.choiceCol, "CHOICES", 12, CA, Enum.Font.GothamBold)
+		local fb = X.fallback(G, step)
+		if fb then txt(S.choiceCol, "Every other door is shut. One stays open.", 11, AMBER) end
+		for _, c in ipairs(ch) do
+			local shutBy = prog.closed[c.title]
+			local gateOk = not c.gate or select(2, pcall(c.gate, G)) == true
+			local cok, cwhy = X.allowed(G, c, step)
+			if fb == c then shutBy, gateOk, cok = nil, true, true end
+			if shutBy then
+				local f = box(S, S.choiceCol, RED, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Closed by: " .. shutBy, 11, RED)
+			elseif not (gateOk and cok) then
+				if not c.hidden then local f = box(S, S.choiceCol, GREY, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. (cwhy or "something you have not become yet"), 11, AMBER) end
+			else
+				S.mkChoice(S.choiceCol, c.title, c.desc or "", c.karma or 0, function()
+					if c.lockFlag then G.flags[c.lockFlag] = true end
+					if c.flag then G.flags[c.flag] = true; if S.onFlag then pcall(S.onFlag, c.flag) end end
+					X.deed(G, c.tag or ((c.karma or 0) >= 5 and "mercy") or ((c.karma or 0) <= -5 and "ruthless") or nil)
+					G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.choices = G.storyFlow.choices or {}
+					local out = {}; for _, o in ipairs(ch) do if o ~= c then table.insert(out, o.title) end end
+					G.storyFlow.choices[step.id] = { title = c.title, leadsTo = c.leadsTo, karma = c.karma or 0, npc = step.npc, recap = c.recap or c.desc or "", branchName = step.branchName or step.title, lockedOut = out }
+					if (c.karma or 0) ~= 0 then G.karma = math.clamp((G.karma or 0) + c.karma, -250, 250) end
+					local res = c.fx and X.apply(G, c.fx, S) or ""
+					S.addLog("Choice: " .. c.title); S.addLogEntry("You chose:", c.title .. NL .. NL .. (c.recap or "") .. (res ~= "" and NL .. res or "") .. NL .. "Karma " .. math.floor(G.karma or 0) .. "  (" .. core().align(G.karma).name .. ")")
+					local to = c.leadsTo
+					if to and to ~= "__return" and not step.arcTitle then local arc = X.nextArc(G, to); if arc then to = arc end end
+					if to then go(S, to) else pcall(S.saveG); X.render(S) end
+				end, c.major)
+			end
+		end
+	else S.mkLocked(S.choiceCol, CA, "No decision yet. Act, and one will find you.") end
+end
+function X.busy() return running ~= nil end
+function X.install(STEPS)
+	X.arcs = require(RS:WaitForChild("XianArcs"))
+	for _, m in ipairs(RS:GetChildren()) do
+		if m:IsA("ModuleScript") and m.Name:match("^XianArcs%d+$") and not X.arcs.merged then
+			local ok, a = pcall(require, m)
+			if ok then for id, s in pairs(a.STEPS) do X.arcs.STEPS[id] = s end; for _, x in ipairs(a.list) do table.insert(X.arcs.list, x) end; X.arcs.echoes = X.arcs.echoes or {}; for _, e in ipairs(a.echoes or {}) do table.insert(X.arcs.echoes, e) end
+			else warn("XianStoryX: " .. m.Name .. ": " .. tostring(a)) end
+		end
+	end
+	X.arcs.merged = true; X.STEPS = STEPS
+	for id, s in pairs(X.arcs.STEPS) do STEPS[id] = s end
+	local ok, e = pcall(function() require(RS:WaitForChild("XianBridges")).install(STEPS) end); if not ok then warn("XianBridges: " .. tostring(e)) end
+end
+return X

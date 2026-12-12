@@ -1,0 +1,19 @@
+{
+ "Horn": {
+  "game_tris": 396,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 12,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.121,
+   0.39,
+   0.666
+  ],
+  "budget": 500,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 396
+}

@@ -1,0 +1,19 @@
+{
+ "Forearm": {
+  "game_tris": 1004,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.08,
+   0.08,
+   0.26
+  ],
+  "budget": 1010,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 1004
+}

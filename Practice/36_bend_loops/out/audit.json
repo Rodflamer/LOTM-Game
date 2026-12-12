@@ -1,0 +1,19 @@
+{
+ "Arm": {
+  "game_tris": 212,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 1,
+  "size_m": [
+   0.2,
+   0.611,
+   0.611
+  ],
+  "budget": 400,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 212
+}

@@ -1,0 +1,19 @@
+{
+ "Slab_bevel": {
+  "game_tris": 188,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 48,
+  "doubles": 0,
+  "size_m": [
+   1.0,
+   0.6,
+   0.15
+  ],
+  "budget": 220,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 188
+}

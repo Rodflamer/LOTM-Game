@@ -1,0 +1,19 @@
+{
+ "Barrel": {
+  "game_tris": 224,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.672,
+   0.672,
+   0.8
+  ],
+  "budget": 260,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 224
+}

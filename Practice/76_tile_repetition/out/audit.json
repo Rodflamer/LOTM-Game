@@ -1,0 +1,19 @@
+{
+ "Ground": {
+  "game_tris": 32,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 16,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   4.48,
+   4.48,
+   0.0
+  ],
+  "budget": 32,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 32
+}

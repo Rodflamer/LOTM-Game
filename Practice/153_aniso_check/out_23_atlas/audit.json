@@ -1,0 +1,66 @@
+{
+ "Crate": {
+  "game_tris": 44,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 0,
+  "max_quad_dev_m": 0.0,
+  "warped_quads_dev": 0,
+  "max_quad_fold": 0.0,
+  "poles6": 0,
+  "size_m": [
+   0.6,
+   0.6,
+   0.6
+  ],
+  "budget": 60,
+  "over_budget": false,
+  "clean": true
+ },
+ "Barrel": {
+  "game_tris": 96,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 0,
+  "max_quad_dev_m": 0.0,
+  "warped_quads_dev": 0,
+  "max_quad_fold": 0.0,
+  "poles6": 0,
+  "size_m": [
+   0.6,
+   0.571,
+   0.75
+  ],
+  "budget": 200,
+  "over_budget": false,
+  "clean": true
+ },
+ "Sack": {
+  "game_tris": 120,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 20,
+  "max_quad_dev_m": 0.0113,
+  "warped_quads_dev": 16,
+  "max_quad_fold": 54.1,
+  "poles6": 2,
+  "size_m": [
+   0.408,
+   0.429,
+   0.33
+  ],
+  "budget": 200,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 260
+}

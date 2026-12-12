@@ -1,0 +1,173 @@
+{
+ "FIX_Coin": {
+  "game_tris": 76,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   1.0,
+   1.0,
+   0.1
+  ],
+  "budget": 80,
+  "over_budget": false,
+  "clean": true
+ },
+ "FIX_Pillar_adaptive": {
+  "game_tris": 108,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   0.5,
+   0.5,
+   2.0
+  ],
+  "budget": 200,
+  "over_budget": false,
+  "clean": true
+ },
+ "FIX_Can_bevel1_weighted": {
+  "game_tris": 124,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "budget": 192,
+  "over_budget": false,
+  "clean": true
+ },
+ "FIX_Can_b1_sharpcap": {
+  "game_tris": 124,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "budget": 192,
+  "over_budget": false,
+  "clean": true
+ },
+ "FIX_Capsule_16x4": {
+  "game_tris": 252,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   1.0,
+   1.0,
+   1.924
+  ],
+  "budget": 256,
+  "over_budget": false,
+  "clean": true
+ },
+ "FIX_Head_mirrored": {
+  "game_tris": 164,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   1.0,
+   1.0,
+   1.109
+  ],
+  "budget": 200,
+  "over_budget": false,
+  "clean": true
+ },
+ "FIX_Hook_PT": {
+  "game_tris": 636,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   1.076,
+   0.326,
+   0.957
+  ],
+  "budget": 640,
+  "over_budget": false,
+  "clean": true
+ },
+ "FIX_Pipe_adaptive": {
+  "game_tris": 348,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   1.2,
+   1.35,
+   0.1
+  ],
+  "budget": 600,
+  "over_budget": false,
+  "clean": true
+ },
+ "FIX_Pipe_perbend": {
+  "game_tris": 284,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   1.2,
+   1.35,
+   0.1
+  ],
+  "budget": 400,
+  "over_budget": false,
+  "clean": true
+ },
+ "FIX_Branch_reduced": {
+  "game_tris": 380,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "poles6": 0,
+  "size_m": [
+   0.4,
+   0.4,
+   2.0
+  ],
+  "budget": 400,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 2496
+}

@@ -1,0 +1,19 @@
+{
+ "Arrow": {
+  "game_tris": 8,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 6,
+  "slivers": 4,
+  "doubles": 0,
+  "size_m": [
+   0.15,
+   1.0,
+   0.28
+  ],
+  "budget": 60,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 8
+}

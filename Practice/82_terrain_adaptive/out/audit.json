@@ -1,0 +1,19 @@
+{
+ "Ground_adaptive": {
+  "game_tris": 511,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 28,
+  "slivers": 15,
+  "doubles": 1,
+  "size_m": [
+   8.001,
+   8.001,
+   1.201
+  ],
+  "budget": 520,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 511
+}

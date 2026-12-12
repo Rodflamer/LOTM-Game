@@ -1,0 +1,19 @@
+{
+ "Mask": {
+  "game_tris": 420,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.178,
+   0.12,
+   0.15
+  ],
+  "budget": 600,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 420
+}

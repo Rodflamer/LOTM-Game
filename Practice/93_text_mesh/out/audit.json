@@ -1,0 +1,19 @@
+{
+ "Text_res3": {
+  "game_tris": 336,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   1.914,
+   0.7,
+   0.1
+  ],
+  "budget": 1400,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 336
+}

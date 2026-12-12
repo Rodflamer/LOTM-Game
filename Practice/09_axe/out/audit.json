@@ -1,0 +1,51 @@
+{
+ "Head": {
+  "game_tris": 100,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.17,
+   0.024,
+   0.143
+  ],
+  "budget": 320,
+  "over_budget": false,
+  "clean": true
+ },
+ "Haft": {
+  "game_tris": 172,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.054,
+   0.029,
+   0.712
+  ],
+  "budget": 200,
+  "over_budget": false,
+  "clean": true
+ },
+ "Wedge": {
+  "game_tris": 8,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.02,
+   0.008,
+   0.012
+  ],
+  "budget": 24,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 280
+}

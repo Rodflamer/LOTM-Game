@@ -1,0 +1,98 @@
+{
+ "GS_Grip": {
+  "game_tris": 28,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 0,
+  "max_quad_fold": 0.0,
+  "poles6": 0,
+  "size_m": [
+   0.14,
+   0.14,
+   0.73
+  ],
+  "budget": 40,
+  "over_budget": false,
+  "clean": true
+ },
+ "GS_Guard": {
+  "game_tris": 28,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 0,
+  "max_quad_fold": 0.0,
+  "poles6": 0,
+  "size_m": [
+   0.9,
+   0.18,
+   0.12
+  ],
+  "budget": 40,
+  "over_budget": false,
+  "clean": true
+ },
+ "GS_Pommel": {
+  "game_tris": 44,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 0,
+  "max_quad_fold": 0.0,
+  "poles6": 0,
+  "size_m": [
+   0.2,
+   0.2,
+   0.2
+  ],
+  "budget": 60,
+  "over_budget": false,
+  "clean": true
+ },
+ "GS_Blade": {
+  "game_tris": 54,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "warped_quads": 4,
+  "max_quad_fold": 14.5,
+  "poles6": 0,
+  "size_m": [
+   0.32,
+   0.05,
+   3.2
+  ],
+  "budget": 80,
+  "over_budget": false,
+  "clean": true
+ },
+ "GS_Blade_fixed": {
+  "game_tris": 54,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 4,
+  "doubles": 0,
+  "warped_quads": 0,
+  "max_quad_fold": 4.5,
+  "poles6": 0,
+  "size_m": [
+   0.32,
+   0.05,
+   3.2
+  ],
+  "budget": 80,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 208
+}

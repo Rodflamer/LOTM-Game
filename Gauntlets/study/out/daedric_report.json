@@ -1,0 +1,72 @@
+{
+ "objects": [
+  {
+   "name": "DAEDRIC_GAUNTLET.001",
+   "parent": "Armature",
+   "verts": 9464,
+   "faces": 9684,
+   "tris": 18924,
+   "quads": 9240,
+   "ngons": 0,
+   "sharp_edges": 3334,
+   "seams": 0,
+   "uv_layers": [
+    "map1"
+   ],
+   "materials": [
+    "DARK"
+   ],
+   "modifiers": [
+    "ARMATURE"
+   ],
+   "size": [
+    0.104,
+    0.408,
+    0.172
+   ],
+   "smooth_faces": 9684
+  }
+ ],
+ "total_tris": 18924,
+ "bbox": [
+  0.104,
+  0.408,
+  0.172
+ ],
+ "other": [
+  [
+   "DAEDRIC_GAUNTLET",
+   "EMPTY"
+  ],
+  [
+   "Armature",
+   "ARMATURE"
+  ]
+ ],
+ "textures": {
+  "FBX_DARK_BaseColor.png": [
+   2048,
+   2048
+  ],
+  "FBX_DARK_Metallic.png": [
+   2048,
+   2048
+  ],
+  "FBX_DARK_Normal.png": [
+   2048,
+   2048
+  ],
+  "FBX_DARK_Roughness.png": [
+   2048,
+   2048
+  ]
+ },
+ "material_maps": {
+  "DARK": {
+   "BaseColor": "FBX_DARK_BaseColor.png",
+   "Metallic": "FBX_DARK_Metallic.png",
+   "Roughness": "FBX_DARK_Roughness.png",
+   "Normal": "FBX_DARK_Normal.png"
+  }
+ }
+}

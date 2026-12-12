@@ -1,0 +1,19 @@
+{
+ "Plate": {
+  "game_tris": 12,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.4,
+   0.4,
+   0.02
+  ],
+  "budget": 24,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 12
+}

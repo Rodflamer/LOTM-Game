@@ -1,0 +1,19 @@
+{
+ "Emblem_curved": {
+  "game_tris": 6,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 8,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.199,
+   0.009,
+   0.08
+  ],
+  "budget": 16,
+  "over_budget": false,
+  "clean": false
+ },
+ "TOTAL_TRIS": 6
+}

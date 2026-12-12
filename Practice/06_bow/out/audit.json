@@ -1,0 +1,51 @@
+{
+ "Limbs": {
+  "game_tris": 196,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.036,
+   0.09,
+   1.205
+  ],
+  "budget": 320,
+  "over_budget": false,
+  "clean": true
+ },
+ "String": {
+  "game_tris": 12,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.005,
+   0.005,
+   1.192
+  ],
+  "budget": 40,
+  "over_budget": false,
+  "clean": true
+ },
+ "Grip": {
+  "game_tris": 28,
+  "ngons": 2,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.048,
+   0.044,
+   0.12
+  ],
+  "budget": 70,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 236
+}

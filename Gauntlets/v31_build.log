@@ -1,0 +1,261 @@
+<string>:285: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:71: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:46: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:35: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Base_Glove tris 17274
+Base_Core tris 568
+Base_Cuff tris 9690
+Base_CuffCore tris 212
+Awk_Glove tris 16622
+Awk_Core tris 568
+Awk_Cuff tris 17682
+Awk_CuffCore tris 612
+V31 TRIS {'Base_Glove': 17274, 'Base_Core': 568, 'Base_Cuff': 9690, 'Base_CuffCore': 212, 'Awk_Glove': 16622, 'Awk_Core': 568, 'Awk_Cuff': 17682, 'Awk_CuffCore': 612}
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+baked XG31_BaseGlove
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+baked XG31_BaseCuff
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+baked XG31_AwkGlove
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+baked XG31_AwkCuff
+PIECE BaseGlove_L__Palm 7732
+PIECE BaseGlove_R__Palm 7732
+PIECE BaseGlove_L__F00 522
+PIECE BaseGlove_R__F00 522
+PIECE BaseGlove_L__F01 674
+PIECE BaseGlove_R__F01 674
+PIECE BaseGlove_L__F02 770
+PIECE BaseGlove_R__F02 770
+PIECE BaseGlove_L__F10 1060
+PIECE BaseGlove_R__F10 1060
+PIECE BaseGlove_L__F11 674
+PIECE BaseGlove_R__F11 674
+PIECE BaseGlove_L__F12 770
+PIECE BaseGlove_R__F12 770
+PIECE BaseGlove_L__F20 522
+PIECE BaseGlove_R__F20 522
+PIECE BaseGlove_L__F21 674
+PIECE BaseGlove_R__F21 674
+PIECE BaseGlove_L__F22 770
+PIECE BaseGlove_R__F22 770
+PIECE BaseGlove_L__F30 522
+PIECE BaseGlove_R__F30 522
+PIECE BaseGlove_L__F31 674
+PIECE BaseGlove_R__F31 674
+PIECE BaseGlove_L__F32 770
+PIECE BaseGlove_R__F32 770
+PIECE BaseGlove_L__T1 522
+PIECE BaseGlove_R__T1 522
+PIECE BaseGlove_L__T2 618
+PIECE BaseGlove_R__T2 618
+PIECE BaseCore_L 568
+PIECE BaseCore_R 568
+PIECE BaseCuff_L 9690
+PIECE BaseCuff_R 9690
+PIECE BaseCuffCore_L 212
+PIECE BaseCuffCore_R 212
+PIECE AwkGlove_L__Palm 7016
+PIECE AwkGlove_R__Palm 7016
+PIECE AwkGlove_L__F00 522
+PIECE AwkGlove_R__F00 522
+PIECE AwkGlove_L__F01 674
+PIECE AwkGlove_R__F01 674
+PIECE AwkGlove_L__F02 770
+PIECE AwkGlove_R__F02 770
+PIECE AwkGlove_L__F10 1124
+PIECE AwkGlove_R__F10 1124
+PIECE AwkGlove_L__F11 674
+PIECE AwkGlove_R__F11 674
+PIECE AwkGlove_L__F12 770
+PIECE AwkGlove_R__F12 770
+PIECE AwkGlove_L__F20 522
+PIECE AwkGlove_R__F20 522
+PIECE AwkGlove_L__F21 674
+PIECE AwkGlove_R__F21 674
+PIECE AwkGlove_L__F22 770
+PIECE AwkGlove_R__F22 770
+PIECE AwkGlove_L__F30 522
+PIECE AwkGlove_R__F30 522
+PIECE AwkGlove_L__F31 674
+PIECE AwkGlove_R__F31 674
+PIECE AwkGlove_L__F32 770
+PIECE AwkGlove_R__F32 770
+PIECE AwkGlove_L__T1 522
+PIECE AwkGlove_R__T1 522
+PIECE AwkGlove_L__T2 618
+PIECE AwkGlove_R__T2 618
+PIECE AwkCore_L 568
+PIECE AwkCore_R 568
+PIECE AwkCuff_L 17682
+PIECE AwkCuff_R 17682
+PIECE AwkCuffCore_L 612
+PIECE AwkCuffCore_R 612
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+18:29:56 | INFO: Starting glTF 2.0 export
+18:29:56 | INFO: Extracting primitive: AwkCore_L
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkCore_R
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkCuff_L
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkCuff_R
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkCuffCore_L
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkCuffCore_R
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__F00
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__F01
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__F02
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__F10
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__F11
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__F12
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__F20
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__F21
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__F22
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__F30
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__F31
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__F32
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__Palm
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__T1
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_L__T2
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__F00
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__F01
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__F02
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__F10
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__F11
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__F12
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__F20
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__F21
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__F22
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__F30
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__F31
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__F32
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__Palm
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__T1
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: AwkGlove_R__T2
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: BaseCore_L
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: BaseCore_R
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: BaseCuff_L
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: BaseCuff_R
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: BaseCuffCore_L
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: BaseCuffCore_R
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: BaseGlove_L__F00
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: BaseGlove_L__F01
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: BaseGlove_L__F02
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: BaseGlove_L__F10
+18:29:56 | INFO: Primitives created: 1
+18:29:56 | INFO: Extracting primitive: BaseGlove_L__F11
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_L__F12
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_L__F20
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_L__F21
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_L__F22
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_L__F30
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_L__F31
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_L__F32
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_L__Palm
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_L__T1
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_L__T2
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__F00
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__F01
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__F02
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__F10
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__F11
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__F12
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__F20
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__F21
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__F22
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__F30
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__F31
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__F32
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__Palm
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__T1
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: BaseGlove_R__T2
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Extracting primitive: Wrist
+18:29:57 | INFO: Primitives created: 1
+18:29:57 | INFO: Finished glTF 2.0 export in 0.5199010372161865 s
+
+Info: Saved as "XGlovesV31.blend"
+exported v3.1 72
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,19 @@
+{
+ "Coin": {
+  "game_tris": 92,
+  "ngons": 0,
+  "nonplanar_ngons": 0,
+  "nonmanifold": 0,
+  "slivers": 0,
+  "doubles": 0,
+  "size_m": [
+   0.3,
+   0.3,
+   0.03
+  ],
+  "budget": 96,
+  "over_budget": false,
+  "clean": true
+ },
+ "TOTAL_TRIS": 92
+}
