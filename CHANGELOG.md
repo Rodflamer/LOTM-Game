@@ -22,6 +22,30 @@ Rules:
 
 ---
 
+## 2026-12-14 · tyrengramm (with Claude) · Peak Martial place v615 (not published)
+
+- **What:**
+  - **Story no longer ends early mid-saga.** In acts 20, 25, 27, 28, 30, 31 and 32, the "rest first" choice dropped the player into `ongoing_cultivation`, and the saga could not be picked up again. Each now goes to a rest camp (cultivate there) with a small companion scene, and from there to the next act. The rest camp's choices set the same act flags as the normal "go on" choice.
+  - "Continue south. The Second Archive waits." (`second_archive_begins`) now really leads to the Archives Beyond (`a16_entry`) instead of back to `ongoing_cultivation`.
+  - **Less linear.** Six places where every choice led to the same next chapter now branch:
+    - the eastern range (`world_aftermath_2`)
+    - the voice under the seal (`world_crisis_1`)
+    - the cultivator without a sect (`council_assembly`, which can skip ahead to `seventh_cultivator`)
+    - the old ring of seven stones (`seven_gaps_identified`)
+    - the dreaming village and the abandoned camp (`new_threat_emerges`)
+  - 23 new chapters in all; the story now has 984.
+- **Where:**
+  - New `ReplicatedStorage.XianStory134`. Its source is in this repo at `PeakMartial/new/XianStory134.luau`.
+  - `ReplicatedStorage.XianBridges` gained `M.REWIRE` and `M.rewire`, which re-point the old choices by their flag.
+- **Check:**
+  - All 984 steps load, and no choice points at a missing chapter.
+  - All 14 rewires were applied, and every new chapter has a way in.
+  - The story map places all 984 steps.
+  - NOT play-tested.
+- **Watch out:**
+  - To add more branches, add steps to `XianStory134` (or a new `XianStoryNNN`) and add a line to `XianBridges.REWIRE`. Don't edit the 300K `XianStory` module.
+  - New flags all start with `pm_`.
+
 ## 2026-12-12 · tyrengramm (with Claude) · Peak Martial place v614 (not published)
 
 - **What:**
