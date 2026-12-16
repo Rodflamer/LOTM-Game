@@ -22,6 +22,21 @@ Rules:
 
 ---
 
+## 2026-12-15 · tyrengramm (with Claude) · Peak Martial place v620 (not published)
+
+**What:** New intro and title screen, plus a consistency pass.
+- The intro is now an ink-mountain night scene with a moon, mist and rising Qi motes. It shows 武道巅峰 / PEAK MARTIAL / A CULTIVATION STORY, can be skipped (click, tap, Space or Enter), and plays once per session.
+- The title screen uses the same scenery and title layout, so the intro lifts straight onto it. Returning players see a card with their path, life number, realm, stage and karma, then CONTINUE. New players get one line and BEGIN. After a rebirth, the path cards appear.
+- The "While you were away" pop-up now waits until you are past the title screen.
+- The sidebar no longer sits under Roblox's top-left buttons.
+- Old "Xian: Path of Cultivation" names were removed from script headers and the epilogue title ("The Path Continues").
+
+**Where:** new `ReplicatedStorage.XianTitleArt` (the scenery, used by both screens); `StarterGui.XianIntro` (rewritten); `XianNav` `N.start` (title screen) and the sidebar top padding (14 → 70); `XianPanels` `P.qol`; `XianStory` (header and epilogue title); `XianGame` (header comment only). Repo copies updated: `new/XianTitleArt.luau` (new), `src/XianIntro.luau`, `new/XianNav.luau`, `new/XianPanels.luau`. `XianStory` and `XianGame` are not in the repo as current copies.
+
+**Check:** Play on a test DataStore twice, once as a new save (BEGIN) and once as an existing one (CONTINUE card). Press H in game for How to play.
+
+**Watch out:** The intro waits for `XianGui.XStart` (up to 10 s) before it lifts. If you rename that frame, update the intro too.
+
 ## 2026-12-15 · tyrengramm (with Claude) · Peak Martial place v619 (not published)
 
 - **What:**

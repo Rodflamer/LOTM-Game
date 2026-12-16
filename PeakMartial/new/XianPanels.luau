@@ -338,6 +338,7 @@ function P.qol()
 		local q, s = Core.offline(G, secs, G.qiMultiplier or 1)
 		if q > 0 or s > 0 then
 			G.qi = (G.qi or 0) + q; G.spiritStones = (G.spiritStones or 0) + s
+			task.spawn(function() while not G._gameHasStarted do task.wait(0.3) end; task.wait(0.6)          -- v3: after the title screen, not on top of it
 			local sg = mk("ScreenGui", Players.LocalPlayer.PlayerGui, { Name = "XianOffline", DisplayOrder = 70, IgnoreGuiInset = true, ResetOnSpawn = false })
 			local dim = mk("TextButton", sg, { Text = "", AutoButtonColor = false, Size = U(1, 0, 1, 0), BackgroundColor3 = Color3.new(), BackgroundTransparency = 0.45 })
 			local f = card(dim, GOLD, 18); f.AnchorPoint = V2(0.5, 0.5); f.Position = U(0.5, 0, 0.5, 0); f.Size = U(0, 340, 0, 0)
@@ -345,6 +346,7 @@ function P.qol()
 			text(f, ("%s of quiet breathing (up to 8 hours count)"):format(Core.time(secs)), 12, DIM, REG, { TextXAlignment = Enum.TextXAlignment.Center })
 			text(f, (q >= 1 and ("+" .. Core.fmt(q) .. " Qi" .. NL) or "") .. "+" .. Core.fmt(s) .. " Spirit Stones", 17, GREEN, BOLD, { TextXAlignment = Enum.TextXAlignment.Center })
 			button(f, "CONTINUE", GOLD, function() sg:Destroy() end)
+			end)
 		end
 	end
 	G.lastSeen = now

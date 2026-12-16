@@ -157,7 +157,7 @@ function N.build(ctx, Shared)
 		for _, c in ipairs(side:GetChildren()) do if c:IsA("GuiObject") then c.Visible = false; c:GetPropertyChangedSignal("Visible"):Connect(function() if c.Name ~= "XSide" and c.Visible then c.Visible = false end end) end end
 		side.BackgroundColor3 = BG1
 		local s = mk("Frame", side, { Name = "XSide", Size = U(1, 0, 1, 0), BackgroundTransparency = 1, ZIndex = 20 })
-		mk("UIPadding", s, { PaddingTop = UDim.new(0, 14), PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14), PaddingBottom = UDim.new(0, 12) }); mk("UIListLayout", s, { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder })
+		mk("UIPadding", s, { PaddingTop = UDim.new(0, 70), PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14), PaddingBottom = UDim.new(0, 12) }); mk("UIListLayout", s, { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder })
 		local function T(str, sz, col, f) return text(s, str, sz, col, f, { ZIndex = 21 }) end
 		local realm, stage = T("", 18, INK, BOLD), T("", 12, DIM)
 		local L = {}
@@ -225,37 +225,67 @@ function N.build(ctx, Shared)
 end
 -- ───────── start: returning players continue; only a new life chooses a path
 function N.start(ctx, Shared, again)          -- again: after Nirvana, choose a path without rejoining
+	-- v3 (2026-12-15): same scenery and title layout as the intro (XianTitleArt), so the intro lifts straight onto it
 	local G = ctx.G
 	local gui = ctx.gui
 	local sm = gui:FindFirstChild("StartMenu"); if not again and G._gameHasStarted then return end
 	if sm and not again then sm.Visible = false; sm:GetPropertyChangedSignal("Visible"):Connect(function() if sm.Visible then sm.Visible = false end end) end
-	local f = mk("Frame", gui, { Name = "XStart", Size = U(1, 0, 1, 0), BackgroundColor3 = C3(8, 7, 13), BorderSizePixel = 0, ZIndex = 200 })
-	mk("UIGradient", f, { Color = ColorSequence.new(C3(255, 255, 255), C3(150, 130, 210)), Rotation = 90 })
-	local box = mk("Frame", f, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.5, 0), Size = U(0, 620, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, ZIndex = 201 }); mk("UIListLayout", box, { Padding = UDim.new(0, 12), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center })
-	local c = { TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 202 }
-	text(box, "仙道", 64, C3(190, 160, 255), BOLD, c); text(box, "PEAK MARTIAL", 26, INK, BOLD, c); local subt = text(box, "Opening your life...", 14, DIM, REG, c)
+	local Z = 230
+	local f = mk("Frame", gui, { Name = "XStart", Size = U(1, 0, 1, 0), BackgroundColor3 = C3(9, 8, 15), BorderSizePixel = 0, ZIndex = 200 })
+	local art = require(RS:WaitForChild("XianTitleArt")).build(f, 200)
+	local function lbl(s, size, col, y, font, tr)
+		return mk("TextLabel", f, { BackgroundTransparency = 1, AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, y, 0), Size = U(1, 0, 0, size + 8), Font = font or BOLD, TextSize = size, TextColor3 = col, Text = s, TextTransparency = tr or 0, ZIndex = Z })
+	end
+	local cal = lbl("武道巅峰", 64, Color3.new(1, 1, 1), 0.33); mk("UIGradient", cal, { Rotation = 90, Color = ColorSequence.new(C3(255, 238, 196), C3(220, 150, 70)) })
+	lbl("PEAK  MARTIAL", 48, C3(236, 230, 246), 0.44)
+	mk("Frame", f, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.495, 0), Size = U(0, 260, 0, 1), BorderSizePixel = 0, BackgroundColor3 = C3(220, 172, 100), ZIndex = Z })
+	local subt = lbl("A CULTIVATION STORY", 15, C3(210, 200, 228), 0.53, REG, 0.1)
+	mk("TextLabel", f, { BackgroundTransparency = 1, AnchorPoint = V2(0.5, 1), Position = U(0.5, 0, 1, -12), Size = U(1, 0, 0, 16), Font = REG, TextSize = 11, TextColor3 = C3(150, 140, 170), Text = (game.PlaceVersion > 0 and ("build " .. game.PlaceVersion .. "     ") or "") .. "press H in game for How to play", ZIndex = Z })
+	local box = mk("Frame", f, { AnchorPoint = V2(0.5, 0), Position = U(0.5, 0, 0.58, 0), Size = U(0, 640, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, ZIndex = Z }); mk("UIListLayout", box, { Padding = UDim.new(0, 12), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center })
+	local c = { TextXAlignment = Enum.TextXAlignment.Center, ZIndex = Z + 2 }
+	local wait0 = text(box, "Opening your life...", 13, DIM, REG, c)
 	local t0 = os.clock(); while not Shared.loaded and os.clock() - t0 < 12 do task.wait(0.1) end
+	wait0:Destroy()
+	local cover = mk("Frame", gui, { Size = U(1, 0, 1, 0), BackgroundColor3 = C3(9, 8, 15), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 300 })
 	local function go(path)
 		if path then G.path = path; G.stageV = 10 end
+		Tween:Create(cover, TweenInfo.new(0.35), { BackgroundTransparency = 0 }):Play(); task.wait(0.36)
 		G._gameHasStarted = true; ctx.BG.Visible = true; pcall(ctx.recalcMult); pcall(ctx.recalcHp); pcall(ctx.updateArt); pcall(ctx.updateSidebar)
 		if path then ctx.addLog("PATH OF " .. path:upper() .. ": your journey begins."); pcall(ctx.saveG) end
 		if Shared.storyRender then pcall(Shared.storyRender) end; ctx.switchTab("story")
-		Tween:Create(f, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play(); box:Destroy(); task.wait(0.5); f:Destroy(); if sm then sm:Destroy() end
+		pcall(art.stop); f:Destroy(); if sm then sm:Destroy() end
+		Tween:Create(cover, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play(); task.delay(0.55, function() cover:Destroy() end)
 		if path and not again then P.tutorial(false) end
 	end
+	local function big(label, fn)
+		local b = button(box, label, GOLD, fn, { Size = U(0, 320, 0, 54), TextSize = 19, ZIndex = Z + 2, LayoutOrder = 5 })
+		local sc = mk("UIScale", b, {})
+		b.MouseEnter:Connect(function() Tween:Create(sc, TweenInfo.new(0.12), { Scale = 1.05 }):Play() end)
+		b.MouseLeave:Connect(function() Tween:Create(sc, TweenInfo.new(0.12), { Scale = 1 }):Play() end)
+		return b
+	end
 	if G.path and G.path ~= "none" then
-		subt.Text = ((G.hybridPath and Core.HYBRIDS[G.hybridPath] and Core.HYBRIDS[G.hybridPath].name) or G.path:gsub("^%l", string.upper)) .. "     " .. (ctx.MAJOR_REALMS[(G.majorRealm or 0) + 1] or { name = "" }).name .. ", " .. (ctx.MINOR_STAGES[(G.minorRealm or 0) + 1] or "") .. "     life " .. ((G.reincarnations or 0) + 1)
-		button(box, "CONTINUE", GOLD, function() go() end, { Size = U(0, 320, 0, 52), TextSize = 18, ZIndex = 202 })
-	elseif not again and (G.reincarnations or 0) == 0 and (G.nirvanas or 0) == 0 then          -- v2: a first life starts with the prologue; the path is chosen in the white room
-		G.path = "none"; subt.Text = "A story about starting over."
-		button(box, "BEGIN", GOLD, function() go() end, { Size = U(0, 320, 0, 52), TextSize = 18, ZIndex = 202 })
+		subt.Text = "WELCOME BACK"
+		local card = round(mk("Frame", box, { Size = U(0, 420, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = C3(16, 13, 26), BackgroundTransparency = 0.2, BorderSizePixel = 0, ZIndex = Z + 1, LayoutOrder = 1 }), 12); line(card, C3(130, 104, 64), 1.2)
+		mk("UIPadding", card, { PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 12), PaddingLeft = UDim.new(0, 16), PaddingRight = UDim.new(0, 16) }); mk("UIListLayout", card, { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center })
+		local pn = (G.hybridPath and Core.HYBRIDS[G.hybridPath] and Core.HYBRIDS[G.hybridPath].name) or G.path:gsub("^%l", string.upper)
+		local a = Core.align(G.karma)
+		text(card, ("%s PATH     LIFE %d"):format(pn:upper(), (G.reincarnations or 0) + 1), 12, GOLD, BOLD, c)
+		text(card, (ctx.MAJOR_REALMS[(G.majorRealm or 0) + 1] or { name = "" }).name .. "   " .. (ctx.MINOR_STAGES[(G.minorRealm or 0) + 1] or ""), 21, INK, BOLD, c)
+		text(card, a.name .. " karma", 12, C3(a.col[1], a.col[2], a.col[3]), REG, c)
+		big("CONTINUE", function() go() end)
+	elseif not again and (G.reincarnations or 0) == 0 and (G.nirvanas or 0) == 0 then          -- a first life starts with the prologue; the path is chosen in the white room
+		G.path = "none"
+		text(box, "Day one of unemployment. Day one of everything else.", 14, C3(225, 215, 240), REG, { TextXAlignment = Enum.TextXAlignment.Center, ZIndex = Z + 2, LayoutOrder = 1 })
+		big("BEGIN", function() go() end)
 	else
-		subt.Text = (G.nirvanas or 0) > 0 and "You are ash. Choose what to become." or (G.reincarnations or 0) > 0 and "A new life. Choose its path." or "Choose your path. You will walk it for a whole life."
-		local r = mk("Frame", box, { BackgroundTransparency = 1, Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, ZIndex = 202 }); mk("UIListLayout", r, { FillDirection = Enum.FillDirection.Horizontal, Wraps = true, Padding = UDim.new(0, 12), HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder })
+		subt.Text = (G.nirvanas or 0) > 0 and "YOU ARE ASH. CHOOSE WHAT TO BECOME." or "A NEW LIFE. CHOOSE ITS PATH."
+		local r = mk("Frame", box, { BackgroundTransparency = 1, Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, ZIndex = Z + 2, LayoutOrder = 1 }); mk("UIListLayout", r, { FillDirection = Enum.FillDirection.Horizontal, Wraps = true, Padding = UDim.new(0, 12), HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder })
 		for _, x in ipairs(ctx.XianData.PATHS) do if (G.reincarnations or 0) >= (x.unlockReinc or 0) then
-			local b = round(mk("TextButton", r, { AutoButtonColor = false, Text = "", BackgroundColor3 = x.color:Lerp(C3(0, 0, 0), 0.75), BorderSizePixel = 0, Size = U(0, 190, 0, 190), ZIndex = 202 }), 12); line(b, x.color, 1.4)
+			local b = round(mk("TextButton", r, { AutoButtonColor = false, Text = "", BackgroundColor3 = x.color:Lerp(C3(0, 0, 0), 0.75), BorderSizePixel = 0, Size = U(0, 190, 0, 170), ZIndex = Z + 2 }), 12); line(b, x.color, 1.4)
 			mk("UIPadding", b, { PaddingTop = UDim.new(0, 14), PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) }); mk("UIListLayout", b, { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
-			text(b, x.icon or "", 34, x.color, BOLD, c); text(b, x.id:gsub("^%l", string.upper), 18, INK, BOLD, c); text(b, (x.shortDesc or x.desc), 12, DIM, REG, c)
+			local cc = { TextXAlignment = Enum.TextXAlignment.Center, ZIndex = Z + 3 }
+			text(b, x.icon or "", 34, x.color, BOLD, cc); text(b, x.id:gsub("^%l", string.upper), 18, INK, BOLD, cc); text(b, (x.shortDesc or x.desc), 12, DIM, REG, cc)
 			b.MouseButton1Click:Connect(function() go(x.id) end)
 		end end
 	end
