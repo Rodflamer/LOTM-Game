@@ -155,7 +155,7 @@ end
 function X.instants(G, step)
 	local out = {}
 	for _, i in ipairs(step.instants or {}) do table.insert(out, i) end
-	for _, e in ipairs(X.echoesOf(G, step)) do table.insert(out, { id = e.id, title = e.title, text = e.text, fx = e.fx, tag = e.tag, need = 0, echo = e.line }) end
+	for _, e in ipairs(X.echoesOf(G, step)) do table.insert(out, { id = e.id, title = e.title, text = e.text, fx = e.fx, tag = e.tag, need = 0, echo = e.line, flag = e.flag }) end
 	local have = #out
 	if step.noInstants or step.id == "pregame" or step.location == "void" or step.location == "real_world" then return out end
 	local k, pool = X.kind(G), {}
@@ -226,6 +226,7 @@ function X.tick(G, lp, S, firstTime)
 	if fx then X.apply(G, fx) end
 	if lp.kind == "body" and math.random() < 0.06 then X.apply(G, { body = 1 }) end
 	if lp.kind == "herbs" and math.random() < 0.4 then X.apply(G, { herbs = 1 }) end
+	pcall(function() require(RS.XianMenace).calm(G, lp) end)          -- v18: quiet work calms the menaces
 	G.qi = math.min(G.qi or 0, core().qiNeed(G.majorRealm or 0, G.minorRealm or 0))
 end
 
@@ -293,6 +294,7 @@ local function go(S, id, why)
 	if id == "__return" then id = G.flags.arcReturn or "ongoing_cultivation"; G.flags.arcReturn = nil end
 	do local r = S.STEPS[id]; if r and r.route then local ok, to = pcall(r.route, G); if ok and to and S.STEPS[to] then id = to end end end          -- v12: a person's story picks the chapter that fits where you are with them
 	if not S.STEPS[id] then S.addLog("The road there is not written yet."); return end
+	do local mok, mid = pcall(function() return require(RS.XianMenace).due(G, id, S.STEPS[id]) end); if mok and mid and S.STEPS[mid] then G.flags.arcReturn = id; S.STEPS[mid].route(G); id = mid end end          -- v18: a menace at 10 takes over the next chapter
 	G.flags.storyStep = id
 	local st = S.STEPS[id]
 	G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.visited = G.storyFlow.visited or {}; G.storyFlow.visited[id] = true
@@ -372,6 +374,55 @@ local function confirm(S, par, title, body, col, yes)
 	return f
 end
 
+-- ───────────────────────────── v18: memory you can see, pages, previews
+local pageAt, readAll, foldOpen = {}, {}, {}
+function X.why(G, flag)
+	local w = type(G.world) == "table" and G.world or nil
+	local t = flag and w and type(w.why) == "table" and w.why[flag]
+	if t then return "Because you chose: " .. t end
+	return "Because of something you did earlier in this life"
+end
+local function remember(G, flag, title)
+	if not flag or not title then return end
+	local ok, w = pcall(function() return require(RS.XianGen).world(G) end); if not ok then return end
+	w.why = w.why or {}
+	if not w.why[flag] then local n = 0; for _ in pairs(w.why) do n += 1 end; if n < 80 then w.why[flag] = (#title > 70 and title:sub(1, 67) .. "..." or title) end end
+end
+X.remember = remember
+local function echoBox(S, tag, line)
+	local col = Color3.fromRGB(255, 205, 90)
+	local f = box(S, S.instCol, col, 1, 0.86)
+	txt(f, "REMEMBERED   " .. tag, 11, col, Enum.Font.GothamBold)
+	local t = txt(f, line, 13, Color3.fromRGB(232, 222, 200)); t.LineHeight = 1.12
+end
+local function words(s) return select(2, s:gsub("%S+", "")) end
+local function pages(body)          -- long passages come in pages of about 120 words
+	if words(body) <= 170 then return { body } end
+	local out, cur, n = {}, {}, 0
+	for para in (body .. NL .. NL):gmatch("(.-)" .. NL .. NL) do
+		if para ~= "" then
+			local pw = words(para)
+			if n > 0 and n + pw > 120 then table.insert(out, table.concat(cur, NL .. NL)); cur, n = {}, 0 end
+			table.insert(cur, para); n += pw
+		end
+	end
+	if #cur > 0 then table.insert(out, table.concat(cur, NL .. NL)) end
+	return out
+end
+local function preview(S, G, step, c, ch)          -- where a choice goes, what it closes, and who will remember it
+	local L = {}
+	local to = c.leadsTo
+	if to == "__return" then table.insert(L, "Leads back to your road")
+	elseif to and to ~= step.id and S.STEPS[to] and not c.genEntry then
+		local nm = tostring(S.STEPS[to].branchName or S.STEPS[to].title or to)
+		if not (c.desc or ""):find(nm, 1, true) and not (c.desc or ""):find(tostring(S.STEPS[to].title or ""), 1, true) then table.insert(L, "Leads to: " .. nm) end
+	end
+	if c.major then local n = 0; for _, o in ipairs(ch) do if o ~= c and o.leadsTo ~= c.leadsTo and not o.side then n += 1 end end; if n > 0 then table.insert(L, ("Closes %d other road%s for this life"):format(n, n > 1 and "s" or "")) end end
+	if c.flag or (type(c.gen) == "table" and (c.gen.dead or c.gen.fact)) then table.insert(L, "Remembered: this comes back later") end
+	local ok, f = pcall(function() return require(RS.XianMenace).feeds(G, c) end)
+	if ok and type(f) == "string" then table.insert(L, f) end
+	return #L > 0 and (NL .. table.concat(L, "   |   ")) or ""
+end
 function X.render(S, keepLoop)
 	local G = S.G
 	if not (S.instCol and S.loopCol and S.choiceCol) then return end
@@ -408,9 +459,23 @@ function X.render(S, keepLoop)
 	if step.isHub then txt(b, "You may linger here as long as you like.", 11, GREEN) end
 	local body = X.text(G, step)
 	if step.id == "xian_path_reveal" or step.id2 == "PATH_REVEAL" then body = S.getXianRevealText() end
-	for _, e in ipairs(X.echoesOf(G, step)) do body = body .. NL .. NL .. e.line end
-	do local eok, e = pcall(function() return require(RS.XianGen).echo(G, step) end); if eok and type(e) == "string" then body = body .. NL .. NL .. e end end          -- v17: what you did on the unwritten road follows you
-	if body ~= "" then local t = txt(S.instCol, body, 13, Color3.fromRGB(214, 206, 230)); t.LineHeight = 1.15 end
+	do local mok, ml = pcall(function() return require(RS.XianMenace).banner(G) end); if mok and type(ml) == "string" then txt(b, ml, 11, Color3.fromRGB(255, 120, 130), Enum.Font.GothamBold) end end
+	if G._storyNote then local n = G._storyNote; G._storyNote = nil; local f = box(S, S.instCol, n.col or GREEN, 1.4, 0.8); txt(f, n.title or "", 12, n.col or GREEN, Enum.Font.GothamBold); txt(f, n.text or "", 13, Color3.fromRGB(225, 218, 238)) end
+	if body ~= "" then          -- v18: long passages come in pages
+		local key = tostring(step.id) .. "|" .. #body
+		local pg = pages(body)
+		local shown = readAll[key] and #pg or math.min(#pg, pageAt[key] or 1)
+		local labels = {}
+		for i, s in ipairs(pg) do local t = txt(S.instCol, s, 13, Color3.fromRGB(214, 206, 230)); t.LineHeight = 1.15; t.Visible = i <= shown; labels[i] = t end
+		if shown < #pg then
+			local btn = Instance.new("TextButton"); btn.Size = UDim2.new(1, 0, 0, 30); btn.BackgroundColor3 = Color3.fromRGB(44, 36, 62); btn.BorderSizePixel = 0; btn.AutoButtonColor = true
+			btn.Font = Enum.Font.GothamBold; btn.TextSize = 13; btn.TextColor3 = Color3.fromRGB(255, 220, 150); S.corner(btn, 6); btn.Parent = S.instCol
+			local function lab() btn.Text = ("Read on   (page %d of %d)"):format(shown + 1, #pg) end; lab()
+			btn.MouseButton1Click:Connect(function() shown += 1; pageAt[key] = shown; if labels[shown] then labels[shown].Visible = true end; if shown >= #pg then readAll[key] = true; btn:Destroy() else lab() end end)
+		end
+	end
+	for _, e in ipairs(X.echoesOf(G, step)) do echoBox(S, X.why(G, e.flag), e.line) end
+	do local eok, e, tag = pcall(function() return require(RS.XianGen).echo(G, step) end); if eok and type(e) == "string" then echoBox(S, type(tag) == "string" and tag or "Because of the unwritten road", e) end end          -- v17: what you did on the unwritten road follows you
 	if not ok then
 		S.mkLocked(S.instCol, IA, "Locked: " .. why)
 		for _, lp in ipairs(X.loops(G, step)) do loopCard(S, step, lp) end
@@ -446,7 +511,7 @@ function X.render(S, keepLoop)
 				if not iok then
 					local f = box(S, S.instCol, GREY, 1, 0.88); txt(f, i.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. iwhy, 11, AMBER)
 				else
-					local d = (i.echo and ("Because of what you did before." .. NL) or "") .. (i.text or i.desc or "")
+					local d = (i.echo and (X.why(G, i.flag) .. "." .. NL) or "") .. (i.text or i.desc or "")
 					local fx = {}; for n, v in pairs(i.fx or {}) do if n == "karma" then table.insert(fx, (v > 0 and "+" or "") .. v .. " Karma") end end
 					if cost then table.insert(fx, "Costs " .. core().fmt(cost) .. " stones") end
 					if #fx > 0 then d = d .. NL .. table.concat(fx, "   ") end
@@ -456,6 +521,8 @@ function X.render(S, keepLoop)
 						if cost then G.spiritStones = math.max(0, (G.spiritStones or 0) - cost) end
 						for _, t in ipairs(shut) do prog.closed[t] = i.title end
 						X.deed(G, i.tag)
+						remember(G, i.fx and i.fx.flag, i.title)
+						pcall(function() local wn = require(RS.XianMenace).after(G, i); if wn and #wn > 0 then S.addLog("Warning: your " .. table.concat(wn, " and ") .. " is close to breaking loose.") end end)
 						local res = X.apply(G, i.fx or {}, S)
 						S.addLog("Instant: " .. i.title); S.addLogEntry(i.title, (i.text or "") .. NL .. NL .. res, GD)
 						if i.leadsTo then go(S, i.leadsTo) else pcall(S.saveG); X.render(S) end
@@ -492,30 +559,55 @@ function X.render(S, keepLoop)
 		txt(S.choiceCol, "CHOICES", 12, CA, Enum.Font.GothamBold)
 		local fb = X.fallback(G, step)
 		if fb then txt(S.choiceCol, "Every other door is shut. One stays open.", 11, AMBER) end
+		-- v18: work out every card first, then show the strongest few and fold the rest under "Other paths"
+		local cards = {}
 		for _, c in ipairs(ch) do
 			local shutBy = prog.closed[c.title]
 			local gateOk = not c.gate or select(2, pcall(c.gate, G)) == true
 			local cok, cwhy = X.allowed(G, c, step)
 			if fb == c then shutBy, gateOk, cok = nil, true, true end
-			if shutBy then
-				local f = box(S, S.choiceCol, RED, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Closed by: " .. shutBy, 11, RED)
-			elseif not (gateOk and cok) then
-				local gw = not gateOk and c.gateWhy and select(2, pcall(c.gateWhy, G)) or nil
-				if type(gw) == "string" then local f = box(S, S.choiceCol, RED, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, gw, 11, RED)
-				elseif not c.hidden then local f = box(S, S.choiceCol, GREY, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. (cwhy or "something you have not become yet"), 11, AMBER) end
+			local st = shutBy and "shut" or (gateOk and cok) and "open" or "locked"
+			local gw = st == "locked" and not gateOk and c.gateWhy and select(2, pcall(c.gateWhy, G)) or nil
+			if not (st == "locked" and type(gw) ~= "string" and c.hidden) then table.insert(cards, { c = c, st = st, shutBy = shutBy, gw = gw, cwhy = cwhy }) end
+		end
+		local head = {}
+		local function free(d) return (d.c.leadsTo == "__return" and d.c.side) or d.c.genEntry end          -- the unwritten road's way back and its side door never count
+		local function count() local n = 0; for d in pairs(head) do if not free(d) then n += 1 end end; return n end
+		for _, d in ipairs(cards) do if d.c == fb or d.c.major or free(d) then head[d] = true end end
+		local nonfree = 0; for _, d in ipairs(cards) do if not free(d) then nonfree += 1 end end
+		if nonfree <= 5 then for _, d in ipairs(cards) do head[d] = true end
+		else
+			local open = {}; for _, d in ipairs(cards) do if d.st == "open" and not free(d) and not head[d] then table.insert(open, d) end end
+			local function openIn() local n = 0; for d in pairs(head) do if d.st == "open" and not free(d) then n += 1 end end; return n end
+			local function want() return count() < 4 or openIn() < 2 end          -- four on show, and never fewer than two you can take now
+			table.sort(open, function(a, b2) return (a.c.karma or 0) > (b2.c.karma or 0) end)
+			if want() and open[1] then head[open[1]] = true end                 -- the kindest
+			if want() and open[#open] then head[open[#open]] = true end         -- the cruellest
+			table.sort(open, function(a, b2) return math.abs(a.c.karma or 0) < math.abs(b2.c.karma or 0) end)
+			for _, d in ipairs(open) do if not want() then break end; head[d] = true end          -- then the calmest
+		end
+		local function draw(d, par)
+			local c = d.c
+			if d.st == "shut" then
+				local f = box(S, par, RED, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Closed by: " .. d.shutBy, 11, RED)
+			elseif d.st == "locked" then
+				if type(d.gw) == "string" then local f = box(S, par, RED, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, d.gw, 11, RED)
+				else local f = box(S, par, GREY, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. (d.cwhy or "something you have not become yet"), 11, AMBER) end
 			else
-				S.mkChoice(S.choiceCol, c.title, c.desc or "", c.karma or 0, function()
+				S.mkChoice(par, c.title, (c.desc or "") .. preview(S, G, step, c, ch), c.karma or 0, function()
 					if c.lockFlag then G.flags[c.lockFlag] = true end
 					if c.ret then G.flags.arcReturn = c.ret end          -- a side story gives you back to the road you left
 					if c.npc then pcall(function() require(RS.XianSide).act(G, c.npc) end) end
+					if c.men then local mok, me = pcall(function() require(RS.XianMenace).act(G, c.men, S) end); if not mok then warn("XianMenace act: " .. tostring(me)) end end
 					if c.gen then local gok, ge = pcall(function() require(RS.XianGen).act(G, c.gen, S) end); if not gok then warn("XianGen act: " .. tostring(ge)) end end
-					if c.flag then G.flags[c.flag] = true; if S.onFlag then pcall(S.onFlag, c.flag) end end
+					if c.flag then G.flags[c.flag] = true; remember(G, c.flag, c.title); if S.onFlag then pcall(S.onFlag, c.flag) end end
 					if c.setPath and (G.path == nil or G.path == "none") then          -- the prologue's karmic stance is the path
 						G.path = c.setPath; G.stageV = 10
 						pcall(S.recalcMult); pcall(S.recalcHp); pcall(S.updateArt); pcall(S.updateSidebar)
 						S.addLog("PATH OF THE " .. c.setPath:upper() .. ": your journey begins.")
 						task.delay(1.2, function() pcall(function() require(RS.XianPanels).tutorial(false) end) end)
 					end
+					pcall(function() local wn = require(RS.XianMenace).after(G, c); if wn and #wn > 0 then S.addLog("Warning: your " .. table.concat(wn, " and ") .. " is close to breaking loose.") end end)
 					X.deed(G, c.tag or ((c.karma or 0) >= 5 and "mercy") or ((c.karma or 0) <= -5 and "ruthless") or nil)
 					G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.choices = G.storyFlow.choices or {}
 					local out = {}; for _, o in ipairs(ch) do if o ~= c then table.insert(out, o.title) end end
@@ -529,6 +621,20 @@ function X.render(S, keepLoop)
 				end, c.major)
 			end
 		end
+		local rest = {}
+		for _, d in ipairs(cards) do if head[d] and not free(d) then draw(d, S.choiceCol) elseif not head[d] then table.insert(rest, d) end end
+		if #rest > 0 then
+			local fk = tostring(step.id)
+			local hdr = Instance.new("TextButton"); hdr.Size = UDim2.new(1, 0, 0, 30); hdr.BackgroundColor3 = Color3.fromRGB(36, 28, 52); hdr.BorderSizePixel = 0; hdr.AutoButtonColor = true
+			hdr.Font = Enum.Font.GothamBold; hdr.TextSize = 13; hdr.TextColor3 = CA; hdr.TextXAlignment = Enum.TextXAlignment.Left; S.corner(hdr, 6); hdr.Parent = S.choiceCol
+			local hp = Instance.new("UIPadding"); hp.PaddingLeft = UDim.new(0, 10); hp.Parent = hdr
+			local fold = Instance.new("Frame"); fold.BackgroundTransparency = 1; fold.Size = UDim2.new(1, 0, 0, 0); fold.AutomaticSize = Enum.AutomaticSize.Y; fold.Parent = S.choiceCol
+			local fl = Instance.new("UIListLayout"); fl.Padding = UDim.new(0, 6); fl.SortOrder = Enum.SortOrder.LayoutOrder; fl.Parent = fold
+			local function upd() hdr.Text = (foldOpen[fk] and "-   " or "+   ") .. ("Other paths (%d)"):format(#rest); fold.Visible = foldOpen[fk] == true end
+			for _, d in ipairs(rest) do draw(d, fold) end
+			upd(); hdr.MouseButton1Click:Connect(function() foldOpen[fk] = not foldOpen[fk]; upd() end)
+		end
+		for _, d in ipairs(cards) do if head[d] and free(d) then draw(d, S.choiceCol) end end          -- the way back always sits last
 	else S.mkLocked(S.choiceCol, CA, "No decision yet. Act, and one will find you.") end
 end
 function X.busy() return running ~= nil end
@@ -545,5 +651,6 @@ function X.install(STEPS)
 	for id, s in pairs(X.arcs.STEPS) do STEPS[id] = s end
 	local ok, e = pcall(function() require(RS:WaitForChild("XianBridges")).install(STEPS) end); if not ok then warn("XianBridges: " .. tostring(e)) end
 	local ok2, e2 = pcall(function() require(RS:WaitForChild("XianExpand")).install(STEPS, X.arcs) end); if not ok2 then warn("XianExpand: " .. tostring(e2)) end
+	local ok3, e3 = pcall(function() require(RS:WaitForChild("XianMenace")).install(STEPS) end); if not ok3 then warn("XianMenace: " .. tostring(e3)) end          -- v18
 end
 return X

@@ -10,15 +10,15 @@ local GOLD, GREEN, RED, DIM, INK = C3(255, 205, 90), C3(110, 230, 150), C3(235, 
 local BG1, BG2 = C3(12, 11, 18), C3(17, 15, 25)
 N.GROUPS = {
 	{ "Cultivate", C3(150, 120, 255), { { "cultivate", "Cultivate" }, { "realms", "Realms" }, { "body", "Body" }, { "incomeugrade", "Meridians" }, { "abode", "Abode" }, { "forest", "Forest" }, { "alchemy", "Alchemy" } } },
-	{ "Story", C3(255, 190, 90), { { "story", "Journey" }, { "storyflow", "Story map" }, { "library", "Secrets" } } },
+	{ "Story", C3(255, 190, 90), { { "story", "Journey" }, { "chronicle", "Chronicle" }, { "storyflow", "Story map" }, { "library", "Secrets" } } },
 	{ "Quests", C3(110, 220, 150), { { "quest", "Quests" }, { "sect", "Sect" }, { "jobs", "Work" } } },
 	{ "Fortune", C3(255, 130, 150), { { "gacha", "Rolls" }, { "artifact", "Arsenal" } } },
 	{ "Rebirth", C3(200, 120, 255), { { "reincarnation", "Rebirth" }, { "reinctree", "Path tree" }, { "hybrid", "Hybrid" } } },
 	{ "Self", C3(110, 200, 230), { { "stats", "Cultivator" }, { "inventory", "Inventory" }, { "leaderboard", "Ranks" }, { "store", "Store" }, { "updates", "Updates" } } },
 }
 -- v2 (2026-12-15): tabs open as you grow, breakthroughs land on screen (idle Qi removed in v3)
-N.GATE = { inventory = 1, quest = 1, realms = 2, incomeugrade = 2, body = 3, jobs = 3, leaderboard = 3, artifact = 3, abode = 5, storyflow = 5, library = 8, sect = 8, forest = 10, alchemy = 10, reincarnation = 20, reinctree = 20, hybrid = 20 }
-N.NEWS = { inventory = "Inventory: everything you carry", quest = "Quests: goals that pay out", realms = "Realms: the road ahead, all thirty of them", incomeugrade = "Meridians: turn Spirit Stones into permanent Qi", body = "Body: train six stats that change how you cultivate", jobs = "Work: earn Spirit Stones on the side", leaderboard = "Ranks: see who climbs fastest", artifact = "Arsenal: refine your weapon soul", abode = "Abode: build a house; every room is a bonus", storyflow = "Story map: every road you could take", library = "Secrets: spend Insight on lore and techniques", sect = "Sect: duties, missions and allies", forest = "Forest: tame spirit beasts", alchemy = "Alchemy: brew pills", reincarnation = "Rebirth: start a stronger life", reinctree = "Path tree: spend rebirth points", hybrid = "Hybrid: fuse two paths" }
+N.GATE = { chronicle = 2, inventory = 1, quest = 1, realms = 2, incomeugrade = 2, body = 3, jobs = 3, leaderboard = 3, artifact = 3, abode = 5, storyflow = 5, library = 8, sect = 8, forest = 10, alchemy = 10, reincarnation = 20, reinctree = 20, hybrid = 20 }
+N.NEWS = { chronicle = "Chronicle: everyone you met, everything you did, and what is hunting you", inventory = "Inventory: everything you carry", quest = "Quests: goals that pay out", realms = "Realms: the road ahead, all thirty of them", incomeugrade = "Meridians: turn Spirit Stones into permanent Qi", body = "Body: train six stats that change how you cultivate", jobs = "Work: earn Spirit Stones on the side", leaderboard = "Ranks: see who climbs fastest", artifact = "Arsenal: refine your weapon soul", abode = "Abode: build a house; every room is a bonus", storyflow = "Story map: every road you could take", library = "Secrets: spend Insight on lore and techniques", sect = "Sect: duties, missions and allies", forest = "Forest: tame spirit beasts", alchemy = "Alchemy: brew pills", reincarnation = "Rebirth: start a stronger life", reinctree = "Path tree: spend rebirth points", hybrid = "Hybrid: fuse two paths" }
 function N.open(G, id)
 	if G._tour then return true end          -- v17: the guided tour shows every tab once
 	if G.path == nil or G.path == "none" then return id == "story" end

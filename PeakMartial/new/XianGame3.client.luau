@@ -15,7 +15,8 @@ local GOLD, GREEN, RED = Color3.fromRGB(255, 205, 90), Color3.fromRGB(110, 230, 
 P.rebuild.story = function() if Shared.storyRender and not require(RS.XianStoryX).busy() then Shared.storyRender() end end
 local T, Nav, Flow = require(RS:WaitForChild("XianTabs")), require(RS:WaitForChild("XianNav")), require(RS:WaitForChild("XianFlow"))
 local Home, Forest = require(RS:WaitForChild("XianHome")), require(RS:WaitForChild("XianForest"))
-for _, id in ipairs({ "realms", "body", "forest" }) do Home.page(ctx, id) end
+for _, id in ipairs({ "realms", "body", "forest", "chronicle" }) do Home.page(ctx, id) end
+do local ok, e = pcall(function() require(RS:WaitForChild("XianChronicle")).build(ctx) end); if not ok then warn("XianGame3 chronicle: " .. tostring(e)) end end          -- v18
 for n, f in pairs({ tabs = function() T.build(ctx, Shared); Home.build(ctx, Shared); Forest.build(ctx, Shared) end, flow = function() Flow.build(ctx, Shared) end, nav = function() Nav.build(ctx, Shared) end }) do if n ~= "nav" then local ok, e = pcall(f); if not ok then warn("XianGame3 " .. n .. ": " .. tostring(e)) end end end
 do local ok, e = pcall(Nav.build, ctx, Shared); if not ok then warn("XianGame3 nav: " .. tostring(e)) end end
 Shared.chooseLife = function() task.spawn(function() local ok, e = pcall(Nav.start, ctx, Shared, true); if not ok then warn("XianGame3 life: " .. tostring(e)) end end) end

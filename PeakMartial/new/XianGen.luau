@@ -561,17 +561,18 @@ function Gen.echo(G, step)
 	if #ids > 0 then
 		local p = w.people[ids[h % #ids + 1]]
 		local lab = (KBY[p.kind] or { label = "someone" }).label
-		if not p.alive then table.insert(L, "Somewhere at the back of your mind, " .. p.name .. " is still lying " .. (p.where or "on the road") .. ". You did that. The thought arrives uninvited, and stays a while.")
-		elseif w.follower == p.id then table.insert(L, p.name .. " walks a step behind you through all of this, saying nothing, missing nothing.")
-		elseif (p.att or 0) >= 3 then table.insert(L, "In the crowd you think you see " .. p.name .. ", " .. lab .. ". They raise a hand to you before the crowd closes.")
-		elseif (p.att or 0) <= -3 then table.insert(L, "For a moment you feel eyes on your back. " .. p.name .. " has not forgotten you. You have not forgotten them either.") end
+		if not p.alive then table.insert(L, { "Somewhere at the back of your mind, " .. p.name .. " is still lying " .. (p.where or "on the road") .. ". You did that. The thought arrives uninvited, and stays a while.", "Because you killed " .. p.name })
+		elseif w.follower == p.id then table.insert(L, { p.name .. " walks a step behind you through all of this, saying nothing, missing nothing.", "Because " .. p.name .. " chose to follow you" })
+		elseif (p.att or 0) >= 3 then table.insert(L, { "In the crowd you think you see " .. p.name .. ", " .. lab .. ". They raise a hand to you before the crowd closes.", "Because you were good to " .. p.name })
+		elseif (p.att or 0) <= -3 then table.insert(L, { "For a moment you feel eyes on your back. " .. p.name .. " has not forgotten you. You have not forgotten them either.", "Because you wronged " .. p.name }) end
 	end
 	local rp = w.rep or {}
-	if (rp.infamy or 0) >= 3 then table.insert(L, "People here have heard of you. They step out of your way, and they do not meet your eyes.") end
-	if (rp.honour or 0) >= 3 then table.insert(L, "Someone here has heard of you. An old woman presses a warm bun into your hand and will not take a coin.") end
-	if (rp.fear or 0) >= 4 then table.insert(L, "A child sees you and is pulled indoors. The shutter closes very quietly.") end
+	if (rp.infamy or 0) >= 3 then table.insert(L, { "People here have heard of you. They step out of your way, and they do not meet your eyes.", "Because of your infamy" }) end
+	if (rp.honour or 0) >= 3 then table.insert(L, { "Someone here has heard of you. An old woman presses a warm bun into your hand and will not take a coin.", "Because of your good name" }) end
+	if (rp.fear or 0) >= 4 then table.insert(L, { "A child sees you and is pulled indoors. The shutter closes very quietly.", "Because people fear you" }) end
 	if #L == 0 then return nil end
-	return L[(h // 3) % #L + 1]
+	local e = L[(h // 3) % #L + 1]
+	return e[1], e[2]          -- v18: the line, and a tag that names the deed it remembers
 end
 
 -- ═══════════════════════════════════════════ install: the step, and the doors off the main road
@@ -606,4 +607,5 @@ function Gen.install(STEPS)
 	return doors
 end
 Gen.SHAPES = SH
+function Gen.label(kind) return (KBY[kind] or { label = "someone" }).label end          -- v18: for the Chronicle
 return Gen

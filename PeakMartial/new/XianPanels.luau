@@ -410,6 +410,7 @@ end
 P.TIPS = {
 	cultivate = { "Cultivate", "Press CULTIVATE or hold C. Qi only grows while you cultivate.", "Fill the bar to climb a stage. Every tenth stage is a tribulation: the chance is shown before you face it." },
 	story = { "Journey", "Left: what happens and one-time INSTANTS. Middle: LOOPS you run for rewards. Right: CHOICES.", "Choices change karma, open or close roads, and people remember them. Some lead somewhere you cannot come back from." },
+	chronicle = { "Chronicle", "Everyone you met, the dead you left, your debts and your reputation. The world remembers all of it.", "The three MENACES live here too. Cruelty, dark power and infamy feed them; loop actions calm them. At 10 one breaks loose." },
 	storyflow = { "Story map", "Every chapter is a dot. Lit roads are the ones you walked.", "Forks are choices; curves are roads that rejoin. Tap a dot you have lived to recall it." },
 	library = { "Secrets", "Each sealed page shows only a name. The name is a clue to what you must live through.", "Once you have, spend Insight to understand it. Each one adds 2% Qi for good." },
 	gacha = { "Fortune", "Roll for elements, a bloodline, a weapon soul and a clan. The odds are exact and pity guarantees rare rolls.", "Every roll leaves ESSENCE. Save it to buy a roll that cannot land below Epic, Legendary or Mythic." },
@@ -469,6 +470,7 @@ P.TOUR = {
 	forest = "Tame spirit beasts. Each one gives a bonus.",
 	alchemy = "Buy herbs, brew pills, experiment to find hidden recipes.",
 	story = "Your life. Read, run LOOPS for rewards, pick CHOICES. People remember what you did.",
+	chronicle = "Everyone you met and what you did to them. Your three menaces build up here.",
 	storyflow = "Every road as a map. Lit dots are the ones you walked.",
 	library = "Sealed secrets. The name is a clue to what you must live through.",
 	quest = "Goals that pay for things you do anyway. A red dot means one is ready.",

@@ -22,6 +22,21 @@ Rules:
 
 ---
 
+## 2026-12-16 · tyrengramm (with Claude) · Peak Martial place v632 (not published)
+
+**Research-driven story improvements: visible memory, previews, pacing, choice folding, Chronicle tab, Menaces**
+- **Echo tags:** every echo in a chapter is now its own gold card, "REMEMBERED  Because you chose: <choice>" (main-story echoes) or "Because you killed / were good to / wronged <name>" (unwritten-road echoes). Choices that set a flag are recorded in `G.world.why` (flag -> choice title, max 80).
+- **Choice previews:** under each choice: "Leads to: <chapter>" (skipped when the card already says it), "Closes N other roads for this life" on major choices, "Remembered: this comes back later" on flagged choices, and "Feeds your Heart Demon / Qi Deviation / Notoriety".
+- **Paging:** chapter text over 170 words splits into pages of about 120 words with a "Read on (page 2 of 3)" button. Read state is per session only.
+- **Choice folding:** with more than 5 choices, 4 stay on show (all majors, then the kindest, the cruellest and the calmest, never fewer than 2 that can be taken now). The rest go under "+ Other paths (n)". The unwritten road's door and its "Return to your road" are always shown, last.
+- **Menaces:** new `ReplicatedStorage.XianMenace`. Three meters (0-10): Heart Demon (cruel choices, killing), Qi Deviation (dark fast Qi, "hunger" deeds, karma- loops), Notoriety (infamy, fear, killing). Every loop action calms them. When one is high, a red line under the chapter banner shows it. At 10 it takes over the next main chapter (never inside an arc or side trip) with its own scene of 4 choices (risk %, costs, outcomes), then returns you to that chapter. Steps `menace_heart`, `menace_dev`, `menace_noto` are installed by `XianStoryX.install`.
+- **Chronicle tab:** new `ReplicatedStorage.XianChronicle`, a new Story > Chronicle tab (gate 2, tip and tour line added). It shows the menaces, reputation, the dead, friends, enemies, debts, pending consequences, the last 30 deeds and "Choices that will come back".
+- **Where:** `XianStoryX` (render, go, tick, install), `XianGen` (`Gen.echo` returns a tag; new `Gen.label`), `XianNav` (GROUPS/GATE/NEWS), `XianPanels` (TIPS/TOUR), `StarterGui.XianGui.XianGame3` (page + build). New: `XianMenace`, `XianChronicle`.
+- **Watch out:** no new save key. Menace state lives in `G.world.men` and remembered choices in `G.world.why`; both are saved with `world`.
+- **Check:** headless menace math (6 cruel kills = Heart Demon 10; 30 loop actions take 6 off). In Play on test DataStore PMTEST9 (reverted to `XianPlayerData_v1` and verified): paging, Read on, fold open/close, previews, menace banner, Heart Demon takeover from an arc return, its outcome card and return to the main road, Chronicle tab with all sections, 0 errors. **Not re-checked in Play:** the last fix (at least 2 open choices always on show; arc "__return" choices now count as normal cards), Qi Deviation and Notoriety scenes (same code path as Heart Demon), risk-loss outcomes.
+
+---
+
 ## 2026-12-16 · tyrengramm (with Claude) · Peak Martial place v629 (not published)
 
 **The Unwritten Road: a hybrid endless story (hand-written backbone + procedural side roads + deed memory, AI layer OFF)**
