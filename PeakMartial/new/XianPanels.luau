@@ -459,7 +459,125 @@ local TUT = {
 	{ "Growing stronger", "MERIDIANS turn Spirit Stones into permanent Qi. BODY trains six stats. WORK pays stones. ABODE is your house: every tier and room is a bonus. Later come SECT (duties, missions), FOREST (spirit beasts) and ALCHEMY (pills).", "cultivate" },
 	{ "Quests and rebirth", "QUESTS and milestones pay for things you would do anyway. When a life tops out, REBIRTH starts a stronger one and keeps your blood, house and deeds. Walk two paths and fuse them into a HYBRID. The NEXT box, bottom left, always knows a good step.", "quest" },
 }
+-- v17 (2026-12-16): the forced tour. The screen dims, one real button glows, the player must click it. One line per tab, every tab once.
+P.TOUR = {
+	cultivate = "Press CULTIVATE or hold C. Qi only grows while you cultivate. Fill the bar to climb.",
+	realms = "All thirty realms. Each new realm is a tribulation, and its odds are shown first.",
+	body = "Six stats. Strength adds Qi per press, agility cuts the cooldown.",
+	incomeugrade = "Spend Spirit Stones on permanent Qi. It survives rebirth.",
+	abode = "Your house. Every tier and room is a lasting bonus.",
+	forest = "Tame spirit beasts. Each one gives a bonus.",
+	alchemy = "Buy herbs, brew pills, experiment to find hidden recipes.",
+	story = "Your life. Read, run LOOPS for rewards, pick CHOICES. People remember what you did.",
+	storyflow = "Every road as a map. Lit dots are the ones you walked.",
+	library = "Sealed secrets. The name is a clue to what you must live through.",
+	quest = "Goals that pay for things you do anyway. A red dot means one is ready.",
+	sect = "Join a sect for duties, missions and its own shop.",
+	jobs = "Honest work pays Spirit Stones.",
+	gacha = "Roll for a weapon soul, bloodline, elements and clan. Every roll gives Essence.",
+	artifact = "Refine your weapon soul and forge artifacts.",
+	reincarnation = "When a life tops out, start a stronger one.",
+	reinctree = "Spend rebirth points on permanent perks.",
+	hybrid = "Walk two paths, then fuse them.",
+	stats = "Who you are: the people you met and the marks you carry.",
+	inventory = "Everything you carry.",
+	leaderboard = "See who climbs fastest.",
+	store = "Passes and boosts.",
+	updates = "What changed in each update.",
+}
 function P.tutorial(force)
+	G.flags = G.flags or {}
+	if not force and (G.flags.tutorialDone or G.flags.tutorial11) then return end
+	local pg = Players.LocalPlayer.PlayerGui
+	if pg:FindFirstChild("XianTutorial") then return end
+	local okN, N = pcall(require, game:GetService("ReplicatedStorage"):WaitForChild("XianNav", 5))
+	if not okN or type(N) ~= "table" or not N.gb or not N.sr then return P.tutorialCards(force) end
+	local vet = (G.reincarnations or 0) > 0 or (G.nirvanas or 0) > 0
+	local canSkip = force or vet
+	-- steps: one per group (its button opens its first tab), then one per other tab in it
+	local steps = { { kind = "intro" } }
+	for gi, g in ipairs(N.GROUPS) do
+		for k, t in ipairs(g[3]) do if P.TOUR[t[1]] and ctx.tabPanels[t[1]] then
+			table.insert(steps, { kind = k == 1 and "group" or "tab", gi = gi, id = t[1], label = k == 1 and g[1] or t[2], title = g[1] .. "   ›   " .. t[2], body = P.TOUR[t[1]], later = not N.open(G, t[1]) })
+		end end
+	end
+	table.insert(steps, { kind = "outro" })
+	local total = #steps - 2
+	G._tour = true; pcall(N.redraw)
+	local sg = mk("ScreenGui", pg, { Name = "XianTutorial", DisplayOrder = 80, IgnoreGuiInset = ctx.gui and ctx.gui.IgnoreGuiInset or false, ResetOnSpawn = false })
+	local sh = {}
+	for j = 1, 4 do sh[j] = mk("TextButton", sg, { Text = "", AutoButtonColor = false, BackgroundColor3 = C3(4, 3, 10), BackgroundTransparency = 0.3, BorderSizePixel = 0, Size = U() }) end
+	local oldTip = pg:FindFirstChild("XianTip"); if oldTip then oldTip:Destroy() end
+	local ring = mk("Frame", sg, { BackgroundTransparency = 1, Visible = false }); round(ring, 10)
+	local st = mk("UIStroke", ring, { Color = GOLD, Thickness = 3 })
+	Tween:Create(st, TweenInfo.new(0.5, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Transparency = 0.75 }):Play()
+	local f = card(sg, GOLD, 16); f.AnchorPoint = V2(0.5, 1); f.Position = U(0.5, 0, 1, -24); f.Size = U(0, 460, 0, 0); mk("UISizeConstraint", f, { MaxSize = V2(460, 400) }); f.BackgroundColor3 = C3(14, 10, 26)
+	local ttl = text(f, "", 17, GOLD, BOLD); local bd = text(f, "", 14, INK); local hint = text(f, "", 12, DIM)
+	local r = row(f, 34)
+	local target, i = nil, 0
+	local function hole()
+		if target and target.Parent and target.Visible and target.AbsoluteSize.X > 0 then
+			local p, s = target.AbsolutePosition - sg.AbsolutePosition, target.AbsoluteSize          -- AbsolutePosition is measured under the top bar
+			local x0, y0, x1, y1 = p.X - 6, p.Y - 6, p.X + s.X + 6, p.Y + s.Y + 6
+			sh[1].Position, sh[1].Size = U(0, 0, 0, 0), U(1, 0, 0, y0)
+			sh[2].Position, sh[2].Size = U(0, 0, 0, y1), U(1, 0, 1, -y1)
+			sh[3].Position, sh[3].Size = U(0, 0, 0, y0), U(0, x0, 0, y1 - y0)
+			sh[4].Position, sh[4].Size = U(0, x1, 0, y0), U(1, -x1, 0, y1 - y0)
+			ring.Visible = true; ring.Position = U(0, x0, 0, y0); ring.Size = U(0, x1 - x0, 0, y1 - y0)
+		else
+			sh[1].Position, sh[1].Size = U(), U(1, 0, 1, 0); for j = 2, 4 do sh[j].Size = U() end; ring.Visible = false
+		end
+	end
+	local hb = game:GetService("RunService").RenderStepped:Connect(hole)
+	local function close()
+		hb:Disconnect(); G._tour = nil
+		G.flags.tutorialDone = true; G.flags.tutorial11 = true; G.flags.tourDone = true
+		for id in pairs(P.TOUR) do G.flags["tip_" .. id] = true end
+		pcall(ctx.saveG); sg:Destroy(); pcall(ctx.switchTab, "story"); pcall(N.redraw)
+	end
+	local function findSub(label) for _, b in ipairs(N.sr:GetChildren()) do if b:IsA("TextButton") and b.Text == label then return b end end end
+	local step
+	local function btn(label, col, fn, w, x) return button(r, label, col, fn, { Size = U(w, -4, 1, 0), Position = U(x, x > 0 and 4 or 0, 0, 0) }) end
+	step = function(k)
+		i = k; target = nil
+		for _, c in ipairs(r:GetChildren()) do if c:IsA("GuiObject") then c:Destroy() end end
+		local s = steps[k]
+		if s.kind == "intro" then
+			ttl.Text = vet and "How to play" or "A quick tour"; bd.Text = "Every tab, one line each. Click the button that glows. It takes about a minute."; hint.Text = ""
+			if canSkip then btn("SKIP", C3(110, 100, 130), close, 0.4, 0); btn("START", GOLD, function() step(2) end, 0.6, 0.4) else btn("START", GOLD, function() step(2) end, 1, 0) end
+			return
+		elseif s.kind == "outro" then
+			ttl.Text = "That is everything"; bd.Text = "Tabs that open later appear as you grow. The NEXT box, bottom left, always knows a good step. Press H to see this again."; hint.Text = ""
+			btn("BEGIN", GOLD, close, 1, 0)
+			return
+		end
+		ttl.Text = s.title; bd.Text = s.body .. (s.later and "  (Opens as you grow.)" or "")
+		hint.Text = ("%d / %d     click   %s"):format(k - 1, total, s.label)
+		local nx = btn("NEXT", GOLD, function() if i == k then step(k + 1) end end, canSkip and 0.6 or 1, canSkip and 0.4 or 0); nx.Visible = false
+		if canSkip then btn("SKIP TOUR", C3(110, 100, 130), close, 0.4, 0) end
+		task.spawn(function()
+			local t0, done = os.clock(), false
+			while sg.Parent and i == k and not done do
+				local b = s.kind == "group" and N.gb[s.gi] and N.gb[s.gi].b or findSub(s.label)
+				if b and b.Visible and b.AbsoluteSize.X > 0 then
+					target = b
+					local cn = b.MouseButton1Click:Connect(function()
+						if i ~= k or done then return end; done = true
+						pcall(ctx.switchTab, s.id)
+						task.delay(0.15, function() if i == k and sg.Parent then step(k + 1) end end)
+					end)
+					while sg.Parent and i == k and not done and b.Parent and b.Visible do task.wait(0.1) end
+					cn:Disconnect(); if target == b then target = nil end
+				else
+					if os.clock() - t0 > 2.5 then nx.Visible = true end          -- never a soft lock: no button, then a NEXT
+					task.wait(0.1)
+				end
+			end
+		end)
+	end
+	step(1)
+end
+function P.tutorialCards(force)
 	G.flags = G.flags or {}
 	local vet = (G.reincarnations or 0) > 0 or (G.nirvanas or 0) > 0
 	if not force and (G.flags.tutorialDone or G.flags.tutorial11) then return end

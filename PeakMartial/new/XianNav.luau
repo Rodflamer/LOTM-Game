@@ -20,6 +20,7 @@ N.GROUPS = {
 N.GATE = { inventory = 1, quest = 1, realms = 2, incomeugrade = 2, body = 3, jobs = 3, leaderboard = 3, artifact = 3, abode = 5, storyflow = 5, library = 8, sect = 8, forest = 10, alchemy = 10, reincarnation = 20, reinctree = 20, hybrid = 20 }
 N.NEWS = { inventory = "Inventory: everything you carry", quest = "Quests: goals that pay out", realms = "Realms: the road ahead, all thirty of them", incomeugrade = "Meridians: turn Spirit Stones into permanent Qi", body = "Body: train six stats that change how you cultivate", jobs = "Work: earn Spirit Stones on the side", leaderboard = "Ranks: see who climbs fastest", artifact = "Arsenal: refine your weapon soul", abode = "Abode: build a house; every room is a bonus", storyflow = "Story map: every road you could take", library = "Secrets: spend Insight on lore and techniques", sect = "Sect: duties, missions and allies", forest = "Forest: tame spirit beasts", alchemy = "Alchemy: brew pills", reincarnation = "Rebirth: start a stronger life", reinctree = "Path tree: spend rebirth points", hybrid = "Hybrid: fuse two paths" }
 function N.open(G, id)
+	if G._tour then return true end          -- v17: the guided tour shows every tab once
 	if G.path == nil or G.path == "none" then return id == "story" end
 	if (G.reincarnations or 0) > 0 or (G.nirvanas or 0) > 0 then return true end
 	local need = N.GATE[id]; if not need then return true end
@@ -211,6 +212,7 @@ function N.build(ctx, Shared)
 	end
 	local adm = Players.LocalPlayer.PlayerGui:FindFirstChild("XianAdmin11")
 	N.ctx = ctx
+	N.gb, N.sr, N.redraw = gb, sr, function() for i, g in ipairs(N.GROUPS) do local any = false; for _, t in ipairs(g[3]) do if N.open(G, t[1]) then any = true end end; if gb[i] then gb[i].b.Visible = any end end; pcall(drawSub) end
 end
 -- ───────── start: returning players continue; only a new life chooses a path
 function N.start(ctx, Shared, again)          -- again: after Nirvana, choose a path without rejoining

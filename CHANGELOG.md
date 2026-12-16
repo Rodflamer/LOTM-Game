@@ -22,6 +22,18 @@ Rules:
 
 ---
 
+## 2026-12-16 · tyrengramm (with Claude) · Peak Martial place v627 (not published)
+
+**What:** The tutorial is now a forced guided tour of every tab.
+- The screen dims and one real button glows. Only that button can be clicked. Each step is one line about the tab.
+- It walks all 6 groups and all 23 tabs in order (group button first, then each sub-tab). Tabs that are still locked are shown once and marked "Opens as you grow."
+- New players cannot skip it. Skip shows only when it is replayed (H or Settings > How to play) or for players who have been reborn.
+- If a button cannot be found for 2.5 s, a NEXT button appears, so the tour can never lock up.
+- The old card tutorial is kept as `P.tutorialCards` and is used only if XianNav is missing.
+- **Where:** `ReplicatedStorage.XianPanels` (`P.TOUR`, `P.tutorial`, `P.tutorialCards`), `ReplicatedStorage.XianNav` (`N.open` honours `G._tour`; `N.gb`, `N.sr`, `N.redraw` exposed).
+- **Check:** Play on test store PMTEST7. Opened with H, clicked all 23 steps, a click on the wrong tab was blocked, the tour closed on BEGIN, tabs locked again afterwards, 0 errors. DataStore reverted to `XianPlayerData_v1` and checked. NOT tested: the first-time run right after the white room (same code, no skip button), mobile, small screens.
+- **Watch out:** `G._tour` is a temporary flag (not saved). New saved flag `tourDone`. Overlay positions subtract the ScreenGui's AbsolutePosition because button positions are measured under the top bar.
+
 ## 2026-12-15 · tyrengramm (with Claude) · Peak Martial place v625 (not published)
 
 **What:** Essence on every roll, tab tips, a full alchemy rework, people who change your road, strange roads, and ten choices at every decision.
