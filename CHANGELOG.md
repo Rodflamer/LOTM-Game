@@ -22,6 +22,45 @@ Rules:
 
 ---
 
+## 2026-12-15 · tyrengramm (with Claude) · Peak Martial place v619 (not published)
+
+- **What:**
+  - **New prologue.** The player (their Roblox username) is 35, on day one of unemployment, playing a game bought with the last of their money. A voice asks "What is your karmic stance?", they panic, trip and die on the desk corner, then wake in the white room. Xian asks the question again, and **the answer is the path** (Beast / Demon / Human). The old path-card screen before the story is gone for first lives. It still appears after rebirth or Nirvana.
+  - **First 10 minutes.**
+    - Tabs unlock as you climb (stage 1: Quests, Inventory; 2: Realms, Meridians; 3: Body, Work, Ranks, Arsenal; 5: Abode, Story map; 8: Sect, Secrets; realm 2: Forest, Alchemy; stage 20: Rebirth). Each unlock shows a one-line "NEW" toast.
+    - During the prologue only Story shows.
+    - Rebirthed players and existing saves past a gate see everything.
+    - Idle breathing: about 30% of a press per second while not pressing, so there is no dead start.
+    - Cultivate cooldown cut from 1.5 s to 0.9 s.
+    - Stage-up pop-up; a realm breakthrough gets a full-screen flash.
+    - The NEXT box says "Finish the prologue", then "Cultivate to Stage III", and only points at tabs that are open.
+    - Title screen says PEAK MARTIAL (was XIAN), and "Click anywhere to begin" is readable.
+  - **Tutorial rewritten**: 8 short cards covering every system. The text was stale (it said 15 stages per realm; there are 10). It now opens after the path choice.
+  - **Loops take half as long**: goals halved (min 2), intervals 1.5–2.25 s (were 2.5–4 s; authored ones at most 3 s).
+  - **Every chapter has at least 3 choices.**
+    - 978 choices added. Each is a good, neutral or dark version of an existing choice: same destination, flags and requirements, with different karma.
+    - Linear chapters (no choices, only Continue) now get three choices, which need the same loop goals Continue needed.
+  - **Arc endings.**
+    - All 83 personal arcs now end in an "After: <arc>" chapter: one more beat with three choices (insight, Qi or stones).
+    - The 4 endings that came on an arc's first node are now **BAD ENDINGS**: you die, Xian sends you back, and it costs 1% Qi permanently and 2 karma. They are "Keep walking" (The Net), "Break the stone" and "Carve a fourth arrow" (the waystone), and "Give the coin back" (the coin).
+  - Personal arcs can no longer interrupt the prologue.
+- **Where:**
+  - New `ReplicatedStorage.XianExpand` (prologue, aftermaths, bad endings, choice expansion).
+  - `XianStoryX`: install hook, loop timings, `{name}` in text, the `setPath` choice field, no arcs while path-less.
+  - `XianNav`: tab gates, toasts, pop-up, breathing, BEGIN screen.
+  - `XianPanels`: tutorial and NEXT goals.
+  - `StarterGui.XianGui.XianGame`: cooldown.
+  - `StarterGui.XianIntro`: title.
+- **Check:**
+  - Played as a brand-new player on a test DataStore through the whole prologue, the stance choice, the tutorial, idle Qi, two stage-ups, unlock toasts and the stage pop-up. No console errors on client or server.
+  - The full story graph was checked in Edit: no choice points at a missing chapter.
+  - NOT tested: a realm breakthrough flash, the bad endings and aftermaths in play, the tab gates on a rebirthed save, mobile.
+- **Watch out:**
+  - `XianExpand.install` runs twice per client (first render, then after the async story merge). It must stay idempotent.
+  - New choice field `setPath` (story choices can set the path).
+  - New save flags: `G.flags.tabOpen[...]`, `pro_*`, `stance_*`, `<arc>_after_*`, `bad_end_<arc>`, `died_once`. **No save keys changed.**
+  - Repo copies updated: `new/XianExpand.luau` (new), `new/XianStoryX.luau`, `new/XianNav.luau`, `new/XianPanels.luau`, `src/XianIntro.luau`. `src/XianGame.luau` is an old export and was NOT updated. Its only change is the cooldown line: `agiCD = math.max(0.2, 0.9 - (agility-1)*0.06)`.
+
 ## 2026-12-14 · tyrengramm (with Claude) · Peak Martial place v615 (not published)
 
 - **What:**

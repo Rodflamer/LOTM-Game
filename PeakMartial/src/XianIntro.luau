@@ -168,7 +168,7 @@ end
 -- ── Title ─────────────────────────────────────────────────────────────────────
 local title=Instance.new("TextLabel"); title.Size=UDim2.new(0.7,0,0,58)
 title.AnchorPoint=Vector2.new(0.5,1); title.Position=UDim2.new(0.5,0,0.28,0)
-title.BackgroundTransparency=1; title.Text="XIAN"; title.Font=Enum.Font.GothamBold
+title.BackgroundTransparency=1; title.Text="PEAK MARTIAL"; title.Font=Enum.Font.GothamBold
 title.TextSize=72; title.TextColor3=Color3.fromRGB(210,235,255)
 title.TextXAlignment=Enum.TextXAlignment.Center; title.ZIndex=10; title.Parent=bg
 title.TextXAlignment=Enum.TextXAlignment.Center; title.ZIndex=10; title.Parent=bg
@@ -176,7 +176,7 @@ title.TextXAlignment=Enum.TextXAlignment.Center; title.ZIndex=10; title.Parent=b
 
 local subtitle=Instance.new("TextLabel"); subtitle.Size=UDim2.new(0.65,0,0,22)
 subtitle.AnchorPoint=Vector2.new(0.5,1); subtitle.Position=UDim2.new(0.5,0,0.335,0)
-subtitle.BackgroundTransparency=1; subtitle.Text="PATH OF CULTIVATION"
+subtitle.BackgroundTransparency=1; subtitle.Text="A CULTIVATION STORY"
 subtitle.Font=Enum.Font.GothamBold; subtitle.TextSize=16
 subtitle.TextColor3=Color3.fromRGB(140,195,255); subtitle.TextXAlignment=Enum.TextXAlignment.Center
 subtitle.ZIndex=10; subtitle.Parent=bg
@@ -187,10 +187,10 @@ hint.Size = UDim2.new(0.55,0,0,18)
 hint.AnchorPoint = Vector2.new(0.5,1)
 hint.Position = UDim2.new(0.5,0,0.94,0)
 hint.BackgroundTransparency = 1
-hint.Text = "Click anywhere to begin your cultivation"
-hint.Font = Enum.Font.Gotham
-hint.TextSize = 13
-hint.TextColor3 = Color3.fromRGB(110,155,200)
+hint.Text = "Click anywhere to begin"
+hint.Font = Enum.Font.GothamBold
+hint.TextSize = 17
+hint.TextColor3 = Color3.fromRGB(225,235,255)
 hint.TextXAlignment = Enum.TextXAlignment.Center
 hint.ZIndex = 10
 hint.Parent = bg
@@ -223,8 +223,7 @@ task.wait(0.18)
 TweenService:Create(subtitle,TweenInfo.new(1.1,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{TextTransparency=0}):Play()
 task.wait(0.20)
 TweenService:Create(hint,TweenInfo.new(1.2,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{TextTransparency=0.2}):Play()
-TweenService:Create(hint,TweenInfo.new(1.5,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{TextTransparency=0.7}):Play()
-TweenService:Create(hint,TweenInfo.new(1.5,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{TextTransparency=0.7}):Play()
+TweenService:Create(hint,TweenInfo.new(1.5,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{TextTransparency=0.45}):Play()
 
 -- Figure body text fades in
 for _,d in ipairs(figCont:GetDescendants()) do

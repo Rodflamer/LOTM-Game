@@ -16,6 +16,65 @@ N.GROUPS = {
 	{ "Rebirth", C3(200, 120, 255), { { "reincarnation", "Rebirth" }, { "reinctree", "Path tree" }, { "hybrid", "Hybrid" } } },
 	{ "Self", C3(110, 200, 230), { { "stats", "Cultivator" }, { "inventory", "Inventory" }, { "leaderboard", "Ranks" }, { "store", "Store" }, { "updates", "Updates" } } },
 }
+-- v2 (2026-12-15): tabs open as you grow, breakthroughs land on screen, and you breathe in a little Qi while idle
+N.GATE = { inventory = 1, quest = 1, realms = 2, incomeugrade = 2, body = 3, jobs = 3, leaderboard = 3, artifact = 3, abode = 5, storyflow = 5, library = 8, sect = 8, forest = 10, alchemy = 10, reincarnation = 20, reinctree = 20, hybrid = 20 }
+N.NEWS = { inventory = "Inventory: everything you carry", quest = "Quests: goals that pay out", realms = "Realms: the road ahead, all thirty of them", incomeugrade = "Meridians: turn Spirit Stones into permanent Qi", body = "Body: train six stats that change how you cultivate", jobs = "Work: earn Spirit Stones on the side", leaderboard = "Ranks: see who climbs fastest", artifact = "Arsenal: refine your weapon soul", abode = "Abode: build a house; every room is a bonus", storyflow = "Story map: every road you could take", library = "Secrets: spend Insight on lore and techniques", sect = "Sect: duties, missions and allies", forest = "Forest: tame spirit beasts", alchemy = "Alchemy: brew pills", reincarnation = "Rebirth: start a stronger life", reinctree = "Path tree: spend rebirth points", hybrid = "Hybrid: fuse two paths" }
+function N.open(G, id)
+	if G.path == nil or G.path == "none" then return id == "story" end
+	if (G.reincarnations or 0) > 0 or (G.nirvanas or 0) > 0 then return true end
+	local need = N.GATE[id]; if not need then return true end
+	if G.flags and G.flags.tabOpen and G.flags.tabOpen[id] then return true end
+	return (G.majorRealm or 0) * 10 + (G.minorRealm or 0) >= need
+end
+function N.pop(big, title, sub)
+	local pg = Players.LocalPlayer:FindFirstChild("PlayerGui"); if not pg then return end
+	local old = pg:FindFirstChild("XianPop"); if old then old:Destroy() end
+	local sg = mk("ScreenGui", pg, { Name = "XianPop", DisplayOrder = 70, IgnoreGuiInset = true, ResetOnSpawn = false })
+	if big then local fl = mk("Frame", sg, { Size = U(1, 0, 1, 0), BackgroundColor3 = C3(255, 240, 200), BackgroundTransparency = 0.4, BorderSizePixel = 0 }); Tween:Create(fl, TweenInfo.new(0.9), { BackgroundTransparency = 1 }):Play() end
+	local f = mk("Frame", sg, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.38, 0), Size = U(0, 560, 0, big and 130 or 96), BackgroundTransparency = 1 })
+	local sc = mk("UIScale", f, { Scale = 0.6 })
+	local t1 = mk("TextLabel", f, { BackgroundTransparency = 1, Size = U(1, 0, 0, big and 64 or 48), Font = BOLD, TextSize = big and 56 or 40, TextColor3 = GOLD, Text = title, TextStrokeTransparency = 0.4 })
+	local t2 = mk("TextLabel", f, { BackgroundTransparency = 1, Position = U(0, 0, 0, big and 68 or 52), Size = U(1, 0, 0, 24), Font = BOLD, TextSize = 18, TextColor3 = INK, Text = sub, TextStrokeTransparency = 0.5 })
+	Tween:Create(sc, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	task.delay(big and 2.2 or 1.2, function()
+		if not sg.Parent then return end
+		for _, l in ipairs({ t1, t2 }) do Tween:Create(l, TweenInfo.new(0.5), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play() end
+		Tween:Create(sc, TweenInfo.new(0.5), { Scale = 1.15 }):Play()
+		task.wait(0.55); sg:Destroy()
+	end)
+end
+local lastMaj, lastMin, lastBreath, breathAcc, primed = nil, nil, 0, 0, false
+function N.tick(G, gb, drawSub, ctx, Shared)
+	G.flags = G.flags or {}
+	for i, g in ipairs(N.GROUPS) do local any = false; for _, t in ipairs(g[3]) do if N.open(G, t[1]) then any = true end end; if gb[i] and gb[i].b.Visible ~= any then gb[i].b.Visible = any end end
+	if G.path and G.path ~= "none" then
+		local changed = false
+		G.flags.tabOpen = G.flags.tabOpen or {}
+		for id in pairs(N.GATE) do
+			if not G.flags.tabOpen[id] and N.open(G, id) then G.flags.tabOpen[id] = true; changed = true; if primed then pcall(P.toast, "NEW   " .. (N.NEWS[id] or id), GOLD, 5) end end
+		end
+		if changed then pcall(drawSub) end
+	end
+	local maj, mn = G.majorRealm or 0, G.minorRealm or 0
+	if primed and lastMaj and (maj > lastMaj or (maj == lastMaj and mn > lastMin)) then
+		local rn = (ctx.MAJOR_REALMS[maj + 1] or { name = "" }).name
+		if maj > lastMaj then N.pop(true, "BREAKTHROUGH", rn) else N.pop(false, tostring(ctx.MINOR_STAGES[mn + 1] or ("Stage " .. (mn + 1))):upper(), rn) end
+	end
+	lastMaj, lastMin = maj, mn
+	primed = Shared.loaded == true and G._gameHasStarted == true
+	if os.clock() - lastBreath >= 1 then
+		lastBreath = os.clock()
+		if primed and G.path and G.path ~= "none" and not G.autoCultivate and not G.breakingThrough then
+			local need = Core.qiNeed(maj, mn)
+			if (G.qi or 0) < need then
+				breathAcc += Core.gain(G, G.qiMultiplier or 1) * 0.3
+				local whole = math.floor(breathAcc)
+				if whole >= 1 then breathAcc -= whole; G.qi = math.min(need, (G.qi or 0) + whole) end
+				if G.qi >= need and mn < (Core.STAGES or 10) - 1 and Shared.breakNow then task.spawn(Shared.breakNow) end
+			end
+		end
+	end
+end
 function N.build(ctx, Shared)
 	local G, panels = ctx.G, ctx.tabPanels
 	local content = panels.cultivate.Parent
@@ -61,14 +120,14 @@ function N.build(ctx, Shared)
 		sr.CanvasPosition = V2(0, 0)
 		for _, c in ipairs(sr:GetChildren()) do if c:IsA("GuiObject") then c:Destroy() end end
 		local g = N.GROUPS[curG]; dots = {}
-		for _, t in ipairs(g[3]) do
+		for _, t in ipairs(g[3]) do if N.open(G, t[1]) or t[1] == curT then
 			local on = t[1] == curT
 			local b = round(mk("TextButton", sr, { AutoButtonColor = false, BackgroundColor3 = on and g[2]:Lerp(C3(0, 0, 0), 0.62) or BG2, BorderSizePixel = 0, Size = U(0, 0, 0, 28), AutomaticSize = Enum.AutomaticSize.X, Font = BOLD, TextSize = 13, TextColor3 = on and Color3.new(1, 1, 1) or DIM, Text = t[2], ZIndex = 10 }), 14)
 			mk("UIPadding", b, { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) })
 			if on then line(b, g[2], 1.2) end
 			local d = round(mk("Frame", b, { AnchorPoint = V2(0.5, 0.5), Position = U(1, 8, 0, 6), Size = U(0, 7, 0, 7), BackgroundColor3 = RED, BorderSizePixel = 0, ZIndex = 11, Visible = false }), 9); dots[t[1]] = d
 			b.MouseButton1Click:Connect(function() ctx.switchTab(t[1]) end)
-		end
+		end end
 	end
 	local gd = {}
 	for i, g in ipairs(N.GROUPS) do
@@ -134,6 +193,7 @@ function N.build(ctx, Shared)
 				for i, g in ipairs(N.GROUPS) do local any = false; for _, t in ipairs(g[3]) do local b = badge(t[1]); any = any or b; if dots[t[1]] and i == curG then dots[t[1]].Visible = b end end; gd[i].Visible = any end
 				local idx = (G.majorRealm or 0) * 15 + (G.minorRealm or 0)          -- nothing ever sent the realm to Ranks
 				if Shared.loaded and idx > 0 and idx ~= sentIdx and os.clock() - sentAt > 20 then sentIdx, sentAt = idx, os.clock(); pcall(function() game:GetService("ReplicatedStorage").TrackStat:FireServer("realm", idx) end) end
+				pcall(N.tick, G, gb, drawSub, ctx, Shared)
 				task.wait(0.3)
 			end
 		end)
@@ -186,6 +246,9 @@ function N.start(ctx, Shared, again)          -- again: after Nirvana, choose a 
 	if G.path and G.path ~= "none" then
 		subt.Text = ((G.hybridPath and Core.HYBRIDS[G.hybridPath] and Core.HYBRIDS[G.hybridPath].name) or G.path:gsub("^%l", string.upper)) .. "     " .. (ctx.MAJOR_REALMS[(G.majorRealm or 0) + 1] or { name = "" }).name .. ", " .. (ctx.MINOR_STAGES[(G.minorRealm or 0) + 1] or "") .. "     life " .. ((G.reincarnations or 0) + 1)
 		button(box, "CONTINUE", GOLD, function() go() end, { Size = U(0, 320, 0, 52), TextSize = 18, ZIndex = 202 })
+	elseif not again and (G.reincarnations or 0) == 0 and (G.nirvanas or 0) == 0 then          -- v2: a first life starts with the prologue; the path is chosen in the white room
+		G.path = "none"; subt.Text = "A story about starting over."
+		button(box, "BEGIN", GOLD, function() go() end, { Size = U(0, 320, 0, 52), TextSize = 18, ZIndex = 202 })
 	else
 		subt.Text = (G.nirvanas or 0) > 0 and "You are ash. Choose what to become." or (G.reincarnations or 0) > 0 and "A new life. Choose its path." or "Choose your path. You will walk it for a whole life."
 		local r = mk("Frame", box, { BackgroundTransparency = 1, Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, ZIndex = 202 }); mk("UIListLayout", r, { FillDirection = Enum.FillDirection.Horizontal, Wraps = true, Padding = UDim.new(0, 12), HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder })

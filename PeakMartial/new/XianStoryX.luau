@@ -125,7 +125,7 @@ function X.loops(G, step)
 	local out, seen = {}, {}
 	for i, lp in ipairs(step.loops or {}) do
 		local k = lp.id or lp.title or ("l" .. i)
-		table.insert(out, { key = k, title = lp.title, desc = lp.desc, reward = lp.reward, interval = lp.interval or 4, onTick = lp.onTick, goal = lp.goal or (4 + hash(k) % 4), kind = lp.kind }); seen[lp.title or k] = true
+		table.insert(out, { key = k, title = lp.title, desc = lp.desc, reward = lp.reward, interval = math.min(3, (lp.interval or 4) * 0.5), onTick = lp.onTick, goal = math.max(2, math.ceil((lp.goal or (4 + hash(k) % 4)) * 0.5)), kind = lp.kind }  --[[ v2 (2026-12-15): loops take half as long ]]); seen[lp.title or k] = true
 	end
 	if not step.noLoops and step.id ~= "pregame" and step.id ~= "loading" and step.location ~= "void" and step.location ~= "real_world" then
 		local want = step.loopCount or (step.isHub and 6) or (step.major and 5) or (3 + hash(step.id) % 3)       -- 3 to 5 in a normal part, 6 in a hub
@@ -134,7 +134,7 @@ function X.loops(G, step)
 		for j = 0, #lib - 1 do
 			if #out >= want then break end
 			local d = lib[(h + j * 7) % #lib + 1]
-			if not seen[d[1]] then seen[d[1]] = true; table.insert(out, { key = "g_" .. d[1], title = d[1], desc = d[2], kind = d[3], goal = d[4] + (step.long and 4 or 0), interval = 2.5 + (hash(d[1]) % 4) * 0.5, reward = REWARD[d[3]] }) end
+			if not seen[d[1]] then seen[d[1]] = true; table.insert(out, { key = "g_" .. d[1], title = d[1], desc = d[2], kind = d[3], goal = math.max(2, math.ceil((d[4] + (step.long and 2 or 0)) * 0.5)), interval = 1.5 + (hash(d[1]) % 4) * 0.25, reward = REWARD[d[3]] }) end
 		end
 	end
 	cacheL[key] = out
@@ -254,6 +254,8 @@ end
 -- ───────────────────────────── arcs: the road bends according to who walks it
 function X.nextArc(G, targetId)
 	local A = X.arcs; if not A then return nil end
+	if G.path == nil or G.path == "none" then return nil end          -- never inside the prologue
+	local tg = X.STEPS and X.STEPS[targetId]; if tg and (tg.location == "void" or tg.location == "real_world") then return nil end
 	G.arcSeen = G.arcSeen or {}
 	G.arcClock = (G.arcClock or 0) + 1
 	if G.arcClock < 2 then return nil end                       -- at least two decisions between arcs
@@ -302,6 +304,7 @@ end
 -- texts may carry per-path / per-alignment endings: step.tail = { beast = "...", good = "...", evil = "..." }
 function X.text(G, st)
 	local t = st.logText or st.desc or ""
+	if t:find("{name}", 1, true) then local lp = game:GetService("Players").LocalPlayer; t = t:gsub("{name}", lp and lp.Name or "You") end
 	if st.tail then
 		local a = core().align(G.karma).rank
 		local add = st.tail[X.kind(G)] or (a >= 3 and st.tail.good) or (a <= -3 and st.tail.evil)
@@ -499,6 +502,12 @@ function X.render(S, keepLoop)
 				S.mkChoice(S.choiceCol, c.title, c.desc or "", c.karma or 0, function()
 					if c.lockFlag then G.flags[c.lockFlag] = true end
 					if c.flag then G.flags[c.flag] = true; if S.onFlag then pcall(S.onFlag, c.flag) end end
+					if c.setPath and (G.path == nil or G.path == "none") then          -- the prologue's karmic stance is the path
+						G.path = c.setPath; G.stageV = 10
+						pcall(S.recalcMult); pcall(S.recalcHp); pcall(S.updateArt); pcall(S.updateSidebar)
+						S.addLog("PATH OF THE " .. c.setPath:upper() .. ": your journey begins.")
+						task.delay(1.2, function() pcall(function() require(RS.XianPanels).tutorial(false) end) end)
+					end
 					X.deed(G, c.tag or ((c.karma or 0) >= 5 and "mercy") or ((c.karma or 0) <= -5 and "ruthless") or nil)
 					G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.choices = G.storyFlow.choices or {}
 					local out = {}; for _, o in ipairs(ch) do if o ~= c then table.insert(out, o.title) end end
@@ -527,5 +536,6 @@ function X.install(STEPS)
 	X.arcs.merged = true; X.STEPS = STEPS
 	for id, s in pairs(X.arcs.STEPS) do STEPS[id] = s end
 	local ok, e = pcall(function() require(RS:WaitForChild("XianBridges")).install(STEPS) end); if not ok then warn("XianBridges: " .. tostring(e)) end
+	local ok2, e2 = pcall(function() require(RS:WaitForChild("XianExpand")).install(STEPS, X.arcs) end); if not ok2 then warn("XianExpand: " .. tostring(e2)) end
 end
 return X

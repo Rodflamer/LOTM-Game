@@ -379,14 +379,16 @@ function P.qol()
 	local goTab
 	g.MouseButton1Click:Connect(function() if goTab then ctx.switchTab(goTab) end end)
 	local function goal()
-		if G.path == "none" then return "Choose a path", "Story tab: walk until Xian asks who you are", "story" end
+		if G.path == nil or G.path == "none" then return "Finish the prologue", "Story: day one of unemployment goes badly", "story" end
+		local pp = (G.reincarnations or 0) > 0 and 99 or (G.majorRealm or 0) * 10 + (G.minorRealm or 0)          -- v2: goals follow the tabs as they unlock
+		if pp < 2 then return "Cultivate to Stage III", math.floor((G.qi or 0) / Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0) * 100) .. "% to the next stage. Hold C", "cultivate" end
 		if not G.weapon then return "Discover your weapon soul", "Fortune, then Weapon: the first roll is free", "gacha" end
 		if not G.bloodline then return "Awaken a bloodline", "Fortune, then Bloodline", "gacha" end
 		if (G.elementRerolls or 0) > 0 and #(G.elements or {}) == 0 then return "Roll your first element", "Fortune", "gacha" end
-		if not G.sect or G.sect.name == "None" then return "Join a sect", "Only members get sect quests", "sect" end
+		if pp >= 8 and (not G.sect or G.sect.name == "None") then return "Join a sect", "Only members get sect quests", "sect" end
 		if G.sectMissions then for _, q in ipairs(G.sectMissions.list or {}) do if not q.done then return "Fight a sect mission", q.name, "sect" end end end
-		local ok = Core.canUpgradeHouse(G); if ok then return "Upgrade your house", "You can afford the next tier", "abode" end
-		for _, u in ipairs(Life.UPS[Core.abode(G).level]) do if Life.canUp(G, u[1]) then return "Build a " .. u[2]:lower(), "Abode tab", "abode" end end
+		local ok = pp >= 5 and Core.canUpgradeHouse(G); if ok then return "Upgrade your house", "You can afford the next tier", "abode" end
+		for _, u in ipairs(pp >= 5 and Life.UPS[Core.abode(G).level] or {}) do if Life.canUp(G, u[1]) then return "Build a " .. u[2]:lower(), "Abode tab", "abode" end end
 		if (G.spiritStones or 0) >= Core.meridianCost(G.meridians or 0) then return "Temper your meridians", "Stones tab", "incomeugrade" end
 		for _, q in ipairs(G.sectDuties and G.sectDuties.list or {}) do if q.have >= q.need and not q.claimed then return "Claim a sect duty", q.text, "sect" end end
 		if #Life.options(G) == 0 and (G.reincarnations or 0) > 0 then return "Walk a second path", "Two paths fuse into a hybrid", "hybrid" end
@@ -404,14 +406,14 @@ end
 
 -- ═══════════════════════════════════════════════ tutorial: short, shows the tab it talks about, skippable
 local TUT = {
-	{ "Welcome, cultivator", "This is a story you grow stronger inside. Two things feed each other: CULTIVATE for power, STORY for who you become. Two minutes and you will know the rest.", "cultivate" },
-	{ "Cultivate", "Press the button (or hold C) to gather Qi. Fifteen stages make a realm. Stages pass by themselves; a new REALM is a tribulation with a chance you can see, raise with insight, pills and your Scripture Pavilion, and try again if it fails.", "cultivate" },
-	{ "Story: three columns", "LOOPS (middle) are things you keep doing until their goal. INSTANTS (left) happen once and cannot be undone. CHOICES (right) decide where you go.", "story" },
-	{ "Choices close doors", "Some instants close a choice in the same chapter. The card warns you before you press it. Your path, your deeds and your alignment rank open some choices and lock others, so two lives never read the same.", "story" },
-	{ "Spirit Stones and Work", "Jobs pay stones and raise Work Mastery, which raises Qi. Stones buy techniques and Meridian Tempering, with no limit. This is the steady road.", "jobs" },
-	{ "Your house", "Every tier and every room strengthens you. The tab draws your house as it is, and the next one, with its bonuses.", "abode" },
-	{ "Elements, bloodline, weapon", "Roll them. The rates are exact and pity protects you. Rank matters: each one lists what it does.", "gacha" },
-	{ "Rebirth", "Reincarnate to keep your blood, house and deeds and start a stronger life. Walk two different paths and fuse them into a HYBRID. The Next box at the bottom right always knows a good step. Press H to see this again.", "reincarnation" },
+	{ "Welcome to Peak Martial", "You died at your desk. Now you start over as a cultivator. Two things drive everything: CULTIVATE to grow stronger, and the STORY to decide who you become. New tabs open as you grow. Press H any time to see this again.", "story" },
+	{ "Cultivate", "Press CULTIVATE or hold C to gather Qi. You also breathe in a little Qi while idle. Fill the bar to reach the next stage. Ten stages make a realm, and each new realm is a TRIBULATION: a chance you can see, raised by Insight, pills and your bloodline.", "cultivate" },
+	{ "Your stats", "Left side: QI is your progress. VITALITY is your health in battle. INSIGHT raises tribulation odds and buys Secrets. KARMA is your alignment, from Saint to Fiend, and it opens or locks story choices. Spirit Stones are money.", "cultivate" },
+	{ "Story", "Middle: LOOP ACTIONS. Run one until it reaches its goal; it pays out and opens the way on. Left: INSTANTS happen once. Right: CHOICES decide where you go. Some instants close a choice, and the card warns you first.", "story" },
+	{ "Arcs, endings, death", "Personal arcs about your path and your past will cut into the main road. Most end in an aftermath you choose. Turn away too soon and you can die: Xian brings you back, but it costs permanent Qi. The Story map shows every road.", "story" },
+	{ "Fortune", "Roll for a WEAPON SOUL, BLOODLINE, ELEMENTS and a CLAN. Your first weapon roll is free. Rarity runs from Common to Divine, the odds are shown exactly, and bad-luck protection guarantees a good roll in the end. Arsenal refines your weapon.", "gacha" },
+	{ "Growing stronger", "MERIDIANS turn Spirit Stones into permanent Qi. BODY trains six stats. WORK pays stones. ABODE is your house: every tier and room is a bonus. Later come SECT (duties, missions), FOREST (spirit beasts) and ALCHEMY (pills).", "cultivate" },
+	{ "Quests and rebirth", "QUESTS and milestones pay for things you would do anyway. When a life tops out, REBIRTH starts a stronger one and keeps your blood, house and deeds. Walk two paths and fuse them into a HYBRID. The NEXT box, bottom left, always knows a good step.", "quest" },
 }
 function P.tutorial(force)
 	G.flags = G.flags or {}
