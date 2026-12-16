@@ -245,7 +245,7 @@ function X.fallback(G, step)
 	local best
 	for _, c in ipairs(step.choices or {}) do
 		local g = not c.gate or select(2, pcall(c.gate, G)) == true
-		if g and not p.closed[c.title] and X.allowed(G, c, step) then return nil end
+		if g and not c.genEntry and not p.closed[c.title] and X.allowed(G, c, step) then return nil end          -- a detour off the road is not a way on
 		if c.leadsTo and (not best or math.abs(c.karma or 0) < math.abs(best.karma or 0)) then best = c end
 	end
 	return best
@@ -384,6 +384,7 @@ function X.render(S, keepLoop)
 	local IA, CA, GD = Color3.fromRGB(255, 185, 80), Color3.fromRGB(205, 145, 255), Color3.fromRGB(255, 220, 130)
 	local id = G.flags.storyStep or "pregame"
 	local step = S.STEPS[id] or S.STEPS.pregame
+	if step and step.regen then pcall(step.regen, G) end          -- v17: the unwritten road rebuilds its scene from the saved seed
 	if not step then S.mkInfo(S.instCol, "Loading the story", "One moment.", IA); return end
 	step.id = step.id or id
 	local k = G.karma or 0
@@ -408,6 +409,7 @@ function X.render(S, keepLoop)
 	local body = X.text(G, step)
 	if step.id == "xian_path_reveal" or step.id2 == "PATH_REVEAL" then body = S.getXianRevealText() end
 	for _, e in ipairs(X.echoesOf(G, step)) do body = body .. NL .. NL .. e.line end
+	do local eok, e = pcall(function() return require(RS.XianGen).echo(G, step) end); if eok and type(e) == "string" then body = body .. NL .. NL .. e end end          -- v17: what you did on the unwritten road follows you
 	if body ~= "" then local t = txt(S.instCol, body, 13, Color3.fromRGB(214, 206, 230)); t.LineHeight = 1.15 end
 	if not ok then
 		S.mkLocked(S.instCol, IA, "Locked: " .. why)
@@ -506,6 +508,7 @@ function X.render(S, keepLoop)
 					if c.lockFlag then G.flags[c.lockFlag] = true end
 					if c.ret then G.flags.arcReturn = c.ret end          -- a side story gives you back to the road you left
 					if c.npc then pcall(function() require(RS.XianSide).act(G, c.npc) end) end
+					if c.gen then local gok, ge = pcall(function() require(RS.XianGen).act(G, c.gen, S) end); if not gok then warn("XianGen act: " .. tostring(ge)) end end
 					if c.flag then G.flags[c.flag] = true; if S.onFlag then pcall(S.onFlag, c.flag) end end
 					if c.setPath and (G.path == nil or G.path == "none") then          -- the prologue's karmic stance is the path
 						G.path = c.setPath; G.stageV = 10

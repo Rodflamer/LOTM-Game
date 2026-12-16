@@ -302,7 +302,7 @@ local SAVE_KEYS = {
 	"inventory",     -- items from quests/story
 	"quests",        -- active/completed/notifications/sectCooldowns
 	"storyFlow",     -- visited/revealed nodes for the Story Flow tab
-	"abode","jobs","upgradeLevels","artifacts","weaponRerolls","gardenIngredients","pathsExperienced","reincPoints","pendingFreeRolls","weaponData","workData","meridians","artEq","artBag","forged","pity","sectDuties","contribution","counters","storyProg","deeds","arcSeen","arcClock","echoSeen","tree","techs","secrets","sectMissions","sectLeaveAt","achAtk","essence","miles","bestRealm","stageV","forest","conData","storyQi","hybridData","hybridLevel","breakPity","breakPill","awakenReady","lastSeen","trialUsed","achievements","achHp","autoWork","activeBoosts","npcs","_dragonBreakthroughMult",
+	"abode","jobs","upgradeLevels","artifacts","weaponRerolls","gardenIngredients","pathsExperienced","reincPoints","pendingFreeRolls","weaponData","workData","meridians","artEq","artBag","forged","pity","sectDuties","contribution","counters","storyProg","deeds","arcSeen","arcClock","echoSeen","tree","techs","secrets","sectMissions","sectLeaveAt","achAtk","essence","miles","bestRealm","stageV","forest","conData","storyQi","hybridData","hybridLevel","breakPity","breakPill","awakenReady","lastSeen","trialUsed","achievements","achHp","autoWork","activeBoosts","npcs","world","_dragonBreakthroughMult",
 }
 
 -- Safe recursive copy (avoids instances/functions which can't be DataStore-saved)

@@ -22,6 +22,20 @@ Rules:
 
 ---
 
+## 2026-12-16 · tyrengramm (with Claude) · Peak Martial place v629 (not published)
+
+**The Unwritten Road: a hybrid endless story (hand-written backbone + procedural side roads + deed memory, AI layer OFF)**
+- New `ReplicatedStorage.XianGen`: about half of the main chapters now offer "Step off the road for a while". It opens endless generated side scenes (19 scene shapes, such as a stranger in need, an ambush, a ruin, a beast, a dispute, an omen, a bounty, a plea, revenge by a dead man's kin, a debt come due, a rival or a curse). Each scene has 9 choices plus "Return to your road", with risk %, stone costs and insight gates.
+- Choices write to a world memory, `G.world`: people met (up to 40, with the forgettable ones pruned first), who died and who they left behind, debts, grudges, followers, reputation (honour / infamy / fear, which fades slowly) and the last 30 facts. These come back later as their own scenes, as rumours, and as one-line echoes in about 1 in 3 hand-written chapters (`Gen.echo`).
+- The detour door always returns to the chapter it came from. It is always open, never changes main-story flags and never counts as a way forward (`XianStoryX` gate check skips `genEntry`). `gen_scene` has no loops or instants and is a `side` step, so the story map ignores it.
+- `XianStoryX`: render calls `step.regen` (rebuilds the scene from its seed, so a rejoin shows the same scene) and appends `Gen.echo`; the choice handler calls `Gen.act` for `c.gen`. `XianExpand` installs the doors (`E.stats.gen` = door count).
+- New `ServerScriptService.XianGenAI`: an optional AI rewrite of the scene prose only. **OFF (`ENABLED = false`), `callModel` is a stub, costs nothing.** The header lists the steps to switch it on (allow HTTP, secret `GEN_AI_KEY`, fill in callModel). The output is text-filtered and rate-limited.
+- **Watch out: new save key `world`** (added to the key lists in XianServer and XianGame). Old saves just start with an empty memory.
+- Tested on test DataStore PMTEST8 (reverted to `XianPlayerData_v1`): headless 3×300 random scenes with 0 errors; in Play: enter, choose (a risk loss halved vitality), forced follow-up scene, return to the same chapter, 0 console errors or warnings.
+- Repo note: `src/XianGame.luau` is still the stale older copy. Only XianServer, XianStoryX, XianExpand, XianGen and XianGenAI were exported.
+
+---
+
 ## 2026-12-16 · tyrengramm (with Claude) · Peak Martial place v627 (not published)
 
 **What:** The tutorial is now a forced guided tour of every tab.
