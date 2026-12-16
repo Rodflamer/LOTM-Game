@@ -8,6 +8,7 @@ local F = {}
 local V2, U, C3 = Vector2.new, UDim2.new, Color3.fromRGB
 local BOLD, REG = Enum.Font.GothamBold, Enum.Font.Gotham
 local GREEN = C3(110, 230, 150)
+local RED = C3(235, 70, 70)          -- v19: crossroads and the fate roads they open
 local GOLD, DIM, INK, BG = C3(255, 205, 90), C3(150, 142, 170), C3(232, 226, 242), C3(13, 12, 19)
 local PAL = { C3(140, 198, 63), C3(0, 162, 224), C3(241, 90, 36), C3(199, 92, 170), C3(255, 203, 5), C3(0, 146, 69), C3(110, 198, 235), C3(237, 28, 36), C3(142, 106, 66), C3(146, 39, 143), C3(215, 223, 35), C3(247, 147, 30), C3(226, 180, 140), C3(0, 128, 160) }
 local DX, DY = 84, 34
@@ -22,6 +23,8 @@ function F.edges(STEPS, VAR, id)
 	end
 	for _, c in ipairs(s.choices or {}) do if not c.side then add(c.leadsTo, c.title) end end          -- v4: side-story hooks are folded
 	for _, i in ipairs(s.instants or {}) do add(i.leadsTo, i.title) end
+	for _, cid in ipairs(s.crossOut or {}) do add(cid, "Crossroads") end          -- v19
+	if s.crossroads and s.crossAt then add(s.crossAt, "Freeze") end
 	add(s.nextStep, nil)
 	return out
 end
@@ -281,6 +284,8 @@ function F.build(ctx, Shared)
 			local function add(t, size, col, f) local l = text(c, t, size, col, f); l.ZIndex = 21 return l end
 			local fo = map.S[id] and map.S[id].folded
 			if not known and fo then add("A life within the life", 14, C3(230, 190, 120), BOLD); add(fo .. " chapters. It finds you when you are who it is looking for.", 12, DIM, REG) return end
+			if not known and s and s.crossroads then add("A CROSSROADS", 14, RED, BOLD); add("Ten seconds, one extreme choice, and the whole road bends. Its roads skip years of the story.", 12, DIM, REG) return end
+			if not known and s and s.fate then add("A road only an extreme choice opens", 14, RED, BOLD); add("Reached only from a crossroads. It skips part of the main story and rejoins it later.", 12, DIM, REG) return end
 			if not known then
 				add("A chapter you have not reached", 14, DIM, BOLD)
 				local from = {}; for k, es in pairs(map.out) do if seen(k) then for _, e in ipairs(es) do if e.to == id then table.insert(from, title(k)) end end end end
@@ -311,7 +316,8 @@ function F.build(ctx, Shared)
 		local dim = function(col) return col:Lerp(BG, 0.62) end
 		local function draw(nd)
 			local g, on = {}, lit(nd)
-			local base = PAL[(nd.hue - 1) % #PAL + 1]; local col = on and base or dim(base)
+			local sx = X.STEPS[nd.id] or {}
+			local base = (sx.crossroads or sx.fate) and RED or PAL[(nd.hue - 1) % #PAL + 1]; local col = on and base or dim(base)
 			local y, px, py = nd.y + 30, nd.parent and nd.parent.x or nd.x - 50 - #nd.chain * 18, nd.parent and nd.parent.y + 30 or nd.y + 30
 			local th = math.max(2, 5 * zoom)
 			local function fr(x, yy, w, h) local f = mk("Frame", sheet, { Position = U(0, Z(x), 0, Z(yy)), Size = U(0, w, 0, h), BackgroundColor3 = col, BorderSizePixel = 0, ZIndex = on and 4 or 3 }); round(f, math.ceil(th / 2)); table.insert(g, f); return f end
@@ -331,6 +337,11 @@ function F.build(ctx, Shared)
 			line(bb, me and GOLD or known and base or C3(84, 80, 100), (me and 5 or 3) * zoom)
 			local fo = map.S[nd.id] and map.S[nd.id].folded
 			if fo then bb.Rotation = 45; local uc = bb:FindFirstChildOfClass("UICorner"); if uc then uc.CornerRadius = UDim.new(0, 4) end; bb.BackgroundColor3 = C3(74, 62, 46) end
+			if sx.crossroads then          -- v19: a crossroads is a big red diamond, named even before you reach it
+				bb.Rotation = 45; bb.Size = U(0, d * 1.5, 0, d * 1.5); local uc = bb:FindFirstChildOfClass("UICorner"); if uc then uc.CornerRadius = UDim.new(0, 3) end
+				bb.BackgroundColor3 = known and C3(255, 130, 120) or C3(96, 30, 30)
+				if zoom >= 0.5 then table.insert(g, text(sheet, "CROSSROADS", 10, RED, BOLD, { Position = U(0, Z(nd.x) - 50, 0, Z(y) + d), Size = U(0, 100, 0, 14), AutomaticSize = Enum.AutomaticSize.None, TextWrapped = false, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 9 })) end
+			end
 			table.insert(g, bb); bb.MouseButton1Click:Connect(function() if sel == nd.id then close() else pick(nd.id, nd) end end)
 			if me then
 				local ring = round(mk("Frame", sheet, { AnchorPoint = V2(0.5, 0.5), Position = bb.Position, Size = U(0, d * 1.2, 0, d * 1.2), BackgroundTransparency = 1, ZIndex = 5 }), 60); local st = line(ring, GOLD, 2); table.insert(g, ring)
@@ -379,7 +390,7 @@ function F.build(ctx, Shared)
 		view.InputEnded:Connect(function(i) if i.UserInputType == Enum.UserInputType.MouseButton1 then drag = nil end end)
 		-- floats over the map whenever your chapter is off screen
 		local fl = button(frame, "Jump to my chapter", GOLD, function() go(here(), true) end, { AnchorPoint = V2(0.5, 1), Position = U(0.5, 0, 1, -14), Size = U(0, 190, 0, 34), ZIndex = 30, Visible = false, TextSize = 13 })
-		local lg = text(frame, "Tap a chapter you have lived to recall it. Lit roads are yours.", 12, DIM, REG, { Position = U(0, 12, 0, 10), Size = U(0, 400, 0, 18), AutomaticSize = Enum.AutomaticSize.None, ZIndex = 30, BackgroundTransparency = 0, BorderSizePixel = 0, BackgroundColor3 = BG })
+		local lg = text(frame, "Tap a chapter you have lived to recall it. Lit roads are yours. Red diamonds are crossroads.", 12, DIM, REG, { Position = U(0, 12, 0, 10), Size = U(0, 560, 0, 18), AutomaticSize = Enum.AutomaticSize.None, ZIndex = 30, BackgroundTransparency = 0, BorderSizePixel = 0, BackgroundColor3 = BG })
 		task.delay(6, function() if lg.Parent then lg:Destroy() end end)
 		task.spawn(function()
 			local at = here()

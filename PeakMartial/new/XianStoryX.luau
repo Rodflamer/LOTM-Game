@@ -294,6 +294,7 @@ local function go(S, id, why)
 	if id == "__return" then id = G.flags.arcReturn or "ongoing_cultivation"; G.flags.arcReturn = nil end
 	do local r = S.STEPS[id]; if r and r.route then local ok, to = pcall(r.route, G); if ok and to and S.STEPS[to] then id = to end end end          -- v12: a person's story picks the chapter that fits where you are with them
 	if not S.STEPS[id] then S.addLog("The road there is not written yet."); return end
+	do local cok, cid = pcall(function() return require(RS.XianCross).due(G, id) end); if cok and cid and S.STEPS[cid] then G.flags.arcReturn = id; id = cid end end          -- v19: a crossroads takes over the chapter it guards, once
 	do local mok, mid = pcall(function() return require(RS.XianMenace).due(G, id, S.STEPS[id]) end); if mok and mid and S.STEPS[mid] then G.flags.arcReturn = id; S.STEPS[mid].route(G); id = mid end end          -- v18: a menace at 10 takes over the next chapter
 	G.flags.storyStep = id
 	local st = S.STEPS[id]
@@ -460,6 +461,7 @@ function X.render(S, keepLoop)
 	local body = X.text(G, step)
 	if step.id == "xian_path_reveal" or step.id2 == "PATH_REVEAL" then body = S.getXianRevealText() end
 	do local mok, ml = pcall(function() return require(RS.XianMenace).banner(G) end); if mok and type(ml) == "string" then txt(b, ml, 11, Color3.fromRGB(255, 120, 130), Enum.Font.GothamBold) end end
+	if not step.crossroads then pcall(function() require(RS.XianCinema).strip(S, step) end) end          -- v19: the chapter's picture and the cinema screen
 	if G._storyNote then local n = G._storyNote; G._storyNote = nil; local f = box(S, S.instCol, n.col or GREEN, 1.4, 0.8); txt(f, n.title or "", 12, n.col or GREEN, Enum.Font.GothamBold); txt(f, n.text or "", 13, Color3.fromRGB(225, 218, 238)) end
 	if body ~= "" then          -- v18: long passages come in pages
 		local key = tostring(step.id) .. "|" .. #body
@@ -594,8 +596,9 @@ function X.render(S, keepLoop)
 				if type(d.gw) == "string" then local f = box(S, par, RED, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, d.gw, 11, RED)
 				else local f = box(S, par, GREY, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. (d.cwhy or "something you have not become yet"), 11, AMBER) end
 			else
-				S.mkChoice(par, c.title, (c.desc or "") .. preview(S, G, step, c, ch), c.karma or 0, function()
+				local fn = function()
 					if c.lockFlag then G.flags[c.lockFlag] = true end
+					if c.cross and c.leadsTo ~= "__return" then G.flags.arcReturn = nil end          -- v19: an extreme road does not come back
 					if c.ret then G.flags.arcReturn = c.ret end          -- a side story gives you back to the road you left
 					if c.npc then pcall(function() require(RS.XianSide).act(G, c.npc) end) end
 					if c.men then local mok, me = pcall(function() require(RS.XianMenace).act(G, c.men, S) end); if not mok then warn("XianMenace act: " .. tostring(me)) end end
@@ -616,10 +619,18 @@ function X.render(S, keepLoop)
 					local res = c.fx and X.apply(G, c.fx, S) or ""
 					S.addLog("Choice: " .. c.title); S.addLogEntry("You chose:", c.title .. NL .. NL .. (c.recap or "") .. (res ~= "" and NL .. res or "") .. NL .. "Karma " .. math.floor(G.karma or 0) .. "  (" .. core().align(G.karma).name .. ")")
 					local to = c.leadsTo
-					if to and to ~= "__return" and not step.arcTitle and not c.ret then local arc = X.nextArc(G, to); if arc then to = arc end end
+					if to and to ~= "__return" and not step.arcTitle and not c.ret and not step.crossroads then local arc = X.nextArc(G, to); if arc then to = arc end end
 					if to then go(S, to) else pcall(S.saveG); X.render(S) end
-				end, c.major)
+				end
+				d.act = fn
+				if par then S.mkChoice(par, c.title, (c.desc or "") .. preview(S, G, step, c, ch), c.karma or 0, fn, c.major) end
 			end
+		end
+		if step.crossroads then          -- v19: a crossroads is played on the cinema screen, against the clock
+			for _, d in ipairs(cards) do if d.st == "open" then draw(d, nil) end end
+			local cok, ce = pcall(function() require(RS.XianCinema).crossCards(S, step, cards) end)
+			if not cok then warn("XianCinema: " .. tostring(ce)); for _, d in ipairs(cards) do draw(d, S.choiceCol) end end
+			return
 		end
 		local rest = {}
 		for _, d in ipairs(cards) do if head[d] and not free(d) then draw(d, S.choiceCol) elseif not head[d] then table.insert(rest, d) end end
@@ -652,5 +663,6 @@ function X.install(STEPS)
 	local ok, e = pcall(function() require(RS:WaitForChild("XianBridges")).install(STEPS) end); if not ok then warn("XianBridges: " .. tostring(e)) end
 	local ok2, e2 = pcall(function() require(RS:WaitForChild("XianExpand")).install(STEPS, X.arcs) end); if not ok2 then warn("XianExpand: " .. tostring(e2)) end
 	local ok3, e3 = pcall(function() require(RS:WaitForChild("XianMenace")).install(STEPS) end); if not ok3 then warn("XianMenace: " .. tostring(e3)) end          -- v18
+	local ok4, e4 = pcall(function() require(RS:WaitForChild("XianCross")).install(STEPS, X.arcs) end); if not ok4 then warn("XianCross: " .. tostring(e4)) end          -- v19: crossroads and fate roads
 end
 return X

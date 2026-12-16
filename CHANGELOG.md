@@ -22,6 +22,26 @@ Rules:
 
 ---
 
+## 2026-12-16 · tyrengramm (with Claude) · Peak Martial: Crossroads, cinema screen, story breakdown (place v634)
+- **New `XianCinema`** (ReplicatedStorage): a movie screen for any chapter. It has letterbox bars, the chapter's picture (or a painted stand-in in the place's colours), a slow push-in, a title card, and the text a page at a time. Every chapter now shows a small "Watch this chapter on the cinema screen" link; a chapter that has art shows a wide picture you tap to watch.
+  - **To add art:** put `rbxassetid://` ids in `Cin.ART` at the top of the module. The most specific match wins: `steps[chapter id]`, then `arcs[arc title]`, then `acts[n]`, then `places[kind]` (town, temple, wild, ruin, war, throne, archive, road, cave). Use images 16:9 or wider, at least 1280 px wide, with the subject in the middle third.
+- **New `XianCross`**: 4 timed CROSSROADS with extreme choices (Three Winds, Empty Seat, Ninth Hour, Guide's Throat).
+  - Each one takes over its chapter once per life. The player reads the scene, presses FACE THE MOMENT and gets 10 s to choose; waiting counts as Freeze and the story continues as written.
+  - Each extreme road is 2 new chapters, skips 2 to 35 chapters, sets a permanent `fate_*` flag and adds an echo. That is 28 new chapters in total.
+  - Karma gating still applies: a saint can't strike first, a tyrant can't swear kin, and the neutral option is always open.
+- **`XianStoryX`**: the crossroads takeover in `go()`, the cinema link in render, the crossroads card in the choice column, and the crossroads skip the next arc.
+- **`XianFlow`** (story map): crossroads are big red diamonds labelled CROSSROADS, fate roads and their edges are red, and the legend is updated.
+- No new save keys: the fate flags and `cx_seen_*` live in `G.flags`.
+- **`PeakMartial/STORY_BREAKDOWN.md`**: the whole story act by act, every major decision, and what each crossroads does.
+- Tested on a test DataStore (then set back to the real one):
+  - The takeover, the cinema overlay, the 10 s countdown and karma colouring all work.
+  - Timeout gives Freeze and the "You hesitated" note.
+  - A real click on "Walk away" goes to the fate road with karma 0.
+  - The story map shows the red diamond.
+  - The headless check found 0 dangling links.
+  - Not tested: the other 3 crossroads by real play, mobile layout.
+
+
 ## 2026-12-16 · tyrengramm (with Claude) · Peak Martial place v632 (not published)
 
 **Research-driven story improvements: visible memory, previews, pacing, choice folding, Chronicle tab, Menaces**
