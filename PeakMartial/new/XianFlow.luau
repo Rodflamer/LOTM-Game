@@ -119,7 +119,7 @@ function F.layout(STEPS, VAR, ARCS)
 			local o = out[cur]
 			if #o == 1 and not back[cur .. ">" .. o[1].to] and not o[1].kind and indeg[o[1].to] == 1 and not g.arcOf[o[1].to] then table.insert(chain, cur); cur = o[1].to; eaten[cur] = true else break end
 		end
-		local n = { id = cur, chain = chain, kids = {}, outs = {}, backs = {}, x = 0, arc = g.arcOf[id] }
+		local n = { id = cur, chain = chain, kids = {}, outs = {}, backs = {}, x = 0, arc = g.arcOf[id], det = STEPS[cur] and STEPS[cur].detour == true }
 		for _, c in ipairs(chain) do at[c] = n end
 		at[cur] = n; table.insert(nodes, n)
 	end end
@@ -129,7 +129,11 @@ function F.layout(STEPS, VAR, ARCS)
 	rootN.x = DX + #rootN.chain * 18 + 40
 	for _, n in ipairs(nodes) do
 		width = math.max(width, n.x)
-		for _, o in ipairs(n.outs) do local t = o.to; local nx = n.x + DX + #t.chain * 18; if not t.parent or nx > t.x then t.parent = n; t.x = nx end end
+		for _, o in ipairs(n.outs) do          -- v15: x is one step past the LATEST way in; the parent is the main road when there is one, so a detour sits beside it as a fork that rejoins
+			local t = o.to; local nx = n.x + DX + #t.chain * 18
+			if nx > t.x then t.x = nx end
+			if not t.parent or (t.parent.det and not n.det) or (t.parent.det == n.det and nx > (t.px or 0)) then t.parent = n; t.px = nx end
+		end
 	end
 	for i, n in ipairs(nodes) do n.order = i; if n.parent then table.insert(n.parent.kids, n) end end
 	local merges = {}
@@ -343,7 +347,7 @@ function F.build(ctx, Shared)
 			local ax, ay, bx, by = Z(a.x), Z(a.y + 30), Z(c.x), Z(c.y + 30)
 			local on = lit(a) and lit(c)
 			local dx = math.max(22, math.abs(bx - ax) * 0.45)
-			local col = on and PAL[(a.hue - 1) % #PAL + 1]:Lerp(Color3.new(1, 1, 1), 0.25) or (sel and (a.id == sel or c.id == sel)) and C3(230, 226, 240) or (m.back and C3(54, 48, 72) or PAL[(a.hue - 1) % #PAL + 1]:Lerp(BG, 0.78))
+			local col = on and PAL[(a.hue - 1) % #PAL + 1]:Lerp(Color3.new(1, 1, 1), 0.25) or (sel and (a.id == sel or c.id == sel)) and C3(230, 226, 240) or (m.back and C3(54, 48, 72) or PAL[(a.hue - 1) % #PAL + 1]:Lerp(BG, 0.55))
 			local ok, p = pcall(function()
 				local pt = Instance.new("Path2D"); pt.Color3 = col; pt.Thickness = math.max(1, (on and 3 or 2) * zoom); pt.ZIndex = on and 2 or 1
 				pt:SetControlPoints({ Path2DControlPoint.new(U(0, ax, 0, ay), U(0, -dx, 0, 0), U(0, dx, 0, 0)), Path2DControlPoint.new(U(0, bx, 0, by), U(0, -dx, 0, 0), U(0, dx, 0, 0)) })

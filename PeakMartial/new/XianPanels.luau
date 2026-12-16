@@ -335,7 +335,7 @@ function P.qol()
 	local now = os.time()
 	if G.lastSeen and now - G.lastSeen > 300 and G.path ~= "none" then
 		local secs = now - G.lastSeen
-		local q, s = Core.offline(G, secs, G.qiMultiplier or 1)
+		local _, s = Core.offline(G, secs, G.qiMultiplier or 1); local q = 0          -- v3: no Qi while away, only Spirit Stones
 		if q > 0 or s > 0 then
 			G.qi = (G.qi or 0) + q; G.spiritStones = (G.spiritStones or 0) + s
 			task.spawn(function() while not G._gameHasStarted do task.wait(0.3) end; task.wait(0.6)          -- v3: after the title screen, not on top of it
@@ -343,7 +343,7 @@ function P.qol()
 			local dim = mk("TextButton", sg, { Text = "", AutoButtonColor = false, Size = U(1, 0, 1, 0), BackgroundColor3 = Color3.new(), BackgroundTransparency = 0.45 })
 			local f = card(dim, GOLD, 18); f.AnchorPoint = V2(0.5, 0.5); f.Position = U(0.5, 0, 0.5, 0); f.Size = U(0, 340, 0, 0)
 			text(f, "While you were away", 20, GOLD, BOLD, { TextXAlignment = Enum.TextXAlignment.Center })
-			text(f, ("%s of quiet breathing (up to 8 hours count)"):format(Core.time(secs)), 12, DIM, REG, { TextXAlignment = Enum.TextXAlignment.Center })
+			text(f, ("%s away (up to 8 hours count)"):format(Core.time(secs)), 12, DIM, REG, { TextXAlignment = Enum.TextXAlignment.Center })
 			text(f, (q >= 1 and ("+" .. Core.fmt(q) .. " Qi" .. NL) or "") .. "+" .. Core.fmt(s) .. " Spirit Stones", 17, GREEN, BOLD, { TextXAlignment = Enum.TextXAlignment.Center })
 			button(f, "CONTINUE", GOLD, function() sg:Destroy() end)
 			end)
@@ -409,7 +409,7 @@ end
 -- ═══════════════════════════════════════════════ tutorial: short, shows the tab it talks about, skippable
 local TUT = {
 	{ "Welcome to Peak Martial", "You died at your desk. Now you start over as a cultivator. Two things drive everything: CULTIVATE to grow stronger, and the STORY to decide who you become. New tabs open as you grow. Press H any time to see this again.", "story" },
-	{ "Cultivate", "Press CULTIVATE or hold C to gather Qi. You also breathe in a little Qi while idle. Fill the bar to reach the next stage. Ten stages make a realm, and each new realm is a TRIBULATION: a chance you can see, raised by Insight, pills and your bloodline.", "cultivate" },
+	{ "Cultivate", "Press CULTIVATE or hold C to gather Qi. Qi never grows by itself: you only gain it while cultivating. Fill the bar to reach the next stage. Ten stages make a realm, and each new realm is a TRIBULATION: a chance you can see, raised by Insight, pills and your bloodline.", "cultivate" },
 	{ "Your stats", "Left side: QI is your progress. VITALITY is your health in battle. INSIGHT raises tribulation odds and buys Secrets. KARMA is your alignment, from Saint to Fiend, and it opens or locks story choices. Spirit Stones are money.", "cultivate" },
 	{ "Story", "Middle: LOOP ACTIONS. Run one until it reaches its goal; it pays out and opens the way on. Left: INSTANTS happen once. Right: CHOICES decide where you go. Some instants close a choice, and the card warns you first.", "story" },
 	{ "Arcs, endings, death", "Personal arcs about your path and your past will cut into the main road. Most end in an aftermath you choose. Turn away too soon and you can die: Xian brings you back, but it costs permanent Qi. The Story map shows every road.", "story" },

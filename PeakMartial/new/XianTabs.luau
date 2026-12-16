@@ -559,7 +559,7 @@ local SEC = {
 	{ "On Wealth", {
 		{ "The honest streak", "Work mastery 5", function() return Core.work(G).level >= 5 end, "Jobs finished within 90 seconds of each other build a streak, up to +50% pay. Auto work keeps it alive while you read." },
 		{ "Compound stones", "Meridian 10", function() return (G.meridians or 0) >= 10 end, "Meridians grow a little faster than they look: each rank adds more than the last. Cheap early, and never wasted by rebirth." },
-		{ "Sleep", "Build a bamboo grove", function() return Core.Life.yard(G).grove == true end, "Eight hours of absence count. Qi gained while away cannot pass a breakthrough, so leave with an empty bar." },
+		{ "Sleep", "Build a bamboo grove", function() return Core.Life.yard(G).grove == true end, "Eight hours of absence count, but only for Spirit Stones. Qi never grows by itself: it is only ever cultivated." },
 		{ "The cap of the house", "Own a Timber Courtyard", function() return Core.abode(G).level >= 3 end, "Nothing built in a yard is ever lost. A bigger house only gives it more room, and better things to stand beside." },
 		{ "Contribution", "Join a sect", function() return T.sectInfo() ~= nil end, "Claiming every daily duty pays 30 extra and raises the streak, which raises all duty rewards by 5% a day up to ten days." } } },
 	{ "Forbidden", {
@@ -568,6 +568,14 @@ local SEC = {
 		{ "What fire keeps", "Enter Nirvana", function() return (G.nirvanas or 0) >= 1 end, "Nirvana burns what you own, not what you are: meridians, techniques, secrets, work and fates remain, and there are stories only ash can read." },
 		{ "The player", "Open twenty secrets", function() local n = 0 for _ in pairs(G.secrets or {}) do n += 1 end return n >= 20 end, "Xian knows there is someone holding the one who holds the sword. In the next life, when the white light comes, listen to the first sentence again." } } },
 }
+-- v14: a sealed secret shows only its hint name. The requirement is never written; the name is the clue.
+local HINT = {
+	{ "The Calloused Palm", "The Second Cradle", "The Scorched Attempt", "A Mind Filled to the Brim", "Five Colours of Heaven" },
+	{ "The Door You Shut", "A Story Only Yours", "The Vow at the Fork", "Twenty Footprints", "A Fate Carried Over", "The Far End of the Scale" },
+	{ "Five Times Through the Fire", "The Weapon That Knows Your Hand", "Blood of Rare Colour", "Two Rivers, One Bed", "Family and Steel" },
+	{ "The Seasoned Labourer", "Ten Opened Channels", "Rustling in the Yard", "Beams of Timber", "Robes of a Sect" },
+	{ "Feet on Three Roads", "Blood of the Heavens", "What Rises From Ash", "The Twentieth Page" },
+}
 function T.secretCount() local n, t = 0, 0; for i, s in ipairs(SEC) do for j in ipairs(s[2]) do t += 1; if G.secrets and G.secrets[i .. "_" .. j] then n += 1 end end end return n, t end
 function T.library()
 	local p = panels.library
@@ -575,7 +583,7 @@ function T.library()
 	build = function()
 		wipe(p); G.secrets = G.secrets or {}
 		local n, t = T.secretCount()
-		title(p, "Hall of Secrets", "True things about this world that nobody tells you. Live them, then pay insight to understand them.")
+		title(p, "Hall of Secrets", "True things about this world that nobody tells you. Each sealed page shows only a name. Live what it hints at, then pay insight to understand it.")
 		local c = card(p, GOLD, 12); kv(c, "Understood", n .. " / " .. t, GOLD); kv(c, "Comprehension", ("Qi +%d%%"):format(n * 2), GREEN); kv(c, "Insight", math.floor(G.insight or 0) .. " / " .. (G.insightMax or 50)); bar(c, GOLD, 8).Size = U(n / t, 0, 1, 0)
 		for i, s in ipairs(SEC) do
 			text(p, s[1], 16, INK, BOLD)
@@ -585,8 +593,9 @@ function T.library()
 				local got = G.secrets[k]
 				local cost = 4 + i * 2
 				local cc = card(p, got and GOLD or met and GREEN or nil, 11)
-				text(cc, (got or met) and x[1] or "A sealed page", 15, got and GOLD or met and INK or DIM, BOLD)
-				text(cc, got and x[4] or ("To unseal: " .. x[2]), 13, got and INK or DIM)
+				local hint = (HINT[i] and HINT[i][j]) or "A sealed page"
+				text(cc, got and x[1] or hint, 15, got and GOLD or met and INK or DIM, BOLD)
+				text(cc, got and x[4] or met and "You have lived this. Spend insight to understand it." or "Sealed. Its name is the only clue.", 13, got and INK or met and GREEN or DIM)
 				if met and not got then button(cc, "UNDERSTAND     " .. cost .. " insight", (G.insight or 0) >= cost and GOLD or GREY, function() if (G.insight or 0) < cost then P.toast("Not enough insight", RED) return end; G.insight -= cost; G.secrets[k] = true; P.toast("You understand: " .. x[1], GOLD); changed(); build() end) end
 			end
 		end

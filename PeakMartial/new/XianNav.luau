@@ -16,7 +16,7 @@ N.GROUPS = {
 	{ "Rebirth", C3(200, 120, 255), { { "reincarnation", "Rebirth" }, { "reinctree", "Path tree" }, { "hybrid", "Hybrid" } } },
 	{ "Self", C3(110, 200, 230), { { "stats", "Cultivator" }, { "inventory", "Inventory" }, { "leaderboard", "Ranks" }, { "store", "Store" }, { "updates", "Updates" } } },
 }
--- v2 (2026-12-15): tabs open as you grow, breakthroughs land on screen, and you breathe in a little Qi while idle
+-- v2 (2026-12-15): tabs open as you grow, breakthroughs land on screen (idle Qi removed in v3)
 N.GATE = { inventory = 1, quest = 1, realms = 2, incomeugrade = 2, body = 3, jobs = 3, leaderboard = 3, artifact = 3, abode = 5, storyflow = 5, library = 8, sect = 8, forest = 10, alchemy = 10, reincarnation = 20, reinctree = 20, hybrid = 20 }
 N.NEWS = { inventory = "Inventory: everything you carry", quest = "Quests: goals that pay out", realms = "Realms: the road ahead, all thirty of them", incomeugrade = "Meridians: turn Spirit Stones into permanent Qi", body = "Body: train six stats that change how you cultivate", jobs = "Work: earn Spirit Stones on the side", leaderboard = "Ranks: see who climbs fastest", artifact = "Arsenal: refine your weapon soul", abode = "Abode: build a house; every room is a bonus", storyflow = "Story map: every road you could take", library = "Secrets: spend Insight on lore and techniques", sect = "Sect: duties, missions and allies", forest = "Forest: tame spirit beasts", alchemy = "Alchemy: brew pills", reincarnation = "Rebirth: start a stronger life", reinctree = "Path tree: spend rebirth points", hybrid = "Hybrid: fuse two paths" }
 function N.open(G, id)
@@ -62,18 +62,7 @@ function N.tick(G, gb, drawSub, ctx, Shared)
 	end
 	lastMaj, lastMin = maj, mn
 	primed = Shared.loaded == true and G._gameHasStarted == true
-	if os.clock() - lastBreath >= 1 then
-		lastBreath = os.clock()
-		if primed and G.path and G.path ~= "none" and not G.autoCultivate and not G.breakingThrough then
-			local need = Core.qiNeed(maj, mn)
-			if (G.qi or 0) < need then
-				breathAcc += Core.gain(G, G.qiMultiplier or 1) * 0.3
-				local whole = math.floor(breathAcc)
-				if whole >= 1 then breathAcc -= whole; G.qi = math.min(need, (G.qi or 0) + whole) end
-				if G.qi >= need and mn < (Core.STAGES or 10) - 1 and Shared.breakNow then task.spawn(Shared.breakNow) end
-			end
-		end
-	end
+	-- v3: no idle Qi. Qi only comes from cultivating (pressing, holding C, or the Auto-Cultivate pass) and story rewards.
 end
 function N.build(ctx, Shared)
 	local G, panels = ctx.G, ctx.tabPanels

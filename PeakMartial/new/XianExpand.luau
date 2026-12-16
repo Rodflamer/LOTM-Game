@@ -298,6 +298,95 @@ function E.choices(STEPS)
 	return n
 end
 
+-- ══════════════════════════════════════════════ v2: detours, so no stretch of road is a straight line
+-- A chapter whose every choice leads to the same next chapter gets a side road: one of its choices (an added one
+-- if it has any) turns off into a detour scene that rejoins further on. Some detours are two scenes long, and
+-- where the next chapter carries no flags or rewards a detour may cut straight past it. Flags on a turned choice
+-- are kept (a flag is set by the choice, wherever it leads).
+E.DETOUR = {
+	{ "The Long Way Round", "The direct road is watched, or flooded, or simply wrong in a way you can feel in your teeth. You take the long way. It winds through country nobody bothers to name, and every turn of it is a small decision of its own.", { "Help the farmer whose cart is stuck", "It costs you an hour and a clean robe." }, { "Read the land as you go", "You learn more from the long way than the short one ever taught." }, { "Take the toll road and skip the toll", "The keeper is asleep. You don't wake him." } },
+	{ "A Stranger at the Fire", "Someone has made camp where you meant to rest. They are travel-worn, armed, and pretend not to be watching you. There is room at the fire for two, if you want it.", { "Share your food and sit", "They tell you which roads are safe this season." }, { "Sit apart and listen", "They talk in their sleep. Useful things." }, { "Take their place by the fire", "They leave without a word. They leave their pack too." } },
+	{ "Rumours in a Tea House", "The tea is bad and the gossip is worse, which is to say it is excellent. Everyone here knows something about where you are going. Most of it is wrong. Not all of it.", { "Pay for the old man's tea", "He knows more than the young ones, and tells it straight." }, { "Drink slowly and say nothing", "By the third pot you know who is lying." }, { "Start a rumour of your own", "By morning the whole road will be looking the wrong way." } },
+	{ "The Shortcut Nobody Takes", "A path through the hills that cuts the journey in half. The locals make a sign against bad luck when you ask about it. That is either superstition or advice.", { "Mark the path for others", "If it is safe, nobody should have to fear it again." }, { "Walk it carefully", "Something old lives here. It lets you pass." }, { "Run it and dare it to stop you", "Nothing does. You arrive breathless and early." } },
+	{ "Someone Is Following", "Three turns back you noticed the same hat. Two turns back, the same limp. Whoever it is, they are not good at this, which makes them either harmless or bait.", { "Turn and ask what they need", "A runaway apprentice. You point them somewhere safe." }, { "Lose them in a crowd", "Old trick. Still works." }, { "Let them catch up in a dark place", "They won't follow anyone again." } },
+	{ "A Price Asked at the Bridge", "The bridge is the only crossing for a day's walk, and the people holding it have decided it is theirs. They want something. They always want something.", { "Pay for the family behind you too", "The children wave you over." }, { "Haggle like a merchant", "You cross for half, and they respect you for it." }, { "Cross without paying", "They try to stop you. They learn." } },
+	{ "An Old Debt Called In", "A face from earlier in your road, waiting where you would have to pass. They helped you once, or you helped them. Either way, they think something is owed.", { "Pay it and more", "Debts paid gladly come back as friends." }, { "Pay exactly what is owed", "Square. Clean. Nobody owes anybody." }, { "Deny you ever met", "They curse your name. Names heal." } },
+	{ "A Quiet Hour", "No one needs anything from you. Nothing is chasing you. It is so unusual that you almost don't recognise it. A stream, a flat stone, an hour.", { "Spend it teaching a child to breathe", "The village kid copies your posture badly and beautifully." }, { "Spend it cultivating", "The Qi here is clean. You drink it in." }, { "Spend it plotting", "By the end of the hour you have three plans and a spare." } },
+	{ "The Abandoned Shrine", "Moss on the steps, a cracked bowl, a god whose name has worn off the stone. Someone still leaves incense here, though. The ash is fresh.", { "Clean the shrine", "It takes an hour. Something in the air approves." }, { "Meditate where they prayed", "Old devotion soaks into stone. You feel it settle in you." }, { "Take the offering coins", "The god does not stop you. Gods rarely do." } },
+	{ "Weather Turns", "The sky goes the colour of a bruise and the rain comes sideways. Nobody travels in this. You will have to, or wait it out with whoever else is sheltering under the same eaves.", { "Carry an old woman's bundle through it", "She tells you a story the whole way. It was worth the soaking." }, { "Wait it out and watch the others", "Shelter makes strangers honest." }, { "Push through and leave them behind", "You arrive soaked, alone, and first." } },
+	{ "A Merchant's Offer", "A merchant with too many rings and too few guards falls into step beside you. They have a proposition. It is the kind of proposition that has a second, quieter proposition folded inside it.", { "Guard the caravan honestly", "Good pay, and a name worth having on this road." }, { "Hear the whole offer, accept none of it", "Now you know who is buying what, and why." }, { "Accept, then cheat the cheater", "The rings look better on you anyway." } },
+	{ "The Wrong Turn", "You were sure of the road. The road was sure of something else. You end up somewhere you did not mean to be, which in your experience is where the interesting things happen.", { "Ask for directions at the nearest door", "Kindness, a meal, and a shorter way than the one you lost." }, { "Find your own way back", "You get lost twice more and learn the country thrice over." }, { "Take what the wrong place offers", "Nobody here knows your face. That is worth something." } },
+}
+local function stepOk(s, id)
+	return type(s) == "table" and not s.bespoke and not s.stub and not s.isVariantNode and not s.badEnding and s.location ~= "void" and s.location ~= "real_world" and id ~= "pregame"
+end
+local function targets(s)
+	local t, n = {}, 0
+	for _, c in ipairs(s.choices or {}) do local to = c.leadsTo; if to and to ~= "__return" and not t[to] then t[to] = true; n += 1 end end
+	if s.nextStep and not t[s.nextStep] then t[s.nextStep] = true; n += 1 end
+	return t, n
+end
+local function only(t) for k in pairs(t) do return k end end
+local function skipSafe(STEPS, N)          -- may a detour walk past N without losing anything?
+	if not N or not stepOk(N, N.id) or N.isHub or N.fx or N.major or N.isArcStart then return nil end
+	local t, k = targets(N); if k ~= 1 then return nil end
+	for _, c in ipairs(N.choices or {}) do local loopsOnly = type(c.req) == "table" and next(c.req) == "loops" and next(c.req, "loops") == nil; if c.flag or (c.req and not loopsOnly) or c.setPath or c.major or c.gate or c.lockFlag then return nil end end
+	local to = only(t); if not STEPS[to] or STEPS[to].badEnding then return nil end
+	return to
+end
+local function scene(STEPS, did, s, sc, to, toTitle, skipTo)
+	local ch = {}
+	local K, F = { 4, 0, -4 }, { { insight = 2 }, { qi = 0.08 }, { stones = 0.5 } }
+	for i = 1, 3 do
+		local x = sc[2 + i]
+		table.insert(ch, { title = x[1], desc = x[2], karma = K[i], fx = F[i], leadsTo = to, recap = x[2], added = true })
+	end
+	if skipTo and STEPS[skipTo] then
+		local c = ch[3]; c.leadsTo = skipTo; c.desc = c.desc .. "  You cut past \"" .. tostring(toTitle) .. "\" entirely."
+	end
+	STEPS[did] = { id = did, title = sc[1], branchName = "Detour: " .. sc[1], arcTitle = s.arcTitle, location = s.location, desc = "A side road off " .. tostring(s.title or "the road") .. ".",
+		logTitle = sc[1], logText = sc[2] .. "\n\nThe road you left leads on to " .. tostring(toTitle) .. ". This way gets there too, in its own time.",
+		loops = {}, noLoops = true, noInstants = true, bespoke = true, detour = true, choices = ch }
+end
+function E.branch(STEPS)
+	local made, ids = 0, {}
+	for id in pairs(STEPS) do table.insert(ids, id) end
+	table.sort(ids)
+	for _, id in ipairs(ids) do
+		local s = STEPS[id]
+		if stepOk(s, id) and #(s.choices or {}) >= 2 then
+			local t, k = targets(s)
+			if k == 1 then
+				local N = only(t)
+				local NS = STEPS[N]
+				if NS and not NS.badEnding then
+					local h = hash(id)
+					local turn
+					for i = #s.choices, 1, -1 do local c = s.choices[i]; if c.added and c.leadsTo == N then turn = c break end end
+					if not turn then for i = #s.choices, 1, -1 do local c = s.choices[i]; if c.leadsTo == N and not c.setPath and not c.major then turn = c break end end end
+					if turn then
+						local did = id .. "_way"
+						local sc = E.DETOUR[h % #E.DETOUR + 1]
+						local toTitle = NS.branchName or NS.title or N
+						if h % 4 == 0 then          -- a two-scene detour
+							local d2 = id .. "_way2"
+							local sc2 = E.DETOUR[(h + 5) % #E.DETOUR + 1]
+							if not STEPS[d2] then scene(STEPS, d2, s, sc2, N, toTitle, skipSafe(STEPS, NS)) end
+							if not STEPS[did] then scene(STEPS, did, s, sc, d2, sc2[1], nil); STEPS[did].choices[3].leadsTo = N; STEPS[did].choices[3].desc ..= "  You turn back to the main road." end
+						elseif not STEPS[did] then
+							scene(STEPS, did, s, sc, N, toTitle, skipSafe(STEPS, NS))
+						end
+						turn.leadsTo = did
+						turn.desc = (tostring(turn.desc or ""):gsub("  Same road as \"[^\"]*\"%.", "")) .. "  Turns off onto a side road."
+						made += 1
+					end
+				end
+			end
+		end
+	end
+	return made
+end
+
 function E.install(STEPS, A)
 	-- safe to run again: XianGame installs once on the first render and again after the async story merge,
 	-- which puts the original pregame back. Everything below is idempotent.
@@ -317,6 +406,7 @@ function E.install(STEPS, A)
 	if br and type(br.logText) == "string" then br.logText = br.logText:gsub("'Before you choose a path,' Xian says", "'Before you walk it,' Xian says") end
 	local ok1, a, b = pcall(E.arcs, STEPS, A)
 	local ok2, n = pcall(E.choices, STEPS)
-	E.stats = { aftermaths = ok1 and a or tostring(a), bad = ok1 and b or 0, added = ok2 and n or tostring(n) }
+	local ok3, d = pcall(E.branch, STEPS)
+	E.stats = { aftermaths = ok1 and a or tostring(a), bad = ok1 and b or 0, added = ok2 and n or tostring(n), detours = ok3 and d or tostring(d) }
 end
 return E

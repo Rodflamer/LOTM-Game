@@ -22,6 +22,40 @@ Rules:
 
 ---
 
+## 2026-12-15 · tyrengramm (with Claude) · Peak Martial place v622 (not published)
+
+**What:** Three changes: no passive Qi, hidden secret requirements, and a branching story map.
+- **No passive Qi.** Qi now only comes from cultivating (pressing, holding C, the Auto-Cultivate pass, or story loops you start) and from story rewards.
+  - The idle "breathing" added in v619 is gone.
+  - "While you were away" now gives Spirit Stones only, no Qi.
+  - The tutorial and the "Sleep" secret text now say so.
+- **Hidden secret requirements.** The Hall of Secrets no longer shows "To unseal: <requirement>". Each sealed page shows a unique hint name instead (e.g. "The Calloused Palm" = cultivate 200 times, "The Second Cradle" = reincarnate once). The real name and the lore appear once you understand it.
+- **A branching story map.** Any chapter whose choices all led to the same next chapter now has a detour.
+  - One of its choices (an added one where possible) turns onto a side road, built from 12 detour scenes with 3 choices each (good +4 / neutral 0 / dark −4, with small insight, Qi or stone rewards).
+  - The side road rejoins the main road. A quarter of the detours are two scenes long, and a few cut past the next chapter when that chapter sets no flags.
+  - Result in game: 1,780 chapters, 702 of them detour scenes, and almost no straight runs left.
+  - The map now hangs each chapter on its main-road predecessor, so every detour shows as a visible fork that rejoins. Merge curves are drawn brighter.
+
+**Where:**
+- `XianNav` `N.tick` (breathing removed).
+- `XianPanels` `P.qol` (offline Qi = 0) and the tutorial text.
+- `XianTabs` `HINT` table and `T.library`.
+- `XianExpand` `E.DETOUR` and `E.branch` (runs after `E.choices` in `E.install`; `E.stats.detours`).
+- `XianFlow` `F.layout` (node `det`, the parent rule) and the curve colour.
+- Repo copies updated: `new/XianExpand.luau`, `new/XianFlow.luau`, `new/XianNav.luau`, `new/XianPanels.luau`, `new/XianTabs.luau`.
+
+**Check:**
+- Stand still on Cultivate: Qi must not move.
+- Secrets tab: no requirement text, only hint names.
+- Story map → Whole story: forks and rejoins everywhere.
+- Pick a choice that says "Turns off onto a side road": you get a detour scene that leads back.
+
+**Watch out:**
+- Detour ids are `<chapter>_way` and `<chapter>_way2`, and they are marked `detour = true`.
+- A choice that is turned onto a detour keeps its flag and req. Only `leadsTo` changes.
+- To keep a chapter straight on purpose, give it two different destinations or mark it `bespoke`.
+- Hint names are by position in `SEC`. If you add or reorder secrets, update `HINT` to match.
+
 ## 2026-12-15 · tyrengramm (with Claude) · Peak Martial place v620 (not published)
 
 **What:** New intro and title screen, plus a consistency pass.
