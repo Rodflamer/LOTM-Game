@@ -408,5 +408,7 @@ function E.install(STEPS, A)
 	local ok2, n = pcall(E.choices, STEPS)
 	local ok3, d = pcall(E.branch, STEPS)
 	E.stats = { aftermaths = ok1 and a or tostring(a), bad = ok1 and b or 0, added = ok2 and n or tostring(n), detours = ok3 and d or tostring(d) }
+	local ok4, sd = pcall(function() return require(RS:WaitForChild("XianSide")).install(STEPS, A) end)          -- v3: people, strange roads, ten choices
+	E.stats.side = ok4 and sd or tostring(sd)
 end
 return E

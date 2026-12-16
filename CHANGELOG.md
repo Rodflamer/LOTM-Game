@@ -22,6 +22,53 @@ Rules:
 
 ---
 
+## 2026-12-15 · tyrengramm (with Claude) · Peak Martial place v625 (not published)
+
+**What:** Essence on every roll, tab tips, a full alchemy rework, people who change your road, strange roads, and ten choices at every decision.
+- **Essence.** Every Fortune roll now gives essence for the rarity it landed on (rolls bought with essence too). Turning a roll down and duplicates still give extra. Guaranteed rolls now cost 250 / 1,200 / 4,000 (were 60 / 280 / 900).
+- **Tab tips.** The first time a tab opens, a short card (2-3 lines) says what it is for. "Got it" or "No more tips". Skipping or finishing the long tutorial marks the tabs it already covers.
+- **Alchemy.**
+  - 10 herbs (new: Moon Lotus, Thunder Moss, Blood Ginseng, Star Sand, Phoenix Plume).
+  - 23 pills, including 5 secret recipes found by putting 3 herbs together under Experiment.
+  - An alchemy rank from xp, success chance by difficulty, and quality (Flawed / Common / Fine / Perfect) that scales the effect.
+  - A furnace with 6 levels, and a herb market (buy tiers 1-3, sell any).
+  - Story and garden herbs now draw from all 10.
+- **People (new module `XianSide`).** Six NPCs: Pebble, Old Huo, Lan Qiu, Zhou the Third, Brother Nothing, Ash-Mother.
+  - Each has 3 chapters across a life, opened by realm. The first meeting is always open.
+  - What you did last time decides which version of the next chapter you get.
+  - Killing one ends their road for this life. The main road shows their choice closed in red, and echoes bring it back later.
+  - They are met from hook choices on the main road, and return you to where you were going.
+- **Strange roads.** Shadow peddler, ghost bride, 49 days buried, the mountain god's peach, a dead man's name, the pig that would be a dragon, and the Red Ledger (only through killing Pebble for demonic cultivation, or Ash-Mother).
+- **Ten choices.** Every decision on the road is topped up to 10: an NPC hook, sometimes a strange road, and side actions.
+  - Side actions copy the logic of the real choice they share a destination with (flags, requirements, NPC effects).
+  - Some leave marks (debts, false names, vows, a stray dog...) that echoes bring back.
+  - Result in game: 1,900 decisions have 10 choices. Not topped up: the prologue, bad endings and the path fork.
+- **Self > Cultivator** lists the people you met, with their status, and the marks you carry. **Updates** has a v16 entry.
+
+**Where:**
+- New: `ReplicatedStorage.XianSide`.
+- Changed:
+  - `XianExpand.install` (calls XianSide).
+  - `XianStoryX`: router steps in `go`, `c.ret` / `c.npc` in the choice handler, `gateWhy` red closed choices in render, 10 herb kinds in `X.apply`.
+  - `XianFlow.edges`: hooks marked `side` are not drawn.
+  - `XianTabs`: Fortune essence, alchemy rewrite, Cultivator people/marks, LOG.
+  - `XianPanels`: `P.TIPS`, `P.tip`, panel-visible hook, garden herbs.
+  - `XianCore.ESSROLL`.
+  - `XianServer` and `XianGame` save lists (`npcs`).
+- Repo copies: `new/XianSide`, `XianExpand`, `XianFlow`, `XianStoryX`, `XianCore`, `XianTabs`, `XianPanels`, and `src/XianServer`. `src/XianGame.luau` is still stale (its only change here is `"npcs"` in the save list).
+
+**Check:** Played on a test DataStore (PMTEST6), then reverted to `XianPlayerData_v1` and verified.
+- 0 errors.
+- Ten choices showed on main chapters.
+- Meeting Old Huo and Ash-Mother worked, and the return path worked.
+- Killing Ash-Mother showed "Dead, by your hand" in People, with the mark.
+- A roll gave +5 essence. The Alchemy panel built.
+- NOT tested: crafting, experiment or market clicks; NPC stages 2-3 (need higher realms); strange roads past their first scene; echoes appearing; a second player.
+
+**Watch out:** **New save key `npcs`** (added to both save lists; old saves just start empty). Alchemy state gains `xp`, `known`, `furnace`, `failed` and `best` inside the existing `alchemy` key.
+
+---
+
 ## 2026-12-15 · tyrengramm (with Claude) · Peak Martial place v622 (not published)
 
 **What:** Three changes: no passive Qi, hidden secret requirements, and a branching story map.

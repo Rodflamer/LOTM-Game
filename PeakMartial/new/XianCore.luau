@@ -204,7 +204,7 @@ function Core.traitText(x)
 end
 -- essence: what a discarded roll leaves behind, and what it buys
 Core.ESSENCE = { 1, 2, 5, 12, 25, 45, 90, 200, 500 }
-Core.ESSROLL = { { "Epic or better", 60, 4 }, { "Legendary or better", 280, 7 }, { "Mythic or better", 900, 8 } }
+Core.ESSROLL = { { "Epic or better", 250, 4 }, { "Legendary or better", 1200, 7 }, { "Mythic or better", 4000, 8 } }          -- v2 (2026-12-15): every roll now gives essence, so these cost about four times more
 function Core.giveEssence(G, x, k) local n = math.floor((Core.ESSENCE[math.max(1, RANK[x and x.rarity or ""] or 1)]) * (k or 1)); G.essence = (G.essence or 0) + n; return n end
 function Core.bloodRank(G) return Core.rank(G.bloodline and G.bloodline.rarity) end
 function Core.weaponRank(G) return Core.rank(G.weapon and G.weapon.rarity) end

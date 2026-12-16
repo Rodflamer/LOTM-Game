@@ -212,7 +212,7 @@ function X.apply(G, fx, S)
 	if fx.harmony and G.hybridPath and C.Life then if fx.harmony > 0 then for _ = 1, math.max(1, math.floor(fx.harmony)) do C.Life.feedLowest(G) end end; table.insert(got, fx.harmony > 0 and "Harmony deepens" or "Harmony strained") end
 	if fx.body then G.body = G.body or {}; local st = ({ "strength", "agility", "endurance", "perception", "spiritRes", "qiAffinity" })[math.random(1, 6)]; G.body[st] = (G.body[st] or 1) + fx.body; table.insert(got, "+" .. fx.body .. " " .. st) end
 	if fx.mastery and G.weapon then C.addMastery(G, fx.mastery); table.insert(got, "+" .. fx.mastery .. " weapon mastery") end
-	if fx.herbs then G.alchemy = G.alchemy or { pillsCrafted = 0, ingredients = {} }; local h = ({ "Spirit Herb", "Fire Root", "Ice Petal", "Void Essence", "Dragon Tear" })[math.min(5, 1 + math.floor(math.random() ^ 2 * 5))]; G.alchemy.ingredients = G.alchemy.ingredients or {}; G.alchemy.ingredients[h] = (G.alchemy.ingredients[h] or 0) + fx.herbs; table.insert(got, "+" .. fx.herbs .. " " .. h) end
+	if fx.herbs then G.alchemy = G.alchemy or { pillsCrafted = 0, ingredients = {} }; local h = ({ "Spirit Herb", "Fire Root", "Ice Petal", "Moon Lotus", "Thunder Moss", "Blood Ginseng", "Void Essence", "Star Sand", "Dragon Tear", "Phoenix Plume" })[math.min(10, 1 + math.floor(math.random() ^ 2.2 * 10))]; G.alchemy.ingredients = G.alchemy.ingredients or {}; G.alchemy.ingredients[h] = (G.alchemy.ingredients[h] or 0) + fx.herbs; table.insert(got, "+" .. fx.herbs .. " " .. h) end
 	if fx.rolls then for _, r in ipairs(fx.rolls) do G[r] = (G[r] or 0) + 1; table.insert(got, "+1 " .. r:gsub("Rerolls", " reroll")) end end
 	if fx.flag then G.flags[fx.flag] = true end
 	if fx.breakPill then G.breakPill = (G.breakPill or 0) + fx.breakPill; table.insert(got, ("+%d%% next breakthrough"):format(fx.breakPill * 100)) end
@@ -291,6 +291,7 @@ local function go(S, id, why)
 	local G = S.G
 	if running then running.stop = true; running = nil end
 	if id == "__return" then id = G.flags.arcReturn or "ongoing_cultivation"; G.flags.arcReturn = nil end
+	do local r = S.STEPS[id]; if r and r.route then local ok, to = pcall(r.route, G); if ok and to and S.STEPS[to] then id = to end end end          -- v12: a person's story picks the chapter that fits where you are with them
 	if not S.STEPS[id] then S.addLog("The road there is not written yet."); return end
 	G.flags.storyStep = id
 	local st = S.STEPS[id]
@@ -497,10 +498,14 @@ function X.render(S, keepLoop)
 			if shutBy then
 				local f = box(S, S.choiceCol, RED, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Closed by: " .. shutBy, 11, RED)
 			elseif not (gateOk and cok) then
-				if not c.hidden then local f = box(S, S.choiceCol, GREY, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. (cwhy or "something you have not become yet"), 11, AMBER) end
+				local gw = not gateOk and c.gateWhy and select(2, pcall(c.gateWhy, G)) or nil
+				if type(gw) == "string" then local f = box(S, S.choiceCol, RED, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, gw, 11, RED)
+				elseif not c.hidden then local f = box(S, S.choiceCol, GREY, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. (cwhy or "something you have not become yet"), 11, AMBER) end
 			else
 				S.mkChoice(S.choiceCol, c.title, c.desc or "", c.karma or 0, function()
 					if c.lockFlag then G.flags[c.lockFlag] = true end
+					if c.ret then G.flags.arcReturn = c.ret end          -- a side story gives you back to the road you left
+					if c.npc then pcall(function() require(RS.XianSide).act(G, c.npc) end) end
 					if c.flag then G.flags[c.flag] = true; if S.onFlag then pcall(S.onFlag, c.flag) end end
 					if c.setPath and (G.path == nil or G.path == "none") then          -- the prologue's karmic stance is the path
 						G.path = c.setPath; G.stageV = 10
@@ -516,7 +521,7 @@ function X.render(S, keepLoop)
 					local res = c.fx and X.apply(G, c.fx, S) or ""
 					S.addLog("Choice: " .. c.title); S.addLogEntry("You chose:", c.title .. NL .. NL .. (c.recap or "") .. (res ~= "" and NL .. res or "") .. NL .. "Karma " .. math.floor(G.karma or 0) .. "  (" .. core().align(G.karma).name .. ")")
 					local to = c.leadsTo
-					if to and to ~= "__return" and not step.arcTitle then local arc = X.nextArc(G, to); if arc then to = arc end end
+					if to and to ~= "__return" and not step.arcTitle and not c.ret then local arc = X.nextArc(G, to); if arc then to = arc end end
 					if to then go(S, to) else pcall(S.saveG); X.render(S) end
 				end, c.major)
 			end

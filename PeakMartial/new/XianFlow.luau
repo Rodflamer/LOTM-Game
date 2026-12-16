@@ -20,7 +20,7 @@ function F.edges(STEPS, VAR, id)
 		local ks = {}; for k in pairs(VAR or {}) do table.insert(ks, k) end; table.sort(ks)
 		for _, k in ipairs(ks) do for _, v in ipairs(VAR[k]) do add(v.nextStep, v.title) end end
 	end
-	for _, c in ipairs(s.choices or {}) do add(c.leadsTo, c.title) end
+	for _, c in ipairs(s.choices or {}) do if not c.side then add(c.leadsTo, c.title) end end          -- v4: side-story hooks are folded
 	for _, i in ipairs(s.instants or {}) do add(i.leadsTo, i.title) end
 	add(s.nextStep, nil)
 	return out

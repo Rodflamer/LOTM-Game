@@ -1,4 +1,4 @@
--- XianServer v10.0
+-- XianServer v10.0 (+ v16 save protection: see CHANGELOG.md in the LOTM-Game repo)
 -- Handles: Leaderboards (donators, reinc, realm), Gamepass ownership, Auto-refresh
 -- Also handles ALL MarketplaceService.ProcessReceipt (merged from GachaServer to avoid overwrite).
 -- All single-line strings. No raw newlines inside string literals.
@@ -170,8 +170,11 @@ end
 -- ============================================================
 local TrackStat = getOrCreate(ReplicatedStorage, "RemoteEvent", "TrackStat")
 
+local trackAt = {}
+local TRACK_MAX = {reinc = 100000, realm = 31 * 15, nirvana = 10000}
 TrackStat.OnServerEvent:Connect(function(player, statType, value)
-	if type(value) ~= "number" then return end
+	if type(value) ~= "number" or value ~= value or not TRACK_MAX[statType] or value < 0 or value > TRACK_MAX[statType] then return end
+	local k = player.UserId .. statType; if os.clock() - (trackAt[k] or 0) < 10 then return end; trackAt[k] = os.clock()
 	local uid = tostring(player.UserId)
 	if statType == "reinc" then
 		local s = DataStoreService:GetOrderedDataStore("XianReincSorted_v1")
@@ -299,6 +302,7 @@ local SAVE_KEYS = {
 	"inventory",     -- items from quests/story
 	"quests",        -- active/completed/notifications/sectCooldowns
 	"storyFlow",     -- visited/revealed nodes for the Story Flow tab
+	"abode","jobs","upgradeLevels","artifacts","weaponRerolls","gardenIngredients","pathsExperienced","reincPoints","pendingFreeRolls","weaponData","workData","meridians","artEq","artBag","forged","pity","sectDuties","contribution","counters","storyProg","deeds","arcSeen","arcClock","echoSeen","tree","techs","secrets","sectMissions","sectLeaveAt","achAtk","essence","miles","bestRealm","stageV","forest","conData","storyQi","hybridData","hybridLevel","breakPity","breakPill","awakenReady","lastSeen","trialUsed","achievements","achHp","autoWork","activeBoosts","npcs","_dragonBreakthroughMult",
 }
 
 -- Safe recursive copy (avoids instances/functions which can't be DataStore-saved)
@@ -321,8 +325,48 @@ local function safeSerialise(val, depth)
 end
 
 local playerDataCache = {}  -- userId -> last saved data table
+local loadedOk, lastWrite, lastSaveReq = {}, {}, {}
+
+-- v16: save protection, daily backup, onboarding funnel
+local backupStore = DataStoreService:GetDataStore("XianPlayerBackup_v1")
+local Analytics = game:GetService("AnalyticsService")
+local hadProgress, isNewPlayer, funnelAt = {}, {}, {}
+local function progress(d)
+	if type(d) ~= "table" then return 0 end
+	return (tonumber(d.majorRealm) or 0) * 100 + (tonumber(d.minorRealm) or 0) + (tonumber(d.reincarnations) or 0) * 10000 + (tonumber(d.nirvanas) or 0) * 1e7
+end
+-- Onboarding steps for brand-new players (Creator Dashboard > Analytics > Funnels). Step numbers must never change.
+local FUNNEL = {
+	{ 2, "Finished tutorial", function(g) return type(g.flags) == "table" and (g.flags.tutorialDone or g.flags.tutorial11) end },
+	{ 3, "First minor stage", function(g) return (tonumber(g.minorRealm) or 0) >= 1 or (tonumber(g.majorRealm) or 0) >= 1 end },
+	{ 4, "First major realm", function(g) return (tonumber(g.majorRealm) or 0) >= 1 end },
+	{ 5, "Third major realm", function(g) return (tonumber(g.majorRealm) or 0) >= 3 end },
+	{ 6, "First rebirth", function(g) return (tonumber(g.reincarnations) or 0) >= 1 end },
+}
+local function funnel(player, g)
+	if not isNewPlayer[player] then return end
+	funnelAt[player] = funnelAt[player] or 1
+	for _, s in ipairs(FUNNEL) do
+		if s[1] > funnelAt[player] then
+			local ok, hit = pcall(s[3], g)
+			if not (ok and hit) then break end
+			funnelAt[player] = s[1]
+			pcall(function() Analytics:LogOnboardingFunnelStepEvent(player, s[1], s[2]) end)
+		end
+	end
+end
+local function finite(n, lo, hi) return type(n) == "number" and n == n and math.clamp(n, lo, hi) or nil end
 local function savePlayerData(player, rawG)
 	if type(rawG) ~= "table" then return end
+	if os.clock() - (lastSaveReq[player] or 0) < 2 then return end
+	lastSaveReq[player] = os.clock()
+	rawG.majorRealm = finite(rawG.majorRealm, 0, 30); rawG.minorRealm = finite(rawG.minorRealm, 0, 14); rawG.karma = finite(rawG.karma, -250, 250); rawG.talent = finite(rawG.talent, 0, 10000)
+	rawG.spiritStones = finite(rawG.spiritStones, 0, 1e30); rawG.reincarnations = finite(rawG.reincarnations, 0, 1e5); rawG.nirvanas = finite(rawG.nirvanas, 0, 1e4)
+	if hadProgress[player] and progress(rawG) == 0 then
+		warn("XianServer [DATA] Refused a blank save over real progress for " .. player.Name)
+		return
+	end
+	funnel(player, rawG)
 	local userId = tostring(player.UserId)
 	local save = {}
 	for _, key in ipairs(SAVE_KEYS) do
@@ -331,8 +375,11 @@ local function savePlayerData(player, rawG)
 		end
 	end
 	playerDataCache[userId] = save
+	if not loadedOk[player] then return end                    -- v11: never overwrite a save that failed to load
+	if os.clock() - (lastWrite[player] or 0) < 20 then return end      -- cached; the 60 s loop, leaving and shutdown write it
+	lastWrite[player] = os.clock()
 	local ok, err = pcall(function()
-		playerDataStore:SetAsync("player_"..userId, save)
+		playerDataStore:UpdateAsync("player_"..userId, function() return save end)
 	end)
 	if not ok then warn("XianServer [DATA] Save error for "..player.Name..": "..tostring(err)) end
 end
@@ -340,15 +387,38 @@ end
 local function loadPlayerData(player)
 	local userId = tostring(player.UserId)
 	local data
-	local ok, err = pcall(function()
-		data = playerDataStore:GetAsync("player_"..userId)
-	end)
+	local ok, err
+	for try = 1, 4 do
+		ok, err = pcall(function() data = playerDataStore:GetAsync("player_"..userId) end)
+		if ok then break end
+		task.wait(1.5 * try)
+	end
+	loadedOk[player] = ok or nil
 	if not ok then
 		warn("XianServer [DATA] Load error for "..player.Name..": "..tostring(err))
 		data = nil
 	end
-	playerDataCache[userId] = data or {}
-	XianLoadData:FireClient(player, data)
+	playerDataCache[userId] = data
+	if ok then
+		hadProgress[player] = progress(data) > 0 or nil
+		isNewPlayer[player] = data == nil or nil
+		if isNewPlayer[player] then
+			funnelAt[player] = 1
+			pcall(function() Analytics:LogOnboardingFunnelStepEvent(player, 1, "Joined") end)
+		end
+		if type(data) == "table" then
+			task.spawn(function()
+				local today = os.date("!%Y-%m-%d")
+				pcall(function()
+					backupStore:UpdateAsync("player_" .. userId, function(old)
+						if type(old) == "table" and old.day == today then return nil end
+						return { day = today, data = data }
+					end)
+				end)
+			end)
+		end
+	end
+	XianLoadData:FireClient(player, data, ok)
 end
 
 -- Client sends G table to save
@@ -365,26 +435,35 @@ end)
 Players.PlayerRemoving:Connect(function(player)
 	local userId = tostring(player.UserId)
 	local cached = playerDataCache[userId]
-	if cached then
-		pcall(function() playerDataStore:SetAsync("player_"..userId, cached) end)
+	if cached and loadedOk[player] then
+		pcall(function() playerDataStore:UpdateAsync("player_"..userId, function() return cached end) end)
 		playerDataCache[userId] = nil
 	end
 end)
 
--- Auto-save every 60 seconds
-task.spawn(function()
-	while true do
-		task.wait(60)
-		for _, player in ipairs(Players:GetPlayers()) do
-			local cached = playerDataCache[tostring(player.UserId)]
-			if cached then
-				pcall(function() playerDataStore:SetAsync("player_"..tostring(player.UserId), cached) end)
-			end
-		end
-	end
-end)
+-- v16: the old 60 s SetAsync loop was removed. It ignored loadedOk, so after a failed load it could write a blank save over a real one.
+-- The v11 UpdateAsync loop below does the same job safely.
 
 -- Also load data for any players already in-game when script starts
 for _, player in ipairs(Players:GetPlayers()) do
 	task.spawn(loadPlayerData, player)
 end
+
+-- v11: periodic + shutdown saves
+task.spawn(function()
+	while task.wait(60) do
+		for _, p in ipairs(Players:GetPlayers()) do
+			local c = playerDataCache[tostring(p.UserId)]
+			if c and loadedOk[p] then pcall(function() playerDataStore:UpdateAsync("player_" .. p.UserId, function() return c end) end) end
+		end
+	end
+end)
+game:BindToClose(function()
+	local n = 0
+	for _, p in ipairs(Players:GetPlayers()) do
+		local c = playerDataCache[tostring(p.UserId)]
+		if c and loadedOk[p] then n += 1; task.spawn(function() pcall(function() playerDataStore:UpdateAsync("player_" .. p.UserId, function() return c end) end); n -= 1 end) end
+	end
+	local t = os.clock(); while n > 0 and os.clock() - t < 20 do task.wait() end
+end)
+Players.PlayerRemoving:Connect(function(p) task.wait(5); loadedOk[p], lastWrite[p], lastSaveReq[p] = nil, nil, nil; hadProgress[p], isNewPlayer[p], funnelAt[p] = nil, nil, nil end)

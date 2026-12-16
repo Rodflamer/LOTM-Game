@@ -96,6 +96,7 @@ function T.gacha()
 			G.pity[F.key] = G.pity[F.key] or {}; G.pity[F.key].twice = Core.hasSign(G, "fate") or nil
 			local x = F.roll()
 			reveal(host, x, function()
+				do local ne = Core.giveEssence(G, x); P.toast("+" .. ne .. " essence", GOLD) end          -- v15: every roll leaves essence
 				local dup = F.multi and table.find(G.elements, x.id) or cur and cur.id == x.id
 				if not F.multi and cur and not dup then G.pity[F.key].pend = x; changed(); build() return end
 				if dup then local n2 = Core.giveEssence(G, x, 2); P.toast(x.name .. " again: +" .. n2 .. " essence", rc(x.rarity)) end
@@ -108,7 +109,7 @@ function T.gacha()
 		end, { Size = U(1, 0, 0, 44), TextSize = 15 })
 		text(c, ("Guaranteed:  Epic in %d    Legendary in %d    Mythic in %d    Divine in %d"):format(math.max(1, Core.PITY.epic - (py.epic or 0)), math.max(1, Core.PITY.legend - (py.legend or 0)), math.max(1, Core.PITY.mythic - (py.mythic or 0)), math.max(1, Core.PITY.divine - (py.divine or 0))), 12, GOLD)
 		do
-			local ec = card(p, nil, 12); text(ec, "Essence   " .. Core.fmt(G.essence or 0), 15, INK, BOLD); text(ec, "Every roll you turn down leaves some behind. It buys a roll that cannot go low.", 12, DIM)
+			local ec = card(p, nil, 12); text(ec, "Essence   " .. Core.fmt(G.essence or 0), 15, INK, BOLD); text(ec, "Every roll leaves essence behind (more for rarer rolls), and the one you turn down leaves more. Spend it on a roll that cannot go low.", 12, DIM)
 			local er = row(ec, 38)
 			for i, e in ipairs(Core.ESSROLL) do
 				local ok = (G.essence or 0) >= e[2]
@@ -120,6 +121,7 @@ function T.gacha()
 					local x = F.roll(); Core.forceFloor = nil
 					if not F.multi and cur then G.pity[F.key].pend = x end; pcall(ctx.saveG)
 					reveal(host, x, function()
+						do local ne = Core.giveEssence(G, x); P.toast("+" .. ne .. " essence", GOLD) end
 						if cur and not F.multi then build() return end
 						if F.multi or not cur then F.give(x); ctx.addLog(which .. ": " .. x.name .. " (" .. x.rarity .. ")"); changed(); build() else P.toast(x.name .. "   " .. x.rarity, rc(x.rarity), 5); choose(x) end
 					end)
@@ -504,32 +506,135 @@ function T.inventory()
 	end
 	P.rebuild.inventory = build; build()
 end
-local PILLS = {
-	{ "Minor Qi Pill", 0, { ["Spirit Herb"] = 2 }, 0.5, 300, "+50% Qi" }, { "Fire Elixir", 1, { ["Fire Root"] = 2, ["Spirit Herb"] = 1 }, 0.8, 420, "+80% Qi" }, { "Frost Condensate", 2, { ["Ice Petal"] = 3 }, 0.4, 600, "+40% Qi, full vitality", function() G.hp = G.hpMax end },
-	{ "Clear Mind Pill", 2, { ["Ice Petal"] = 1, ["Spirit Herb"] = 3 }, 0, 0, "+15 insight", function() G.insight = math.min(G.insightMax or 50, (G.insight or 0) + 15) end }, { "Tribulation Pill", 3, { ["Fire Root"] = 2, ["Ice Petal"] = 2 }, 0, 0, "+12% next realm breakthrough", function() G.breakPill = (G.breakPill or 0) + 0.12 end },
-	{ "Void Catalyst", 5, { ["Void Essence"] = 2 }, 2, 180, "+200% Qi" }, { "Dragon Marrow Pill", 8, { ["Dragon Tear"] = 1, ["Fire Root"] = 3 }, 1.2, 900, "+120% Qi" }, { "Supreme Pill", 10, { ["Dragon Tear"] = 2, ["Void Essence"] = 2, ["Spirit Herb"] = 4 }, 3, 900, "+300% Qi" },
+-- ═════════════════════════════════ ALCHEMY v2 (2026-12-15): ten herbs, a craft rank, success and quality rolls, a furnace,
+-- hidden recipes found by experiment, and a herb market.
+-- herb: name, tier, where it comes from, market price (x realm scale)
+local HERBS = {
+	{ "Spirit Herb", 1, "garden, forest, wild loops", 1 }, { "Fire Root", 1, "garden, forest, battle", 1.5 }, { "Ice Petal", 2, "garden, forest, caves", 2.5 }, { "Moon Lotus", 2, "story herbs, market", 3 }, { "Thunder Moss", 3, "story herbs, market", 5 },
+	{ "Blood Ginseng", 3, "story herbs, market", 6 }, { "Void Essence", 4, "forest, ruins, story", 10 }, { "Star Sand", 4, "story herbs, rare", 14 }, { "Dragon Tear", 5, "forest, legendary drops", 25 }, { "Phoenix Plume", 5, "story herbs, very rare", 40 },
 }
+T.HERBS = HERBS
+local function body(n) G.body = G.body or {}; for _ = 1, n do local st = ({ "strength", "agility", "endurance", "perception", "spiritRes", "qiAffinity" })[math.random(1, 6)]; G.body[st] = (G.body[st] or 1) + 1 end end
+local function perm(x) G.storyQi = math.clamp((G.storyQi or 0) + x, -0.5, 3) end
+-- { name, realm, ingredients, qi bonus, seconds, what it does, effect(q), difficulty 1-10, hidden }
+local PILLS = {
+	{ "Minor Qi Pill", 0, { ["Spirit Herb"] = 2 }, 0.5, 300, "+50% Qi", nil, 1 },
+	{ "Fire Elixir", 1, { ["Fire Root"] = 2, ["Spirit Herb"] = 1 }, 0.8, 420, "+80% Qi", nil, 2 },
+	{ "Body Tempering Pill", 1, { ["Fire Root"] = 2, ["Thunder Moss"] = 1 }, 0, 0, "+2 body stats (more at high quality)", function(q) body(math.max(1, math.floor(2 * q + 0.5))) end, 3 },
+	{ "Frost Condensate", 2, { ["Ice Petal"] = 3 }, 0.4, 600, "+40% Qi, full vitality", function() G.hp = G.hpMax end, 2 },
+	{ "Clear Mind Pill", 2, { ["Ice Petal"] = 1, ["Spirit Herb"] = 3 }, 0, 0, "+15 insight", function(q) G.insight = math.min(G.insightMax or 50, (G.insight or 0) + math.floor(15 * q)) end, 2 },
+	{ "Moonlight Dew", 2, { ["Moon Lotus"] = 2, ["Ice Petal"] = 1 }, 0.6, 600, "+60% Qi, +5 insight", function(q) G.insight = math.min(G.insightMax or 50, (G.insight or 0) + math.floor(5 * q)) end, 3 },
+	{ "Foundation Pill", 2, { ["Spirit Herb"] = 3, ["Moon Lotus"] = 1, ["Fire Root"] = 1 }, 0, 0, "+0.4% Qi, permanent", function(q) perm(0.004 * q) end, 4 },
+	{ "Tribulation Pill", 3, { ["Fire Root"] = 2, ["Ice Petal"] = 2 }, 0, 0, "+12% next realm breakthrough", function(q) G.breakPill = (G.breakPill or 0) + 0.12 * q end, 4 },
+	{ "Thunder Vein Pill", 3, { ["Thunder Moss"] = 2, ["Spirit Herb"] = 2 }, 0, 0, "+10 weapon mastery", function(q) if G.weapon then Core.addMastery(G, math.floor(10 * q)) end end, 4 },
+	{ "Blood Ginseng Broth", 3, { ["Blood Ginseng"] = 1, ["Spirit Herb"] = 2 }, 0.9, 600, "+90% Qi, full vitality", function() G.hp = G.hpMax end, 4 },
+	{ "Heart-Cleansing Pill", 4, { ["Moon Lotus"] = 2, ["Spirit Herb"] = 2 }, 0, 0, "+15 karma: washes a little of what you did", function(q) G.karma = math.clamp((G.karma or 0) + math.floor(15 * q), -250, 250) end, 5 },
+	{ "Thousand Sense Pill", 5, { ["Star Sand"] = 1, ["Ice Petal"] = 2, ["Moon Lotus"] = 1 }, 0, 0, "+40 insight", function(q) G.insight = math.min(G.insightMax or 50, (G.insight or 0) + math.floor(40 * q)) end, 6 },
+	{ "Void Catalyst", 5, { ["Void Essence"] = 2 }, 2, 180, "+200% Qi", nil, 6 },
+	{ "Star Marrow Pill", 6, { ["Star Sand"] = 2, ["Dragon Tear"] = 1 }, 0, 0, "+1% Qi, permanent", function(q) perm(0.01 * q) end, 7 },
+	{ "Dragon Marrow Pill", 8, { ["Dragon Tear"] = 1, ["Fire Root"] = 3 }, 1.2, 900, "+120% Qi", nil, 7 },
+	{ "Nine-Turn Pill", 9, { ["Phoenix Plume"] = 1, ["Dragon Tear"] = 1, ["Star Sand"] = 2 }, 0, 0, "+25% next breakthrough, +2% Qi permanent", function(q) G.breakPill = (G.breakPill or 0) + 0.25 * q; perm(0.02 * q) end, 9 },
+	{ "Supreme Pill", 10, { ["Dragon Tear"] = 2, ["Void Essence"] = 2, ["Spirit Herb"] = 4 }, 3, 900, "+300% Qi", nil, 9 },
+	{ "Phoenix Rebirth Pill", 12, { ["Phoenix Plume"] = 2, ["Blood Ginseng"] = 2 }, 4, 900, "+400% Qi, full vitality", function() G.hp = G.hpMax end, 10 },
+	-- hidden: found only by experiment
+	{ "Blood Sacrifice Pill", 4, { ["Blood Ginseng"] = 1, ["Void Essence"] = 1, ["Fire Root"] = 1 }, 2.5, 240, "+250% Qi, -15 karma", function() G.karma = math.clamp((G.karma or 0) - 15, -250, 250) end, 5, true },
+	{ "Dream of Ash", 2, { ["Fire Root"] = 1, ["Void Essence"] = 1, ["Moon Lotus"] = 1 }, 0, 0, "+4 body stats", function(q) body(math.floor(4 * q + 0.5)) end, 5, true },
+	{ "Silent Thunder Elixir", 4, { ["Thunder Moss"] = 1, ["Ice Petal"] = 1, ["Star Sand"] = 1 }, 2, 300, "+200% Qi, +15 mastery", function(q) if G.weapon then Core.addMastery(G, math.floor(15 * q)) end end, 6, true },
+	{ "Ghost Lotus Pill", 3, { ["Moon Lotus"] = 1, ["Void Essence"] = 1, ["Blood Ginseng"] = 1 }, 0, 0, "+30 insight, +1% Qi permanent, -5 karma", function(q) G.insight = math.min(G.insightMax or 50, (G.insight or 0) + 30); perm(0.01 * q); G.karma = math.clamp((G.karma or 0) - 5, -250, 250) end, 6, true },
+	{ "Heaven-Defying Pill", 14, { ["Phoenix Plume"] = 1, ["Star Sand"] = 1, ["Thunder Moss"] = 1 }, 0, 0, "+5% Qi permanent, +40% next breakthrough", function(q) perm(0.05 * q); G.breakPill = (G.breakPill or 0) + 0.4 * q end, 10, true },
+}
+local QUAL = { { "Flawed", 0.7, C3(150, 140, 130) }, { "Common", 1, INK }, { "Fine", 1.35, C3(120, 200, 255) }, { "Perfect", 1.8, GOLD } }
+local function A() G.alchemy = G.alchemy or { pillsCrafted = 0 }; local a = G.alchemy; a.ingredients = a.ingredients or {}; a.known = a.known or {}; a.xp = a.xp or 0; a.furnace = a.furnace or 1; a.failed = a.failed or 0; return a end
+local function rankOf(xp) return math.min(10, 1 + math.floor(math.sqrt(xp / 12))) end
+local function nextXp(r) return 12 * r * r end
+local function chance(x) local a = A(); return math.clamp(0.92 - (x[8] - rankOf(a.xp)) * 0.12 + (a.furnace - 1) * 0.04, 0.12, 0.98) end
+local function furnaceCost(l) return math.floor(150 * 3 ^ l * 2.2 ^ math.min(G.majorRealm or 0, 20)) end
+local function herbPrice(h) return math.floor(h[4] * 40 * 2.2 ^ math.min(G.majorRealm or 0, 20)) end
+local function craft(x)
+	local a = A(); local f = 1 + Core.abodeBonus(G, "pill")
+	for h, n in pairs(x[3]) do a.ingredients[h] -= n end
+	if math.random() > chance(x) then
+		a.failed += 1; a.xp += x[8]; P.toast("The furnace coughs black smoke. " .. x[1] .. " failed (+" .. x[8] .. " alchemy xp)", RED, 4); return
+	end
+	local r = math.random() + (rankOf(a.xp) - x[8]) * 0.06 + (a.furnace - 1) * 0.05
+	local qi = r > 1.05 and 4 or r > 0.75 and 3 or r > 0.2 and 2 or 1
+	local Q = QUAL[qi]
+	a.pillsCrafted = (a.pillsCrafted or 0) + 1; a.xp += x[8] * 2; a.best = math.max(a.best or 0, qi)
+	if x[4] > 0 then G.activeBoosts = G.activeBoosts or {}; table.insert(G.activeBoosts, { id = x[1], name = Q[1] .. " " .. x[1], qiMultBonus = x[4] * f * Q[2], endsAt = tick() + x[5] * f }) end
+	if x[7] then x[7](Q[2]) end
+	P.toast(Q[1]:upper() .. "  " .. x[1] .. " taken", Q[3], 4)
+end
 function T.alchemy()
 	local p = panels.alchemy
 	local build
 	build = function()
-		wipe(p); G.alchemy = G.alchemy or { pillsCrafted = 0 }; G.alchemy.ingredients = G.alchemy.ingredients or {}
-		local f = 1 + Core.abodeBonus(G, "pill")
-		title(p, "Alchemy", "Pills crafted " .. (G.alchemy.pillsCrafted or 0) .. "     furnace x" .. ("%.2f"):format(f))
-		local c = card(p, nil, 12); text(c, "Herbs come from your garden, the wild loops of the story, and battle.", 12, DIM)
-		local g = grid(c, 128, 26); for _, h in ipairs({ "Spirit Herb", "Fire Root", "Ice Petal", "Void Essence", "Dragon Tear" }) do local n = G.alchemy.ingredients[h] or 0; text(g, h .. "  " .. n, 13, n > 0 and GREEN or DIM, BOLD) end
-		for _, x in ipairs(PILLS) do
-			local ok = (G.majorRealm or 0) >= x[2]; local cost = {}
-			for h, n in pairs(x[3]) do if (G.alchemy.ingredients[h] or 0) < n then ok = false end; table.insert(cost, n .. " " .. h) end
-			local k = card(p, ok and C3(110, 150, 110) or nil, 10); local r = row(k, 40)
-			text(r, x[1] .. "    " .. x[6], 14, INK, BOLD, { Size = U(1, -130, 0, 20), AutomaticSize = Enum.AutomaticSize.None }); text(r, table.concat(cost, ", ") .. (x[5] > 0 and ("    " .. Core.time(x[5] * f)) or ""), 12, DIM, REG, { Position = U(0, 0, 0, 21), Size = U(1, -130, 0, 18), AutomaticSize = Enum.AutomaticSize.None })
-			button(r, (G.majorRealm or 0) < x[2] and ("Realm " .. x[2] + 1) or "Craft", ok and GREEN or GREY, function()
-				if not ok then return end
-				for h, n in pairs(x[3]) do G.alchemy.ingredients[h] -= n end; G.alchemy.pillsCrafted = (G.alchemy.pillsCrafted or 0) + 1
-				if x[4] > 0 then G.activeBoosts = G.activeBoosts or {}; table.insert(G.activeBoosts, { id = x[1], name = x[1], qiMultBonus = x[4] * f, endsAt = tick() + x[5] * f }) end
-				if x[7] then x[7]() end
-				P.toast(x[1] .. " taken", GREEN); changed(); build()
-			end, { AnchorPoint = V2(1, 0.5), Position = U(1, 0, 0.5, 0), Size = U(0, 110, 0, 34) })
+		wipe(p); local a = A(); local f = 1 + Core.abodeBonus(G, "pill"); local rk = rankOf(a.xp)
+		title(p, "Alchemy", "Rank " .. rk .. "     pills " .. (a.pillsCrafted or 0) .. "     failed " .. a.failed .. "     furnace " .. a.furnace .. "     house x" .. ("%.2f"):format(f))
+		do local c = card(p, nil, 10); local nx = rk < 10 and nextXp(rk) or a.xp; text(c, ("Alchemy rank %d   %d / %d xp"):format(rk, a.xp, nx), 13, INK, BOLD); bar(c, GOLD).Size = U(math.clamp(a.xp / math.max(1, nx), 0, 1), 0, 1, 0); text(c, "Each pill has a difficulty. Rank above it means fewer failures and better quality: Flawed, Common, Fine, Perfect.", 12, DIM) end
+		local which = pills(p, "alchemy", { "Recipes", "Experiment", "Herbs", "Furnace" }, build)
+		local g = grid(card(p, nil, 10), 150, 22)
+		for _, h in ipairs(HERBS) do local n = a.ingredients[h[1]] or 0; text(g, h[1] .. "  " .. n, 12, n > 0 and GREEN or DIM, BOLD) end
+		if which == "Recipes" then
+			for _, x in ipairs(PILLS) do
+				if x[9] and not a.known[x[1]] then continue end
+				local ok = (G.majorRealm or 0) >= x[2]; local cost = {}
+				for h, n in pairs(x[3]) do if (a.ingredients[h] or 0) < n then ok = false end; table.insert(cost, n .. " " .. h) end
+				local k = card(p, ok and C3(110, 150, 110) or nil, 10); local r = row(k, 58)
+				text(r, (x[9] and "SECRET  " or "") .. x[1] .. "    " .. x[6], 14, x[9] and GOLD or INK, BOLD, { Size = U(1, -130, 0, 20), AutomaticSize = Enum.AutomaticSize.None })
+				text(r, table.concat(cost, ", ") .. (x[5] > 0 and ("    " .. Core.time(x[5] * f)) or ""), 12, DIM, REG, { Position = U(0, 0, 0, 21), Size = U(1, -130, 0, 18), AutomaticSize = Enum.AutomaticSize.None })
+				text(r, ("difficulty %d     success %d%%"):format(x[8], math.floor(chance(x) * 100)), 11, x[8] > rk and RED or GREEN, BOLD, { Position = U(0, 0, 0, 39), Size = U(1, -130, 0, 16), AutomaticSize = Enum.AutomaticSize.None })
+				button(r, (G.majorRealm or 0) < x[2] and ("Realm " .. x[2] + 1) or "Craft", ok and GREEN or GREY, function()
+					if not ok then return end
+					craft(x); changed(); build()
+				end, { AnchorPoint = V2(1, 0.5), Position = U(1, 0, 0.5, 0), Size = U(0, 110, 0, 34) })
+			end
+			local hid, found = 0, 0; for _, x in ipairs(PILLS) do if x[9] then hid += 1; if a.known[x[1]] then found += 1 end end end
+			text(p, ("Secret recipes found: %d / %d. Try three herbs together under Experiment."):format(found, hid), 12, GOLD)
+		elseif which == "Experiment" then
+			local c = card(p, GOLD, 12); text(c, "Throw three different herbs into the furnace. A true combination becomes a secret recipe. A false one still teaches you something.", 13, INK)
+			a.pick = a.pick or {}
+			local gg = grid(c, 150, 30)
+			for _, h in ipairs(HERBS) do
+				local on = table.find(a.pick, h[1]); local n = a.ingredients[h[1]] or 0
+				button(gg, h[1] .. " (" .. n .. ")", on and GOLD or (n > 0 and C3(70, 64, 92) or GREY), function()
+					local i = table.find(a.pick, h[1]); if i then table.remove(a.pick, i) elseif #a.pick < 3 and n > 0 then table.insert(a.pick, h[1]) end; build()
+				end, { TextSize = 11 })
+			end
+			text(c, "In the furnace: " .. (#a.pick > 0 and table.concat(a.pick, " + ") or "nothing yet"), 13, GOLD, BOLD)
+			button(c, #a.pick == 3 and "LIGHT THE FURNACE" or "Pick three herbs", #a.pick == 3 and GOLD or GREY, function()
+				if #a.pick < 3 then return end
+				for _, h in ipairs(a.pick) do if (a.ingredients[h] or 0) < 1 then a.pick = {}; build() return end end
+				for _, h in ipairs(a.pick) do a.ingredients[h] -= 1 end
+				local set = {}; for _, h in ipairs(a.pick) do set[h] = true end
+				local hit, best = nil, 0
+				for _, x in ipairs(PILLS) do if x[9] then local n, m = 0, 0; for h in pairs(x[3]) do m += 1; if set[h] then n += 1 end end; if n == m and m == 3 then hit = x end; best = math.max(best, n) end end
+				a.pick = {}; a.xp += 3
+				if hit and not a.known[hit[1]] then a.known[hit[1]] = true; P.toast("SECRET RECIPE: " .. hit[1], GOLD, 6); ctx.addLog("Alchemy: discovered " .. hit[1])
+				elseif hit then P.toast("You already know this one: " .. hit[1], DIM, 4)
+				else P.toast(best >= 2 and "Two of those wanted each other. The third did not." or "Nothing takes. The smoke smells of failure (+3 xp)", best >= 2 and GOLD or DIM, 5) end
+				changed(); build()
+			end, { Size = U(1, 0, 0, 40) })
+		elseif which == "Herbs" then
+			for _, h in ipairs(HERBS) do
+				local k = card(p, nil, 10); local r = row(k, 40); local n = a.ingredients[h[1]] or 0; local pr = herbPrice(h)
+				text(r, h[1] .. "   tier " .. h[2] .. "   have " .. n, 14, INK, BOLD, { Size = U(1, -240, 0, 20), AutomaticSize = Enum.AutomaticSize.None })
+				text(r, "From: " .. h[3], 12, DIM, REG, { Position = U(0, 0, 0, 21), Size = U(1, -240, 0, 18), AutomaticSize = Enum.AutomaticSize.None })
+				local canBuy = h[2] <= 3 and (G.spiritStones or 0) >= pr
+				button(r, h[2] <= 3 and ("Buy  " .. Core.fmt(pr)) or "Not sold", canBuy and GOLD or GREY, function()
+					if not canBuy then return end; G.spiritStones -= pr; a.ingredients[h[1]] = (a.ingredients[h[1]] or 0) + 1; changed(); build()
+				end, { AnchorPoint = V2(1, 0.5), Position = U(1, -118, 0.5, 0), Size = U(0, 110, 0, 34), TextSize = 12 })
+				button(r, "Sell  " .. Core.fmt(math.floor(pr * 0.4)), n > 0 and GREEN or GREY, function()
+					if (a.ingredients[h[1]] or 0) < 1 then return end; a.ingredients[h[1]] -= 1; G.spiritStones = (G.spiritStones or 0) + math.floor(pr * 0.4); changed(); build()
+				end, { AnchorPoint = V2(1, 0.5), Position = U(1, 0, 0.5, 0), Size = U(0, 110, 0, 34), TextSize = 12 })
+			end
+		else
+			local c = card(p, nil, 12); text(c, "Furnace level " .. a.furnace .. " / 6", 16, INK, BOLD)
+			text(c, ("Each level: +4%% success and better quality. Now: +%d%% success."):format((a.furnace - 1) * 4), 12, DIM)
+			if a.furnace < 6 then
+				local cost = furnaceCost(a.furnace); local ok = (G.spiritStones or 0) >= cost
+				button(c, "Upgrade furnace  " .. Core.fmt(cost) .. " stones", ok and GOLD or GREY, function() if (G.spiritStones or 0) < cost then return end; G.spiritStones -= cost; a.furnace += 1; P.toast("Furnace level " .. a.furnace, GOLD); changed(); build() end, { Size = U(1, 0, 0, 40) })
+			end
+			text(c, "Best pill quality so far: " .. (a.best and QUAL[a.best][1] or "none"), 12, a.best and QUAL[a.best][3] or DIM)
 		end
 	end
 	P.rebuild.alchemy = build; build()
@@ -620,6 +725,25 @@ function T.stats()
 		local d = card(p, nil, 14); table.sort(L, function(x, y) return x.mult > y.mult end)
 		for _, x in ipairs(L) do kv(d, x.name, ("x%.2f"):format(x.mult), x.mult >= 1 and GREEN or RED) end
 		local f = P.artBonus("qi", 1); if f > 1 then kv(d, "Artifacts", ("x%.2f"):format(f), GREEN) end
+		do          -- v16: the people of your road, and the marks your choices left
+			local NAMES = { pebble = "Pebble, the gate orphan", huo = "Old Huo, the burned alchemist", lan = "Lan Qiu, the disgraced sword", zhou = "Zhou the Third, merchant heir", monk = "Brother Nothing, the blind monk", ash = "Ash-Mother, keeper of lost children" }
+			local any = false
+			local pc = card(p, nil, 14); text(pc, "People of your road", 16, INK, BOLD)
+			for _, id in ipairs({ "pebble", "huo", "lan", "zhou", "monk", "ash" }) do
+				local n = G.npcs and G.npcs[id]
+				if n and n.met then
+					any = true
+					local b = n.bond or 0
+					local state = n.dead and "Dead, by your hand" or (n.stage or 1) > 3 and "Their story with you is told" or ("Chapter " .. (n.stage or 1) .. " of 3")
+					local feel = n.dead and "" or b >= 5 and "devoted" or b >= 2 and "warm" or b >= 0 and "wary" or "bitter"
+					kv(pc, NAMES[id], state .. (feel ~= "" and ("  |  " .. feel) or ""), n.dead and RED or b >= 2 and GREEN or b < 0 and C3(255, 150, 90) or INK)
+				end
+			end
+			if not any then text(pc, "Nobody yet. The road is full of people; some choices on the Journey lead to them, and they can change everything.", 12, DIM) end
+			local MARKS = { f_debt = "Unpaid debts follow you", f_falsename = "You travel under a false name", f_vow = "You swore a vow to the sky", f_grudge = "You settled a grudge in blood", f_kindness = "Strangers remember your kindness", f_thief = "You stole a manual", f_dog = "A stray dog follows you", f_carried = "You carried a stranger", f_liar = "You spread lies", f_unseen = "You leave no trace", dk_ledger = "You carry the Red Ledger", dk_sovereign = "You are a demon sovereign", dk_atoned = "You are seeking atonement", dk_shadow = "You sold your shadow", dk_ghostwed = "You married a ghost", dk_pig = "You raise a spirit pig", dk_cult = "You founded a cult", killed_someone = "Blood on your hands" }
+			local ms = {}; for f, t in pairs(MARKS) do if G.flags and G.flags[f] then table.insert(ms, t) end end
+			if #ms > 0 then table.sort(ms); local mc = card(p, nil, 14); text(mc, "Marks you carry", 16, INK, BOLD); text(mc, table.concat(ms, NL), 13, DIM); text(mc, "The road brings marks back. Expect to meet them again.", 11, GOLD) end
+		end
 		if #(G.constitution or {}) > 0 then text(p, "Constitutions", 16, INK, BOLD); for _, x in ipairs(G.constitution) do local k = card(p, nil, 10); text(k, x.name, 14, rc(x.rarity), BOLD); text(k, x.desc or "", 12, DIM) end end
 	end
 	P.rebuild.stats = build; build()
@@ -666,6 +790,7 @@ function T.updates()
 	P.rebuild.updates = build; build()
 end
 T.LOG = {
+	{ "v16  People and Strange Roads", "Every decision on the road now has ten choices. Side actions lead on to the same places but leave marks: debts, false names, vows. The road brings them back.", "Six people you can meet, each with three chapters across your life. What you did last time decides which chapter you get. Kill one and their road is gone for good.", "Six strange roads: sell your shadow, marry a ghost, raise a pig into a dragon, and worse. The Red Ledger is the worst.", "Alchemy rebuilt: ten herbs, 23 pills, a craft rank, success and quality rolls, a furnace, secret recipes found by experiment, and a herb market.", "Every roll now leaves essence. Guaranteed rolls cost more. Each tab explains itself in three lines the first time you open it." },
 	{ "v15  Ten stages", "Ten stages to a realm. Each realm is a leap in vitality and attack; each stage a step. See them all under Cultivate, Realms.", "Your house is the view, and its yard fills with what you build. Fifty upgrades, five to a house, and they stay.", "Forest: eight woods to hunt, forage and find thirty pets in.", "All twenty-six hybrids of the five paths. Twenty-five constitutions, earned and tempered, under Body.", "Twenty thoughts for every realm. Global chat. A calmer story map: your road, or everything.", "Old rooms were refunded in stones. A great deal of dead code is gone." },
 	{ "v14  One flow", "The story map is one connected flow: arcs leave the road and come back to it. Jump to your chapter, tap any chapter you have lived to recall it.", "71 chapters nothing led to are now on the road, and four opening roads that led nowhere are written.", "Every realm has its own living picture. The scroll of realms is under Cultivator.", "About 300 milestones, most of them story: chapters, hidden roads, arcs, deeds and fates.", "Every fortune pool has 50 or more. Each entry has traits; Legendary and better have a signature; Mythic and Divine bloodlines, weapons and clans survive Nirvana.", "New chances, a Divine guarantee, and essence: rolls you turn down buy rolls that cannot go low." },
 	{ "v13   The Clear Sky", "Every tab rebuilt: grouped navigation, one clean style, no repeated lists.", "Story Flow is a branching map of the whole story, with your road lit.", "Sect quests are for members only, and each sect has its own.", "The Library is the Hall of Secrets: 25 true hidden rules, earned and understood.", "New stories for the reborn and for those who passed through Nirvana.", "Techniques replace two overlapping upgrade lists. Inventory weapons are absorbed as mastery." },

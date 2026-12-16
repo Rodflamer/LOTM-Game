@@ -330,6 +330,7 @@ function P.recalc() G.qiMultiplier = (Core.breakdown(G, P.extra())) * P.artBonus
 function P.artBonus(stat, base) local n = base or 0; for _, it in pairs(G.artEq or {}) do n += it.v[stat] or 0 end return n end
 
 -- ═══════════════════════════════════════════════ quality of life
+local function pg0() return Players.LocalPlayer.PlayerGui end
 function P.qol()
 	-- offline gains
 	local now = os.time()
@@ -357,7 +358,7 @@ function P.qol()
 			local n = Core.abodeBonus(G, "herbs")
 			if n > 0 then
 				G.alchemy = G.alchemy or { pillsCrafted = 0, ingredients = {} }; G.alchemy.ingredients = G.alchemy.ingredients or {}
-				for _ = 1, n do local k = ({ "Spirit Herb", "Spirit Herb", "Fire Root", "Ice Petal", "Void Essence", "Dragon Tear" })[math.min(6, 1 + math.floor(math.random() ^ 1.8 * 6))]; G.alchemy.ingredients[k] = (G.alchemy.ingredients[k] or 0) + 1 end
+				for _ = 1, n do local k = ({ "Spirit Herb", "Spirit Herb", "Fire Root", "Ice Petal", "Moon Lotus", "Thunder Moss", "Blood Ginseng", "Void Essence", "Star Sand", "Dragon Tear" })[math.min(10, 1 + math.floor(math.random() ^ 1.8 * 10))]; G.alchemy.ingredients[k] = (G.alchemy.ingredients[k] or 0) + 1 end
 				P.toast("Your garden: +" .. n .. " herbs", GREEN)
 			end
 		end
@@ -403,7 +404,48 @@ function P.qol()
 	end end)
 	for _, panel in pairs(panels) do local u = panel:FindFirstChildOfClass("UIPadding"); if u then u.PaddingBottom = UDim.new(0, 120) end end      -- nothing hides behind the log or the tracker
 	-- rebuild a tab when it is opened (cheap, and always fresh)
-	for id, panel in pairs(panels) do panel:GetPropertyChangedSignal("Visible"):Connect(function() if panel.Visible and P.rebuild[id] then local ok, e = pcall(P.rebuild[id]); if not ok then warn("XianPanels " .. id .. ": " .. tostring(e)) end end end) end
+	for id, panel in pairs(panels) do panel:GetPropertyChangedSignal("Visible"):Connect(function() if panel.Visible then task.delay(0.4, function() if panel.Visible and not pg0():FindFirstChild("XianTutorial") then pcall(P.tip, id) end end) end; if panel.Visible and P.rebuild[id] then local ok, e = pcall(P.rebuild[id]); if not ok then warn("XianPanels " .. id .. ": " .. tostring(e)) end end end) end
+end
+-- ═══════════════════════════════════════════════ tab tips (v15): the first time a tab opens, three lines on what it is for
+P.TIPS = {
+	cultivate = { "Cultivate", "Press CULTIVATE or hold C. Qi only grows while you cultivate.", "Fill the bar to climb a stage. Every tenth stage is a tribulation: the chance is shown before you face it." },
+	story = { "Journey", "Left: what happens and one-time INSTANTS. Middle: LOOPS you run for rewards. Right: CHOICES.", "Choices change karma, open or close roads, and people remember them. Some lead somewhere you cannot come back from." },
+	storyflow = { "Story map", "Every chapter is a dot. Lit roads are the ones you walked.", "Forks are choices; curves are roads that rejoin. Tap a dot you have lived to recall it." },
+	library = { "Secrets", "Each sealed page shows only a name. The name is a clue to what you must live through.", "Once you have, spend Insight to understand it. Each one adds 2% Qi for good." },
+	gacha = { "Fortune", "Roll for elements, a bloodline, a weapon soul and a clan. The odds are exact and pity guarantees rare rolls.", "Every roll leaves ESSENCE. Save it to buy a roll that cannot land below Epic, Legendary or Mythic." },
+	alchemy = { "Alchemy", "Gather herbs, then craft pills: Qi boosts, tribulation help, permanent body gains.", "Your alchemy rank raises success and quality. Experiment with three herbs to discover hidden recipes." },
+	artifact = { "Arsenal", "Refine your weapon soul for power, raise mastery by using it, and unlock its ultimate forms.", "Forge artifacts for six slots. Better ones equip themselves; melt the rest for stones." },
+	abode = { "Abode", "Your house. Each tier and each room adds a lasting bonus.", "Nothing built here is lost on rebirth." },
+	jobs = { "Work", "Honest jobs pay Spirit Stones and raise work mastery, which also raises Qi.", "Jobs back to back build a streak. Auto work opens at mastery 5." },
+	incomeugrade = { "Meridians", "Spend Spirit Stones to temper your meridians.", "Each rank is permanent Qi, and it survives rebirth." },
+	body = { "Body", "Six stats. Strength adds Qi per press, agility shortens the cooldown, the rest change battle and insight.", "Train them in loops and with pills." },
+	quest = { "Quests", "Goals that pay out for things you are doing anyway.", "Claim them here; the red dot means one is ready." },
+	inventory = { "Inventory", "Everything you carry: items from the story, battles and quests.", "Use or absorb what you do not need." },
+	realms = { "Realms", "The whole climb, thirty realms of it.", "The next realm's tribulation odds are shown on Cultivate." },
+	sect = { "Sect", "Join one for daily duties, missions and a contribution shop.", "Only members get sect quests, and each sect has its own." },
+	forest = { "Forest", "Tame spirit beasts. Each one gives a lasting bonus.", "Stronger beasts need a stronger you." },
+	reincarnation = { "Rebirth", "When a life tops out, start a stronger one.", "You keep your blood, house, meridians, secrets and deeds." },
+	reinctree = { "Path tree", "Spend rebirth points on permanent perks.", "Points come from each rebirth." },
+	hybrid = { "Hybrid", "Walk two paths, then fuse them.", "Feed both halves evenly and harmony grows twice as fast." },
+	leaderboard = { "Ranks", "See who climbs fastest.", "" },
+}
+function P.tip(id)
+	local t = P.TIPS[id]
+	if not t or not G or not G._gameHasStarted then return end
+	G.flags = G.flags or {}
+	if G.flags["tip_" .. id] or G.flags.tipsOff then return end
+	local pg = Players.LocalPlayer.PlayerGui
+	local old = pg:FindFirstChild("XianTip"); if old then old:Destroy() end
+	local sg = mk("ScreenGui", pg, { Name = "XianTip", DisplayOrder = 75, IgnoreGuiInset = true, ResetOnSpawn = false })
+	local f = card(sg, GOLD, 14); f.AnchorPoint = V2(1, 0); f.Position = U(1, -18, 0, 112); f.Size = U(0, 380, 0, 0); f.BackgroundColor3 = C3(16, 12, 28)
+	text(f, "NEW  " .. t[1]:upper(), 13, GOLD, BOLD)
+	text(f, t[2], 13, INK)
+	if t[3] ~= "" then text(f, t[3], 12, DIM) end
+	local r = row(f, 30)
+	local function done(all) G.flags["tip_" .. id] = true; if all then G.flags.tipsOff = true end; pcall(ctx.saveG); sg:Destroy() end
+	button(r, "GOT IT", GOLD, function() done(false) end, { Size = U(0.5, -4, 1, 0) })
+	button(r, "No more tips", C3(110, 100, 130), function() done(true) end, { Size = U(0.5, -4, 1, 0), Position = U(0.5, 4, 0, 0), TextSize = 12 })
+	f.Position = U(1, 400, 0, 112); Tween:Create(f, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = U(1, -18, 0, 112) }):Play()
 end
 
 -- ═══════════════════════════════════════════════ tutorial: short, shows the tab it talks about, skippable
@@ -428,7 +470,7 @@ function P.tutorial(force)
 	local t = text(f, "", 18, GOLD, BOLD); local b = text(f, "", 14, INK); local dots = text(f, "", 12, DIM)
 	local r = row(f, 36)
 	local i = 1
-	local function close() G.flags.tutorialDone = true; G.flags.tutorial11 = true; pcall(ctx.saveG); sg:Destroy() end
+	local function close() G.flags.tutorialDone = true; G.flags.tutorial11 = true; for _, s in ipairs(TUT) do G.flags["tip_" .. s[3]] = true end; pcall(ctx.saveG); sg:Destroy() end
 	local nextB
 	local function show() local s = TUT[i]; t.Text = s[1]; b.Text = s[2]; dots.Text = string.rep("● ", i) .. string.rep("○ ", #TUT - i); pcall(ctx.switchTab, s[3]); nextB.Text = i == #TUT and "BEGIN" or "NEXT" end
 	button(r, vet and "SKIP (you have lived before)" or "SKIP", C3(110, 100, 130), close, { Size = U(0.4, -4, 1, 0) })
