@@ -330,6 +330,7 @@ function O.install(STEPS)
 		end
 	end
 	for id, name in pairs(O.OLD_ENDINGS) do if STEPS[id] and not STEPS[id].ending then STEPS[id].ending = name; e += 1 end end
+	if O._W then local ok, a, b = pcall(O._W.post, STEPS, ends); if ok then n += a or 0; e += b or 0 else warn("XianOrigins2 post: " .. tostring(a)) end end          -- v21
 	O.count, O.endings = n, e
 	return n
 end
@@ -341,4 +342,6 @@ function O.allEndings(STEPS)
 	table.sort(t, function(a, b) return a.name < b.name end)
 	return t
 end
+-- v21: Architect and Weaver beginnings, a beginning for every hybrid, the roads of doing nothing, the Watcher
+do local ok, W = pcall(function() return require(script.Parent:WaitForChild("XianOrigins2", 5)) end); if ok and type(W) == "table" then O._W = W; local mok, me = pcall(W.merge, O); if not mok then warn("XianOrigins2 merge: " .. tostring(me)) end else warn("XianOrigins2: " .. tostring(W)) end end
 return O

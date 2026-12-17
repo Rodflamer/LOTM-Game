@@ -1,9 +1,10 @@
 # Peak Martial: every story, and what your choices do
 
-Updated 2026-12-16 for v20. This is written from the live chapter data:
-- about 2,070 chapters
-- 5 beginnings, one per path
-- 25 endings
+Updated 2026-12-17 for v21. This is written from the live chapter data:
+- about 2,350 chapters
+- 33 beginnings: one for each of the 7 paths (Demon, Beast, Human, Architect, Weaver, Hybrid fallback, No Path) and one for each of the 26 hybrids
+- 90 endings, every one true
+- 196 places where you can **do nothing**, and it counts as a choice
 - 4 timed crossroads
 - 72 personal arcs
 - endless generated side scenes
@@ -18,7 +19,9 @@ Updated 2026-12-16 for v20. This is written from the live chapter data:
   - A path-less player wakes as nobody on a refugee road.
 - **Each beginning has its own saga and its own endings.** It can finish without ever touching the Sealed Throne.
 - **Each beginning also opens doors** into the wider world: the Three Winds, the Throne gate, Ironveil, the ravine, the temple. Every path arrives through different doors, in a different role.
-- **All 25 endings are true.** A cult conquering the world is as much "what happened" as the Formation of Eight or a mortal life in a flood town. Endings are remembered on the save and counted on the story map.
+- **Doing nothing is a choice.** Where a decision is open, the Continue button is greyed out. Where the story allows it, a **Do nothing** button takes its place and leads somewhere of its own (see section 2e). Do nothing often enough and Xian comes to ask why.
+- **Karma starts at zero for everyone.** The prologue gives no karma, and every life's story begins perfectly neutral, so only what you do in the story moves your alignment.
+- **All 90 endings are true.** A cult conquering the world is as much "what happened" as the Formation of Eight or a mortal life in a flood town. Endings are remembered on the save and counted on the story map.
 - After any ending the game keeps going: "Live on in the world you made" or "Walk on, past the edge of your story".
 
 ```
@@ -44,8 +47,9 @@ Updated 2026-12-16 for v20. This is written from the live chapter data:
 1. "Day One of Nothing": a 35-year-old is pulled into the game.
 2. The White Room, where you meet **Xian**.
 3. Your **karmic stance**, which is your path.
-4. Your bloodline speaks, and Xian reads your nature.
-5. **Open your eyes.** From here every path is different.
+4. Your stance can also be **No Path**: "I don't want anything from you. Not yet." You wake on the Rootless Road. (Later lives can also pick **No Path** on the path screen.)
+5. Your bloodline speaks, and Xian reads your nature.
+6. **Open your eyes.** From here every path is different. Karma is set to zero here.
 
 ## 2. The five beginnings
 
@@ -166,6 +170,104 @@ Xian gave you nothing. You wake in a ditch on a refugee road. **Granny Pei** has
 - **The Nameless Immortal**: you become the road.
 - **The One Who Refused Xian**: Xian laughs for the first time.
 
+### ARCHITECT: The Unfinished City
+
+You wake set into the foundation of a city built for giants, as its new cornerstone. **Master Ruan Ji** of the Masons' Guild pulls you out. The city stands because its runes drink from pipes that run down to the farms of **Lowfield**.
+
+| Chapter | Choices, and where they lead |
+|---|---|
+| Laid in the Foundation | Join the Guild → The Masons' Guild · Climb the unfinished stair → The Ninth Stair · Walk out → *Ironveil* · Do nothing → Set in Stone |
+| The Masons' Guild | Follow the pipes → Lowfield · Ask Ruan Ji → The Tower Above the Clouds · Study the old temple → *Mountain Temple* |
+| The Ninth Stair (the builders' real plan) | Take it to the Guild → Drawn Again · Keep it → The Tower · **Follow the seal** → *Throne gate* |
+| Lowfield | **Promise them a city that gives back** → Drawn Again · Break the pipes → The Stone Comes Down · Call it the price (-10) → The Tower |
+| Drawn Again | **Build it together** → ENDING The City That Breathes · Build it alone → The Stone Comes Down |
+| The Tower Above the Clouds | **Lay the last stone (-25)** → ENDING The Tower Above the Clouds · Bring it down → The Stone Comes Down · Change the plan → Drawn Again |
+| The Stone Comes Down | **Hold the stair until it is empty** → ENDING Let It Fall · Walk away → *Three Winds* |
+| Set in Stone (doing nothing) | Climb out → Guild · Let the city use you → The Tower · Do nothing → ENDING The Cornerstone |
+
+**Endings:** The City That Breathes, The Tower Above the Clouds, Let It Fall, **The Cornerstone** (by doing nothing).
+
+### WEAVER: The Loose Thread
+
+You wake tangled in the red threads of fate, the replacement for the dying blind **Weaver Sang Yu**. The Loom says **Ming**, a nine-year-old baker's girl, dies tomorrow at noon. The Loom's law: to save a thread, cut another.
+
+| Chapter | Choices, and where they lead |
+|---|---|
+| Woken on the Loom | Learn the Loom → Warp and Weft · Find Ming → The Baker's Daughter · Follow your own thread → *The healing sage* · Do nothing → The Threads Settle |
+| Warp and Weft | Cut another thread (-15) → The Other Thread · **Tie Ming to yourself** → Two Threads, One Knot · Climb the thick thread → Who Wove the Loom |
+| The Baker's Daughter | **Tie her thread to yours** → Knot · Cut the carter's (-15) → The Other Thread · **Push her out of the way** → The Loom Unravels |
+| The Other Thread | Keep cutting (-20) → The Centre of the Web · **Burn the Loom** → Unravels · Follow the eaten thread → Who Wove the Loom |
+| Two Threads, One Knot | **Tie every loose thread** → Unravels · Mend only what you can carry → ENDING The Tapestry Mended |
+| The Loom Unravels | **Let every thread go loose** → ENDING Every Thread Loose · Weave it kinder → ENDING The Tapestry Mended · Follow the loosest thread → *Three Winds* |
+| Who Wove the Loom (Xian dreams it) | Take the centre (-15) → The Centre of the Web · **Cut the Loom free of Xian** → Unravels · Follow the thread → *Throne gate* |
+| The Centre of the Web | **Stay (-25)** → ENDING The Spider at the Centre · Climb out → Unravels |
+| The Threads Settle (doing nothing: Ming dies) | Learn obedience → Warp and Weft · Never again → Unravels · Do nothing → ENDING The Loom's Faithful Hand |
+
+**Endings:** The Tapestry Mended, Every Thread Loose, The Spider at the Centre, **The Loom's Faithful Hand** (by doing nothing).
+
+### EVERY HYBRID: a beginning of its own (26)
+
+A hybrid (two or more paths, opened by rebirth) no longer shares one story. Each of the 26 wakes somewhere that fits it, with a person who finds it, a trouble of its own and **two endings of its own**. The old Twofold Seal saga is still reachable from every hybrid ("Find the others like you").
+
+Every hybrid road has the same shape:
+1. **The wake chapter.** "Follow the Beast / Demon / Human / Architect / Weaver in you" (one choice per blood), **Hold every blood at once**, a door out for its first and last blood (spirit spring, black market, a human town, the mountain temple, the healing sage), or **do nothing** (lie still and let the bloods argue).
+2. **While You Lay Still** (doing nothing), **One Blood Rises** (one blood wins), or **the first harmony** (named after the hybrid's first harmony node). Doors to the *Throne gate*, the *Three Winds* and the *Twofold Seal* open here.
+3. **The reckoning**, the hybrid's own trouble. **Hold everything together** gives the unity ending. **Let one blood win** gives the power ending. Doing nothing lets the strongest blood answer, which also gives the power ending.
+
+| Hybrid | Where you wake | The trouble | Endings (unity / power) |
+|---|---|---|---|
+| **Wild Sage** (Beast + Human) | Raised by the Grove: You wake in a nest of roots with a fawn asleep against your ribs. Your hands are human. Your nose can smell rain three valleys away. An enormous torto... | the Elder Grove | The Grove With a Gate / Lord of the Green Wild |
+| **Fate Hound** (Beast + Weaver) | The Hound That Smells Tomorrow: You wake in a kennel, on four legs, with a magistrate's tag on your collar and a strange smell in your nose: tomorrow. You can smell which man will st... | the Magistrate's kennels | The Hound Who Changed the Scent / The Hunter of Tomorrows |
+| **Den Builder** (Architect + Beast) | The Warren Under the Hill: You wake curled in a burrow that is too well made to be a burrow: arched, drained, ventilated. Claws on your hands, a set-square in your head. Old Bri... | the great warren | The Hill That Growls / The Living Wall |
+| **Thread Saint** (Human + Weaver) | The Mender's Shop: You wake at a sewing table with a needle in your hand and a stranger's grief in your lap: it is a coat, and every tear in it is a bad day of his life.... | the mending shop | The Saint of Small Repairs / The Judge With a Needle |
+| **Hell Mason** (Architect + Demon) | The Prison That Feeds: You wake in mortar again, but this mortar is ground bone, and every brick around you has a name carved on it. A tall man jangling with keys helps you... | Nine-Gate Prison | The Prison of Open Doors / City of Screams |
+| **Fate Thief** (Demon + Weaver) | The Thief of Loose Ends: You wake at a gambling table with a stranger's luck in your pocket. Literally: a thread of it, wriggling and warm. Across the table a merchant is cryi... | the Gilded Gambling Den | The Thief Who Gave It Back / The Loose End of Everything |
+| **Shadow Scholar** (Demon + Human) | The Forbidden Stacks: You wake between two shelves of forbidden books with ink on your fingers and a hunger for knowing that feels like a stomach. Librarian Yan, eyes banda... | the Forbidden Stacks | The Library With a Floor / Knowledge Without a Floor |
+| **Iron Tyrant** (Architect + Demon + Human) | The Overseer's Heir: You wake in a bed far too soft, in a city of furnaces, as the heir of Overseer Bao. You know how every gear in the city turns, what every worker is wo... | the Iron City foundries | The Iron Charter / Order, at Any Price |
+| **Formation Sage** (Architect + Human) | The Bridge That Isn't Finished: You wake on scaffolding over a river a mile wide, holding a plan that is also a prayer. The Bridge Monks have been building the Thousand-Year Bridge f... | the Thousand-Year Bridge | The Bridge Everyone Built / The Perfect Span |
+| **Tri-Path Sovereign** (Beast + Demon + Human) | The Beast-Prince of Red Court: You wake on a throne too large for you, wearing a crown with horns, and three courts kneel at once: men in silk, demons in red, beasts with their eyes... | the Red Court | Three Roads, One Walker / The Horned Sovereign |
+| **Fortress Fiend** (Architect + Beast + Demon) | The Keep That Feeds Itself: You wake inside a fortress that is breathing. The walls flex. The gates chew. Castellan Grim, the last human left inside it, hands you a ring of keys... | the Hungry Keep | The Keep That Opened / The Walking Citadel |
+| **Grand Conspirator** (Architect + Demon + Weaver) | The Palace Built as a Trap: You wake as the new architect of the Jade Palace, and quickly learn it is not a palace. It is a trap: every corridor leads somewhere the Emperor didn'... | the Jade Palace | The Palace of Open Doors / The Trap Was the Palace |
+| **Fallen Oracle** (Demon + Human + Weaver) | The Oracle Nobody Thanks: You wake on a shrine floor speaking a prophecy that has already come true, and nobody is listening. You are an oracle: right every time, believed neve... | the Weeping Shrine | The Oracle Who Was Believed / The Lying Oracle |
+| **Spirit Speaker** (Beast + Human + Weaver) | Everyone Has an Opinion: You wake in a market and every living thing is talking at once: the chickens, the river, the plum tree, a cat on the roof with a grudge. You can hear... | the River Market | The Market of Every Voice / The Voice of Every Living Thing |
+| **Maker of Monsters** (Architect + Beast + Demon + Weaver) | The Workshop of Stitched Things: You wake in a workshop under a mountain, surrounded by things you have made and do not remember making: a lion with gears, a bird of knives, a small s... | the deep workshop | No Hand But Its Own / The Maker of Monsters |
+| **Nightmare Shepherd** (Beast + Demon + Weaver) | The Shepherd of Bad Dreams: You wake in a pasture under a black sky, crook in hand, and the flock around you is nightmares: wool made of fear, eyes like lanterns. They are gentle... | the Dream Pasture | The Bad Dreams Come Home / The Herd of Night |
+| **Loom Architect** (Architect + Weaver) | A House of Maybes: You wake in a house built of what might happen: the stairs go up if you're going to climb, the doors open on the room you are about to need. Steward W... | the House of Maybes | The House With Every Door / The One Room |
+| **Nest of Stars** (Architect + Beast + Weaver) | Building Where the Sky Will Be: You wake in a nest on a peak so high the stars are close enough to touch. The nest is woven of starlight and twigs. Elder Crane, last of the star-bird... | the Sky Nest | The Nest of Stars / The Star Hoarder |
+| **World Draughtsman** (Architect + Human + Weaver) | The Map That Draws Back: You wake over a map of the province with a brush in your hand, and the map is watching you. Wherever you draw a road, a road appears. Cartographer Su,... | the Hall of Maps | The Map Everyone Drew / The Straight Road |
+| **Road With No House** (Beast + Demon + Human + Weaver) | The Walker Who Never Stops: You wake walking. Not lying, not sitting: mid-step, on a pilgrim road, as if you had been walking for years. Four bloods in you agree on one thing: do... | the pilgrim road | The House at the End of the Road / Never Once Looked Back |
+| **Blood Demon** (Beast + Demon) | The Blood Pit: You wake in a fighting pit with blood in your mouth, a beast's hunger in your belly and a demon's patience behind your eyes. The crowd is chanting for... | the Blood Pit | The Pit Breaks Open / The Crimson Champion |
+| **Warden of the Valley** (Architect + Beast + Human) | The Valley of Doors: You wake in a valley where every creature has a door: a burrow with a lintel, a hive with a hinge, a fox den with a little bell. Gatekeeper Ama, a wom... | the Valley of Doors | Every Creature Has a Door / The Closed Valley |
+| **Emperor of Four Gates** (Architect + Beast + Demon + Human) | Four Gates, One Throne: You wake in a city with four gates and a throne in the middle, and you are holding all four keys. Each gate opens on a different kingdom: beasts, demo... | the City of Four Gates | The Gate Left Open / The Closed Circle |
+| **Mind Without Flesh** (Architect + Demon + Human + Weaver) | Set Down the Animal: You wake in a glass tower and you are not sure you have a body. You can think in four directions at once. Master Qiao, who is now mostly light, explai... | the Glass Tower | The Animal Picked Up Again / Mind Without Flesh |
+| **One of All Roads** (Architect + Beast + Demon + Human + Weaver) | The Meeting Place: You wake in the middle of a town where all roads meet, and Xian is sitting on the edge of the fountain, without any disguise, eating a peach.... | the Meeting Place | All Roads / The Only Road |
+| **Gardener of Heaven** (Architect + Beast + Human + Weaver) | The Garden Above the Clouds: You wake in a garden above the clouds where every plant is a province and every weed is a war. Gardener Tao, smiling and very calm, hands you a pair o... | the Garden of Heaven | The Wild Garden / Gardener of Heaven |
+
+### Doing nothing (all beginnings)
+
+Where a chapter offers **Do nothing**, it is a real road, not a skip. The first five beginnings gained new chapters for it:
+
+| Beginning | Doing-nothing chapters | Its own ending |
+|---|---|---|
+| Demon | Three Days of Silence → The God Who Never Moved | **The Silent God**: the cult conquers in your name; you never said yes or no |
+| Beast | Carried by the Pack → The Wolf Who Watched the Moon | **The Moon-Watcher** |
+| Human | Head Down, Broom Moving (Elder Qing picks you for the well) | **Swept Away**: you go quietly; Little Tan fills the well in thirty years later |
+| Hybrid (Twofold Seal) | The Long Cell (Wen chooses for you) | leads to One Blood Chosen |
+| No path | Where the Road Goes | **Carried All the Way** |
+| Architect | Set in Stone | **The Cornerstone** |
+| Weaver | The Threads Settle | **The Loom's Faithful Hand** |
+
+Some doing-nothing roads lead to an existing ending instead. Standing still while the Mouth opens feeds the Hunger. Abstaining at the Ninth Bell lets the honest elder ring it.
+
+### The Watcher (any path)
+
+Every time you do nothing, Xian counts.
+- **At 4**, *Xian Notices*: the world stops, and Xian asks if this is all you'll do.
+- **At 9**, *The Unmoved*: a ledger of everyone you did not help and everyone you did not harm.
+- **At 15**, *Nothing, Perfectly*: Xian offers to make you the world's witness. Accept, and you get ★ **The One Who Watched**. Refuse, and you go back to your road.
+
+Each visit takes over the next chapter once, then returns you to where you were going.
+
 ## 3. The shared world (reached through the doors)
 
 These roads are shared, but **who you are when you arrive changes them**: flags, karma, personal arcs and echoes. A demon who reaches the Throne gate as its *breaker* skips everything before it. A human arrives at the Three Winds as the Sect Heir's guard.
@@ -218,15 +320,19 @@ Each act has a hub town, side scenes, and one 4-way decision that rejoins at the
 
 Two crossroads roads also end their own way: ★ **A Life Away From the Throne** and ★ **Home Again**.
 
-## 4. All 25 endings
+## 4. All 90 endings
 
 | From | Endings |
 |---|---|
-| Demon beginning | The Red Dynasty, The Lanterns Go Out, The Hunger Fed |
-| Beast beginning | King of the Untamed, The Truce of Moon and Hearth, The Last Wild Thing |
-| Human beginning | The Bell Rings for You, The Servant's Verdict, The People's Bell |
+| Demon beginning | The Red Dynasty, The Lanterns Go Out, The Hunger Fed, The Silent God |
+| Beast beginning | King of the Untamed, The Truce of Moon and Hearth, The Last Wild Thing, The Moon-Watcher |
+| Human beginning | The Bell Rings for You, The Servant's Verdict, The People's Bell, Swept Away |
 | Hybrid beginning | The Third Kingdom, One Blood Chosen |
-| Rootless beginning | A Mortal Life Well Lived, The Nameless Immortal, The One Who Refused Xian |
+| Rootless beginning | A Mortal Life Well Lived, The Nameless Immortal, The One Who Refused Xian, Carried All the Way |
+| Architect beginning | The City That Breathes, The Tower Above the Clouds, Let It Fall, The Cornerstone |
+| Weaver beginning | The Tapestry Mended, Every Thread Loose, The Spider at the Centre, The Loom's Faithful Hand |
+| 26 hybrid beginnings | 52: each hybrid's unity and power ending (table above) |
+| The Watcher | The One Who Watched |
 | Council of Seven | The Formation of Eight |
 | The Formation | The Restoration, The Balance Holder, The Formation Under Your Terms, The Rival's War |
 | Acts 16 to 33 | Tend the World, Ascension, The Burden Laid Down, The Archives Beyond |
@@ -255,24 +361,27 @@ Two crossroads roads also end their own way: ★ **A Life Away From the Throne**
 
 ## 6. What makes choices matter
 
+The story tab no longer shows where a choice leads (no "Leads to"). The chapter text types itself out as if spoken; click it to show it all at once. The event log is a small scrolling box under the story.
+
 | System | What it does |
 |---|---|
 | **Path** | Decides your beginning, your saga, your endings, which doors you come through, and which arcs and instants you see. |
-| **Karma** | Locks and unlocks choices. The extremes are out of reach for the opposite alignment. Some chapters swap to a good or evil version. |
+| **Karma** | Starts at **zero** for every life's story. Locks and unlocks choices. The extremes are out of reach for the opposite alignment. Some chapters swap to a good or evil version. |
 | **Flags** | About 2,100. Every origin choice sets an `o_*` flag, and later chapters and echoes read them. |
 | **Personal arcs (72)** | Interrupt your road when you fit them, then return you to where you were going. |
 | **Echoes (168)** | A later chapter remembers something you did and offers one action because of it. |
 | **Menaces** | Heart Demon, Qi Deviation and Notoriety. At 10, a menace takes over the next chapter. |
 | **Unwritten Road** | Endless generated side scenes that remember people you met. |
+| **Doing nothing** | A choice where allowed (Do nothing button), otherwise Continue is greyed out until you choose. Remembered as a flag, counted for the Watcher. |
 | **Rebirth** | A new life starts at Enter the World. Pick a different path and you wake somewhere else entirely, in a different saga. |
 
 ## 7. Story map
 
 - The map label reads: "There is no main road".
-- Each path's first chapter is labelled, for example **DEMON BEGINS | THE RED LANTERN**.
-- **Endings are gold stars**, named before you reach them. The header counts *endings reached, out of 25*.
+- Each path's first chapter is labelled, for example **DEMON BEGINS | THE RED LANTERN** or **HYBRID BEGINS | BLOOD DEMON**.
+- **Endings are gold stars**, named before you reach them. The header counts *endings reached, out of 90*.
 - **Crossroads are red diamonds**, and their roads are red.
-- By default you see only your own path's beginning. **All paths** shows all five.
+- By default you see only your own beginning (a hybrid sees only its own hybrid's). **All paths** shows all 33.
 
 ## 8. Art (cinema screen)
 
@@ -282,6 +391,6 @@ Put image ids in `Cin.ART` at the top of `ReplicatedStorage.XianCinema`. The mos
 3. `acts[n]`
 4. `places[kind]`, where kind is town, temple, wild, ruin, war, throne, archive, road or cave
 
-- The five wake-up chapters are the best first art: `dm_wake`, `bt_wake`, `hm_wake`, `hy_wake`, `nn_wake`.
+- The wake-up chapters are the best first art: `dm_wake`, `bt_wake`, `hm_wake`, `hy_wake`, `nn_wake`, `ar_wake`, `wv_wake`, and `hz_<hybrid>_wake` for each hybrid.
 - Then the 14 new endings.
 - Use images 16:9 or wider, at least 1280 px wide, with the subject in the middle third.

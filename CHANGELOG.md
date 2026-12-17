@@ -22,6 +22,17 @@ Rules:
 
 ---
 
+## 2026-12-17 · tyrengramm (with Claude) · Peak Martial v21: no path, doing nothing, every hybrid its own beginning, 90 endings (place v641)
+- **No Path** for new players: a 4th white-room stance ("I don't want anything from you. Not yet."), plus a No Path card on the later-life path screen.
+- **Neutral karma:** the prologue gives no karma, and karma resets to 0 once per life when its story begins.
+- **Every hybrid has its own beginning:** 26 hybrid sagas (wake, still / rise / harmony, reckoning, unity and power endings), following the same rules as the base paths (XianOrigins2).
+- **Architect** (The Unfinished City) and **Weaver** (The Loose Thread) beginnings, 4 endings each.
+- **Doing nothing is a choice:** Continue is greyed out ("a choice must be made here") while a choice is owed. Where allowed, a "Do nothing" button follows a road of its own (196 wait roads, new passive chapters for every origin, 9 new passive endings). The Watcher arc comes at 4, 9 and 15 passives, with the ending "The One Who Watched".
+- **Story tab:** "Leads to" removed; chapter text types itself out (click to skip); the event log is now a 140px scrolling box with smaller text, keeping the last 40 entries.
+- Endings: 25 → 90. Files: XianOrigins2 (new), XianOrigins, XianStoryX, XianFlow, XianNav, XianGui.XianGame (repo copy: PeakMartial/out/XianGame.luau).
+- Tested on PMTEST12: Blood Demon wake, karma 37 → 0, Do nothing road, Watcher at 4. Key reverted (real=1, test=0).
+
+
 ## 2026-12-16 · tyrengramm (with Claude) · Peak Martial v20: no main story; five beginnings, 25 true endings (saved in Team Create after v634)
 - **New `XianOrigins`**: each path now wakes somewhere of its own after the White Room, with its own saga and endings.
   - Demon, **The Red Lantern**: you wake as the god a hunger cult summoned. 16 chapters, 3 endings.

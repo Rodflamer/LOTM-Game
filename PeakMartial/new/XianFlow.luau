@@ -207,7 +207,7 @@ function F.view(STEPS, VAR, ARCS, o)
 	local lived = {}
 	for id, s in pairs(STEPS) do if s.arcTitle and seen(id) then lived[s.arcTitle] = true end end
 	for id, s in pairs(STEPS) do
-		if (not s.arcTitle or lived[s.arcTitle]) and (o.all or not s.origin or s.origin == o.kind or seen(id)) then S[id] = s end          -- v20: other lives' beginnings show only under All paths
+		if (not s.arcTitle or lived[s.arcTitle]) and (o.all or not s.origin or (s.origin == o.kind and (not s.hy or s.hy == o.hy)) or seen(id)) then S[id] = s end          -- v20: other lives' beginnings show only under All paths
 	end
 	for _, a in ipairs(ARCS or {}) do
 		local s = STEPS[a.start]
@@ -253,7 +253,7 @@ function F.build(ctx, Shared)
 			if k ~= key then
 				key = k
 				pcall(function() require(game:GetService("ReplicatedStorage").XianOrigins).apply(X.VARIANTS) end)          -- v20
-				local S, A = F.view(X.STEPS, X.VARIANTS, X.arcs and X.arcs.list, { mode = mode, all = allPaths, seen = vis, here = here(), kind = X.kind(G), reinc = G.reincarnations, nirvana = G.nirvanas })
+				local S, A = F.view(X.STEPS, X.VARIANTS, X.arcs and X.arcs.list, { mode = mode, all = allPaths, seen = vis, here = here(), kind = X.kind(G), hy = G.hybridPath, reinc = G.reincarnations, nirvana = G.nirvanas })
 				map = F.layout(S, X.VARIANTS, A); map.S = S
 			end
 		end

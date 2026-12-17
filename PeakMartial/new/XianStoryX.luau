@@ -296,7 +296,9 @@ local function go(S, id, why)
 	if not S.STEPS[id] then S.addLog("The road there is not written yet."); return end
 	do local cok, cid = pcall(function() return require(RS.XianCross).due(G, id) end); if cok and cid and S.STEPS[cid] then G.flags.arcReturn = id; id = cid end end          -- v19: a crossroads takes over the chapter it guards, once
 	do local mok, mid = pcall(function() return require(RS.XianMenace).due(G, id, S.STEPS[id]) end); if mok and mid and S.STEPS[mid] then G.flags.arcReturn = id; S.STEPS[mid].route(G); id = mid end end          -- v18: a menace at 10 takes over the next chapter
+	do local wok, wid = pcall(function() return require(RS.XianOrigins2).due(G, id, S.STEPS) end); if wok and wid and S.STEPS[wid] then G.flags.arcReturn = id; id = wid end end          -- v21: let enough things pass and Xian comes to ask why
 	G.flags.storyStep = id
+	do local s0 = S.STEPS[id]; local lk = "karma0_" .. (G.reincarnations or 0) .. "_" .. (G.nirvanas or 0); if s0 and s0.sagaStart and not G.flags[lk] then G.flags[lk] = true; G.karma = 0; S.addLog("Your karma starts at zero, perfectly neutral. What you do from here decides who you become.") end end          -- v21
 	do local en = S.STEPS[id]; if en and en.ending then G.world = type(G.world) == "table" and G.world or {}; G.world.endings = G.world.endings or {}; if not G.world.endings[id] then G.world.endings[id] = os.time(); S.addLog("ENDING: " .. en.ending .. ". Every ending is a true one.") end end end          -- v20: endings are remembered
 	local st = S.STEPS[id]
 	G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.visited = G.storyFlow.visited or {}; G.storyFlow.visited[id] = true
@@ -398,6 +400,24 @@ local function echoBox(S, tag, line)
 	local t = txt(f, line, 13, Color3.fromRGB(232, 222, 200)); t.LineHeight = 1.12
 end
 local function words(s) return select(2, s:gsub("%S+", "")) end
+-- v21: the story speaks to you. A page types itself out the first time you see it; click the text to show it all at once.
+local typed = {}
+local TYPE_CPS = 90
+local function typeOut(t, k)
+	if typed[k] then return end
+	typed[k] = true
+	local total = utf8.len(t.Text) or #t.Text
+	if total <= 0 then return end
+	t.MaxVisibleGraphemes = 0
+	local t0, skip, conn = os.clock(), false, nil
+	t.Active = true
+	t.InputBegan:Connect(function(io) if io.UserInputType == Enum.UserInputType.MouseButton1 or io.UserInputType == Enum.UserInputType.Touch then skip = true end end)
+	conn = game:GetService("RunService").RenderStepped:Connect(function()
+		if not t.Parent then conn:Disconnect(); return end
+		local n = math.floor((os.clock() - t0) * TYPE_CPS)
+		if skip or n >= total then t.MaxVisibleGraphemes = -1; conn:Disconnect() else t.MaxVisibleGraphemes = n end
+	end)
+end
 local function pages(body)          -- long passages come in pages of about 120 words
 	if words(body) <= 170 then return { body } end
 	local out, cur, n = {}, {}, 0
@@ -411,14 +431,20 @@ local function pages(body)          -- long passages come in pages of about 120 
 	if #cur > 0 then table.insert(out, table.concat(cur, NL .. NL)) end
 	return out
 end
+-- v21: going on without choosing. It is remembered, it can lead somewhere of its own, and Xian keeps count.
+function X.pass(S, step, w)
+	local G = S.G
+	G.flags["passive_" .. step.id] = true; G.flags.passives = (G.flags.passives or 0) + 1
+	if w.flag then G.flags[w.flag] = true; remember(G, w.flag, w.title) end
+	if (w.karma or 0) ~= 0 then G.karma = math.clamp((G.karma or 0) + w.karma, -250, 250) end
+	G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.choices = G.storyFlow.choices or {}
+	local out = {}; for _, o in ipairs(step.choices or {}) do if not o.side and not o.genEntry then table.insert(out, o.title) end end
+	G.storyFlow.choices[step.id] = { title = "Did nothing: " .. w.title, leadsTo = w.leadsTo, karma = w.karma or 0, recap = w.desc or "", branchName = step.branchName or step.title, lockedOut = out, passive = true }
+	S.addLog("You did nothing: " .. w.title); S.addLogEntry("You did nothing.", w.title .. NL .. (w.desc or "") .. NL .. "Karma " .. math.floor(G.karma or 0) .. "  (" .. core().align(G.karma).name .. ")")
+	go(S, w.leadsTo or step.nextStep)
+end
 local function preview(S, G, step, c, ch)          -- where a choice goes, what it closes, and who will remember it
 	local L = {}
-	local to = c.leadsTo
-	if to == "__return" then table.insert(L, "Leads back to your road")
-	elseif to and to ~= step.id and S.STEPS[to] and not c.genEntry then
-		local nm = tostring(S.STEPS[to].branchName or S.STEPS[to].title or to)
-		if not (c.desc or ""):find(nm, 1, true) and not (c.desc or ""):find(tostring(S.STEPS[to].title or ""), 1, true) then table.insert(L, "Leads to: " .. nm) end
-	end
 	if c.major then local n = 0; for _, o in ipairs(ch) do if o ~= c and o.leadsTo ~= c.leadsTo and not o.side then n += 1 end end; if n > 0 then table.insert(L, ("Closes %d other road%s for this life"):format(n, n > 1 and "s" or "")) end end
 	if c.flag or (type(c.gen) == "table" and (c.gen.dead or c.gen.fact)) then table.insert(L, "Remembered: this comes back later") end
 	local ok, f = pcall(function() return require(RS.XianMenace).feeds(G, c) end)
@@ -469,12 +495,12 @@ function X.render(S, keepLoop)
 		local pg = pages(body)
 		local shown = readAll[key] and #pg or math.min(#pg, pageAt[key] or 1)
 		local labels = {}
-		for i, s in ipairs(pg) do local t = txt(S.instCol, s, 13, Color3.fromRGB(214, 206, 230)); t.LineHeight = 1.15; t.Visible = i <= shown; labels[i] = t end
+		for i, s in ipairs(pg) do local t = txt(S.instCol, s, 13, Color3.fromRGB(214, 206, 230)); t.LineHeight = 1.15; t.Visible = i <= shown; labels[i] = t; if i <= shown then typeOut(t, key .. "#" .. i) end end
 		if shown < #pg then
 			local btn = Instance.new("TextButton"); btn.Size = UDim2.new(1, 0, 0, 30); btn.BackgroundColor3 = Color3.fromRGB(44, 36, 62); btn.BorderSizePixel = 0; btn.AutoButtonColor = true
 			btn.Font = Enum.Font.GothamBold; btn.TextSize = 13; btn.TextColor3 = Color3.fromRGB(255, 220, 150); S.corner(btn, 6); btn.Parent = S.instCol
 			local function lab() btn.Text = ("Read on   (page %d of %d)"):format(shown + 1, #pg) end; lab()
-			btn.MouseButton1Click:Connect(function() shown += 1; pageAt[key] = shown; if labels[shown] then labels[shown].Visible = true end; if shown >= #pg then readAll[key] = true; btn:Destroy() else lab() end end)
+			btn.MouseButton1Click:Connect(function() shown += 1; pageAt[key] = shown; if labels[shown] then labels[shown].Visible = true; typeOut(labels[shown], key .. "#" .. shown) end; if shown >= #pg then readAll[key] = true; btn:Destroy() else lab() end end)
 		end
 	end
 	for _, e in ipairs(X.echoesOf(G, step)) do echoBox(S, X.why(G, e.flag), e.line) end
@@ -487,7 +513,7 @@ function X.render(S, keepLoop)
 	-- variants (the first fork)
 	if step.isVariantNode then
 		pcall(function() require(RS.XianOrigins).apply(S.VARIANTS) end)          -- v20: every path wakes somewhere of its own
-		local vlist = (G.hybridPath and S.VARIANTS.hybrid) or S.VARIANTS[G.path or "none"] or S.VARIANTS.none
+		local vlist = (G.hybridPath and (S.VARIANTS["hy_" .. G.hybridPath] or S.VARIANTS.hybrid)) or S.VARIANTS[G.path or "none"] or S.VARIANTS.none          -- v21: every hybrid wakes somewhere of its own
 		for _, v in ipairs(vlist) do
 			S.mkAction(S.instCol, v.title, v.desc .. NL .. (#vlist == 1 and "Your own story begins here. Nobody else's starts the same way." or "Closes the other four roads for this life."), IA, function()
 				G.flags.storyVariant = v.id; if (v.karma or 0) ~= 0 then G.karma = math.clamp((G.karma or 0) + v.karma, -250, 250) end
@@ -541,7 +567,19 @@ function X.render(S, keepLoop)
 	end
 	-- the way forward
 	local nxt = step.nextStep and S.STEPS[step.nextStep]
-	if nxt and not step.isVariantNode then
+	local owed, big = 0, false
+	for _, c in ipairs(step.choices or {}) do if not c.side and not c.genEntry then owed += 1; if c.major then big = true end end end
+	if owed > 0 and not step.isVariantNode and not step.isHub then          -- v21
+		local w = step.wait
+		if not w and nxt and not big and not step.mustChoose then w = { title = "Let it pass", desc = "Choose none of these and walk on. Things will happen without you.", leadsTo = step.nextStep } end
+		if w and S.STEPS[w.leadsTo or ""] then
+			local g = X.gateOf(G, step)
+			if done < g then S.mkLocked(S.instCol, IA, ("Doing nothing is a choice too. It opens after %d loop action%s reach their goal (%d / %d)."):format(g, g > 1 and "s" or "", done, g))
+			else S.mkAction(S.instCol, "Do nothing:  " .. w.title, (w.desc or "") .. NL .. "Not choosing is a choice. It will be remembered.", Color3.fromRGB(150, 160, 190), function() X.pass(S, step, w) end) end
+		else
+			S.mkLocked(S.instCol, Color3.fromRGB(90, 84, 110), "Continue   (a choice must be made here)")
+		end
+	elseif nxt and not step.isVariantNode then
 		local g = X.gateOf(G, step)
 		if done < g then S.mkLocked(S.instCol, IA, ("The way on opens after %d loop action%s reach their goal (%d / %d)."):format(g, g > 1 and "s" or "", done, g))
 		else
@@ -610,7 +648,8 @@ function X.render(S, keepLoop)
 					if c.setPath and (G.path == nil or G.path == "none") then          -- the prologue's karmic stance is the path
 						G.path = c.setPath; G.stageV = 10
 						pcall(S.recalcMult); pcall(S.recalcHp); pcall(S.updateArt); pcall(S.updateSidebar)
-						S.addLog("PATH OF THE " .. c.setPath:upper() .. ": your journey begins.")
+						G.flags.noPath = c.setPath == "none" or nil
+						S.addLog(c.setPath == "none" and "NO PATH: nothing given, everything earned. Your journey begins." or ("PATH OF THE " .. c.setPath:upper() .. ": your journey begins."))
 						task.delay(1.2, function() pcall(function() require(RS.XianPanels).tutorial(false) end) end)
 					end
 					pcall(function() local wn = require(RS.XianMenace).after(G, c); if wn and #wn > 0 then S.addLog("Warning: your " .. table.concat(wn, " and ") .. " is close to breaking loose.") end end)

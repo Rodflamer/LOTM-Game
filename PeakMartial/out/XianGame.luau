@@ -1,4 +1,4 @@
--- XIAN: PATH OF CULTIVATION - v10.0 "The Sealed Throne"
+-- PEAK MARTIAL (was "Xian: Path of Cultivation") - v10.0 "The Sealed Throne"
 -- Single unified script, no layered patches, no blocking waits
 
 local RNG = Random.new() -- shared random instance used throughout
@@ -191,7 +191,7 @@ local RESTORE_KEYS = {
 	"inventory",      -- item inventory from quests/story
 	"quests",         -- active/completed/notifications
 	"storyFlow",      -- visited story nodes (resets on reinc/nirvana)
-	"abode","jobs","upgradeLevels","artifacts","weaponRerolls","gardenIngredients","pathsExperienced","reincPoints","pendingFreeRolls","weaponData","workData","meridians","artEq","artBag","forged","pity","sectDuties","contribution","counters","storyProg","deeds","arcSeen","arcClock","echoSeen","tree","techs","secrets","sectMissions","sectLeaveAt","achAtk","essence","miles","bestRealm","stageV","forest","conData","storyQi","hybridData","hybridLevel","breakPity","breakPill","awakenReady","lastSeen","trialUsed","achievements","achHp","autoWork","activeBoosts","_dragonBreakthroughMult",
+	"abode","jobs","upgradeLevels","artifacts","weaponRerolls","gardenIngredients","pathsExperienced","reincPoints","pendingFreeRolls","weaponData","workData","meridians","artEq","artBag","forged","pity","sectDuties","contribution","counters","storyProg","deeds","arcSeen","arcClock","echoSeen","tree","techs","secrets","sectMissions","sectLeaveAt","achAtk","essence","miles","bestRealm","stageV","forest","conData","storyQi","hybridData","hybridLevel","breakPity","breakPill","awakenReady","lastSeen","trialUsed","achievements","achHp","autoWork","activeBoosts","npcs","world","_dragonBreakthroughMult",
 	"activeBoosts",   -- timed qi boosts from pills etc.
 }
 
@@ -1719,7 +1719,7 @@ local function doCultivateOnce()
 	cultivateBtn.Active = false
 	cultivateBtn.Text = "..."
 	-- Calculate cooldown duration
-	local agiCD = math.max(0.2, 1.5 - ((G.body.agility or 1)-1)*0.1)
+	local agiCD = math.max(0.2, 0.9 - ((G.body.agility or 1)-1)*0.06)          -- v2 (2026-12-15): 1.5 s felt sluggish in the first minutes
 	local bldCD = XianSystems.getBloodlineCDReduction(G)
 	local reincCD = XianSystems.getReincCDReduction(G)
 	local finalCD = math.max(0.12, (agiCD - bldCD - reincCD) * (1 - math.min(0.6, X11.Core.techBonus(G, "flow") + X11.Core.traitB(G, "haste") + X11.Core.conB(G, "haste"))))
@@ -1987,11 +1987,13 @@ local function addLogEntry(title,body,titleCol)
 	entryFrame.BackgroundTransparency=1; entryFrame.BorderSizePixel=0; entryFrame.LayoutOrder=-entryNum; entryFrame.Parent=logF
 	local eList=Instance.new("UIListLayout"); eList.Padding=UDim.new(0,4); eList.SortOrder=Enum.SortOrder.LayoutOrder; eList.Parent=entryFrame
 	local sep=Instance.new("Frame"); sep.Size=UDim2.new(1,0,0,1); sep.BackgroundColor3=Color3.fromRGB(60,50,80); sep.BorderSizePixel=0; sep.LayoutOrder=1; sep.Parent=entryFrame
-	local numLbl=Instance.new("TextLabel"); numLbl.BackgroundTransparency=1; numLbl.TextSize=10; numLbl.Font=Enum.Font.GothamBold
+	local numLbl=Instance.new("TextLabel"); numLbl.BackgroundTransparency=1; numLbl.TextSize=9; numLbl.Font=Enum.Font.GothamBold
 	numLbl.TextColor3=Color3.fromRGB(100,85,140); numLbl.TextXAlignment=Enum.TextXAlignment.Left
 	numLbl.Size=UDim2.new(1,0,0,13); numLbl.Text="#"..entryNum.."  (latest)"; numLbl.LayoutOrder=2; numLbl.Parent=entryFrame
-	local et=Instance.new("TextLabel"); et.BackgroundTransparency=1; et.TextSize=16; et.Font=Enum.Font.GothamBold; et.TextColor3=titleCol or Color3.fromRGB(255,205,100); et.TextXAlignment=Enum.TextXAlignment.Left; et.TextWrapped=true; et.Size=UDim2.new(1,0,0,0); et.AutomaticSize=Enum.AutomaticSize.Y; et.Text=title; et.LayoutOrder=3; et.Parent=entryFrame
-	local ed=Instance.new("TextLabel"); ed.BackgroundTransparency=1; ed.TextSize=13; ed.Font=Enum.Font.Gotham; ed.TextColor3=Color3.fromRGB(200,192,222); ed.TextXAlignment=Enum.TextXAlignment.Left; ed.TextWrapped=true; ed.Size=UDim2.new(1,0,0,0); ed.AutomaticSize=Enum.AutomaticSize.Y; ed.Text=body; ed.LayoutOrder=4; ed.Parent=entryFrame
+	local et=Instance.new("TextLabel"); et.BackgroundTransparency=1; et.TextSize=12; et.Font=Enum.Font.GothamBold; et.TextColor3=titleCol or Color3.fromRGB(255,205,100); et.TextXAlignment=Enum.TextXAlignment.Left; et.TextWrapped=true; et.Size=UDim2.new(1,0,0,0); et.AutomaticSize=Enum.AutomaticSize.Y; et.Text=title; et.LayoutOrder=3; et.Parent=entryFrame
+	local ed=Instance.new("TextLabel"); ed.BackgroundTransparency=1; ed.TextSize=11; ed.Font=Enum.Font.Gotham; ed.TextColor3=Color3.fromRGB(200,192,222); ed.TextXAlignment=Enum.TextXAlignment.Left; ed.TextWrapped=true; ed.Size=UDim2.new(1,0,0,0); ed.AutomaticSize=Enum.AutomaticSize.Y; ed.Text=(#tostring(body or "")>220 and tostring(body):sub(1,217).."..." or tostring(body or "")); ed.LayoutOrder=4; ed.Parent=entryFrame
+	do local fr={} for _,ch in ipairs(logF:GetChildren()) do if ch:IsA("Frame") then table.insert(fr,ch) end end; if #fr>40 then table.sort(fr,function(a,b) return a.LayoutOrder>b.LayoutOrder end); for i=1,#fr-40 do fr[i]:Destroy() end end end  -- v21: keep the last 40
+	if logF:IsA("ScrollingFrame") then logF.CanvasPosition=Vector2.new(0,0) end
 	for _, child in ipairs(logF:GetChildren()) do
 		if child:IsA("Frame") and child ~= entryFrame then
 			local nl=child:FindFirstChildWhichIsA("TextLabel")
@@ -2217,11 +2219,11 @@ local function buildStoryTab()
 	end
 	_instCol=mkCol(0,IA); _loopCol=mkCol(0.336,LA); _choiceCol=mkCol(0.672,CA)
 	-- Event log
-	hline(p); lbl(p,"EVENT LOG  (newest first)",15,C.dim,Enum.Font.GothamBold)
-	local lF=Instance.new("Frame"); lF.Size=UDim2.new(1,0,0,0); lF.AutomaticSize=Enum.AutomaticSize.Y
+	hline(p); lbl(p,"EVENT LOG  (newest first, scroll for older)",11,C.dim,Enum.Font.GothamBold)
+	local lF=Instance.new("ScrollingFrame"); lF.Size=UDim2.new(1,0,0,140); lF.CanvasSize=UDim2.new(0,0,0,0); lF.AutomaticCanvasSize=Enum.AutomaticSize.Y; lF.ScrollingDirection=Enum.ScrollingDirection.Y; lF.ScrollBarThickness=5; lF.ScrollBarImageColor3=Color3.fromRGB(110,90,150)  -- v21: a small scrolling box, not a wall of text
 	lF.BackgroundColor3=Color3.fromRGB(6,4,14); lF.BorderSizePixel=0; corner(lF,8); stroke(lF,Color3.fromRGB(60,50,100),1); lF.Visible=false; lF.Parent=p
-	local lPad=Instance.new("UIPadding"); lPad.PaddingTop=UDim.new(0,12); lPad.PaddingBottom=UDim.new(0,12); lPad.PaddingLeft=UDim.new(0,12); lPad.PaddingRight=UDim.new(0,12); lPad.Parent=lF
-	local lList=Instance.new("UIListLayout"); lList.Padding=UDim.new(0,10); lList.SortOrder=Enum.SortOrder.LayoutOrder; lList.Parent=lF
+	local lPad=Instance.new("UIPadding"); lPad.PaddingTop=UDim.new(0,6); lPad.PaddingBottom=UDim.new(0,6); lPad.PaddingLeft=UDim.new(0,8); lPad.PaddingRight=UDim.new(0,10); lPad.Parent=lF
+	local lList=Instance.new("UIListLayout"); lList.Padding=UDim.new(0,5); lList.SortOrder=Enum.SortOrder.LayoutOrder; lList.Parent=lF
 	logF = lF  -- assign to file-scope var
 	-- Restore log from saved step history
 	local STEP_ORDER={"pregame","loading_screen","sucked_in","meet_xian","xian_path_reveal","enter_world","crossroads","crossroads_meeting","throne_approach","throne_gate","throne_gate_vision","throne_interior","warden_speaks","throne_choice","throne_ascend","throne_alternative","throne_delegation","throne_retreat","throne_aftermath","evil_formation_crisis","seventh_recruitment","council_formation","abyss_signal","realm_gate_abyss_commune_3","warden_last_secret_3","eighth_search","eighth_found","formation_complete","world_after","epilogue"}

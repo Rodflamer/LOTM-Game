@@ -239,10 +239,10 @@ function N.start(ctx, Shared, again)          -- again: after Nirvana, choose a 
 	wait0:Destroy()
 	local cover = mk("Frame", gui, { Size = U(1, 0, 1, 0), BackgroundColor3 = C3(9, 8, 15), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 300 })
 	local function go(path)
-		if path then G.path = path; G.stageV = 10 end
+		if path then G.path = path; G.stageV = 10; G.flags = G.flags or {}; G.flags.noPath = path == "none" or nil end
 		Tween:Create(cover, TweenInfo.new(0.35), { BackgroundTransparency = 0 }):Play(); task.wait(0.36)
 		G._gameHasStarted = true; ctx.BG.Visible = true; pcall(ctx.recalcMult); pcall(ctx.recalcHp); pcall(ctx.updateArt); pcall(ctx.updateSidebar)
-		if path then ctx.addLog("PATH OF " .. path:upper() .. ": your journey begins."); pcall(ctx.saveG) end
+		if path then ctx.addLog(path == "none" and "NO PATH: nothing given, everything earned. Your journey begins." or ("PATH OF " .. path:upper() .. ": your journey begins.")); pcall(ctx.saveG) end
 		if Shared.storyRender then pcall(Shared.storyRender) end; ctx.switchTab("story")
 		pcall(art.stop); f:Destroy(); if sm then sm:Destroy() end
 		Tween:Create(cover, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play(); task.delay(0.55, function() cover:Destroy() end)
@@ -255,11 +255,11 @@ function N.start(ctx, Shared, again)          -- again: after Nirvana, choose a 
 		b.MouseLeave:Connect(function() Tween:Create(sc, TweenInfo.new(0.12), { Scale = 1 }):Play() end)
 		return b
 	end
-	if G.path and G.path ~= "none" then
+	if (G.path and G.path ~= "none") or (not again and G.flags and G.flags.noPath) then          -- v21: a life with no path is still a life
 		subt.Text = "WELCOME BACK"
 		local card = round(mk("Frame", box, { Size = U(0, 420, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = C3(16, 13, 26), BackgroundTransparency = 0.2, BorderSizePixel = 0, ZIndex = Z + 1, LayoutOrder = 1 }), 12); line(card, C3(130, 104, 64), 1.2)
 		mk("UIPadding", card, { PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 12), PaddingLeft = UDim.new(0, 16), PaddingRight = UDim.new(0, 16) }); mk("UIListLayout", card, { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center })
-		local pn = (G.hybridPath and Core.HYBRIDS[G.hybridPath] and Core.HYBRIDS[G.hybridPath].name) or G.path:gsub("^%l", string.upper)
+		local pn = (G.hybridPath and Core.HYBRIDS[G.hybridPath] and Core.HYBRIDS[G.hybridPath].name) or (G.path == "none" and "No") or (G.path:gsub("^%l", string.upper))
 		local a = Core.align(G.karma)
 		text(card, ("%s PATH     LIFE %d"):format(pn:upper(), (G.reincarnations or 0) + 1), 12, GOLD, BOLD, c)
 		text(card, (ctx.MAJOR_REALMS[(G.majorRealm or 0) + 1] or { name = "" }).name .. "   " .. (ctx.MINOR_STAGES[(G.minorRealm or 0) + 1] or ""), 21, INK, BOLD, c)
@@ -279,6 +279,14 @@ function N.start(ctx, Shared, again)          -- again: after Nirvana, choose a 
 			text(b, x.icon or "", 34, x.color, BOLD, cc); text(b, x.id:gsub("^%l", string.upper), 18, INK, BOLD, cc); text(b, (x.shortDesc or x.desc), 12, DIM, REG, cc)
 			b.MouseButton1Click:Connect(function() go(x.id) end)
 		end end
+		do          -- v21: no path is a path too
+			local col = C3(170, 165, 185)
+			local b = round(mk("TextButton", r, { AutoButtonColor = false, Text = "", BackgroundColor3 = col:Lerp(C3(0, 0, 0), 0.8), BorderSizePixel = 0, Size = U(0, 190, 0, 170), ZIndex = Z + 2, LayoutOrder = 99 }), 12); line(b, col, 1.4)
+			mk("UIPadding", b, { PaddingTop = UDim.new(0, 14), PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) }); mk("UIListLayout", b, { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
+			local cc = { TextXAlignment = Enum.TextXAlignment.Center, ZIndex = Z + 3 }
+			text(b, "無", 34, col, BOLD, cc); text(b, "No Path", 18, INK, BOLD, cc); text(b, "Nothing given, everything earned. Wake as nobody on a refugee road.", 12, DIM, REG, cc)
+			b.MouseButton1Click:Connect(function() go("none") end)
+		end
 	end
 end
 return N
