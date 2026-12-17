@@ -288,32 +288,53 @@ function H.hybrid()
 end
 
 -- ═════════════════════════════════ STORE
-local PASS = { { 1746843229, "Auto-Cultivate", "Cultivates for you, even while you are in other tabs.", "autoCultivate", C3(255, 200, 50) }, { 1761244458, "Spirit Stone Mine", "Spirit Stone income is doubled for good.", "doubleSS", C3(150, 220, 255) }, { 1761394484, "Chosen Talent", "Doubles what your talent does.", "chosenTalent", C3(100, 220, 180) }, { 1760248482, "Supreme Talent", "Quadruples what your talent does.", "supremeTalent", C3(255, 215, 0) }, { 1760152499, "Qi Surge", "Five times the Qi for 15 minutes, once each time you join.", "qiSurge", C3(200, 100, 255) } }
-local DON = { { 1761364454, 10, "Small Offering" }, { 1759660514, 50, "Spirit Donation" }, { 1760326502, 100, "Cultivator's Gift" }, { 1760668491, 500, "Celestial Patron" } }
+-- v22: the pass list lives in XianPasses; the server says what you own (XianPassServer -> XianPassOwned)
+local PASSES = require(game:GetService("ReplicatedStorage"):WaitForChild("XianPasses"))
+local function rgb(t) return t and C3(t[1], t[2], t[3]) or C3(170, 160, 200) end
 function H.store()
 	local p = panels.store
 	local MPS, lp = game:GetService("MarketplaceService"), game:GetService("Players").LocalPlayer
 	local price = {}
 	local build
 	build = function()
-		wipe(p); title(p, "Store", "Passes are for good. Nothing here is needed to finish the game.")
-		for _, g in ipairs(PASS) do
-			local own = G.gamepasses and G.gamepasses[g[4]]
-			local c = card(p, g[5], 12); local r = row(c, 40)
-			text(r, g[2], 15, g[5], BOLD, { Size = U(1, -160, 0, 20), AutomaticSize = Enum.AutomaticSize.None }); text(r, g[3], 12, DIM, REG, { Position = U(0, 0, 0, 21), Size = U(1, -160, 0, 18), AutomaticSize = Enum.AutomaticSize.None })
-			local left = math.max(0, math.ceil((G._qiSurgeEnd or 0) - tick()))
-			local lbl = own and (g[4] == "qiSurge" and (left > 0 and (left .. " s left") or G._qiSurgeUsed and "Used" or "Activate") or "Owned") or (price[g[1]] and (price[g[1]] .. " R$") or "Buy")
-			button(r, lbl, own and GREEN or g[5], function()
-				if not own then pcall(function() MPS:PromptGamePassPurchase(lp, g[1]) end) return end
-				if g[4] == "qiSurge" and not G._qiSurgeUsed then G._qiSurgeUsed = true; G._qiSurgeEnd = tick() + 900; G._qiSurgeActive = true; pcall(ctx.recalcMult); P.toast("Qi Surge: x5 for 15 minutes", GOLD); build() end
-			end, { AnchorPoint = V2(1, 0.5), Position = U(1, 0, 0.5, 0), Size = U(0, 140, 0, 34) })
+		wipe(p); title(p, "Store", "Nothing here is needed to finish the story. Passes make it more comfortable; donations support the game.")
+		local ttl = PASSES.titleOf(G.gamepasses)
+		if ttl then text(p, "Your title: " .. ttl .. ". Thank you for supporting Peak Martial.", 13, GOLD, BOLD) end
+		text(p, "Quality of life", 15, INK, BOLD)
+		for _, g in ipairs(PASSES.LIST) do
+			local own = G.gamepasses and G.gamepasses[g.key]
+			if g.kind == "qol" or (g.kind == "retired" and own) then
+				local col = g.kind == "retired" and C3(150, 140, 170) or rgb(g.col)
+				local c = card(p, col, 12); local r = row(c, 40)
+				text(r, g.name .. (g.kind == "retired" and "   (no longer sold, still yours)" or ""), 15, col, BOLD, { Size = U(1, -160, 0, 20), AutomaticSize = Enum.AutomaticSize.None }); text(r, g.desc, 12, DIM, REG, { Position = U(0, 0, 0, 21), Size = U(1, -160, 0, 18), AutomaticSize = Enum.AutomaticSize.None })
+				local left = math.max(0, math.ceil((G._qiSurgeEnd or 0) - tick()))
+				local lbl = own and (g.key == "qiSurge" and (left > 0 and (left .. " s left") or G._qiSurgeUsed and "Used" or "Activate") or "Owned") or (g.id == 0 and "Soon" or price[g.id] and (price[g.id] .. " R$") or "Buy")
+				button(r, lbl, own and GREEN or col, function()
+					if not own then if g.id ~= 0 then pcall(function() MPS:PromptGamePassPurchase(lp, g.id) end) end return end
+					if g.key == "qiSurge" and not G._qiSurgeUsed then G._qiSurgeUsed = true; G._qiSurgeEnd = tick() + 900; G._qiSurgeActive = true; pcall(ctx.recalcMult); P.toast("Qi Surge: x5 for 15 minutes", GOLD); build() end
+				end, { AnchorPoint = V2(1, 0.5), Position = U(1, 0, 0.5, 0), Size = U(0, 140, 0, 34) })
+			end
 		end
-		text(p, "Donations", 15, INK, BOLD); text(p, "Voluntary. They buy no advantage.", 12, DIM)
-		local g = mk("Frame", p, { BackgroundTransparency = 1, Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y }); mk("UIGridLayout", g, { CellSize = U(0.25, -6, 0, 54), CellPadding = U(0, 8, 0, 8), SortOrder = Enum.SortOrder.LayoutOrder })
-		for _, d in ipairs(DON) do button(g, d[3] .. "\n" .. d[2] .. " R$", C3(120, 104, 70), function() pcall(function() MPS:PromptProductPurchase(lp, d[1]) end) end, { TextSize = 12 }) end
+		text(p, "Donations", 15, INK, BOLD); text(p, "Voluntary. They buy no advantage: you get a title and a place on the donor board.", 12, DIM)
+		local g = mk("Frame", p, { BackgroundTransparency = 1, Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y }); mk("UIGridLayout", g, { CellSize = U(0.2, -7, 0, 62), CellPadding = U(0, 8, 0, 8), SortOrder = Enum.SortOrder.LayoutOrder })
+		for i, d in ipairs(PASSES.LIST) do if d.kind == "donate" then
+			local own = G.gamepasses and G.gamepasses[d.key]
+			local b = button(g, d.name .. "\n" .. (own and "Thank you!" or ((price[d.id] or d.amount) .. " R$")) .. "\n" .. d.title, own and C3(70, 120, 80) or C3(120, 104, 70), function()
+				if not own and d.id ~= 0 then pcall(function() MPS:PromptGamePassPurchase(lp, d.id) end) end
+			end, { TextSize = 11 }); b.LayoutOrder = i
+		end end
 	end
 	P.rebuild.store = build; build()
-	task.spawn(function() for _, g in ipairs(PASS) do local ok, i = pcall(function() return MPS:GetProductInfo(g[1], Enum.InfoType.GamePass) end); if ok and i then price[g[1]] = i.PriceInRobux end end; build() end)
+	task.spawn(function() for _, g in ipairs(PASSES.LIST) do if g.id ~= 0 then local ok, i = pcall(function() return MPS:GetProductInfo(g.id, Enum.InfoType.GamePass) end); if ok and i then price[g.id] = i.PriceInRobux end end end; build() end)
+	do          -- v22: ownership comes from the server, and is merged in again once the save has loaded
+		local re = game:GetService("ReplicatedStorage"):WaitForChild("XianRemotes"):WaitForChild("XianPassOwned", 30)
+		local last = {}
+		local function apply(set) if type(set) == "table" then last = set end; G.gamepasses = type(G.gamepasses) == "table" and G.gamepasses or {}; for k, v in pairs(last) do if v then G.gamepasses[k] = true end end; pcall(ctx.recalcMult); if P.rebuild.store then pcall(P.rebuild.store) end end
+		if re then
+			re.OnClientEvent:Connect(apply)
+			task.spawn(function() local t0 = os.clock(); while not Shared.loaded and os.clock() - t0 < 60 do task.wait(0.5) end; apply(); re:FireServer() end)
+		end
+	end
 	task.spawn(function() while true do task.wait(1); if G._qiSurgeActive and tick() > (G._qiSurgeEnd or 0) then G._qiSurgeActive = false; pcall(ctx.recalcMult); P.toast("Qi Surge has ended", GREY) end; if p.Visible and G._qiSurgeActive then build() end end end)
 end
 

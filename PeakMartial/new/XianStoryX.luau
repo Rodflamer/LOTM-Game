@@ -232,6 +232,7 @@ end
 
 -- may this choice be taken? (one rule, used by the screen and by the tests)
 function X.allowed(G, c, step)
+	do local pok, pw = pcall(function() return require(RS.XianPower) end); if pok and pw then local ok, why = pw.allowed(G, c); if not ok then return false, why end end end          -- v22: some roads need the strength to walk them
 	local _, total = X.loopsDone(G, step)
 	local ok, why = X.check(G, c.req, step)
 	if not c.req and c.major and total > 0 then ok, why = X.check(G, { loops = 2 }, step) end              -- a major choice always asks you to have lived here a little
@@ -342,7 +343,7 @@ local function loopCard(S, step, lp)
 		f.BackgroundColor3 = LA:Lerp(Color3.new(0, 0, 0), on and 0.62 or 0.84)
 	end
 	show(running and running.key == lp.key and running.step == step.id)
-	f.MouseButton1Click:Connect(function()
+	local function click()
 		if running and running.key == lp.key then running.stop = true; running = nil; show(false); fill.Size = UDim2.new(0, 0, 1, 0); return end
 		if running then running.stop = true; if running.off then running.off() end end                  -- one loop at a time: your attention is a choice too
 		local me = { key = lp.key, step = step.id, off = function() if f.Parent then show(false); fill.Size = UDim2.new(0, 0, 1, 0) end end }
@@ -356,14 +357,16 @@ local function loopCard(S, step, lp)
 				p.loops[lp.key] = before + 1
 				X.tick(G, lp, S)
 				pcall(S.updateArt); pcall(S.updateSidebar)
-				if before + 1 == lp.goal then S.addLog("Goal reached: " .. lp.title); pcall(function() require(RS.XianPanels).count("loop") end); me.keep = true; X.render(S, me); break end       -- opens whatever this unlocks
+				if before + 1 == lp.goal then S.addLog("Goal reached: " .. lp.title); pcall(function() require(RS.XianPanels).count("loop") end); local dil = G.gamepasses and G.gamepasses.diligentHands; me.keep = not dil; X.render(S, (not dil) and me or nil); break end          -- v22: Diligent Hands moves on by itself       -- opens whatever this unlocks
 				show(true)
 				if (G.qi or 0) >= core().qiNeed(G.majorRealm or 0, G.minorRealm or 0) and (G.majorRealm or 0) < 30 then task.spawn(S.doBreakthrough) end
 			end
 			if running == me and not me.keep then running = nil end
 			if f.Parent then show(false) end
 		end)
-	end)
+	end
+	f.MouseButton1Click:Connect(click)
+	return function() if not running then click() end end
 end
 
 local function confirm(S, par, title, body, col, yes)
@@ -434,6 +437,7 @@ end
 -- v21: going on without choosing. It is remembered, it can lead somewhere of its own, and Xian keeps count.
 function X.pass(S, step, w)
 	local G = S.G
+	G._undo = { from = step.id, karma = G.karma, flags = table.clone(G.flags), sf = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[step.id], title = "Do nothing" }          -- v22: Second Thoughts
 	G.flags["passive_" .. step.id] = true; G.flags.passives = (G.flags.passives or 0) + 1
 	if w.flag then G.flags[w.flag] = true; remember(G, w.flag, w.title) end
 	if (w.karma or 0) ~= 0 then G.karma = math.clamp((G.karma or 0) + w.karma, -250, 250) end
@@ -566,6 +570,17 @@ function X.render(S, keepLoop)
 		end
 	end
 	-- the way forward
+	do local u = G._undo          -- v22: Second Thoughts (game pass): once a day, take back the last choice
+		if u and G.gamepasses and G.gamepasses.secondThoughts and u.from ~= id and S.STEPS[u.from] then
+			local today = math.floor(os.time() / 86400)
+			if (G.flags.undoDay or -1) == today then S.mkLocked(S.instCol, Color3.fromRGB(150, 200, 255), "Second Thoughts: used today. It comes back tomorrow.")
+			else S.mkAction(S.instCol, "Second Thoughts:  take back \"" .. tostring(u.title) .. "\"", "Go back to " .. tostring(S.STEPS[u.from].branchName or S.STEPS[u.from].title or u.from) .. " and choose again. Once a day.", Color3.fromRGB(150, 200, 255), function()
+				for k2 in pairs(G.flags) do G.flags[k2] = nil end; for k2, v2 in pairs(u.flags) do G.flags[k2] = v2 end; G.karma = u.karma; G.flags.undoDay = today; G.flags.storyStep = u.from
+				if G.storyFlow and G.storyFlow.choices then G.storyFlow.choices[u.from] = u.sf end
+				G._undo = nil; S.addLog("Second thoughts: you went back to choose again."); pcall(S.updateSidebar); pcall(S.saveG); X.render(S)
+			end) end
+		end
+	end
 	local nxt = step.nextStep and S.STEPS[step.nextStep]
 	local owed, big = 0, false
 	for _, c in ipairs(step.choices or {}) do if not c.side and not c.genEntry then owed += 1; if c.major then big = true end end end
@@ -594,12 +609,27 @@ function X.render(S, keepLoop)
 	if #loops == 0 then S.mkLocked(S.loopCol, Color3.fromRGB(80, 210, 145), "Nothing to repeat here. Read on.")
 	else
 		txt(S.loopCol, ("LOOP ACTIONS   %d / %d goals"):format(done, total), 12, Color3.fromRGB(80, 210, 145), Enum.Font.GothamBold)
-		for _, lp in ipairs(loops) do loopCard(S, step, lp) end
+		local starters = {}
+		for _, lp in ipairs(loops) do starters[lp] = loopCard(S, step, lp) end
+		if G.gamepasses and G.gamepasses.diligentHands and not running then          -- v22: Diligent Hands picks up the next unfinished loop
+			local pr = X.prog(G, step.id)
+			for _, lp in ipairs(loops) do if (pr.loops[lp.key] or 0) < lp.goal and starters[lp] then starters[lp](); break end end
+		end
 	end
 	-- choices
 	local ch = step.choices or {}
+	local opN, weakN = 0, 0
+	do local pok, pw = pcall(function() return require(RS.XianPower) end)          -- v22: a cultivator far above this place sees other ways through it
+		if pok and pw then
+			local ex = pw.extra(G, step)
+			if #ex > 0 then local t = {}; for _, c in ipairs(ex) do table.insert(t, c) end; for _, c in ipairs(ch) do table.insert(t, c) end; ch = t; opN = #ex end
+			for _, c in ipairs(ch) do if c.power and (G.majorRealm or 0) < c.power then weakN += 1 end end
+		end
+	end
 	if #ch > 0 then
 		txt(S.choiceCol, "CHOICES", 12, CA, Enum.Font.GothamBold)
+		if opN > 0 then txt(S.choiceCol, "Your cultivation far exceeds anyone here. Choices open that nobody else would have.", 11, Color3.fromRGB(255, 215, 110)) end
+		if weakN > 0 then txt(S.choiceCol, "Some roads need more cultivation than you have. Cultivate, then come back.", 11, AMBER) end
 		local fb = X.fallback(G, step)
 		if fb then txt(S.choiceCol, "Every other door is shut. One stays open.", 11, AMBER) end
 		-- v18: work out every card first, then show the strongest few and fold the rest under "Other paths"
@@ -638,6 +668,7 @@ function X.render(S, keepLoop)
 				else local f = box(S, par, GREY, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. (d.cwhy or "something you have not become yet"), 11, AMBER) end
 			else
 				local fn = function()
+					G._undo = { from = step.id, karma = G.karma, flags = table.clone(G.flags), sf = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[step.id], title = c.title }          -- v22: Second Thoughts
 					if c.lockFlag then G.flags[c.lockFlag] = true end
 					if c.cross and c.leadsTo ~= "__return" then G.flags.arcReturn = nil end          -- v19: an extreme road does not come back
 					if c.ret then G.flags.arcReturn = c.ret end          -- a side story gives you back to the road you left
@@ -707,5 +738,6 @@ function X.install(STEPS)
 	local ok3, e3 = pcall(function() require(RS:WaitForChild("XianMenace")).install(STEPS) end); if not ok3 then warn("XianMenace: " .. tostring(e3)) end          -- v18
 	local ok4, e4 = pcall(function() require(RS:WaitForChild("XianCross")).install(STEPS, X.arcs) end); if not ok4 then warn("XianCross: " .. tostring(e4)) end          -- v19: crossroads and fate roads
 	local ok5, e5 = pcall(function() require(RS:WaitForChild("XianOrigins")).install(STEPS) end); if not ok5 then warn("XianOrigins: " .. tostring(e5)) end          -- v20: five beginnings, many true endings
+	local ok6, e6 = pcall(function() require(RS:WaitForChild("XianPower")).install(STEPS) end); if not ok6 then warn("XianPower: " .. tostring(e6)) end          -- v22: cultivation shapes the story
 end
 return X

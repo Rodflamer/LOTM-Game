@@ -22,6 +22,17 @@ Rules:
 
 ---
 
+## 2026-12-17 · tyrengramm (with Claude) · Peak Martial v22: game passes that work, cultivation shapes the story, reset progress (place v648)
+- **Game passes fixed.** Before this, nothing checked who owned a pass, and donations were prompted as developer products, so no purchase did anything. New `XianPassServer` checks ownership on join and on purchase, and tells the client (`XianPassOwned`). New `XianPasses` holds the one pass list.
+- **Store:** quality-of-life passes, plus retired passes shown only to owners ("no longer sold, still yours"). Donations now use PromptGamePassPurchase, show "Thank you!" once owned, and give a title (`PassTitle` attribute): Offering-Giver 10, Spirit Donor 50, Benefactor 100, Celestial Patron 500, Immortal Patron 1000.
+- **Donor board:** each donation pass counts once per player, ever (an atomic `dp_<user>_<pass>` marker). The game's creator owns every pass automatically and is never counted. A test join had credited the creator 1320 by mistake; that entry was removed.
+- **New passes:** Second Thoughts (149: once a day, take back your last story choice or "Do nothing" and choose again) and Diligent Hands (199: loop actions start by themselves and move to the next one at their goal). Auto Cultivate drops to 199. Chosen Talent, Supreme Talent, Spirit Stone Mine and Qi Surge go off sale; owners keep them.
+- **On Roblox (done 2026-12-17):** created Second Thoughts 2129930470 (149), Diligent Hands 2129326476 (199), Immortal Patron 2132114365 (1000). Auto Cultivate 500 -> 199. Chosen Talent, Supreme Talent, Spirit Stone Mine and Qi Surge are off sale. The ids are in XianPasses. GetProductInfo shows regional prices, 80% of the default for the creator account.
+- **Cultivation shapes the story (`XianPower`):** each chapter gets a tier (its distance from its beginning), and the story expects realm floor(sqrt(tier)). 254 strength choices (fight, break the, hold up, seize, rescue...) need that realm ("Cultivation: reach Awakened Body..."). A weaker road always stays open. If you are 3+ realms above a chapter, you see extra choices: "Overwhelming strength: end it in one breath" and "Mercy of the strong" (+4 karma).
+- **Settings > Reset all progress:** a confirmation box needing two clicks. The server deletes the save (the daily backup is kept), blocks any further save, and kicks with a rejoin message (`XianResetData`).
+- Files: XianPasses, XianPower, XianPassServer (new); XianStoryX, XianHome, XianNav, XianServer. Repo out/XianServer.luau has the v22 edits but is still behind Studio otherwise.
+- Tested on PMTEST13: pass ownership and title, no creator credit, weak gate and OP choices at ar_fall, Second Thoughts button and its once-a-day lock, Diligent Hands 0 -> 5 loops with no click, reset erased the test save and kicked. Clicking a choice and then Second Thoughts in the real UI was not tested. Key reverted (real=1, test=0, no PMT scripts).
+
 ## 2026-12-17 · tyrengramm (with Claude) · Peak Martial v21: no path, doing nothing, every hybrid its own beginning, 90 endings (place v641)
 - **No Path** for new players: a 4th white-room stance ("I don't want anything from you. Not yet."), plus a No Path card on the later-life path screen.
 - **Neutral karma:** the prologue gives no karma, and karma resets to 0 once per life when its story begins.

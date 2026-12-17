@@ -327,8 +327,9 @@ end
 local playerDataCache = {}  -- userId -> last saved data table
 local loadedOk, lastWrite, lastSaveReq = {}, {}, {}
 local function finite(n, lo, hi) return type(n) == "number" and n == n and math.clamp(n, lo, hi) or nil end
+local resetting = {}          -- v22: players erasing their progress; nothing of theirs is saved again this session
 local function savePlayerData(player, rawG)
-	if type(rawG) ~= "table" then return end
+	if type(rawG) ~= "table" or resetting[player] then return end
 	if os.clock() - (lastSaveReq[player] or 0) < 2 then return end
 	lastSaveReq[player] = os.clock()
 	rawG.majorRealm = finite(rawG.majorRealm, 0, 30); rawG.minorRealm = finite(rawG.minorRealm, 0, 14); rawG.karma = finite(rawG.karma, -250, 250); rawG.talent = finite(rawG.talent, 0, 10000)
@@ -372,6 +373,27 @@ end
 XianSaveData.OnServerEvent:Connect(function(player, rawG)
 	savePlayerData(player, rawG)
 end)
+
+-- v22: Settings > Reset all progress. The save is removed and the player rejoins to a fresh start.
+-- The daily backup copy is kept, so a reset made by mistake can still be recovered by a developer.
+local XianResetData = getOrCreate(remotes, "RemoteEvent", "XianResetData")
+XianResetData.OnServerEvent:Connect(function(player, word)
+	if word ~= "ERASE" or resetting[player] then return end
+	resetting[player] = true
+	local userId = tostring(player.UserId)
+	local was = loadedOk[player]
+	loadedOk[player] = nil
+	playerDataCache[userId] = nil
+	local ok, err = pcall(function() playerDataStore:RemoveAsync("player_" .. userId) end)
+	if ok then
+		print("XianServer: progress erased for " .. userId)
+		player:Kick("Your progress has been erased. Rejoin to start again from the very beginning.")
+	else
+		warn("XianServer: reset failed for " .. userId .. ": " .. tostring(err))
+		resetting[player] = nil; loadedOk[player] = was
+	end
+end)
+Players.PlayerRemoving:Connect(function(player) task.delay(5, function() resetting[player] = nil end) end)
 
 -- Load on join
 Players.PlayerAdded:Connect(function(player)
