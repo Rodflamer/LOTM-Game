@@ -22,6 +22,34 @@ Rules:
 
 ---
 
+## 2026-12-16 · tyrengramm (with Claude) · Peak Martial v20: no main story; five beginnings, 25 true endings (edited after v634, NOT saved)
+- **New `XianOrigins`**: each path now wakes somewhere of its own after the White Room, with its own saga and endings.
+  - Demon, **The Red Lantern**: you wake as the god a hunger cult summoned. 16 chapters, 3 endings.
+  - Beast, **The Grey Moon**: you wake as a moon-marked wolf cub. 12 chapters, 3 endings.
+  - Human, **The Azure Bell**: you wake as a sect's lowest servant. 11 chapters, 3 endings.
+  - Hybrid, **The Twofold Seal**: you wake caged by halfblood hunters. 10 chapters, 2 endings.
+  - No path, **The Rootless Road**: you wake as nobody on a refugee road. 10 chapters, 3 endings.
+  - That is 59 new chapters. Every beginning also opens doors into the shared world (Three Winds, Throne gate, Ironveil, ravine, temple...) at different points.
+  - The old 5-start menu per path is replaced by one "Open your eyes". Every old start chapter is still reachable from at least one beginning.
+- **Endings**: 11 existing chapters are marked as endings too: Formation of Eight, the four Formation endings, the four Act 33 endings, and two crossroads roads. That makes **25 endings, all true**.
+  - Reaching one logs "ENDING: ..." and records it in `G.world.endings`. This is a new subkey of the existing `world` save key, so no new DataStore key.
+  - After an ending, the player chooses to live on (`ongoing_world`) or walk on (`ongoing_cultivation`).
+- **`XianStoryX`**: installs XianOrigins, applies the origin variants, records endings in `go()`.
+- **`XianFlow`** (story map):
+  - New legend: "There is no main road...".
+  - Endings are gold stars, and the header shows "N of 25 endings, every one true".
+  - Each beginning is labelled, e.g. "DEMON BEGINS | THE RED LANTERN".
+  - Other paths' beginnings show only under "All paths".
+  - The "Whole story" button is now "Every road".
+- **`XianCinema`**: title card shows the saga name, or "AN ENDING, AND A TRUE ONE".
+- **`PeakMartial/STORY_BREAKDOWN.md`** rewritten. It covers each beginning chapter by chapter, the doors out, all 25 endings, the shared world, and the crossroads.
+- Tested on PMTEST11, then reverted to the real save.
+  - Headless check: 0 dangling links, and every path reaches all its own endings.
+  - The map lays out per path and for all paths.
+  - In Play: the demon "Open your eyes" leads to "Born on the Altar" with cult choices and cave loops. An ending choice gives The Lanterns Go Out, the ending is recorded, and the map shows the gold star and "1 of 25".
+  - Not tested by real play: the beast, human, hybrid and rootless beginnings; mobile layout.
+
+
 ## 2026-12-16 · tyrengramm (with Claude) · Peak Martial: Crossroads, cinema screen, story breakdown (place v634)
 - **New `XianCinema`** (ReplicatedStorage): a movie screen for any chapter. It has letterbox bars, the chapter's picture (or a painted stand-in in the place's colours), a slow push-in, a title card, and the text a page at a time. Every chapter now shows a small "Watch this chapter on the cinema screen" link; a chapter that has art shows a wide picture you tap to watch.
   - **To add art:** put `rbxassetid://` ids in `Cin.ART` at the top of the module. The most specific match wins: `steps[chapter id]`, then `arcs[arc title]`, then `acts[n]`, then `places[kind]` (town, temple, wild, ruin, war, throne, archive, road, cave). Use images 16:9 or wider, at least 1280 px wide, with the subject in the middle third.

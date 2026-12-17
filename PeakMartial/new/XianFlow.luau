@@ -207,7 +207,7 @@ function F.view(STEPS, VAR, ARCS, o)
 	local lived = {}
 	for id, s in pairs(STEPS) do if s.arcTitle and seen(id) then lived[s.arcTitle] = true end end
 	for id, s in pairs(STEPS) do
-		if not s.arcTitle or lived[s.arcTitle] then S[id] = s end
+		if (not s.arcTitle or lived[s.arcTitle]) and (o.all or not s.origin or s.origin == o.kind or seen(id)) then S[id] = s end          -- v20: other lives' beginnings show only under All paths
 	end
 	for _, a in ipairs(ARCS or {}) do
 		local s = STEPS[a.start]
@@ -252,6 +252,7 @@ function F.build(ctx, Shared)
 			local k = table.concat({ mode, tostring(allPaths), here(), cnt, G.path or "", G.reincarnations or 0, G.nirvanas or 0 }, "|")
 			if k ~= key then
 				key = k
+				pcall(function() require(game:GetService("ReplicatedStorage").XianOrigins).apply(X.VARIANTS) end)          -- v20
 				local S, A = F.view(X.STEPS, X.VARIANTS, X.arcs and X.arcs.list, { mode = mode, all = allPaths, seen = vis, here = here(), kind = X.kind(G), reinc = G.reincarnations, nirvana = G.nirvanas })
 				map = F.layout(S, X.VARIANTS, A); map.S = S
 			end
@@ -259,7 +260,8 @@ function F.build(ctx, Shared)
 		local n, tot = 0, 0; for id in pairs(X.STEPS) do tot += 1; if seen(id) then n += 1 end end
 		local top = K.row(panel, 36)
 		text(top, "Story map", 22, INK, BOLD, { Size = U(0, 120, 1, 0), AutomaticSize = Enum.AutomaticSize.None })
-		text(top, n .. " of " .. tot .. " chapters", 13, DIM, REG, { Size = U(0, 160, 1, 0), Position = U(0, 128, 0, 2), AutomaticSize = Enum.AutomaticSize.None })
+		local en, ent = 0, 0; for id, s in pairs(X.STEPS) do if s.ending then ent += 1; if seen(id) or (type(G.world) == "table" and G.world.endings and G.world.endings[id]) then en += 1 end end end          -- v20
+		text(top, n .. " of " .. tot .. " chapters   |   " .. en .. " of " .. ent .. " endings, every one true", 13, DIM, REG, { Size = U(0, 380, 1, 0), Position = U(0, 128, 0, 2), AutomaticSize = Enum.AutomaticSize.None })
 		local r = mk("Frame", top, { BackgroundTransparency = 1, AnchorPoint = V2(1, 0), Position = U(1, 0, 0, 0), Size = U(0.72, 0, 1, 0) }); mk("UIListLayout", r, { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
 		local hgt = math.max(340, panel.AbsoluteSize.Y - 112)
 		local frame = round(mk("Frame", panel, { Size = U(1, 0, 0, hgt), BackgroundColor3 = BG, BorderSizePixel = 0, ClipsDescendants = true }), 10); line(frame, C3(44, 40, 58), 1)
@@ -285,7 +287,9 @@ function F.build(ctx, Shared)
 			local fo = map.S[id] and map.S[id].folded
 			if not known and fo then add("A life within the life", 14, C3(230, 190, 120), BOLD); add(fo .. " chapters. It finds you when you are who it is looking for.", 12, DIM, REG) return end
 			if not known and s and s.crossroads then add("A CROSSROADS", 14, RED, BOLD); add("Ten seconds, one extreme choice, and the whole road bends. Its roads skip years of the story.", 12, DIM, REG) return end
-			if not known and s and s.fate then add("A road only an extreme choice opens", 14, RED, BOLD); add("Reached only from a crossroads. It skips part of the main story and rejoins it later.", 12, DIM, REG) return end
+			if not known and s and s.ending then add("AN ENDING: " .. s.ending, 14, GOLD, BOLD); add("One of many endings. There is no main story, so every ending is a true one.", 12, DIM, REG) return end          -- v20
+			if not known and s and s.sagaStart then add(s.saga:upper(), 14, GOLD, BOLD); add("Where a " .. (s.origin == "none" and "rootless" or s.origin) .. " life begins, after the White Room.", 12, DIM, REG) return end
+			if not known and s and s.fate then add("A road only an extreme choice opens", 14, RED, BOLD); add("Reached only from a crossroads. It skips part of the story and rejoins it later.", 12, DIM, REG) return end
 			if not known then
 				add("A chapter you have not reached", 14, DIM, BOLD)
 				local from = {}; for k, es in pairs(map.out) do if seen(k) then for _, e in ipairs(es) do if e.to == id then table.insert(from, title(k)) end end end end
@@ -308,7 +312,7 @@ function F.build(ctx, Shared)
 			else view.CanvasPosition = to; if show then pick(id, nd) end end
 		end
 		local function b(s, w, col, fn) return button(r, s, col, fn, { Size = U(0, w, 0, 32), TextSize = 12 }) end
-		b(mode == "road" and "My road" or "Whole story", 104, C3(110, 130, 190), function() mode = mode == "road" and "all" or "road"; build() end)
+		b(mode == "road" and "My road" or "Every road", 104, C3(110, 130, 190), function() mode = mode == "road" and "all" or "road"; build() end)
 		if mode == "all" then b(allPaths and "All paths" or "My path", 84, C3(90, 84, 120), function() allPaths = not allPaths; build() end) end
 		b("JUMP TO MY CHAPTER", 160, GOLD, function() go(here(), true) end)
 		b("-", 32, C3(90, 84, 120), function() zoom = math.max(0.35, zoom - 0.15); build() end); b("+", 32, C3(90, 84, 120), function() zoom = math.min(1.6, zoom + 0.15); build() end)
@@ -342,6 +346,11 @@ function F.build(ctx, Shared)
 				bb.BackgroundColor3 = known and C3(255, 130, 120) or C3(96, 30, 30)
 				if zoom >= 0.5 then table.insert(g, text(sheet, "CROSSROADS", 10, RED, BOLD, { Position = U(0, Z(nd.x) - 50, 0, Z(y) + d), Size = U(0, 100, 0, 14), AutomaticSize = Enum.AutomaticSize.None, TextWrapped = false, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 9 })) end
 			end
+			if sx.ending then          -- v20: an ending is a gold star, named even before you reach it
+				bb.Size = U(0, d * 1.4, 0, d * 1.4); bb.BackgroundColor3 = known and GOLD or C3(70, 58, 30); bb.Text = "★"; bb.TextScaled = true; bb.Font = BOLD; bb.TextColor3 = known and C3(90, 60, 10) or GOLD
+				if zoom >= 0.5 then table.insert(g, text(sheet, "ENDING: " .. sx.ending, 10, GOLD, BOLD, { Position = U(0, Z(nd.x) - 110, 0, Z(y) + d), Size = U(0, 220, 0, 14), AutomaticSize = Enum.AutomaticSize.None, TextWrapped = false, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 9 })) end
+			end
+			if sx.sagaStart and zoom >= 0.4 then table.insert(g, text(sheet, (sx.origin == "none" and "ROOTLESS" or sx.origin:upper()) .. " BEGINS   |   " .. sx.saga:upper(), 11, GOLD, BOLD, { Position = U(0, Z(nd.x) - 20, 0, Z(y) - 34), Size = U(0, 300, 0, 14), AutomaticSize = Enum.AutomaticSize.None, TextWrapped = false, ZIndex = 9 })) end
 			table.insert(g, bb); bb.MouseButton1Click:Connect(function() if sel == nd.id then close() else pick(nd.id, nd) end end)
 			if me then
 				local ring = round(mk("Frame", sheet, { AnchorPoint = V2(0.5, 0.5), Position = bb.Position, Size = U(0, d * 1.2, 0, d * 1.2), BackgroundTransparency = 1, ZIndex = 5 }), 60); local st = line(ring, GOLD, 2); table.insert(g, ring)
@@ -390,7 +399,7 @@ function F.build(ctx, Shared)
 		view.InputEnded:Connect(function(i) if i.UserInputType == Enum.UserInputType.MouseButton1 then drag = nil end end)
 		-- floats over the map whenever your chapter is off screen
 		local fl = button(frame, "Jump to my chapter", GOLD, function() go(here(), true) end, { AnchorPoint = V2(0.5, 1), Position = U(0.5, 0, 1, -14), Size = U(0, 190, 0, 34), ZIndex = 30, Visible = false, TextSize = 13 })
-		local lg = text(frame, "Tap a chapter you have lived to recall it. Lit roads are yours. Red diamonds are crossroads.", 12, DIM, REG, { Position = U(0, 12, 0, 10), Size = U(0, 560, 0, 18), AutomaticSize = Enum.AutomaticSize.None, ZIndex = 30, BackgroundTransparency = 0, BorderSizePixel = 0, BackgroundColor3 = BG })
+		local lg = text(frame, "There is no main road: each path wakes somewhere of its own. Gold stars are endings, all of them true. Red diamonds are crossroads.", 12, DIM, REG, { Position = U(0, 12, 0, 10), Size = U(0, 760, 0, 18), AutomaticSize = Enum.AutomaticSize.None, ZIndex = 30, BackgroundTransparency = 0, BorderSizePixel = 0, BackgroundColor3 = BG })
 		task.delay(6, function() if lg.Parent then lg:Destroy() end end)
 		task.spawn(function()
 			local at = here()

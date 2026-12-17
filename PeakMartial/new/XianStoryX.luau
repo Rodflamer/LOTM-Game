@@ -297,6 +297,7 @@ local function go(S, id, why)
 	do local cok, cid = pcall(function() return require(RS.XianCross).due(G, id) end); if cok and cid and S.STEPS[cid] then G.flags.arcReturn = id; id = cid end end          -- v19: a crossroads takes over the chapter it guards, once
 	do local mok, mid = pcall(function() return require(RS.XianMenace).due(G, id, S.STEPS[id]) end); if mok and mid and S.STEPS[mid] then G.flags.arcReturn = id; S.STEPS[mid].route(G); id = mid end end          -- v18: a menace at 10 takes over the next chapter
 	G.flags.storyStep = id
+	do local en = S.STEPS[id]; if en and en.ending then G.world = type(G.world) == "table" and G.world or {}; G.world.endings = G.world.endings or {}; if not G.world.endings[id] then G.world.endings[id] = os.time(); S.addLog("ENDING: " .. en.ending .. ". Every ending is a true one.") end end end          -- v20: endings are remembered
 	local st = S.STEPS[id]
 	G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.visited = G.storyFlow.visited or {}; G.storyFlow.visited[id] = true
 	if st.location then G.flags.storyLocation = st.location end
@@ -485,8 +486,10 @@ function X.render(S, keepLoop)
 	end
 	-- variants (the first fork)
 	if step.isVariantNode then
-		for _, v in ipairs((G.hybridPath and S.VARIANTS.hybrid) or S.VARIANTS[G.path or "none"] or S.VARIANTS.none) do
-			S.mkAction(S.instCol, v.title, v.desc .. NL .. "Closes the other four roads for this life.", IA, function()
+		pcall(function() require(RS.XianOrigins).apply(S.VARIANTS) end)          -- v20: every path wakes somewhere of its own
+		local vlist = (G.hybridPath and S.VARIANTS.hybrid) or S.VARIANTS[G.path or "none"] or S.VARIANTS.none
+		for _, v in ipairs(vlist) do
+			S.mkAction(S.instCol, v.title, v.desc .. NL .. (#vlist == 1 and "Your own story begins here. Nobody else's starts the same way." or "Closes the other four roads for this life."), IA, function()
 				G.flags.storyVariant = v.id; if (v.karma or 0) ~= 0 then G.karma = math.clamp((G.karma or 0) + v.karma, -250, 250) end
 				X.deed(G, (v.karma or 0) > 0 and "mercy" or (v.karma or 0) < 0 and "ruthless" or "knowledge")
 				if v.consequence == "sect_pact" and S.sectPact then S.sectPact() end
@@ -664,5 +667,6 @@ function X.install(STEPS)
 	local ok2, e2 = pcall(function() require(RS:WaitForChild("XianExpand")).install(STEPS, X.arcs) end); if not ok2 then warn("XianExpand: " .. tostring(e2)) end
 	local ok3, e3 = pcall(function() require(RS:WaitForChild("XianMenace")).install(STEPS) end); if not ok3 then warn("XianMenace: " .. tostring(e3)) end          -- v18
 	local ok4, e4 = pcall(function() require(RS:WaitForChild("XianCross")).install(STEPS, X.arcs) end); if not ok4 then warn("XianCross: " .. tostring(e4)) end          -- v19: crossroads and fate roads
+	local ok5, e5 = pcall(function() require(RS:WaitForChild("XianOrigins")).install(STEPS) end); if not ok5 then warn("XianOrigins: " .. tostring(e5)) end          -- v20: five beginnings, many true endings
 end
 return X

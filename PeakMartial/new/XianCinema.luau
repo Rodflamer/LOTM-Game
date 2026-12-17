@@ -105,7 +105,7 @@ function Cin.play(S, step, o)
 	-- title card
 	local card = mk("Frame", root, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.45, 0), Size = U(0.8, 0, 0, 120), BackgroundTransparency = 1, ZIndex = 4 })
 	mk("UIListLayout", card, { HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder })
-	local over = qte and "CROSSROADS" or step.arcTitle and ("PERSONAL ARC   " .. nice(step.arcTitle)) or step.act and ("ACT " .. step.act) or step.fate and "A ROAD OF YOUR OWN MAKING" or "YOUR STORY"
+	local over = qte and "CROSSROADS" or step.ending and "AN ENDING, AND A TRUE ONE" or step.arcTitle and ("PERSONAL ARC   " .. nice(step.arcTitle)) or step.act and ("ACT " .. step.act) or step.fate and "A ROAD OF YOUR OWN MAKING" or step.saga and nice(step.saga) or "YOUR STORY"
 	local l1 = mk("TextLabel", card, { LayoutOrder = 1, Size = U(1, 0, 0, 18), BackgroundTransparency = 1, Text = over .. "   |   " .. nice(step.location), Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = qte and RED or GOLD, TextTransparency = 1, ZIndex = 4 })
 	local l2 = mk("TextLabel", card, { LayoutOrder = 2, Size = U(1, 0, 0, 52), BackgroundTransparency = 1, Text = step.branchName or step.title or "", Font = Enum.Font.GothamBlack, TextScaled = true, TextColor3 = INK, TextTransparency = 1, ZIndex = 4 })
 	mk("UITextSizeConstraint", l2, { MaxTextSize = 46 })
