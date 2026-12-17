@@ -22,7 +22,7 @@ Rules:
 
 ---
 
-## 2026-12-16 · tyrengramm (with Claude) · Peak Martial v20: no main story; five beginnings, 25 true endings (edited after v634, NOT saved)
+## 2026-12-16 · tyrengramm (with Claude) · Peak Martial v20: no main story; five beginnings, 25 true endings (saved in Team Create after v634)
 - **New `XianOrigins`**: each path now wakes somewhere of its own after the White Room, with its own saga and endings.
   - Demon, **The Red Lantern**: you wake as the god a hunger cult summoned. 16 chapters, 3 endings.
   - Beast, **The Grey Moon**: you wake as a moon-marked wolf cub. 12 chapters, 3 endings.
