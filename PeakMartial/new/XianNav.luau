@@ -286,8 +286,10 @@ function N.start(ctx, Shared, again)          -- again: after Nirvana, choose a 
 	local box = mk("Frame", f, { AnchorPoint = V2(0.5, 0), Position = U(0.5, 0, 0.58, 0), Size = U(0, 640, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, ZIndex = Z }); mk("UIListLayout", box, { Padding = UDim.new(0, 12), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center })
 	local c = { TextXAlignment = Enum.TextXAlignment.Center, ZIndex = Z + 2 }
 	local wait0 = text(box, "Opening your life...", 13, DIM, REG, c)
+	local load0 = not Shared.loaded and mk("ImageLabel", f, { Name = "LoadArt", Size = U(1, 0, 1, 0), BackgroundTransparency = 1, Image = require(RS:WaitForChild("XianArt")).id("loading"), ScaleType = Enum.ScaleType.Crop, ZIndex = 217 }) or nil          -- v27: a painting while the save loads
 	local t0 = os.clock(); while not Shared.loaded and os.clock() - t0 < 12 do task.wait(0.1) end
 	wait0:Destroy()
+	if load0 then Tween:Create(load0, TweenInfo.new(1.2), { ImageTransparency = 1 }):Play(); task.delay(1.3, function() load0:Destroy() end) end
 	local cover = mk("Frame", gui, { Size = U(1, 0, 1, 0), BackgroundColor3 = C3(9, 8, 15), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 300 })
 	local function go(path)
 		if path then G.path = path; G.stageV = 10; G.flags = G.flags or {}; G.flags.noPath = path == "none" or nil end
@@ -324,7 +326,7 @@ function N.start(ctx, Shared, again)          -- again: after Nirvana, choose a 
 		subt.Text = (G.nirvanas or 0) > 0 and "YOU ARE ASH. CHOOSE WHAT TO BECOME." or "A NEW LIFE. CHOOSE ITS PATH."
 		local r = mk("Frame", box, { BackgroundTransparency = 1, Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, ZIndex = Z + 2, LayoutOrder = 1 }); mk("UIListLayout", r, { FillDirection = Enum.FillDirection.Horizontal, Wraps = true, Padding = UDim.new(0, 12), HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder })
 		for _, x in ipairs(ctx.XianData.PATHS) do if (G.reincarnations or 0) >= (x.unlockReinc or 0) then
-			local b = round(mk("TextButton", r, { AutoButtonColor = false, Text = "", BackgroundColor3 = x.color:Lerp(C3(0, 0, 0), 0.75), BorderSizePixel = 0, Size = U(0, 190, 0, 170), ZIndex = Z + 2 }), 12); line(b, x.color, 1.4)
+			local b = round(mk("ImageButton", r, { AutoButtonColor = false, Image = require(RS:WaitForChild("XianArt")).id(x.id) or "", ScaleType = Enum.ScaleType.Crop, ImageTransparency = 0.5, BackgroundColor3 = x.color:Lerp(C3(0, 0, 0), 0.75), BorderSizePixel = 0, Size = U(0, 190, 0, 170), ZIndex = Z + 2 }), 12); line(b, x.color, 1.4)          -- v27: the painting of the path behind its card
 			mk("UIPadding", b, { PaddingTop = UDim.new(0, 14), PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) }); mk("UIListLayout", b, { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
 			local cc = { TextXAlignment = Enum.TextXAlignment.Center, ZIndex = Z + 3 }
 			text(b, x.icon or "", 34, x.color, BOLD, cc); text(b, x.id:gsub("^%l", string.upper), 18, INK, BOLD, cc); text(b, (x.shortDesc or x.desc), 12, DIM, REG, cc)
@@ -332,7 +334,7 @@ function N.start(ctx, Shared, again)          -- again: after Nirvana, choose a 
 		end end
 		do          -- v21: no path is a path too
 			local col = C3(170, 165, 185)
-			local b = round(mk("TextButton", r, { AutoButtonColor = false, Text = "", BackgroundColor3 = col:Lerp(C3(0, 0, 0), 0.8), BorderSizePixel = 0, Size = U(0, 190, 0, 170), ZIndex = Z + 2, LayoutOrder = 99 }), 12); line(b, col, 1.4)
+			local b = round(mk("ImageButton", r, { AutoButtonColor = false, Image = require(RS:WaitForChild("XianArt")).id("none") or "", ScaleType = Enum.ScaleType.Crop, ImageTransparency = 0.5, BackgroundColor3 = col:Lerp(C3(0, 0, 0), 0.8), BorderSizePixel = 0, Size = U(0, 190, 0, 170), ZIndex = Z + 2, LayoutOrder = 99 }), 12); line(b, col, 1.4)
 			mk("UIPadding", b, { PaddingTop = UDim.new(0, 14), PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) }); mk("UIListLayout", b, { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
 			local cc = { TextXAlignment = Enum.TextXAlignment.Center, ZIndex = Z + 3 }
 			text(b, "無", 34, col, BOLD, cc); text(b, "No Path", 18, INK, BOLD, cc); text(b, "Nothing given, everything earned. Wake as nobody on a refugee road.", 12, DIM, REG, cc)

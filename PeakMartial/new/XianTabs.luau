@@ -1,6 +1,7 @@
 -- XianTabs v13: the clean tab set. Each builder wipes its panel and draws it from scratch; rebuilt when opened or changed.
 local RS, Players, Tween = game:GetService("ReplicatedStorage"), game:GetService("Players"), game:GetService("TweenService")
 local Core, P = require(RS:WaitForChild("XianCore")), require(RS:WaitForChild("XianPanels"))
+local PA = require(RS:WaitForChild("XianArt"))          -- v27: Codex paintings
 local K = P.kit
 local mk, card, text, button, row, bar, wipe, round, line = K.mk, K.card, K.text, K.button, K.row, K.bar, K.wipe, K.round, K.line
 local T = {}
@@ -45,7 +46,7 @@ local FORT = {
 	Clan = { icon = "族", key = "clan", rer = "clanRerolls", list = function() return ctx.XianSystems.CLANS end, roll = function() return ctx.XianSystems.rollClan(G) end, blurb = "Your martial family. A clan that shares your weapon type is stronger.", cur = function() return G.clan end, rank = function() return Core.rank(G.clan and G.clan.rarity) end, give = function(x) G.clan = x end },
 }
 local busy = false
-local function reveal(host, x, done)
+local function reveal(host, x, done, which)
 	busy = true
 	local f = round(mk("Frame", host, { Size = U(1, 0, 0, 96), BackgroundColor3 = C3(14, 11, 22), BorderSizePixel = 0, ClipsDescendants = true }), 10); local s = line(f, GREY, 2)
 	local t = text(f, "", 20, DIM, BOLD, { Size = U(1, 0, 1, 0), AutomaticSize = Enum.AutomaticSize.None, TextXAlignment = Enum.TextXAlignment.Center })
@@ -55,7 +56,14 @@ local function reveal(host, x, done)
 	local fl = mk("Frame", f, { Size = U(1, 0, 1, 0), BackgroundColor3 = col, BackgroundTransparency = 0.25, BorderSizePixel = 0, ZIndex = 3 })
 	Tween:Create(fl, TweenInfo.new(0.35 + r * 0.06), { BackgroundTransparency = 1 }):Play()
 	if r >= 6 then P.toast(x.rarity:upper() .. ": " .. x.name, col, 5) end
-	task.wait(0.35 + r * 0.06); busy = false; done()
+	local ak = PA.id(PA.rollKey(x, which) or "")          -- v27: the painting of what you rolled
+	if ak then
+		f.Size = U(1, 0, 0, 150)
+		local im = mk("ImageLabel", f, { AnchorPoint = V2(1, 0.5), Position = U(1, -10, 0.5, 0), Size = U(0, 130, 0, 130), BackgroundTransparency = 1, Image = ak, ScaleType = Enum.ScaleType.Crop, ImageTransparency = 1, ZIndex = 2 }); round(im, 10); line(im, col, 2)
+		t.Size = U(1, -150, 1, 0)
+		Tween:Create(im, TweenInfo.new(0.4), { ImageTransparency = 0 }):Play()
+	end
+	task.wait(0.35 + r * 0.06 + (ak and 0.9 or 0)); busy = false; done()
 end
 function T.gacha()
 	local p = panels.gacha
@@ -69,6 +77,7 @@ function T.gacha()
 		local cur = F.cur and F.cur()
 		local rank = F.rank()
 		local c = card(p, cur and rc(cur.rarity) or nil, 16)
+		do local ak = F.multi and G.elementAffinity and PA.rollKey(G.elementAffinity, which) or (not F.multi and cur and PA.rollKey(cur, which)); if ak then PA.banner(c, ak, 120) end end          -- v27
 		if F.multi then
 			text(c, #G.elements .. " collected", 20, INK, BOLD)
 			if G.elementAffinity then text(c, "Affinity: " .. G.elementAffinity.name .. "  (" .. G.elementAffinity.rarity .. ")", 13, rc(G.elementAffinity.rarity), BOLD) end
@@ -106,7 +115,7 @@ function T.gacha()
 				else
 					choose(x)
 				end
-			end)
+			end, which)
 		end, { Size = U(1, 0, 0, 44), TextSize = 15 })
 		text(c, ("Guaranteed:  Epic in %d    Legendary in %d    Mythic in %d    Divine in %d"):format(math.max(1, Core.PITY.epic - (py.epic or 0)), math.max(1, Core.PITY.legend - (py.legend or 0)), math.max(1, Core.PITY.mythic - (py.mythic or 0)), math.max(1, Core.PITY.divine - (py.divine or 0))), 12, GOLD)
 		do
@@ -125,7 +134,7 @@ function T.gacha()
 						do local ne = Core.giveEssence(G, x); P.toast("+" .. ne .. " essence", GOLD) end
 						if cur and not F.multi then build() return end
 						if F.multi or not cur then F.give(x); ctx.addLog(which .. ": " .. x.name .. " (" .. x.rarity .. ")"); changed(); build() else P.toast(x.name .. "   " .. x.rarity, rc(x.rarity), 5); choose(x) end
-					end)
+					end, which)
 				end, { Size = U(1 / 3, -6, 1, 0), Position = U((i - 1) / 3, (i - 1) * 3, 0, 0), TextSize = 12 })
 			end
 		end
@@ -389,6 +398,7 @@ function T.reincarnation()
 		local SECTIONS = { "Reincarnate", "Nirvana", "Past lives" }          -- v26: no tabs inside a tab; every section is drawn one under another
 		local function section(which)
 		if which == "Reincarnate" then
+			PA.banner(p, "reincarnate", 150)          -- v27
 			local a, b = ctx.XianSystems.getReincReq(G.reincarnations or 0)
 			local now, need = (G.majorRealm or 0) * 15 + (G.minorRealm or 0), a * 15 + (b or 0)
 			local ok = now >= need
@@ -417,6 +427,7 @@ function T.reincarnation()
 				if Shared.playCutscene then Shared.playCutscene("reinc", GOLD, go) else go() end
 			end, { Size = U(1, 0, 0, 46), TextSize = 15 })
 		elseif which == "Nirvana" then
+			PA.banner(p, "nirvana", 150)          -- v27
 			local okk, why = ctx.XianSystems.canNirvana(G); local req = ctx.XianSystems.getNirvanaReincReq(G.nirvanas or 0)
 			local ok = okk and (G.majorRealm or 0) >= 30
 			local c = card(p, ok and C3(255, 140, 70) or nil, 14); kv(c, "Nirvanas", tostring(G.nirvanas or 0), GOLD); kv(c, "Rebirths", (G.reincarnations or 0) .. " / " .. req, (G.reincarnations or 0) >= req and GREEN or GOLD); kv(c, "Realm", "31  (The One Before Creation)", (G.majorRealm or 0) >= 30 and GREEN or GOLD)
@@ -443,6 +454,7 @@ function T.reinctree()
 	build = function()
 		wipe(p); Core.migrateTree(G)
 		title(p, "Path Tree", "Points " .. (G.reincPoints or 0) .. "     two for every rebirth     five levels in a tier open the next")
+		PA.banner(p, "rebirth_tree", 150)          -- v27
 		for tier = 1, 4 do
 			local open = tier == 1 or Core.treeTier(G, tier - 1) >= Core.TREE_GATE
 			text(p, ("Tier %d     %d levels     %d point%s each"):format(tier, Core.treeTier(G, tier), tier, tier > 1 and "s" or ""), 14, open and GOLD or DIM, BOLD)
@@ -468,6 +480,7 @@ function T.inventory()
 	local build
 	build = function()
 		wipe(p); title(p, "Inventory", nil); G.inventory = G.inventory or {}
+		PA.banner(p, "inventory", 130)          -- v27
 		local SECTIONS = { "All", "Pills", "Manuals", "Weapons", "Artifacts", "Boosts" }          -- v26: no tabs inside a tab; every section is drawn one under another
 		local function section(which)
 		if which == "Artifacts" then          -- v26: artifacts are part of the inventory

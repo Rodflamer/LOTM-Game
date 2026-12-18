@@ -265,6 +265,7 @@ function F.build(ctx, Shared)
 		local r = mk("Frame", top, { BackgroundTransparency = 1, AnchorPoint = V2(1, 0), Position = U(1, 0, 0, 0), Size = U(0.72, 0, 1, 0) }); mk("UIListLayout", r, { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
 		local hgt = math.max(340, panel.AbsoluteSize.Y - 112)
 		local frame = round(mk("Frame", panel, { Size = U(1, 0, 0, hgt), BackgroundColor3 = BG, BorderSizePixel = 0, ClipsDescendants = true }), 10); line(frame, C3(44, 40, 58), 1)
+		pcall(function() mk("ImageLabel", frame, { Name = "MapArt", Size = U(1, 0, 1, 0), BackgroundTransparency = 1, Image = require(RS:WaitForChild("XianArt")).id("story_map"), ScaleType = Enum.ScaleType.Crop, ImageTransparency = 0.72, ZIndex = 0 }) end)          -- v27: the painted silk map under the roads
 		local view = mk("ScrollingFrame", frame, { Size = U(1, 0, 1, 0), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollingDirection = Enum.ScrollingDirection.XY, ScrollBarThickness = 5, ScrollBarImageColor3 = C3(70, 64, 92), CanvasSize = U(0, map.w * zoom, 0, map.h * zoom), ElasticBehavior = Enum.ElasticBehavior.Never, ClipsDescendants = true })
 		local sheet = mk("Frame", view, { BackgroundTransparency = 1, Size = U(0, map.w * zoom, 0, map.h * zoom) })
 		local OX, OY = math.max(0, (math.max(1, panel.AbsoluteSize.X - 40) - map.w * zoom) / 2), math.max(0, (hgt - map.h * zoom) / 2); sheet.Position = U(0, OX, 0, OY)          -- a small map sits in the middle

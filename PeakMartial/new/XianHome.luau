@@ -3,6 +3,7 @@
 local RS, Run, Tween = game:GetService("ReplicatedStorage"), game:GetService("RunService"), game:GetService("TweenService")
 local Core, P, Life = require(RS:WaitForChild("XianCore")), require(RS:WaitForChild("XianPanels")), require(RS:WaitForChild("XianLife"))
 local Art, Voice = require(RS:WaitForChild("XianRealmArt")), require(RS:WaitForChild("XianVoice"))
+local PA = require(RS:WaitForChild("XianArt"))          -- v27: Codex paintings
 local K = P.kit
 local mk, card, text, button, row, bar, wipe, round, line = K.mk, K.card, K.text, K.button, K.row, K.bar, K.wipe, K.round, K.line
 local V2, U, C3 = Vector2.new, UDim2.new, Color3.fromRGB
@@ -136,7 +137,7 @@ function H.abode()
 		if n then
 			local ok, why = Core.canUpgradeHouse(G)
 			button(c, ok and ("BUILD  " .. n.name .. "     " .. Core.fmt(n.cost)) or (n.name .. "     " .. why), ok and GOLD or GREY, function()
-				local done, r = Core.upgradeHouse(G); if done then view = nil; ctx.addLog("Your house is now a " .. r.name .. "."); P.toast("A new home: " .. r.name, GOLD, 5); changed(); build() else P.toast(r, RED) end
+				local done, r = Core.upgradeHouse(G); if done then view = nil; ctx.addLog("Your house is now a " .. r.name .. "."); changed(); PA.play({ "abode1", "abode2", "abode3" }, "A new home: " .. r.name, "Raised beam by beam, and yours.", function() P.toast("A new home: " .. r.name, GOLD, 5); build() end) else P.toast(r, RED) end
 			end, { Size = U(1, 0, 0, 40), TextSize = 14 })
 		end
 		-- the upgrades of the house being looked at; they stay when you move
@@ -242,6 +243,8 @@ function H.hybrid()
 	local build
 	build = function()
 		wipe(p); title(p, "Hybrid", "Paths from earlier lives do not leave. Fuse any two or more of them: there are twenty-six ways.")
+		PA.banner(p, "hybrid", 150)          -- v27
+		text(p, "How it works: every path you walked in an earlier life stays in your soul. Light two or more below and they braid into one hybrid path with its own name and bonus. Feed each path spirit stones to raise harmony, and keep them in balance: a lopsided hybrid barely grows. Becoming a different hybrid halves your harmony.", 12, DIM)
 		local w = Life.walked(G); local has = {}; for _, x in ipairs(w) do has[x] = true end
 		local c = card(p, nil, 12); local r = row(c, 38)
 		for i, x in ipairs({ "human", "beast", "demon", "architect", "weaver" }) do

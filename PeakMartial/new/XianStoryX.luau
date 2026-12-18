@@ -711,6 +711,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 						pcall(S.recalcMult); pcall(S.recalcHp); pcall(S.updateArt); pcall(S.updateSidebar)
 						G.flags.noPath = c.setPath == "none" or nil
 						S.addLog(c.setPath == "none" and "NO PATH: nothing given, everything earned. Your journey begins." or ("PATH OF THE " .. c.setPath:upper() .. ": your journey begins."))
+						pcall(function() require(RS:WaitForChild("XianArt")).play(c.setPath, c.setPath == "none" and "NO PATH" or ("PATH OF THE " .. c.setPath:upper()), c.setPath == "none" and "Nothing given. Everything earned." or "Your journey begins.") end)          -- v27
 						task.delay(1.2, function() pcall(function() require(RS.XianPanels).tutorial(false) end) end)
 					end
 					pcall(function() local wn = require(RS.XianMenace).after(G, c); if wn and #wn > 0 then S.addLog("Warning: your " .. table.concat(wn, " and ") .. " is close to breaking loose.") end end)

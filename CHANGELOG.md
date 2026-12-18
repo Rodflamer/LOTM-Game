@@ -22,6 +22,20 @@ Rules:
 
 ---
 
+## 2026-12-18 · tyrengramm (with Claude) · Peak Martial v27 part 3: Codex art on every other screen (place v676)
+- **What:** Phase E of `PeakMartial/ROADMAP_v26.md` (items 1 and 2). 40 Codex paintings, imported by tyrengramm, wired in through a new module `XianArt`.
+  - Loading: a painting shows while the save loads, then dissolves into the title.
+  - Abode: pressing BUILD plays a full-screen moment through three paintings (frame, half built, finished) with the new house's name. Click to skip.
+  - Forest: a painting per wood depth (edge, deep clearing, heart of the forest); Pets shows the clearing.
+  - Rebirth tab: paintings above Reincarnate and Nirvana; Path tree and Inventory get their own.
+  - Hybrid: a painting plus a short "How it works" explanation.
+  - Story map: the painted silk map lies faintly under the roads.
+  - Paths: each path card on the new-life screen shows its painting; taking a path in the prologue plays a full-screen moment with it.
+  - Fortune: every roll reveals the painting of what you got (21 paintings: 12 elements matched by name, 7 weapon types, bloodline, clan), and your current one shows above its section.
+- **Where:** new `ReplicatedStorage.XianArt`; `XianTabs` (Fortune, Rebirth, Path tree, Inventory), `XianHome` (Abode, Hybrid), `XianForest`, `XianFlow` (story map), `XianNav` (loading, path cards), `XianStoryX` (path moment).
+- **Check:** playtest on PMTEST25: all 40 images load, banners built in Inventory/Rebirth/Path tree/Hybrid, Rebirth screen and the Abode build moment looked at, 0 errors. NOT seen in play: a real Fortune roll, Forest, story map, the new-life path cards, the prologue path moment.
+- **Watch out:** a one-time "NEW" tip card can sit on top of the full-screen moments. Phase E item 3 (painted realm still showing progress) was done in v25; item 4 (cinematic scene art) stays on hold.
+
 ## 2026-12-18 · tyrengramm (with Claude) · Peak Martial v27 part 2b: no more fans, hand-written branches (place v675)
 - **What:** Phase B2 of `PeakMartial/ROADMAP_v26.md`.
   - Branch checker `XianFate.check` (Studio only): counts chapters with one way on, "fans" (many choices, one destination) and forks whose roads all meet at the next chapter; the report goes on the player as attribute `FateCheck`.
