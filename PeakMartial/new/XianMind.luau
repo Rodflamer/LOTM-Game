@@ -405,23 +405,57 @@ function M.breakdown(S)
 		end },
 	})
 end
--- each major breakthrough: an inner monologue by alignment, coloured by who you are
-local BT = {
-	good = { "The gate opens and you feel clean. Under the cleanness, a doubt: how many people paid for this purity without knowing?",
-		"Qi floods in like light through shutters. You think of everyone you spared, and wonder for the first time whether mercy was only another kind of pride." },
-	evil = { "The gate opens and the hunger comes through first. More. It is not a voice. It is a direction.",
-		"Power settles into you like a meal after a fast, and already you are listening for the next one." },
-	none = { "The gate opens and the world goes quiet. You are stronger and nothing is different, and that is the strangest part.",
-		"You break through. For a moment you feel the size of the sky, and how little it notices you." },
+-- each major breakthrough: a tribulation scene (v28 part 19). The sky tests the body, the inner demon tests the dao heart.
+-- Tier by realm, a line for your path, an inner demon shaped by Righteous / Unhinged / karma, and one small choice that nudges the drift.
+local TRIB = {
+	{ "The clouds gather low and grey over the place where you sit, like a lid being lowered. The first bolt is small, almost polite: a test. It goes down your spine and out through your heels, and the earth under you turns to glass.",
+	  "The air goes still. Birds stop. Then the sky clears its throat, and lightning finds you as if it had your address. It hurts the way growing hurts: everywhere, and in the right direction." },
+	{ "Nine bolts. You count them, because counting is the only thing that keeps you whole. By the fifth your meridians are singing like plucked wire. By the ninth you are not sure you have a body, only a shape the lightning keeps walking through.",
+	  "The tribulation cloud is a mile wide and purple at the heart. It does not strike at once. It waits, the way a cat waits, and when it falls it falls all together, and for a long moment you are the brightest thing for a hundred miles." },
+	{ "This time the sky does not send lightning. It sends weight: the whole heaven pressing down, asking one question in a voice like a mountain settling. Why should you be allowed? You answer with the only thing you have, which is that you are still here.",
+	  "The clouds turn the colour of iron and begin, very slowly, to rotate. Mortals in villages a day away look up and shut their doors. Heaven is not angry. Heaven is checking its accounts, and you are an entry it did not expect." },
+	{ "There is no storm. There is silence so complete it rings. The world steps back from you the way a crowd steps back from a fire, and in the hush you hear the Dao itself breathing, slow and huge, deciding whether to let you any closer.",
+	  "The tribulation comes from inside the sky, not from it: a seam opening, white and soundless, and through it a pressure that is not hostile, only enormous. Few have stood here. Fewer kept their names." },
 }
+local PATHL = {
+	demon = "The hunger in you drinks the lightning and asks for more.", beast = "Something in your blood howls back at the sky, and the sky, oddly, seems to respect it.",
+	human = "You hold on the way your kind always has: stubbornly, one breath at a time.", architect = "You feel the tribulation's shape the way you feel a load in stone, and you lean into the weak point.",
+	weaver = "For a heartbeat you see the threads of the storm, and which one, if pulled, would make it miss.", none = "Nobody gave you a road. You walk through the storm anyway, on foot.",
+}
+local DEMON = {
+	righteous = { "When the light fades, your inner demon sits across from you. It wears the face of someone you could not save. It does not accuse you. It only asks, gently, whether you are sure you tried hard enough.",
+		"Your inner demon comes as a judge in white, with a ledger of everyone you were kind to. It reads the list aloud. Then it asks how many of them you helped for your own sake." },
+	unhinged = { "Your inner demon arrives smiling. It has your face, and it is laughing at a joke you have not heard yet. It holds out its hand to shake. The worst part is how much you want to.",
+		"The inner demon does not come to fight. It sits down beside you, puts an arm round your shoulders like an old friend, and whispers that the storm was the funniest thing it has ever seen." },
+	good = { "In the quiet afterwards an inner demon rises, made of doubt: how many paid for your purity without knowing? It is a fair question. That is what makes it dangerous.",
+		"Your inner demon is small and tired, and asks only whether mercy was ever anything more than pride with better manners." },
+	evil = { "The inner demon rises from your own hunger, and it is not a voice so much as a direction. More. It points. It is already looking for the next one.",
+		"Your inner demon wears the faces of the people you stepped on, all at once, like a crowd pressed into one mask. None of them look angry. They look patient." },
+	none = { "Your inner demon is the strangest of all: it looks like you, standing in your old room, asking whether any of this is real.",
+		"In the hush after the storm, the inner demon arrives as a simple thought: you are stronger, and nothing is different. It sits with you, and waits to see if that is enough." },
+}
+function M.tribulation(G, maj, realmName)
+	local tier = maj >= 20 and 4 or maj >= 10 and 3 or maj >= 4 and 2 or 1
+	local t = TRIB[tier]; local open = t[(maj % #t) + 1]
+	local st = M.state(G); local k = G.karma or 0
+	local key = st == "righteous" and "righteous" or st == "unhinged" and "unhinged" or (k >= 30 and "good") or (k <= -30 and "evil") or "none"
+	local d = DEMON[key]; local demon = d[(maj % #d) + 1]
+	local pl = PATHL[G.path or "none"] or PATHL.none
+	local tail = (realmName and realmName ~= "") and ("\n\nWhen it is over you sit in the ash and the glass, and you have reached " .. realmName .. ".") or ""
+	return open .. " " .. pl .. "\n\n" .. demon .. tail, key
+end
 function M.breakthrough(ctx, maj)
 	local G = ctx.G
-	local k = G.karma or 0
-	local set = k >= 30 and BT.good or k <= -30 and BT.evil or BT.none
-	local line = set[(maj % #set) + 1]
+	local rn = ctx.MAJOR_REALMS and (ctx.MAJOR_REALMS[maj + 1] or {}).name or ""
+	local line, key = M.tribulation(G, maj, rn)
 	local id = M.type(G)
 	if id then local f = F(G); f.mindStrain = math.max(0, M.strain(G) - 10); line = line .. "\n\n" .. M.TYPES[id].name .. ": " .. M.TYPES[id].blurb:match("^[^.]+%.") .. " The breakthrough eases your Strain a little." end
-	task.delay(2.6, function() scene("INNER VOICE", line, GOLD, { { "Breathe", function() end } }) end)
+	local function nudge(L, Md, msg) local f = F(G); f.mLight = math.clamp((f.mLight or 0) + L, 0, 120); f.mMad = math.clamp((f.mMad or 0) + Md, 0, 120); pcall(function() ctx.addLog(msg) end); pcall(ctx.saveG) end
+	task.delay(2.6, function() scene("TRIBULATION", line, GOLD, {
+		{ "Face it, and answer honestly", function() nudge(3, -2, "You faced your inner demon and answered it. Your dao heart is a little clearer.") end },
+		{ "Laugh in its face", function() nudge(-1, 3, "You laughed at your inner demon. It laughed back. Something in you loosened.") end },
+		{ "Breathe, and let it pass", function() end },
+	}) end)
 end
 
 -- ─────────────────────────────────────────────── the Cultivator tab section

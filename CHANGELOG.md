@@ -22,6 +22,13 @@ Rules:
 
 ---
 
+## 2026-12-18 Peak Martial v28 part 19: main road rewritten, tribulation scenes
+- 58 main-arc chapters at full length (XianBeats15-16): the opening wilds, temple, ruins, ravine, cursed village, sect war, falling city, demon market, merchant road, Ironveil, the Throne road and gate, the seventh and eighth holders, the formation, Stonegate, the eastern door, the Archive and the Northern Depths. Prologue chapters (loading_screen, sucked_in, enter_world, xian_path_reveal) left as they are.
+- Fixed Riv's pronoun in the door trial (she, as in the main arc).
+- XianMind: every major breakthrough is a TRIBULATION scene. Four tiers by realm (small bolts, nine bolts, heaven's weight, the Dao's silence), a line for your path, and an inner demon shaped by Righteous / Unhinged / good / evil / neutral. Three answers: face it (+Light, -Madness), laugh (+Madness) or let it pass.
+- Tested on PMTEST46: chapters and scene shown, 0 errors; real key restored (real=1 pmt=0 stray=0).
+
+
 ## 2026-12-18 Peak Martial v28 part 18: cultivation-genre research applied to the cross roads
 - Researched what readers praise and criticise in cultivation novels and manhwa (Reverend Insanity, Lord of the Mysteries, Shadow Slave, Return of the Blossoming Blade, ORV, web-serial craft, Daoist terms). Notes in Obsidian "Peak Martial/19 Story craft research".
 - Applied to 35 chapters (cx_formation/throne/xian, cxf_*, cxt_*, cxw_*, cxx_*, xr_*): companions act on their own, a light beat inside heavy scenes, a hook at each chapter end. Fixed the heir's pronoun in cxw_kin1 (she).

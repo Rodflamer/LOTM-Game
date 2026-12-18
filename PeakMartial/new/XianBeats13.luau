@@ -81,7 +81,7 @@ It looks up at you.
 -- The door's back way
 B.hb_door_a = [[You suggest digging under the door instead of opening it.
 
-Riv thinks it is the stupidest idea he has ever heard, and says so, at length. Shan thinks it is brilliant, and says so, at greater length. Bai Feng says nothing at all, and starts moving stones.
+Riv thinks it is the stupidest idea she has ever heard, and says so, at length. Shan thinks it is brilliant, and says so, at greater length. Bai Feng says nothing at all, and starts moving stones.
 
 You dig. Three feet down, the earth turns to worked stone: fitted, smooth, with tool marks. Six feet down, you break through into a crawlspace.
 
@@ -99,13 +99,13 @@ At the end of the tunnel, you reach the back of the door. You put your hand on i
 From this side, it is not sealed at all. There are no runes, no locks, no wards.
 
 It just has a latch.]]
-B.hb_door_c = [[Riv insists on going in first. Alone. He takes a lamp and crawls into the workers' way, and does not come out for a long time.
+B.hb_door_c = [[Riv insists on going in first. Alone. She takes a lamp and crawls into the workers' way, and does not come out for a long time.
 
-An hour. Two. Shan paces. Bai Feng sits by the hole with her eyes closed, following his thread.
+An hour. Two. Shan paces. Bai Feng sits by the hole with her eyes closed, following her thread.
 
-When he comes out, he is pale. Pale and furious, with dust in his hair, and he is holding a small sandal.
+When she comes out, she is pale. Pale and furious, with dust in his hair, and he is holding a small sandal.
 
-"There were children down there," he says. His voice shakes. "Building the door. Dozens of them. There are marks on the walls, their heights, like a family keeps." He throws the sandal on the ground. "The Architects used children. Because they fit."
+"There were children down there," she says. Her voice shakes. "Building the door. Dozens of them. There are marks on the walls, their heights, like a family keeps." She throws the sandal on the ground. "The Architects used children. Because they fit."
 
 Shan sits down on the grass, very suddenly.]]
 B.hb_door_d = [[You go in alone, while the others sleep. You crawl to the back of the door and put your hand on the latch.
