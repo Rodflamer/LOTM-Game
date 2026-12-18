@@ -22,6 +22,15 @@ Rules:
 
 ---
 
+## 2026-12-18 · tyrengramm (with Claude) · Peak Martial v27 part 4: hard-mode White Room, a painting for every item (place saved, Team Create)
+- **What:**
+  - **Story:** on the HARD road the White Room is a new chapter, `pm_pro_white_hard`. Xian says plainly that he is not the game or the world; he only keeps its door. The world pulled the player in, the player was rude to it, and it is offended. He then lists every HARD penalty, read from one table (`XianFate.HARD`), so the story says exactly what the code does. Four new choices (flags `pro_hard_*`) lead to meet_xian. Xian's normal lines now agree: "It is not mine. I only keep its door."
+  - **HARD penalties, checked:** Qi x0.8 (now named "The world's grudge (HARD)"), story needs +1 realm and +30% attack, foes +25% (forest quick hunts now included: they skipped it before), trial death chance x1.3, and the HARD-only arcs.
+  - **Art:** Codex is painting 292 images (`PeakMartial/art/jobs_v27.json`, run `gen_v27.ps1`): one per element (54), demon element (54), bloodline (54), clan (54) and weapon (61); a new painted cold open; and 14 prologue scenes (the 12 from ART_LIST tier 2, plus the angry-screens scene and the hard White Room). Code is ready: `XianArt.rollKey` uses an item's own painting first (`el_/de_/bl_/cl_/wp_<id>`) and falls back to the 21 shared ones; `XianArt.STEPS` feeds `Cin.ART.steps`; `XianIntro` shows the painting `intro` over the drawn cold open and dissolves into the title. All three tables are empty until the images are imported to Creator Hub. Story art groups A, B and C (44 scenes: the Architect, Weaver and 26 hybrid beginnings, 12 shared-world landmarks, 4 crossroads; `art/jobs_v27b.json`, `gen_v27b.ps1`, plan in `art/ARC_ART_PLAN.md`) are queued to paint after the item run, into `out/steps`.
+- **Where:** `XianFate`, `XianCore`, `XianForest`, `XianExpand`, `XianArt`, `XianCinema`, `StarterGui.XianIntro` (now in the repo as `new/XianIntro.luau`).
+- **Check:** playtest on PMTEST26: the angry road into the new White Room, all five pages and the penalty list read, "Can I say sorry to it?" goes to meet_xian, the save carries `hard = true`, 0 errors. NOT seen: the paintings in game (no ids yet), the renamed Qi line on the breakdown.
+- **Watch out:** new step `pm_pro_white_hard`; `pm_pro_white_door` now has a route. Saves that already passed the White Room on HARD do not see the new chapter.
+
 ## 2026-12-18 · tyrengramm (with Claude) · Peak Martial v27 part 3: Codex art on every other screen (place v676)
 - **What:** Phase E of `PeakMartial/ROADMAP_v26.md` (items 1 and 2). 40 Codex paintings, imported by tyrengramm, wired in through a new module `XianArt`.
   - Loading: a painting shows while the save loads, then dissolves into the title.

@@ -57,7 +57,8 @@ function F.build(c, sh)
 		local atk, hp = math.max(1, XC.getPlayerAtk(G)), G.hpMax or 50
 		local foe, kk = Life.beast(G, w, atk, hp)
 		if quick then
-			local won, n = B.quick(B.me(G, P, Core, XC), { name = foe.name, hp = foe.maxHp, max = foe.maxHp, atk = foe.atk })
+			local hm = (G.flags and G.flags.hard) and 1.25 or 1          -- v27: HARD foes are stronger here too
+			local won, n = B.quick(B.me(G, P, Core, XC), { name = foe.name, hp = math.floor(foe.maxHp * hm), max = math.floor(foe.maxHp * hm), atk = math.max(1, math.floor(foe.atk * hm)) })
 			if won then P.count("fight"); Core.addMastery(G, 8); say(foe.name .. " falls in " .. n .. " rounds:  " .. table.concat(win(kk)(), ", "), GREEN) else say("The " .. foe.name:lower() .. " was too much. You limp home.", RED) end
 			changed(); build()
 		else

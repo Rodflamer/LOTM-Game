@@ -178,7 +178,7 @@ choices = {
 	{ title = "Check whether you still have the sock.", desc = "You do. Small mercies.", karma = 0, leadsTo = "meet_xian", flag = "pro_sock" },
 } },
 pm_pro_stance = { title = "What Is Your Karmic Stance?", desc = "Xian asks again. This time, nobody falls over.", location = "void",
-logText = [["Every soul that enters my world leans," Xian says. "Toward hunger. Toward ambition. Toward order. Not good or evil. Those you will choose a thousand times a day. This is older. It is the shape you take when nobody is watching."
+logText = [["Every soul that crosses into that world leans," Xian says. "Toward hunger. Toward ambition. Toward order. Not good or evil. Those you will choose a thousand times a day. This is older. It is the shape you take when nobody is watching."
 
 The white around you stirs. Three shapes rise out of it: a beast with its head low, a crowned shadow, a hand holding a brush.
 
@@ -195,7 +195,7 @@ A figure. Pure white against pure white. No face you can hold in memory. When it
 
 It considers you, from the hair down to whatever is on your feet, as if all of it is very interesting.
 
-"Your old world is closed to you now. I cannot open it again. But I have another, and it is very large, and very old, and in it a person can climb as high as they are willing to climb. You came looking for a game. What you found is real enough that every choice you make will matter."]]
+"Your old world is closed to you now. I cannot open it again. But there is another, and it is very large, and very old, and in it a person can climb as high as they are willing to climb. It is not mine. I only keep its door. You came looking for a game. What you found is real enough that every choice you make will matter."]]
 E.STANCE = {
 	{ "beast", "\"I take what I need, and I guard what's mine.\"", 0 },
 	{ "demon", "\"I want more. I always have.\"", -3 },

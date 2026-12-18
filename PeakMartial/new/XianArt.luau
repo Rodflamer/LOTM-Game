@@ -14,6 +14,13 @@ local ID = {
 	sword = 138596012206811, saber = 139434633429022, fist = 126160290702484, staff = 109776355066340, whip = 132912279084198, dual = 82021439977265,
 	dagger = 83322702355743, bloodline = 72226677979666, clan = 77075436201922,
 }
+-- v27 part 4: one painting per item, keyed el_/de_/bl_/cl_/wp_ + the item's id (art/jobs_v27.json). Filled in when the images are imported.
+local ITEM = {
+}
+for k, v in pairs(ITEM) do ID[k] = v end
+-- the prologue scenes for the cinema screen (XianCinema reads these as Cin.ART.steps), and the cold open (XianIntro)
+A.STEPS = {
+}
 A.ID = ID
 function A.id(key) return ID[key] and ("rbxassetid://" .. ID[key]) or nil end
 local U, V2, C3 = UDim2.new, Vector2.new, Color3.fromRGB
@@ -94,6 +101,11 @@ local WORDS = {
 local WEAP = { sword = "sword", saber = "saber", sabre = "saber", fist = "fist", body = "fist", blunt = "fist", staff = "staff", spear = "staff", whip = "whip", dual = "dual", dagger = "dagger", hidden = "dagger", bow = "dagger" }
 function A.rollKey(x, kind)
 	if type(x) ~= "table" then return nil end
+	do          -- v27 part 4: its own painting first
+		local id = x.id and tostring(x.id) or string.lower(tostring(x.name or "")):gsub("%W+", "_")
+		local pre = kind == "Bloodline" and { "bl_" } or kind == "Clan" and { "cl_" } or kind == "Weapon" and { "wp_" } or { "el_", "de_" }
+		for _, p in ipairs(pre) do if ID[p .. id] then return p .. id end end
+	end
 	if kind == "Bloodline" then return "bloodline" end
 	if kind == "Clan" then return "clan" end
 	if kind == "Weapon" then

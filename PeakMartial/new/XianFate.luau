@@ -87,6 +87,34 @@ YOU ARE BEING VERY RUDE.
 Then all the lights go out, the whole street, and in the dark something that is not a sound says, very calmly, right beside your ear: "Then we will do this the hard way."
 
 Somewhere very deep down, something has written your name in a ledger.]]
+-- every penalty HARD mode applies, in one place, so the White Room and the stats panel say exactly what the code does
+F.HARD = {
+	"Your Qi gathers slower: four parts in five of what it should. (Qi x0.8)",
+	"Every road that asks for a realm asks one more of you, and every road that asks for strength asks a third more.",
+	"Everything you fight is a quarter stronger. (Foes +25% health and attack)",
+	"Trials that can kill you are a third more likely to. (Death chance x1.3)",
+	"The world has heard of you. Innkeepers, merchants, even the weather remember.",
+}
+F.HARD_SHORT = "slower cultivation (Qi x0.8), harder requirements (+1 realm, +30% attack), stronger enemies (+25%), deadlier trials (x1.3), and a world that has heard of you."
+function F.hardList() local t = {}; for _, x in ipairs(F.HARD) do table.insert(t, "  •  " .. x) end; return "WHAT THE WORLD WILL DO:" .. NL .. table.concat(t, NL) end
+local WHITE_HARD = [[You wake up, which is the first surprise.
+
+There is no pain. There is a room, if a room can be made entirely of white: no walls you can find, no floor you can feel, a light that comes from everywhere. Except it is not all white. Far off, at the edge of everything, something dark is spreading through the white like ink dropped in milk. Slowly. Deliberately. You get the feeling it is looking at you.
+
+You are standing. Real shoes, for once. On the back of your hand, in ink that will not rub off, someone has written your name.
+
+"Ah," says a voice. Calm, and in front of you: the white figure from your apartment. It is standing between you and the dark, and you get the feeling that is on purpose. "You are awake. Good. Before anything else, I need you to understand something, because nobody explained it to the last one and it went badly.
+
+"I am not the game. I am not the world. I keep the door, that is all. The world on the other side is far older than me, and it chose you. It reached through that machine because it wanted you. I only came to carry you across.
+
+"And you refused it. Once is caution. Twice is sense. But you threw it away, and you kept throwing it away, and when it asked nicely you were very rude to it. Worlds are not used to being refused. It is offended. I am afraid it is not wrong.
+
+"I cannot make it forgive you. I can only tell you what it means."]]
+local WHITE_HARD2 = [["It will not kill you for it. It will make you work. Earn its regard and it may soften one day; or do not, and climb anyway. Plenty have climbed out of deeper holes than this."
+
+It turns its back on the dark, which takes a certain kind of nerve.
+
+"Now. Let me introduce myself properly."]]
 local function ridId(k) return k == 1 and "pm_pro_refund" or ("pm_pro_rid" .. k) end
 function F.ridMax(G)
 	G.flags = G.flags or {}
@@ -117,12 +145,23 @@ local function installRid(STEPS)
 			route = function(G) if k > F.ridMax(G) then return "pm_pro_rid_angry" end return nil end, choices = ridChoices(k) }
 	end
 	STEPS.pm_pro_rid_angry = { id = "pm_pro_rid_angry", title = "You Are Being Very Rude", branchName = "HARD MODE", desc = "The game has run out of patience.", location = "real_world", noLoops = true, noInstants = true, loops = {},
-		logTitle = "You Are Being Very Rude", logText = ANGRY .. "\n\nHARD MODE: slower cultivation, harder requirements, stronger enemies, and a world that has heard of you.", fx = { flag = "hard", karma = 0 },
+		logTitle = "You Are Being Very Rude", logText = ANGRY .. "\n\nHARD MODE: " .. F.HARD_SHORT, fx = { flag = "hard", karma = 0 },
 		choices = {
 			{ title = "Feel for the light switch.", desc = "Your hand finds the wall. The wall finds your hand.", karma = 0, leadsTo = "pm_pro_doorway", flag = "pro_angry_switch" },
 			{ title = "Say sorry. Mean it a bit.", desc = "\"Noted,\" says the dark.", karma = 2, leadsTo = "pm_pro_doorway", flag = "pro_angry_sorry" },
 			{ title = "Tell it you're not scared of a video game.", desc = "Something in the dark sounds amused.", karma = -2, leadsTo = "pm_pro_doorway", flag = "pro_angry_brave" },
 		} }
+	-- v27 part 4: on the angry road the White Room is different. Xian is not the world; the world pulled you in, and you offended it.
+	STEPS.pm_pro_white_hard = { id = "pm_pro_white_hard", title = "The White Room", branchName = "HARD MODE", desc = "You wake up. Something else is awake too.", location = "void", noLoops = true, noInstants = true, loops = {}, bespoke = true,
+		logTitle = "The White Room", logText = WHITE_HARD .. "\n\n" .. F.hardList() .. "\n\n" .. WHITE_HARD2,
+		choices = {
+			{ title = "\"So you're not the one I was rude to.\"", desc = "\"No. I am the one who has to apologise for it.\"", karma = 0, leadsTo = "meet_xian", flag = "pro_hard_notyou" },
+			{ title = "\"Can I say sorry to it?\"", desc = "\"You can try. It listens. It does not often answer.\"", karma = 2, leadsTo = "meet_xian", flag = "pro_hard_sorry" },
+			{ title = "\"It's a world. It'll get over it.\"", desc = "Far off, the dark spreads a little faster.", karma = -2, leadsTo = "meet_xian", flag = "pro_hard_shrug" },
+			{ title = "Look at the name on your hand.", desc = "It is spelled correctly. Somehow that is worse.", karma = 0, leadsTo = "meet_xian", flag = "pro_hard_name" },
+		} }
+	local wd = STEPS.pm_pro_white_door
+	if wd then wd.route = function(G) if F.hard(G) then return "pm_pro_white_hard" end return nil end end
 	-- the doorway is now where the angry road ends
 	local d = STEPS.pm_pro_doorway; if d and d.logText then d.logText = d.logText:gsub("^Your key sticks in the lock, the way it always does%.", "The lights come back on in the stairwell, one floor at a time, as if they are following you up. Your key sticks in the lock, the way it always does.") end
 end
