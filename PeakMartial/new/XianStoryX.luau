@@ -537,6 +537,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 	X.slim(S.instCol, "\u{1F3AC}  Cinematic mode: " .. (G.flags.cineMode and "ON  (every chapter plays on the big screen, choices over the art)" or "OFF  (click to watch every chapter on the big screen)"), Color3.fromRGB(230, 190, 110), function()
 		G.flags.cineMode = not G.flags.cineMode or nil; X._cineSeen = nil; pcall(S.saveG); X.render(S)
 	end)          -- v28
+	do local mok, me = pcall(function() require(RS.XianMind).page(S, step) end); if not mok then warn("XianMind page: " .. tostring(me)) end end          -- v28 phase B: who you are
 	if G._storyNote then local n = G._storyNote; G._storyNote = nil; local f = box(S, S.instCol, n.col or GREEN, 1.4, 0.8); txt(f, n.title or "", 12, n.col or GREEN, Enum.Font.GothamBold); txt(f, n.text or "", 13, Color3.fromRGB(225, 218, 238)) end
 	if body ~= "" then          -- v18: long passages come in pages
 		local key = tostring(step.id) .. "|" .. #body
@@ -704,6 +705,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 			local gateOk = not c.gate or select(2, pcall(c.gate, G)) == true
 			local cok, cwhy = X.allowed(G, c, step)
 			local prepBy = prog.prep and prog.prep[c.title]; if prepBy then cok = true end
+			if not prepBy and cok then local ml; pcall(function() ml = require(RS.XianMind).locks(G, c, step) end); if ml then cok, cwhy = false, ml end end          -- v28: Strain 75%
 			if fb == c then shutBy, gateOk, cok = nil, true, true end
 			local st = shutBy and "shut" or (gateOk and cok) and "open" or "locked"
 			local gw = st == "locked" and not gateOk and c.gateWhy and select(2, pcall(c.gateWhy, G)) or nil
@@ -744,9 +746,10 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 						if fok and opened then return end
 					end
 					pcall(function() require(RS.XianFate).afterChoice(G, step, c) end)
+					pcall(function() require(RS.XianMind).onChoice(G, c, step, S) end)          -- v28: Strain
 					G._undo = { from = step.id, karma = G.karma, flags = table.clone(G.flags), sf = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[step.id], title = c.title }          -- v22: Second Thoughts
 					if c.lockFlag then G.flags[c.lockFlag] = true end
-					if c.cost then G.spiritStones = math.max(0, (G.spiritStones or 0) - c.cost) end
+					if c.cost then local cm = 1; pcall(function() cm = require(RS.XianMind).costMult(G, c) end); G.spiritStones = math.max(0, (G.spiritStones or 0) - math.floor(c.cost * cm)) end
 					if c.cross and c.leadsTo ~= "__return" then G.flags.arcReturn = nil end          -- v19: an extreme road does not come back
 					if c.ret then G.flags.arcReturn = c.ret end          -- a side story gives you back to the road you left
 					if c.npc then pcall(function() require(RS.XianSide).act(G, c.npc) end) end
@@ -775,7 +778,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					if to then go(S, to) else pcall(S.saveG); X.render(S) end
 				end
 				d.act = fn
-				if par then S.mkChoice(par, c.title, (d.prep and ("Prepared by: " .. d.prep .. NL) or "") .. (preview(S, G, step, c, ch):gsub("^%s+", "")), c.karma or 0, fn, c.major) end          -- v26: the card no longer says how people react
+				if par then S.mkChoice(par, c.title, (d.prep and ("Prepared by: " .. d.prep .. NL) or "") .. (select(2, pcall(function() return require(RS.XianMind).cardLine(G, c) end)) or "") .. (preview(S, G, step, c, ch):gsub("^%s+", "")), c.karma or 0, fn, c.major) end          -- v26: the card no longer says how people react
 			end
 		end
 		if step.crossroads then          -- v19: a crossroads is played on the cinema screen, against the clock

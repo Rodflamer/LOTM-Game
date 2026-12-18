@@ -59,7 +59,7 @@ function N.tick(G, gb, drawSub, ctx, Shared)
 	local maj, mn = G.majorRealm or 0, G.minorRealm or 0
 	if primed and lastMaj and (maj > lastMaj or (maj == lastMaj and mn > lastMin)) then
 		local rn = (ctx.MAJOR_REALMS[maj + 1] or { name = "" }).name
-		if maj > lastMaj then N.pop(true, "BREAKTHROUGH", rn) else N.pop(false, tostring(ctx.MINOR_STAGES[mn + 1] or ("Stage " .. (mn + 1))):upper(), rn) end
+		if maj > lastMaj then N.pop(true, "BREAKTHROUGH", rn); pcall(function() require(RS:WaitForChild("XianMind")).breakthrough(ctx, maj) end) else N.pop(false, tostring(ctx.MINOR_STAGES[mn + 1] or ("Stage " .. (mn + 1))):upper(), rn) end
 	end
 	lastMaj, lastMin = maj, mn
 	primed = Shared.loaded == true and G._gameHasStarted == true

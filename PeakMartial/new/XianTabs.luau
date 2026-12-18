@@ -768,6 +768,7 @@ function T.stats()
 		local d = card(p, nil, 14); table.sort(L, function(x, y) return x.mult > y.mult end)
 		for _, x in ipairs(L) do kv(d, x.name, ("x%.2f"):format(x.mult), x.mult >= 1 and GREEN or RED) end
 		local f = P.artBonus("qi", 1); if f > 1 then kv(d, "Artifacts", ("x%.2f"):format(f), GREEN) end
+		pcall(function() require(RS:WaitForChild("XianMind")).card(p, ctx, build) end)          -- v28 phase B: who you are
 		do          -- v16: the people of your road, and the marks your choices left
 			local NAMES = { pebble = "Pebble, the gate orphan", huo = "Old Huo, the burned alchemist", lan = "Lan Qiu, the disgraced sword", zhou = "Zhou the Third, merchant heir", monk = "Brother Nothing, the blind monk", ash = "Ash-Mother, keeper of lost children" }
 			local any = false

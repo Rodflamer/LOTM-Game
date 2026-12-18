@@ -1,0 +1,361 @@
+-- XianMind (v28 phase B): who you are.
+-- In the White Room Xian asks 20 questions, drawn from 60, framed as getting to know you. The answers pick one of 20 personalities.
+-- Every story choice has tones (cruel, kind, deceitful, reckless...). Your personality is steadied by some and strained by others.
+-- Strain 50%: you hear yourself differently. 75%: intrusive thoughts, and choices you can't bring yourself to make.
+-- 100%: a Breakdown, which can change who you are.
+-- Saved in G.flags (mindType, mindSecond, mindStrain, mindBreaks), because the save whitelist keeps flags whole.
+local RS, TS, Players = game:GetService("ReplicatedStorage"), game:GetService("TweenService"), game:GetService("Players")
+local M = {}
+local U, V2, C3 = UDim2.new, Vector2.new, Color3.fromRGB
+local function mk(c, p, props) local o = Instance.new(c); for k, v in pairs(props or {}) do o[k] = v end; o.Parent = p; return o end
+local function corner(o, r) mk("UICorner", o, { CornerRadius = UDim.new(0, r or 8) }) end
+local function tw(o, t, p) TS:Create(o, TweenInfo.new(t, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), p):Play() end
+local GOLD, INK, DIM, RED, GREEN = C3(230, 190, 110), C3(235, 228, 245), C3(165, 158, 185), C3(240, 110, 100), C3(120, 220, 150)
+
+-- ─────────────────────────────────────────────── the 20 personalities
+-- calm = tones that steady you, harm = tones that strain you, incl = the tone you are good at (its stones cost a quarter less)
+M.TYPES = {
+	stoic = { name = "The Stoic", blurb = "You let the world move and stay where you are. Little reaches you; what does, you carry quietly.", calm = { "cautious", "humble" }, harm = { "reckless", "proud" }, incl = "cautious",
+		v50 = "Your voice comes out flatter than you mean it to.", intr = "Stop feeling it. Stop feeling anything.", brk = { "The Crack", "Something you held still for years finally moves. It does not move gently.", "hollow" } },
+	zealot = { name = "The Zealot", blurb = "You believe, and belief makes you strong. Doubt is the only enemy you truly fear.", calm = { "proud", "reckless" }, harm = { "deceit", "cautious" }, incl = "proud",
+		v50 = "The words come out louder than you meant, like a sermon.", intr = "Burn the ones who doubt. They are the rot.", brk = { "Zealotry", "Your faith stops being yours. It starts using you.", "deranged" } },
+	schemer = { name = "The Schemer", blurb = "Every room is a board. You smile, you count moves, and you rarely say what you mean.", calm = { "deceit", "cautious" }, harm = { "reckless", "humble" }, incl = "deceit",
+		v50 = "You catch yourself rehearsing the lie before you need it.", intr = "They know. They all know. Get rid of them first.", brk = { "Paranoia", "Every plan you made has a plan against it. You stop sleeping.", "paranoid" } },
+	deranged = { name = "The Deranged", blurb = "The rules other people follow look like jokes to you. You are not sure everyone else is real.", calm = { "cruel", "reckless" }, harm = { "cautious", "humble" }, incl = "reckless",
+		v50 = "You laugh at the wrong moment, and keep laughing.", intr = "Bite. See what happens. You've always wanted to know.", brk = { "Madness", "The last wall between what you think and what you do comes down.", "feral" } },
+	gentle = { name = "The Gentle", blurb = "You notice who is hurting before you notice who is strong. This world will try to cure you of it.", calm = { "kind", "social" }, harm = { "cruel", "deceit" }, incl = "kind",
+		v50 = "Your hands are shaking. You hide them.", intr = "Maybe you are the monster. Maybe you always were.", brk = { "Despair", "You did the thing you swore you never would. Something in you goes quiet and stays quiet.", "hollow" } },
+	coward = { name = "The Coward", blurb = "You want to live. You are honest about it, which is more than most heroes can say.", calm = { "cautious", "humble" }, harm = { "reckless", "proud" }, incl = "cautious",
+		v50 = "Your throat is dry. You say it anyway, very quietly.", intr = "Run. Now. Leave them all. Nobody will blame you.", brk = { "Terror", "The fear stops being a feeling and becomes the room you live in.", "paranoid" } },
+	glutton = { name = "The Glutton for Power", blurb = "Enough is a word for other people. You want the next realm, and the one after that.", calm = { "greedy", "proud" }, harm = { "humble", "kind" }, incl = "greedy",
+		v50 = "You taste it already, and you hate waiting.", intr = "Take it from them. They don't deserve what they hold.", brk = { "Hunger", "You stop wanting power for anything. You only want it.", "deranged" } },
+	hound = { name = "The Loyal Hound", blurb = "You choose your people and you stay. Betrayal is the one wound you never heal from.", calm = { "social", "kind" }, harm = { "deceit", "solitary" }, incl = "social",
+		v50 = "You glance back, checking they're still there.", intr = "They will leave you. Leave them first.", brk = { "Abandonment", "The ones you stood by are gone, or never stood by you. The loyalty turns.", "vengeful" } },
+	wanderer = { name = "The Wanderer", blurb = "The road is your home. Ties feel like ropes. The horizon always looks better than where you are.", calm = { "curious", "solitary" }, harm = { "greedy", "proud" }, incl = "curious",
+		v50 = "Your feet want to be somewhere else while you say it.", intr = "Walk away from all of it. Tonight.", brk = { "Rootlessness", "You have been everywhere and you belong nowhere, and it finally weighs something.", "hollow" } },
+	vengeful = { name = "The Vengeful", blurb = "You keep a ledger. Every wrong is written down, and you intend to balance it.", calm = { "cruel", "reckless" }, harm = { "kind", "humble" }, incl = "cruel",
+		v50 = "Your jaw is tight. You count, without meaning to.", intr = "Make them kneel. Make them understand what they did.", brk = { "Wrath", "The ledger stops being about anyone in particular.", "feral" } },
+	joker = { name = "The Joker", blurb = "Nothing is so serious that it can't be laughed at, least of all you. The laugh is armour.", calm = { "deceit", "curious" }, harm = { "proud", "cautious" }, incl = "deceit",
+		v50 = "You make a joke. No one laughs. You make another.", intr = "Ruin it. Just to see their faces.", brk = { "The Last Laugh", "The joke turns and there is no one left in on it but you.", "deranged" } },
+	martyr = { name = "The Martyr", blurb = "You would rather bleed than watch someone else bleed. You do not always ask whether they wanted saving.", calm = { "kind", "humble" }, harm = { "greedy", "cautious" }, incl = "kind",
+		v50 = "You offer too much, too fast, and you know it.", intr = "You deserve to pay for this. Make it hurt.", brk = { "Self-Erasure", "You give away the last of yourself, and find there is still something left: something very calm.", "saint" } },
+	miser = { name = "The Miser", blurb = "You know what everything costs. Safety is a full purse and a locked door.", calm = { "greedy", "cautious" }, harm = { "kind", "reckless" }, incl = "greedy",
+		v50 = "You do the sum twice in your head.", intr = "Keep it. All of it. Everyone is a thief.", brk = { "Hoarding", "You guard what you have so hard you forget why you wanted it.", "paranoid" } },
+	romantic = { name = "The Romantic", blurb = "You live for people, for beauty, for moments worth remembering. You fall hard, and often.", calm = { "social", "kind", "curious" }, harm = { "cruel", "solitary" }, incl = "social",
+		v50 = "Your heart is loud. You speak over it.", intr = "If they won't love you, make sure they never forget you.", brk = { "Heartbreak", "The one thing you built your hope around breaks, and you learn how to hate.", "vengeful" } },
+	scholar = { name = "The Scholar", blurb = "You want to know how it works: Qi, people, the sky. Understanding is the only treasure that lasts.", calm = { "curious", "cautious" }, harm = { "reckless", "cruel" }, incl = "curious",
+		v50 = "You notice you are taking notes on your own fear.", intr = "Cut it open. You need to see inside.", brk = { "Obsession", "The question eats everything else. You stop noticing who gets hurt by the answer.", "deranged" } },
+	paranoid = { name = "The Paranoid", blurb = "You read every face for the knife behind it. You are often right, which does not help.", calm = { "cautious", "deceit" }, harm = { "social", "kind" }, incl = "cautious",
+		v50 = "You watch their hands while you say it.", intr = "Strike first. They're already planning it.", brk = { "Collapse", "You trusted nobody, and now there is nobody. The silence is worse than the knives.", "hollow" } },
+	proud = { name = "The Proud", blurb = "You will not bow. Not to sects, not to elders, not to the sky. Your name will be remembered.", calm = { "proud", "reckless" }, harm = { "humble", "cautious" }, incl = "proud",
+		v50 = "Your chin lifts on its own.", intr = "Make them kneel. All of them.", brk = { "Humiliation", "You are made small in front of everyone, and your pride curdles.", "vengeful" } },
+	hollow = { name = "The Hollow", blurb = "Something in you went quiet long ago. You do what needs doing and feel very little about it.", calm = { "solitary", "cautious" }, harm = { "social", "kind" }, incl = "solitary",
+		v50 = "For a moment you feel something. You don't like it.", intr = "None of this is real. None of them matter.", brk = { "The Thaw", "Feeling comes back all at once, years of it, and it hurts like frostbite.", "romantic" } },
+	feral = { name = "The Feral", blurb = "You trust instinct over thought. Hunger, fear, fury: you know them, and they keep you alive.", calm = { "reckless", "cruel" }, harm = { "deceit", "social" }, incl = "reckless",
+		v50 = "You realise you are showing your teeth.", intr = "Tear. Don't think. Tear.", brk = { "The Beast", "You stop being someone who fights and become something that hunts.", "deranged" } },
+	saint = { name = "The Saint-in-Waiting", blurb = "You believe there is a right way, and you try to walk it even here. The world will test that belief.", calm = { "kind", "humble" }, harm = { "cruel", "deceit" }, incl = "kind",
+		v50 = "You pray, silently, as you speak.", intr = "They are beyond saving. Purify them.", brk = { "Fall from Grace", "You did wrong and called it right, and the righteousness stays even though the goodness left.", "zealot" } },
+}
+M.ORDER = { "stoic", "zealot", "schemer", "deranged", "gentle", "coward", "glutton", "hound", "wanderer", "vengeful", "joker", "martyr", "miser", "romantic", "scholar", "paranoid", "proud", "hollow", "feral", "saint" }
+M.TONE_NAME = { cruel = "cruelty", kind = "kindness", deceit = "deceit", reckless = "recklessness", cautious = "caution", greedy = "greed", social = "company", proud = "pride", humble = "humility", curious = "curiosity", solitary = "solitude" }
+
+-- ─────────────────────────────────────────────── the questions (first type +2, second +1)
+M.Q = {
+	{ "You find a purse on an empty road. Heavy. What do you do?", { "Find the owner, even if it takes a week.", "saint hound" }, { "Keep it. The road gave it to me.", "miser glutton" }, { "Take the coins and leave the purse where it lay.", "schemer joker" }, { "Leave it. Nothing on an empty road is free.", "paranoid stoic" } },
+	{ "Which frightens you more: being forgotten, or being hated?", { "Being forgotten.", "proud romantic" }, { "Being hated.", "gentle hound" }, { "Neither. Both are things other people do.", "hollow stoic" }, { "Being understood.", "schemer joker" } },
+	{ "A friend lies to spare your feelings. You find out.", { "I thank them.", "gentle romantic" }, { "I never trust them fully again.", "paranoid vengeful" }, { "I lie back, to see how they like it.", "joker schemer" }, { "I end the friendship.", "proud feral" } },
+	{ "If you could know one thing for certain, what would it be?", { "How everything works.", "scholar wanderer" }, { "Who is lying to me.", "paranoid schemer" }, { "That I will win.", "glutton proud" }, { "That the people I love are safe.", "hound martyr" } },
+	{ "Someone strikes you in front of a crowd.", { "I strike back, harder.", "feral vengeful" }, { "I remember their face for ten years.", "vengeful schemer" }, { "I laugh. It throws them.", "joker stoic" }, { "I walk away. They have already lost.", "stoic saint" } },
+	{ "You are offered great power. The price is one stranger's life. You never see them.", { "No.", "saint gentle" }, { "Yes.", "glutton hollow" }, { "Whose life? I want to see the list.", "schemer scholar" }, { "I ask what else it costs.", "coward scholar" } },
+	{ "Where would you rather sleep tonight?", { "Somewhere no one can find me.", "paranoid hollow" }, { "Under an open sky, somewhere new.", "wanderer romantic" }, { "In a hall full of friends.", "hound romantic" }, { "On a bed of gold.", "miser glutton" } },
+	{ "What do you do when you are angry?", { "Nothing. It passes.", "stoic hollow" }, { "Something. Immediately.", "feral deranged" }, { "Write it down and wait for the right day.", "vengeful scholar" }, { "Make jokes until it stops.", "joker coward" } },
+	{ "A child steals your bread.", { "I give them the rest.", "saint gentle" }, { "I chase them down.", "vengeful feral" }, { "I follow them to see who sent them.", "schemer paranoid" }, { "I teach them to steal better.", "joker wanderer" } },
+	{ "What is a promise?", { "A chain. I keep mine.", "hound stoic" }, { "A tool.", "schemer glutton" }, { "A thing you say when you're afraid.", "coward hollow" }, { "A gift.", "romantic martyr" } },
+	{ "You see a door that should not be there.", { "I open it.", "wanderer deranged" }, { "I study it first.", "scholar paranoid" }, { "I walk away quickly.", "coward stoic" }, { "I fetch someone to open it with me.", "hound romantic" } },
+	{ "If no one would ever know, would you still be kind?", { "Yes. Kindness isn't for them.", "saint stoic" }, { "Probably not.", "hollow miser" }, { "Kinder. No one would mock me for it.", "gentle romantic" }, { "Kindness is how people get close enough to hurt you.", "paranoid proud" } },
+	{ "What would you die for?", { "My people.", "hound martyr" }, { "Nothing. Dying is losing.", "coward glutton" }, { "Something worth it. I haven't found it yet.", "romantic wanderer" }, { "To prove I was right.", "zealot proud" } },
+	{ "A rule is unfair. What do you do?", { "Break it, openly.", "zealot feral" }, { "Break it quietly.", "schemer joker" }, { "Follow it, and change it from inside.", "stoic scholar" }, { "Follow it. Rules keep the monsters out.", "coward paranoid" } },
+	{ "Pick a beast.", { "A wolf.", "hound feral" }, { "A fox.", "schemer joker" }, { "A crane.", "stoic saint" }, { "A dragon.", "glutton proud" } },
+	{ "Someone you dislike succeeds. What do you feel?", { "Glad for them, honestly.", "saint gentle" }, { "Sick.", "vengeful proud" }, { "Curious. How did they do it?", "scholar schemer" }, { "Nothing.", "hollow stoic" } },
+	{ "You have one day left. How do you spend it?", { "With the people I love.", "romantic hound" }, { "Settling every score.", "vengeful zealot" }, { "Somewhere I've never been.", "wanderer deranged" }, { "Making sure they remember me.", "proud martyr" } },
+	{ "Do you believe in fate?", { "Yes, and I trust it.", "zealot saint" }, { "Yes, and I hate it.", "vengeful feral" }, { "No. I make my own.", "proud glutton" }, { "I believe in odds.", "schemer miser" } },
+	{ "Someone gives you a gift you don't want.", { "I thank them sincerely.", "gentle hound" }, { "I sell it.", "miser schemer" }, { "I tell them the truth.", "zealot proud" }, { "I wonder what they want from me.", "paranoid scholar" } },
+	{ "Which is worse: a kind lie, or a cruel truth?", { "The lie.", "zealot stoic" }, { "The cruel truth.", "gentle romantic" }, { "Whichever costs me more.", "miser coward" }, { "Neither. Both are useful.", "schemer hollow" } },
+	{ "You are lost in a forest at night.", { "I keep walking. Something will turn up.", "wanderer joker" }, { "I climb a tree and wait for dawn.", "coward stoic" }, { "I listen for whatever else is out there.", "feral paranoid" }, { "I'm not lost. I'm exploring.", "proud deranged" } },
+	{ "What do you want people to say about you?", { "That I was kind.", "gentle saint" }, { "That I was feared.", "glutton vengeful" }, { "That I was clever.", "scholar schemer" }, { "I'd rather they said nothing.", "hollow paranoid" } },
+	{ "You win a bet you cheated to win.", { "I keep the winnings.", "schemer miser" }, { "I give them back.", "saint martyr" }, { "Cheated? I won.", "deranged joker" }, { "I feel sick about it for a week.", "gentle coward" } },
+	{ "A god offers to answer one question, truthfully.", { "What happens after death?", "scholar hollow" }, { "Who will betray me?", "paranoid hound" }, { "How do I become you?", "glutton zealot" }, { "Why did you make it hurt?", "martyr romantic" } },
+	{ "What do your hands do when nothing is happening?", { "Train.", "zealot glutton" }, { "Turn a coin over and over.", "miser joker" }, { "Rest. Nothing is happening.", "stoic wanderer" }, { "Stay near a weapon.", "paranoid feral" } },
+	{ "A stranger needs help carrying a heavy load uphill.", { "I carry it.", "martyr hound" }, { "I ask what's in it.", "scholar paranoid" }, { "I charge a fee.", "miser schemer" }, { "I race them to the top.", "proud joker" } },
+	{ "Do you like being alone?", { "I need it.", "wanderer hollow" }, { "I hate it.", "hound romantic" }, { "Alone is safe.", "paranoid coward" }, { "I'm never alone. There's always a voice.", "deranged zealot" } },
+	{ "What is strength?", { "Not needing anyone.", "hollow proud" }, { "Protecting someone weaker.", "saint hound" }, { "Getting what you want.", "glutton feral" }, { "Enduring.", "stoic martyr" } },
+	{ "You hear people laughing behind you.", { "They're laughing at me.", "paranoid proud" }, { "I want to hear the joke.", "joker romantic" }, { "I don't turn around.", "stoic hollow" }, { "I'll remember them.", "vengeful schemer" } },
+	{ "Your home is burning. You can save one thing.", { "A person. Any person.", "martyr saint" }, { "My savings.", "miser glutton" }, { "My books and notes.", "scholar wanderer" }, { "Nothing. Let it burn. I'll start again.", "wanderer deranged" } },
+	{ "A rival is drowning.", { "I pull them out.", "saint gentle" }, { "I pull them out, and now they owe me.", "schemer glutton" }, { "I watch.", "vengeful hollow" }, { "I jump in without thinking.", "feral martyr" } },
+	{ "What tastes best?", { "Victory.", "proud glutton" }, { "Revenge.", "vengeful feral" }, { "A meal shared.", "romantic hound" }, { "Something I've never tried.", "wanderer scholar" } },
+	{ "What are rules made by people stronger than you?", { "The price of peace.", "coward stoic" }, { "Things people like me break.", "proud zealot" }, { "A map of what the strong are afraid of.", "schemer scholar" }, { "A cage.", "feral wanderer" } },
+	{ "You can erase one memory.", { "I keep them all. They're mine.", "stoic martyr" }, { "The worst one.", "gentle coward" }, { "The happiest. It hurts the most.", "hollow romantic" }, { "Someone else's.", "schemer deranged" } },
+	{ "What makes a good teacher?", { "Patience.", "gentle saint" }, { "Cruelty. The world will be crueller.", "zealot vengeful" }, { "Knowing the answer.", "scholar stoic" }, { "Leaving you alone.", "wanderer hollow" } },
+	{ "Someone you love wrongs you.", { "I forgive them.", "gentle romantic" }, { "I forgive them, and never forget.", "hound paranoid" }, { "Then they aren't someone I love.", "proud hollow" }, { "I make them pay. Gently.", "vengeful joker" } },
+	{ "What would you do with a thousand years?", { "Learn everything.", "scholar wanderer" }, { "Rule.", "glutton proud" }, { "Find one person worth them.", "romantic hound" }, { "Sleep.", "hollow coward" } },
+	{ "A mirror shows you as you'll be in a hundred years.", { "I look.", "scholar zealot" }, { "I break it.", "feral paranoid" }, { "I ask it how to change what it shows.", "schemer saint" }, { "I smile at whatever's there.", "joker stoic" } },
+	{ "Which do you trust: your heart, or your head?", { "My heart.", "romantic zealot" }, { "My head.", "scholar schemer" }, { "My gut.", "feral wanderer" }, { "Neither.", "paranoid hollow" } },
+	{ "You find a starving dog.", { "I feed it and keep it.", "hound gentle" }, { "I feed it and move on.", "wanderer saint" }, { "I walk past.", "hollow miser" }, { "It isn't starving. It's waiting.", "paranoid deranged" } },
+	{ "Your master tells you to do something wrong.", { "I do it. Loyalty first.", "hound coward" }, { "I refuse.", "saint zealot" }, { "I agree, then do it my own way.", "schemer joker" }, { "I do it, and remember it for later.", "vengeful miser" } },
+	{ "How do you win a fight you can't win?", { "Don't fight it.", "coward stoic" }, { "Cheat.", "schemer joker" }, { "Fight anyway.", "feral proud" }, { "Lose well.", "martyr saint" } },
+	{ "What colour is your silence?", { "White.", "stoic saint" }, { "Red.", "feral vengeful" }, { "Gold.", "miser glutton" }, { "I don't have one. I talk.", "joker romantic" } },
+	{ "You've been wronged by someone powerful.", { "I'll become more powerful.", "glutton vengeful" }, { "I'll bring them down from inside.", "schemer paranoid" }, { "I'll let it go. Power passes.", "stoic wanderer" }, { "I'll find everyone else they've wronged.", "zealot hound" } },
+	{ "For yourself: a beautiful lie, or an ugly truth?", { "The truth.", "zealot scholar" }, { "The lie, please.", "gentle coward" }, { "I'll tell myself whichever I need.", "schemer deranged" }, { "I know the truth already. It doesn't matter.", "hollow stoic" } },
+	{ "What do you hoard?", { "Coins.", "miser glutton" }, { "Secrets.", "schemer paranoid" }, { "Grudges.", "vengeful proud" }, { "Nothing. I give things away.", "martyr saint" } },
+	{ "Someone much weaker challenges you.", { "I accept, and hold back.", "gentle stoic" }, { "I accept, and don't.", "feral proud" }, { "I refuse. It's beneath me.", "proud hollow" }, { "I let them win.", "martyr joker" } },
+	{ "What do you dream about?", { "Falling.", "coward paranoid" }, { "Places I've never seen.", "wanderer romantic" }, { "Thrones.", "glutton proud" }, { "I don't dream.", "hollow stoic" } },
+	{ "If you went mad, how would you know?", { "I wouldn't.", "deranged joker" }, { "Someone would tell me.", "hound gentle" }, { "I'd keep a journal and check it.", "scholar paranoid" }, { "I'd start to enjoy it.", "deranged feral" } },
+	{ "A dying enemy begs you for water.", { "I give it.", "saint gentle" }, { "I give it, after one question.", "schemer scholar" }, { "I drink it in front of them.", "vengeful deranged" }, { "I end it, quickly.", "stoic feral" } },
+	{ "What is money for?", { "Safety.", "miser coward" }, { "Power.", "glutton schemer" }, { "Giving away.", "martyr saint" }, { "Spending tonight.", "joker wanderer" } },
+	{ "Choose a weapon.", { "A sword. Honest.", "zealot proud" }, { "Poison. Quiet.", "schemer vengeful" }, { "My hands.", "feral stoic" }, { "A word.", "joker romantic" } },
+	{ "Would you rather be loved, or respected?", { "Loved.", "romantic gentle" }, { "Respected.", "proud zealot" }, { "Feared.", "glutton vengeful" }, { "Left alone.", "hollow wanderer" } },
+	{ "A voice that isn't yours speaks in your head.", { "I ignore it.", "stoic coward" }, { "I talk back.", "deranged joker" }, { "I ask what it wants.", "scholar schemer" }, { "I do what it says.", "zealot hound" } },
+	{ "Someone needs you, but you're exhausted.", { "I go.", "martyr hound" }, { "I rest first. I'm useless tired.", "stoic scholar" }, { "They'll manage.", "hollow miser" }, { "I go, and complain the whole way.", "joker gentle" } },
+	{ "How do you feel about the sky?", { "It's watching.", "paranoid zealot" }, { "It's in the way.", "glutton proud" }, { "It's beautiful.", "romantic wanderer" }, { "It's empty.", "hollow deranged" } },
+	{ "You learn you were born to be a sacrifice.", { "Then I'll be a good one.", "martyr zealot" }, { "I run.", "coward wanderer" }, { "Then I'll sacrifice them first.", "vengeful glutton" }, { "I'll find whoever decided that and have words.", "proud schemer" } },
+	{ "What's the first thing you notice in a room?", { "The exits.", "paranoid coward" }, { "Who matters most.", "schemer glutton" }, { "Whoever looks lonely.", "gentle saint" }, { "Whatever's valuable.", "miser joker" } },
+	{ "Do you feel sorry for monsters?", { "Yes. Someone made them.", "gentle saint" }, { "I am one.", "deranged feral" }, { "Only the clever ones.", "scholar joker" }, { "No.", "zealot vengeful" } },
+	{ "Why do you think it was you who woke up here?", { "Luck.", "joker wanderer" }, { "Punishment.", "martyr coward" }, { "Because I'm special.", "proud glutton" }, { "Someone made a mistake. I'll find out who.", "vengeful schemer" } },
+}
+
+-- ─────────────────────────────────────────────── state
+local function F(G) G.flags = G.flags or {}; return G.flags end
+function M.type(G) local t = F(G).mindType; return t and M.TYPES[t] and t or nil end
+function M.strain(G) return math.clamp(F(G).mindStrain or 0, 0, 100) end
+
+-- the tones of a choice, read from its karma, tag and words
+local WORDS = {
+	deceit = { "lie", "lying", "trick", "false", "pretend", "decei", "bluff", "steal", "forge", "disguis", "betray", "cheat", "frame", "spy", "sneak" },
+	reckless = { "charge", "attack", "fight", "jump", "dare", "challenge", "storm", "rush", "leap", "duel", "burn", "smash", "provoke" },
+	cautious = { "wait", "watch", "hide", "flee", "run", "retreat", "meditate", "careful", "slowly", "observe", "listen", "think", "study", "rest" },
+	greedy = { "buy", "sell", "gold", "stone", "treasure", "claim", "take ", "loot", "price", "bargain", "coin", "wealth", "keep it" },
+	social = { "together", "ask", "help", "share", "friend", "sit with", "join", "drink", "round for", "talk", "companion", "ally", "alliance" },
+	proud = { "kneel", "demand", "strongest", "prove", "refuse to bow", "throne", "glory", "my name", "rule", "command" },
+	humble = { "bow", "apolog", "accept", "forgive", "serve", "beg", "thank", "yield", "kneel before" },
+	curious = { "explore", "decipher", "read", "learn", "ask each", "search", "follow", "investigat", "discover", "wonder", "long way", "unknown" },
+	solitary = { "alone", "leave", "walk away", "by yourself", "on your own", "slip away", "quietly" },
+}
+function M.tones(c)
+	local t, s = {}, ((c.title or "") .. " " .. (c.desc or "")):lower()
+	local k = c.karma or 0
+	if k <= -3 or c.tag == "ruthless" or c.fight then t.cruel = true end
+	if k >= 3 or c.tag == "mercy" then t.kind = true end
+	if c.tag == "guile" then t.deceit = true end
+	for tone, list in pairs(WORDS) do for _, w in ipairs(list) do if s:find(w, 1, true) then t[tone] = true break end end end
+	if t.humble and t.proud then if k < 0 then t.humble = nil else t.proud = nil end end
+	return t
+end
+-- how a choice sits with you: + strains, - steadies
+function M.weigh(G, c)
+	local id = M.type(G); if not id then return 0, {} end
+	local T, t, d, why = M.TYPES[id], M.tones(c), 0, {}
+	for _, x in ipairs(T.harm) do if t[x] then d += 9; table.insert(why, x) end end
+	for _, x in ipairs(T.calm) do if t[x] then d -= 6 end end
+	return d, why
+end
+
+-- ─────────────────────────────────────────────── hooks the story calls
+-- a short line on the choice card
+function M.cardLine(G, c)
+	local id = M.type(G); if not id then return "" end
+	local d = M.weigh(G, c)
+	if d > 0 then
+		local s = M.strain(G)
+		return (s >= 50 and ("(" .. M.TYPES[id].v50 .. ")  ") or "") .. "Strains you.\n"
+	elseif d < 0 then return "Steadies you.\n" end
+	return ""
+end
+-- at 75% Strain, the choices that would strain you most are ones you can't make (never a major choice, never with fewer than 3 roads)
+function M.locks(G, c, step)
+	local id = M.type(G); if not id or M.strain(G) < 75 or c.major or #(step.choices or {}) < 3 then return nil end
+	local d, why = M.weigh(G, c)
+	if d >= 9 then return ("a steadier mind. Your Strain is %d%% and you can't bring yourself to act with %s"):format(M.strain(G), M.TONE_NAME[why[1]] or why[1]) end
+	return nil
+end
+function M.costMult(G, c) local id = M.type(G); if id and M.tones(c)[M.TYPES[id].incl] then return 0.75 end return 1 end
+function M.onChoice(G, c, step, S)
+	local id = M.type(G); if not id then return end
+	local d = M.weigh(G, c)
+	if d == 0 then d = -1 end          -- a quiet choice lets you breathe a little
+	local f = F(G); local before = M.strain(G)
+	f.mindStrain = math.clamp(before + d, 0, 100)
+	if before < 50 and f.mindStrain >= 50 then pcall(S.addLog, "STRAIN 50%: you start to hear yourself differently.") end
+	if before < 75 and f.mindStrain >= 75 then pcall(S.addLog, "STRAIN 75%: some choices are now beyond you, and thoughts that aren't yours come.") end
+	if f.mindStrain >= 100 then task.delay(1.5, function() M.breakdown(S) end) end
+end
+-- on the Journey page: the questions (if not answered) and the intrusive thought
+function M.page(S, step)
+	local G = S.G; local X = require(RS.XianStoryX)
+	if not M.type(G) then
+		local white = step.id and step.id:find("^pm_pro_white")
+		X.slim(S.instCol, "\u{2753}  " .. (F(G).hard and "Something asks who you are. Answer it." or "Xian has questions for you. Answer them (2 minutes)."), C3(200, 220, 255), function() M.quiz(S) end)
+		if white and not M._asked then M._asked = true; task.delay(1.2, function() if not M.type(G) then M.quiz(S) end end) end
+		return
+	end
+	local s = M.strain(G)
+	local col = s >= 75 and RED or s >= 50 and C3(240, 180, 110) or C3(170, 200, 230)
+	X.slim(S.instCol, ("\u{1F9E0}  %s   |   Strain %d%%"):format(M.TYPES[M.type(G)].name, s), col)
+	if s >= 75 then X.slim(S.instCol, "A thought that isn't yours:  \"" .. M.TYPES[M.type(G)].intr .. "\"", RED) end
+end
+
+-- ─────────────────────────────────────────────── the questionnaire
+local function screen(name)
+	local pg = Players.LocalPlayer:WaitForChild("PlayerGui")
+	local old = pg:FindFirstChild(name); if old then old:Destroy() end
+	return mk("ScreenGui", pg, { Name = name, DisplayOrder = 200, IgnoreGuiInset = true, ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling })
+end
+function M.score(answers)
+	local sc = {}; for _, id in ipairs(M.ORDER) do sc[id] = math.random() * 0.1 end
+	for _, a in ipairs(answers) do local i = 0; for id in a:gmatch("%a+") do i += 1; if sc[id] then sc[id] += (i == 1 and 2 or 1) end end end
+	local list = table.clone(M.ORDER); table.sort(list, function(a, b) return sc[a] > sc[b] end)
+	return list[1], list[2], sc
+end
+function M.quiz(S)
+	local G = S.G
+	if M.type(G) then return end
+	local hard = F(G).hard
+	local gui = screen("XianMind")
+	local bg = mk("Frame", gui, { Size = U(1, 0, 1, 0), BackgroundColor3 = hard and C3(14, 10, 12) or C3(236, 234, 240), BackgroundTransparency = 1, BorderSizePixel = 0 })
+	tw(bg, 0.8, { BackgroundTransparency = 0 })
+	local fg = hard and C3(225, 205, 205) or C3(40, 36, 52)
+	local sub = hard and C3(160, 120, 120) or C3(110, 104, 130)
+	local box = mk("Frame", bg, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.5, 0), Size = U(0.56, 0, 0.8, 0), BackgroundTransparency = 1 })
+	mk("UISizeConstraint", box, { MaxSize = V2(820, 700) })
+	mk("UIListLayout", box, { Padding = UDim.new(0, 12), HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder })
+	local who = mk("TextLabel", box, { LayoutOrder = 1, Size = U(1, 0, 0, 20), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = sub, Text = hard and "THE WORLD ASKS" or "XIAN ASKS" })
+	local q = mk("TextLabel", box, { LayoutOrder = 2, Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Font = Enum.Font.Garamond, TextSize = 30, TextWrapped = true, TextColor3 = fg, Text = "" })
+	local list = mk("Frame", box, { LayoutOrder = 3, Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1 })
+	mk("UIListLayout", list, { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder })
+	local foot = mk("TextLabel", box, { LayoutOrder = 4, Size = U(1, 0, 0, 20), BackgroundTransparency = 1, Font = Enum.Font.Gotham, TextSize = 12, TextColor3 = sub, Text = "" })
+	-- draw 20 of the 60
+	local pool = {}; for i = 1, #M.Q do pool[i] = i end
+	for i = #pool, 2, -1 do local j = math.random(i); pool[i], pool[j] = pool[j], pool[i] end
+	local N = math.min(20, #pool)
+	local answers, n = {}, 0
+	local INTRO = hard and {
+		"\"You are still here,\" the cold says. \"Then you will be measured. Answer. The world remembers liars.\"",
+	} or {
+		"\"Before you go,\" Xian says, \"humour me. I like to know who I've wronged. Twenty questions. There are no right answers. Well. There are, but I won't tell you which.\"",
+	}
+	local nextQ
+	local function finish()
+		local id, second = M.score(answers)
+		local f = F(G); f.mindType = id; f.mindSecond = second; f.mindStrain = 10
+		pcall(S.saveG)
+		for _, ch in ipairs(list:GetChildren()) do if ch:IsA("GuiObject") then ch:Destroy() end end
+		local T = M.TYPES[id]
+		who.Text = hard and "THE WORLD HAS MEASURED YOU" or "XIAN NODS"
+		q.Text = (hard and "\"" or "\"Ah. ") .. T.name:gsub("^The ", "") .. ".\" " .. (hard and "" or "Xian smiles as if that settles a bet.")
+		local b = mk("TextLabel", list, { Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Font = Enum.Font.Garamond, TextSize = 22, TextWrapped = true, TextColor3 = fg,
+			Text = T.name .. "\n\n" .. T.blurb .. "\n\nSteadied by " .. table.concat((function() local o = {}; for _, x in ipairs(T.calm) do table.insert(o, M.TONE_NAME[x]) end; return o end)(), ", ") .. ". Strained by " .. table.concat((function() local o = {}; for _, x in ipairs(T.harm) do table.insert(o, M.TONE_NAME[x]) end; return o end)(), ", ") .. ".\nThere is a little of " .. M.TYPES[second].name:gsub("^The ", "the ") .. " in you too." })
+		local go = mk("TextButton", list, { Size = U(1, 0, 0, 44), BackgroundColor3 = hard and C3(60, 30, 34) or C3(60, 52, 82), Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = C3(250, 245, 255), Text = "Go on" }); corner(go, 10)
+		foot.Text = "Your personality is on the Cultivator tab. Choices that strain it build up; at 100% something gives."
+		go.MouseButton1Click:Connect(function() tw(bg, 0.5, { BackgroundTransparency = 1 }); task.delay(0.5, function() gui:Destroy() end); pcall(function() require(RS.XianStoryX).render(S) end) end)
+	end
+	nextQ = function()
+		n += 1
+		for _, ch in ipairs(list:GetChildren()) do if ch:IsA("GuiObject") then ch:Destroy() end end
+		if n > N then return finish() end
+		local Q = M.Q[pool[n]]
+		q.TextTransparency = 1; q.Text = Q[1]; tw(q, 0.4, { TextTransparency = 0 })
+		foot.Text = ("%d / %d"):format(n, N)
+		for i = 2, #Q do
+			local a = Q[i]
+			local b = mk("TextButton", list, { LayoutOrder = i, Size = U(1, 0, 0, 46), BackgroundColor3 = hard and C3(40, 24, 28) or C3(250, 249, 252), BackgroundTransparency = 0.05, AutoButtonColor = true,
+				Font = Enum.Font.Garamond, TextSize = 21, TextWrapped = true, TextColor3 = fg, Text = a[1] }); corner(b, 10)
+			mk("UIStroke", b, { Color = hard and C3(120, 60, 66) or C3(190, 184, 210), Transparency = 0.3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border })
+			b.MouseButton1Click:Connect(function() table.insert(answers, a[2]); nextQ() end)
+		end
+	end
+	q.Text = INTRO[1]; foot.Text = ""
+	local s = mk("TextButton", list, { Size = U(1, 0, 0, 44), BackgroundColor3 = hard and C3(60, 30, 34) or C3(60, 52, 82), Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = C3(250, 245, 255), Text = "Ask" }); corner(s, 10)
+	s.MouseButton1Click:Connect(function() nextQ() end)
+	return gui
+end
+
+-- ─────────────────────────────────────────────── breakdown and breakthrough scenes
+local function scene(titleTxt, body, col, buttons)
+	local gui = screen("XianMindScene")
+	local bg = mk("Frame", gui, { Size = U(1, 0, 1, 0), BackgroundColor3 = C3(6, 4, 10), BackgroundTransparency = 1, BorderSizePixel = 0 }); tw(bg, 0.6, { BackgroundTransparency = 0.03 })
+	local box = mk("Frame", bg, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.5, 0), Size = U(0.5, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1 })
+	mk("UISizeConstraint", box, { MaxSize = V2(760, 9999) })
+	mk("UIListLayout", box, { Padding = UDim.new(0, 12), HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder })
+	mk("TextLabel", box, { LayoutOrder = 1, Size = U(1, 0, 0, 40), BackgroundTransparency = 1, Font = Enum.Font.GothamBlack, TextSize = 32, TextColor3 = col, Text = titleTxt })
+	mk("TextLabel", box, { LayoutOrder = 2, Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Font = Enum.Font.Garamond, TextSize = 23, TextWrapped = true, TextColor3 = INK, Text = body })
+	for i, b in ipairs(buttons) do
+		local t = mk("TextButton", box, { LayoutOrder = 2 + i, Size = U(0, 360, 0, 42), BackgroundColor3 = i == 1 and col:Lerp(C3(0, 0, 0), 0.55) or C3(34, 30, 46), Font = Enum.Font.GothamBold, TextSize = 15, TextColor3 = INK, Text = b[1] }); corner(t, 10)
+		t.MouseButton1Click:Connect(function() gui:Destroy(); pcall(b[2]) end)
+	end
+	return gui
+end
+function M.breakdown(S)
+	local G = S.G; local id = M.type(G); if not id or M.strain(G) < 100 then return end
+	local T = M.TYPES[id]; local b = T.brk; local to = M.TYPES[b[3]]
+	scene("BREAKDOWN:  " .. b[1]:upper(), b[2] .. "\n\nYour Strain has reached its limit. You can let it change you, or hold on.", RED, {
+		{ "Let it change me  (become " .. to.name:gsub("^The ", "the ") .. ")", function()
+			local f = F(G); f.mindBreaks = (f.mindBreaks or 0) + 1; f["brk_" .. id] = true
+			f.mindSecond = id; f.mindType = b[3]; f.mindStrain = 30
+			pcall(S.addLog, "BREAKDOWN (" .. b[1] .. "): you are now " .. to.name .. ".")
+			pcall(S.saveG); pcall(function() require(RS.XianStoryX).render(S) end)
+		end },
+		{ "Hold on  (stay " .. T.name:gsub("^The ", "the ") .. ", Strain stays high)", function()
+			local f = F(G); f.mindBreaks = (f.mindBreaks or 0) + 1; f["held_" .. id] = true; f.mindStrain = 80
+			pcall(S.addLog, "You held on through " .. b[1] .. ". It left a mark.")
+			pcall(S.saveG); pcall(function() require(RS.XianStoryX).render(S) end)
+		end },
+	})
+end
+-- each major breakthrough: an inner monologue by alignment, coloured by who you are
+local BT = {
+	good = { "The gate opens and you feel clean. Under the cleanness, a doubt: how many people paid for this purity without knowing?",
+		"Qi floods in like light through shutters. You think of everyone you spared, and wonder for the first time whether mercy was only another kind of pride." },
+	evil = { "The gate opens and the hunger comes through first. More. It is not a voice. It is a direction.",
+		"Power settles into you like a meal after a fast, and already you are listening for the next one." },
+	none = { "The gate opens and the world goes quiet. You are stronger and nothing is different, and that is the strangest part.",
+		"You break through. For a moment you feel the size of the sky, and how little it notices you." },
+}
+function M.breakthrough(ctx, maj)
+	local G = ctx.G
+	local k = G.karma or 0
+	local set = k >= 30 and BT.good or k <= -30 and BT.evil or BT.none
+	local line = set[(maj % #set) + 1]
+	local id = M.type(G)
+	if id then local f = F(G); f.mindStrain = math.max(0, M.strain(G) - 10); line = line .. "\n\n" .. M.TYPES[id].name .. ": " .. M.TYPES[id].blurb:match("^[^.]+%.") .. " The breakthrough eases your Strain a little." end
+	task.delay(2.6, function() scene("INNER VOICE", line, GOLD, { { "Breathe", function() end } }) end)
+end
+
+-- ─────────────────────────────────────────────── the Cultivator tab section
+function M.card(p, ctx, rebuild)
+	local G = ctx.G
+	local f = mk("Frame", p, { Name = "MindCard", Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = C3(24, 20, 34), BackgroundTransparency = 0.15, BorderSizePixel = 0 }); corner(f, 10)
+	mk("UIPadding", f, { PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 12), PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) })
+	mk("UIListLayout", f, { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
+	local function t(s, size, col, font) return mk("TextLabel", f, { Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Font = font or Enum.Font.Gotham, TextSize = size, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = col, Text = s }) end
+	t("Who you are", 16, INK, Enum.Font.GothamBold)
+	local id = M.type(G)
+	if not id then
+		t(F(G).hard and "Something in this world wants to know what you are. Answer it on the Journey." or "Xian never asked you the twenty questions. Answer them on the Journey and find out who you are.", 13, DIM)
+		return f
+	end
+	local T = M.TYPES[id]; local s = M.strain(G)
+	t(T.name, 20, GOLD, Enum.Font.Garamond)
+	t(T.blurb, 13, DIM)
+	local function names(l) local o = {}; for _, x in ipairs(l) do table.insert(o, M.TONE_NAME[x]) end; return table.concat(o, ", ") end
+	t("Steadied by: " .. names(T.calm), 13, GREEN)
+	t("Strained by: " .. names(T.harm), 13, RED)
+	t("Gift: choices of " .. M.TONE_NAME[T.incl] .. " cost you a quarter fewer Spirit Stones.", 13, INK)
+	if F(G).mindSecond and M.TYPES[F(G).mindSecond] then t("A little of " .. M.TYPES[F(G).mindSecond].name:gsub("^The ", "the ") .. " in you too.", 12, DIM) end
+	local barBg = mk("Frame", f, { Size = U(1, 0, 0, 14), BackgroundColor3 = C3(40, 34, 52), BorderSizePixel = 0 }); corner(barBg, 7)
+	local col = s >= 75 and RED or s >= 50 and C3(240, 180, 110) or C3(120, 180, 230)
+	local bar = mk("Frame", barBg, { Size = U(s / 100, 0, 1, 0), BackgroundColor3 = col, BorderSizePixel = 0 }); corner(bar, 7)
+	t(("Strain %d%%   |   50%%: you hear yourself differently   75%%: some choices are beyond you   100%%: Breakdown"):format(s), 12, col)
+	if (F(G).mindBreaks or 0) > 0 then t("Breakdowns survived: " .. F(G).mindBreaks, 12, DIM) end
+	return f
+end
+
+return M

@@ -22,6 +22,31 @@ Rules:
 
 ---
 
+## v28 part 2: phase B, who you are (2026-12-18, place v685)
+- **New `XianMind`: a personality questionnaire.**
+  - In the White Room, Xian asks 20 questions drawn from a pool of 60, framed as getting to know you. In HARD mode, the world asks instead.
+  - The answers pick one of 20 personalities: Stoic, Zealot, Schemer, Deranged, Gentle, Coward, Glutton for Power, Loyal Hound, Wanderer, Vengeful, Joker, Martyr, Miser, Romantic, Scholar, Paranoid, Proud, Hollow, Feral, Saint-in-Waiting.
+  - You also get a second, weaker type ("a little of the Scholar in you too").
+  - Players who are already past the White Room see a "Xian has questions for you" line on the Journey.
+- **Strain:**
+  - Every choice is read for tones (cruelty, kindness, deceit, recklessness, caution, greed, company, pride, humility, curiosity, solitude).
+  - Each personality is steadied by some tones (-6 Strain) and strained by others (+9). A choice with no matching tone lets you breathe (-1).
+  - Choice cards say "Strains you" or "Steadies you".
+  - At 50% Strain, a straining card also shows how you hear yourself, for example "(Your hands are shaking. You hide them.)".
+  - At 75%, an intrusive thought line shows on the page, and choices that would strain you are locked: "you can't bring yourself to act with cruelty". Major choices, prepared choices and chapters with fewer than 3 roads are never locked.
+  - At 100%, a Breakdown scene plays (Despair, Madness, Paranoia, The Thaw...). "Let it change me" turns you into another personality and resets Strain to 30. "Hold on" keeps you as you are at 80% Strain. Both leave a flag (`brk_<type>` / `held_<type>`) for later storylines.
+- **Gift:** each personality has a tone it is good at. Choices with that tone cost a quarter fewer Spirit Stones.
+- **Inner voice:** each major breakthrough plays a short monologue that depends on your alignment (doubt for the righteous, hunger for the demonic, emptiness in between) and adds your personality. It also eases Strain by 10.
+- **Cultivator tab:** a new "Who you are" section shows your type, what steadies and strains you, your gift, your second type and a Strain meter.
+- **Saving:** everything is saved in `G.flags` (`mindType`, `mindSecond`, `mindStrain`, `mindBreaks`), so it goes through the existing save whitelist.
+- **Tested on PMTEST29:**
+  - The White Room opened the quiz by itself. 20 answers gave "The Schemer" with a little of the Scholar.
+  - The Journey showed the Strain line and the card markers. The Cultivator section drew correctly.
+  - The lock text, the climb to 100% and the Breakdown scene worked when called with a test state.
+  - 0 errors. The real key was restored.
+- **Not tested in play:** a real Strain lock or Breakdown reached through choices, and the breakthrough monologue.
+
+
 ## v28 part 1: phase A, painted tabs and cinematic mode (2026-12-18, place v682)
 - **Painted tabs (new `XianDress`):** one backdrop sits behind the tab content and follows the open tab.
   - It shows that tab's painting at about a quarter strength, with an ink fade so the text stays readable.
