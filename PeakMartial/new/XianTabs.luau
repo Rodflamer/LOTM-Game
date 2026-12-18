@@ -62,7 +62,8 @@ function T.gacha()
 	local build
 	build = function()
 		wipe(p); title(p, "Fortune", "Chances are exact and pity protects you. Rank is what matters: each one lists what it does.")
-		local which = pills(p, "fortune", { "Elements", "Bloodline", "Weapon", "Clan" }, build)
+		local SECTIONS = { "Elements", "Bloodline", "Weapon", "Clan" }          -- v26: no tabs inside a tab; every section is drawn one under another
+		local function section(which)
 		local F = FORT[which]
 		G.elements = G.elements or {}; G.pity = G.pity or {}; local py = G.pity[F.key] or {}
 		local cur = F.cur and F.cur()
@@ -160,6 +161,8 @@ function T.gacha()
 				for _, v in ipairs(arr) do text(b, (v.e.icon or "") .. "  " .. v.e.name .. "   " .. v.e.rarity .. (v.n > 1 and ("   x" .. v.n) or ""), 13, rc(v.e.rarity)) end
 			end)
 		end
+		end
+		for _, w in ipairs(SECTIONS) do if true then text(p, string.upper(w), 15, GOLD, BOLD); section(w) end end
 	end
 	P.rebuild.gacha = build; build()
 end
@@ -214,11 +217,8 @@ function T.ownSects(p)
 	text(b, "Found your own sect, name it, take disciples and fill its treasury. The gate is taped shut while it is being tested.", 13, DIM)
 	button(b, "Closed for now", GREY, function() P.toast("Caution: player sects are not open yet", C3(255, 190, 70)) end)
 end
-function T.sect()
-	local p = panels.sect
-	local build
-	build = function()
-		wipe(p)
+function T.sectBody(p, build)          -- v26: the sect lives inside the Quests tab now
+	do
 		local s, t = T.sectInfo()
 		if not s then
 			T.ownSects(p); title(p, "Sects", "You are a wanderer. Join a sect to receive its duties, missions and shop. Only its members may take its quests.")
@@ -251,11 +251,12 @@ function T.sect()
 		local rk = math.clamp(G.sect.rank or 1, 1, #RANKS)
 		while RANKS[rk + 1] and (G.sect.xp or 0) >= RANKS[rk + 1][2] do rk += 1; G.sect.rank = rk; P.toast("You are now " .. RANKS[rk][1], GOLD) end
 		G.sect.rankMultiplier = ({ 1, 1.15, 1.35, 1.6, 2, 2.8 })[rk]
-		local which = pills(p, "sect", { "Duties", "Missions", "Shop", "Sect" }, build)
 		local h = card(p, GOLD, 12)
 		kv(h, RANKS[rk][1], RANKS[rk + 1] and (Core.fmt(G.sect.xp or 0) .. " / " .. RANKS[rk + 1][2]) or "highest rank", GOLD)
 		bar(h, GOLD, 8).Size = U(RANKS[rk + 1] and math.clamp(((G.sect.xp or 0) - RANKS[rk][2]) / (RANKS[rk + 1][2] - RANKS[rk][2]), 0, 1) or 1, 0, 1, 0)
 		kv(h, "Contribution", Core.fmt(G.contribution or 0), GREEN); kv(h, "Sect Qi", ("x%.2f"):format(Core.sectMult(G, s)), GREEN)
+		local SECTIONS = { "Duties", "Missions", "Shop", "Sect" }          -- v26: no tabs inside a tab; every section is drawn one under another
+		local function section(which)
 		if which == "Duties" then
 			local d = P.duties()
 			text(p, "New duties in " .. Core.time(86400 - os.time() % 86400) .. "     Streak " .. (d.streak or 0), 12, DIM)
@@ -284,9 +285,11 @@ function T.sect()
 				G.sect = { name = "None", rank = 1, xp = 0, rankMultiplier = 1 }; G.sectDuties, G.sectMissions = nil, nil; G.sectLeaveAt = os.time() + 1800; changed(); build()
 			end)
 		end
+		end
+		for _, w in ipairs(SECTIONS) do if true then text(p, string.upper(w), 15, GOLD, BOLD); section(w) end end
 	end
-	P.rebuild.sect = build; build()
 end
+function T.sect() local p = panels.sect; local build; build = function() wipe(p); T.sectBody(p, build) end; P.rebuild.sect = build; build() end
 
 -- ═════════════════════════════════ QUESTS
 function T.quest()
@@ -294,7 +297,8 @@ function T.quest()
 	local build
 	build = function()
 		wipe(p); title(p, "Quests", nil)
-		local which = pills(p, "quest", { "Story", "Sect", "Milestones" }, build)
+		local SECTIONS = { "Story", "Sect", "Milestones" }          -- v26: no tabs inside a tab; every section is drawn one under another
+		local function section(which)
 		G.quests = G.quests or {}; for _, k in ipairs({ "active", "completed", "notifications", "sectCooldowns" }) do if type(G.quests[k]) ~= "table" then G.quests[k] = {} end end
 		if which == "Story" then
 			local XQ, XC = require(RS:WaitForChild("XianQuests")), require(RS:WaitForChild("XianCombat"))
@@ -311,14 +315,7 @@ function T.quest()
 			end
 			if not any then text(p, "The story gives quests as you live it. None yet.", 14, DIM) end
 		elseif which == "Sect" then
-			if not T.sectInfo() then
-				local c = card(p, RED, 14); text(c, "You have no sect", 17, INK, BOLD); text(c, "Sect quests are given only to members, by their own sect.", 13, DIM); button(c, "FIND A SECT", GOLD, function() ctx.switchTab("sect") end)
-			else
-				local m, s = missions(); text(p, s.name, 16, GOLD, BOLD)
-				for _, q in ipairs(m.list) do local c = card(p, nil, 10); text(c, q.name .. (q.done and "   (done)" or ""), 14, q.done and DIM or INK, BOLD); text(c, q.desc, 12, DIM) end
-				for _, q in ipairs(P.duties().list) do local c = card(p, nil, 10); text(c, T.dutyText(q.id, q.need) .. "     " .. Core.fmt(q.have) .. " / " .. Core.fmt(q.need), 13, q.claimed and DIM or q.have >= q.need and GREEN or INK, BOLD) end
-				button(p, "OPEN MY SECT", GOLD, function() ctx.switchTab("sect") end)
-			end
+			T.sectBody(p, build)          -- v26: no separate Sect tab
 		else
 			if which == "Milestones" then
 				local M = require(RS:WaitForChild("XianMiles"))
@@ -348,6 +345,8 @@ function T.quest()
 				return
 			end
 		end
+		end
+		for _, w in ipairs(SECTIONS) do if true then text(p, string.upper(w), 15, GOLD, BOLD); section(w) end end
 	end
 	P.rebuild.quest = build; build()
 end
@@ -386,7 +385,8 @@ function T.reincarnation()
 	local build
 	build = function()
 		wipe(p); title(p, "Rebirth", "End this life on purpose and begin a stronger one. The story starts again, and remembers.")
-		local which = pills(p, "rebirth", { "Reincarnate", "Nirvana", "Past lives" }, build)
+		local SECTIONS = { "Reincarnate", "Nirvana", "Past lives" }          -- v26: no tabs inside a tab; every section is drawn one under another
+		local function section(which)
 		if which == "Reincarnate" then
 			local a, b = ctx.XianSystems.getReincReq(G.reincarnations or 0)
 			local now, need = (G.majorRealm or 0) * 15 + (G.minorRealm or 0), a * 15 + (b or 0)
@@ -431,6 +431,8 @@ function T.reincarnation()
 			if not any then text(p, "No fate yet. Late in a life, what you did most becomes your name.", 14, DIM) end
 			local c = card(p); kv(c, "Paths walked", table.concat((function() local w = Core.Life.walked(G); return #w > 0 and w or { "none" } end)(), ", ")); for t, n in pairs(G.deeds or {}) do if n > 0 then kv(c, "Deeds of " .. t, tostring(n)) end end
 		end
+		end
+		for _, w in ipairs(SECTIONS) do if true then text(p, string.upper(w), 15, GOLD, BOLD); section(w) end end
 	end
 	P.rebuild.reincarnation = build; build()
 end
@@ -465,7 +467,29 @@ function T.inventory()
 	local build
 	build = function()
 		wipe(p); title(p, "Inventory", nil); G.inventory = G.inventory or {}
-		local which = pills(p, "inv", { "All", "Pills", "Manuals", "Weapons", "Boosts" }, build)
+		local SECTIONS = { "All", "Pills", "Manuals", "Weapons", "Artifacts", "Boosts" }          -- v26: no tabs inside a tab; every section is drawn one under another
+		local function section(which)
+		if which == "Artifacts" then          -- v26: artifacts are part of the inventory
+			G.artEq = G.artEq or {}; G.artBag = G.artBag or {}
+			text(p, ("WORN   (%d spare in the bag, up to %d; past that the weakest melts for stones)"):format(#G.artBag, P.ART_MAX), 13, GOLD, BOLD)
+			for _, sl in ipairs(Core.SLOTS) do
+				local it = G.artEq[sl.id]; local c = card(p, it and rc(it.rarity) or nil, 10)
+				text(c, sl.icon .. "  " .. sl.name .. "     " .. (it and it.name or "empty"), 14, it and rc(it.rarity) or DIM, BOLD)
+				if it then text(c, P.artLine(it), 12, GREEN) end
+			end
+			if #G.artBag == 0 then text(p, "No spare artifacts. Forge them in the Arsenal.", 14, DIM) return end
+			text(p, "SPARE", 13, GOLD, BOLD)
+			local list = table.clone(G.artBag); table.sort(list, function(a, b) return P.artScore(a) > P.artScore(b) end)
+			for _, it in ipairs(list) do
+				local c = card(p, rc(it.rarity), 10); local r = row(c, 40)
+				local cur = G.artEq[it.slot]; local better = not cur or P.artScore(it) > P.artScore(cur)
+				text(r, it.name .. "   (" .. it.rarity .. ")" .. (better and "   BETTER" or ""), 14, rc(it.rarity), BOLD, { Size = U(1, -240, 0, 20), AutomaticSize = Enum.AutomaticSize.None })
+				text(r, P.artLine(it), 12, DIM, REG, { Position = U(0, 0, 0, 21), Size = U(1, -240, 0, 18), AutomaticSize = Enum.AutomaticSize.None })
+				button(r, "Wear", GOLD, function() P.equipArt(it); P.toast("Wearing " .. it.name, GREEN); changed(); build() end, { AnchorPoint = V2(1, 0.5), Position = U(1, -120, 0.5, 0), Size = U(0, 110, 0, 34) })
+				button(r, "Melt", C3(150, 120, 90), function() local v = P.meltArt(it); P.toast("+" .. Core.fmt(v) .. " stones", GREEN); changed(); build() end, { AnchorPoint = V2(1, 0.5), Position = U(1, 0, 0.5, 0), Size = U(0, 110, 0, 34) })
+			end
+			return
+		end
 		if which == "Boosts" then
 			local now, any = tick(), false
 			for _, b in ipairs(G.activeBoosts or {}) do if b.endsAt > now then any = true; kv(card(p, nil, 10), b.name, "+" .. math.floor((b.qiMultBonus or 0) * 100) .. "% Qi    " .. Core.time(b.endsAt - now), GREEN) end end
@@ -503,6 +527,8 @@ function T.inventory()
 				changed(); build()
 			end, { AnchorPoint = V2(1, 0.5), Position = U(1, 0, 0.5, 0), Size = U(0, 110, 0, 34) })
 		end
+		end
+		for _, w in ipairs(SECTIONS) do if w ~= "All" then text(p, string.upper(w), 15, GOLD, BOLD); section(w) end end
 	end
 	P.rebuild.inventory = build; build()
 end
@@ -571,9 +597,10 @@ function T.alchemy()
 		wipe(p); local a = A(); local f = 1 + Core.abodeBonus(G, "pill"); local rk = rankOf(a.xp)
 		title(p, "Alchemy", "Rank " .. rk .. "     pills " .. (a.pillsCrafted or 0) .. "     failed " .. a.failed .. "     furnace " .. a.furnace .. "     house x" .. ("%.2f"):format(f))
 		do local c = card(p, nil, 10); local nx = rk < 10 and nextXp(rk) or a.xp; text(c, ("Alchemy rank %d   %d / %d xp"):format(rk, a.xp, nx), 13, INK, BOLD); bar(c, GOLD).Size = U(math.clamp(a.xp / math.max(1, nx), 0, 1), 0, 1, 0); text(c, "Each pill has a difficulty. Rank above it means fewer failures and better quality: Flawed, Common, Fine, Perfect.", 12, DIM) end
-		local which = pills(p, "alchemy", { "Recipes", "Experiment", "Herbs", "Furnace" }, build)
 		local g = grid(card(p, nil, 10), 150, 22)
 		for _, h in ipairs(HERBS) do local n = a.ingredients[h[1]] or 0; text(g, h[1] .. "  " .. n, 12, n > 0 and GREEN or DIM, BOLD) end
+		local SECTIONS = { "Recipes", "Experiment", "Herbs", "Furnace" }          -- v26: no tabs inside a tab; every section is drawn one under another
+		local function section(which)
 		if which == "Recipes" then
 			for _, x in ipairs(PILLS) do
 				if x[9] and not a.known[x[1]] then continue end
@@ -636,6 +663,8 @@ function T.alchemy()
 			end
 			text(c, "Best pill quality so far: " .. (a.best and QUAL[a.best][1] or "none"), 12, a.best and QUAL[a.best][3] or DIM)
 		end
+		end
+		for _, w in ipairs(SECTIONS) do if true then text(p, string.upper(w), 15, GOLD, BOLD); section(w) end end
 	end
 	P.rebuild.alchemy = build; build()
 end
@@ -757,7 +786,8 @@ function T.leaderboard()
 	local build
 	build = function()
 		wipe(p); title(p, "Ranks", "The top twenty of every server. Refreshed every ten minutes.")
-		local which = pills(p, "leaderboard", names, build)
+		local SECTIONS = names          -- v26: no tabs inside a tab; every section is drawn one under another
+		local function section(which)
 		local id = "realm"; for _, c in ipairs(CATS) do if c[2] == which then id = c[1] end end
 		local list = lbData[id] or {}
 		if #list == 0 then text(p, "Nobody stands here yet.", 14, DIM) end
@@ -770,6 +800,8 @@ function T.leaderboard()
 			local v = id == "realm" and (((ctx.MAJOR_REALMS[math.floor((tonumber(e.value) or 0) / 15) + 1] or {}).name or "?") .. ", " .. (ctx.MINOR_STAGES[(tonumber(e.value) or 0) % 15 + 1] or "")) or id == "donators" and (Core.fmt(tonumber(e.value) or 0) .. " R$") or Core.fmt(tonumber(e.value) or 0)
 			text(r, v, 14, col, BOLD, { AnchorPoint = V2(1, 0), Position = U(1, 0, 0, 0), Size = U(0.4, 0, 1, 0), AutomaticSize = Enum.AutomaticSize.None, TextXAlignment = Enum.TextXAlignment.Right })
 		end
+		end
+		for _, w in ipairs(SECTIONS) do if true then text(p, string.upper(w), 15, GOLD, BOLD); section(w) end end
 	end
 	if not lbHook then
 		lbHook = true

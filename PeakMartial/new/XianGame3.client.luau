@@ -74,7 +74,14 @@ local DO = {
 	end,
 	arcs = function() G.arcSeen = {}; G.arcClock = 9 end, tutorial = function() P.tutorial(true) end,
 }
-Shared.storyReset = function() G._undo = nil; DO.storyreset(); P.toast("Story reset. Everything else is kept.", GOLD) end          -- v22: Settings > Reset story
+Shared.storyReset = function() G._undo = nil; DO.storyreset(); P.toast("Story reset. Everything else is kept.", GOLD) end
+Shared.arcTestDeath = function()          -- v26: death on a "Go to arc" test run
+	G._undo = nil; DO.storyreset()
+	G.majorRealm, G.minorRealm, G.qi = 0, 0, 0
+	for _, f in ipairs({ ctx and ctx.recalcMult, ctx and ctx.recalcHp, ctx and ctx.updateSidebar, ctx and ctx.saveG }) do if f then pcall(f) end end
+	P.toast("You died on a test arc. Your story and cultivation start over.", RED, 8)
+end
+ctx.arcTestDeath = Shared.arcTestDeath          -- v22: Settings > Reset story
 if apply then apply.OnClientEvent:Connect(function(kind, a, b)
 	if kind == "set" and DO[a] then DO[a](b); refresh(); P.toast("Admin: " .. a .. " " .. tostring(b or ""), GOLD)
 	elseif kind == "say" then P.toast(tostring(a), GOLD, 8)

@@ -315,6 +315,25 @@ function F.build(ctx, Shared)
 		b(mode == "road" and "My road" or "Every road", 104, C3(110, 130, 190), function() mode = mode == "road" and "all" or "road"; build() end)
 		if mode == "all" then b(allPaths and "All paths" or "My path", 84, C3(90, 84, 120), function() allPaths = not allPaths; build() end) end
 		b("JUMP TO MY CHAPTER", 160, GOLD, function() go(here(), true) end)
+		b("GO TO ARC (test)", 140, C3(190, 90, 80), function()          -- v26: a testing door for every player, behind a warning
+			if pop then pop:Destroy(); pop = nil end
+			local c = card(frame, C3(235, 95, 90), 12); pop = c
+			c.AnchorPoint = V2(1, 0); c.Position = U(1, -12, 0, 12); c.Size = U(0, 360, 0, 0); c.ZIndex = 40; c.Active = true
+			local function add(t, size, col, f) local l = text(c, t, size, col, f); l.ZIndex = 41 return l end
+			add("GO TO ARC  (for testing)", 15, RED, BOLD)
+			add("Your cultivation is NOT adjusted to the arc. If you die there, your story AND your cultivation reset to the start.", 12, C3(235, 200, 190), REG)
+			local sc = mk("ScrollingFrame", c, { BackgroundTransparency = 1, BorderSizePixel = 0, Size = U(1, 0, 0, 260), CanvasSize = U(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 4, ZIndex = 41 })
+			mk("UIListLayout", sc, { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder })
+			local list = table.clone(X.arcs and X.arcs.list or {}); table.sort(list, function(a, b2) return tostring(a.title) < tostring(b2.title) end)
+			for _, arc in ipairs(list) do
+				local armed = false
+				local bt; bt = button(sc, tostring(arc.title or arc.id) .. ((G.arcSeen and G.arcSeen[arc.id]) and "   (seen)" or ""), C3(90, 84, 120), function()
+					if not armed then armed = true; bt.Text = "Click again: go to " .. tostring(arc.title or arc.id); bt.BackgroundColor3 = C3(150, 45, 55) return end
+					if X.goArc(arc) then P.toast("Test arc: " .. tostring(arc.title or arc.id), GOLD); if pop then pop:Destroy(); pop = nil end; pcall(ctx.switchTab, "story") else P.toast("Open the Journey once first", RED) end
+				end, { Size = U(1, -6, 0, 32), ZIndex = 42 })
+			end
+			button(c, "Close", C3(70, 64, 90), function() if pop then pop:Destroy(); pop = nil end end, { Size = U(1, 0, 0, 30), ZIndex = 42 })
+		end)
 		b("-", 32, C3(90, 84, 120), function() zoom = math.max(0.35, zoom - 0.15); build() end); b("+", 32, C3(90, 84, 120), function() zoom = math.min(1.6, zoom + 0.15); build() end)
 		local function lit(nd) if map.S[nd.id] and map.S[nd.id].stub and not seen(nd.id) then return false end; if seen(nd.id) then return true end; for _, c in ipairs(nd.chain) do if seen(c) then return true end end return false end
 		local dim = function(col) return col:Lerp(BG, 0.62) end
@@ -376,8 +395,12 @@ function F.build(ctx, Shared)
 			end)
 			return ok and { p } or {}
 		end
+		for _, j in ipairs(G.storyFlow and G.storyFlow.jumps or {}) do          -- v26: side arcs you were taken into get a line, so nothing jumps
+			local a, c = map.at[j[1]], map.at[j[2]]
+			if a and c and a ~= c then local dup = false; for _, m in ipairs(map.merges) do if (m.a == a and m.b == c) then dup = true break end end; if not dup then table.insert(map.merges, { a = a, b = c, jump = true }) end end
+		end
 		local live, last = {}, V2(-1e9, 0)
-		for _, m in ipairs(map.merges) do m.x0, m.x1, m.y0, m.y1 = math.min(m.a.x, m.b.x), math.max(m.a.x, m.b.x), math.min(m.a.y, m.b.y) + 30, math.max(m.a.y, m.b.y) + 30; m.long = m.back and m.x1 - m.x0 > 1400 end
+		for _, m in ipairs(map.merges) do m.x0, m.x1, m.y0, m.y1 = math.min(m.a.x, m.b.x), math.max(m.a.x, m.b.x), math.min(m.a.y, m.b.y) + 30, math.max(m.a.y, m.b.y) + 30; m.long = m.back and not m.jump and m.x1 - m.x0 > 1400 end
 		local function refresh(force)
 			local cp, sz = view.CanvasPosition - V2(OX, OY), view.AbsoluteSize
 			if not force and (cp - last).Magnitude < 40 then return end
@@ -388,7 +411,7 @@ function F.build(ctx, Shared)
 				local px, py = nd.parent and nd.parent.x or 0, nd.parent and nd.parent.y or nd.y
 				swap(nd, nd.x + 60 > x0 and px < x1 and math.max(nd.y, py) + 30 > y0 and math.min(nd.y, py) < y1, draw)
 			end
-			for _, m in ipairs(map.merges) do local want = (lit(m.a) and lit(m.b)) or (sel and (m.a.id == sel or m.b.id == sel)) or (mode == "road" and not m.back) or (not m.back and not m.home and m.x1 - m.x0 < 420 and m.y1 - m.y0 < 360) or (m.home and m.x1 - m.x0 < 300 and m.y1 - m.y0 < 260)
+			for _, m in ipairs(map.merges) do local want = m.jump or (lit(m.a) and lit(m.b)) or (sel and (m.a.id == sel or m.b.id == sel)) or (mode == "road" and not m.back) or (not m.back and not m.home and m.x1 - m.x0 < 420 and m.y1 - m.y0 < 360) or (m.home and m.x1 - m.x0 < 300 and m.y1 - m.y0 < 260)
 				swap(m, want and not m.long and m.x1 > x0 and m.x0 < x1 and m.y1 > y0 and m.y0 < y1, curve) end
 		end
 		refreshMap = function() if ticket == my then refresh(true) end end

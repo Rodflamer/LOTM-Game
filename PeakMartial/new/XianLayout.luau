@@ -32,7 +32,7 @@ end
 
 -- text size: every label and button in the columns, scaled from the size it was drawn at
 local function scaleText(S, G)
-	local k = ui(G).text or 1
+	local k = ui(G).text or 1.15          -- v26: larger by default
 	for _, col in ipairs({ S.instCol, S.loopCol, S.choiceCol }) do
 		for _, d in ipairs(col:GetDescendants()) do
 			if (d:IsA("TextLabel") or d:IsA("TextButton")) and not d:GetAttribute("noScale") then
@@ -85,10 +85,10 @@ local function bar(S, G, save)
 	end
 	local lab = mk("TextLabel", f, { Size = U(0, 70, 0, 22), BackgroundTransparency = 1, Text = "Text size", Font = Enum.Font.Gotham, TextSize = 11, TextColor3 = C3(140, 130, 166), TextXAlignment = Enum.TextXAlignment.Right, LayoutOrder = 1 })
 	lab:SetAttribute("noScale", true)
-	local function text(d) local u = ui(G); u.text = math.clamp(math.floor(((u.text or 1) + d) * 20 + 0.5) / 20, TMIN, TMAX); scaleText(S, G); save() end
+	local function text(d) local u = ui(G); u.text = math.clamp(math.floor(((u.text or 1.15) + d) * 20 + 0.5) / 20, TMIN, TMAX); scaleText(S, G); save() end
 	b("A-", 30, 2, function() text(-0.1) end)
 	b("A+", 30, 3, function() text(0.1) end)
-	b("Reset layout", 96, 4, function() local u = ui(G); u.split, u.text = DEF, 1; place(S, G); scaleText(S, G); save() end)
+	b("Reset layout", 96, 4, function() local u = ui(G); u.split, u.text = DEF, 1.15; place(S, G); scaleText(S, G); save() end)
 end
 
 function L.apply(S, G, o)

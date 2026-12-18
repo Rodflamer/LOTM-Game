@@ -165,7 +165,8 @@ function L.temper(G, id)
 	G.spiritStones -= c; A["Spirit Herb"] -= h; d.own[id] = lv + 1
 	return true
 end
-function L.conB(G, stat) local d, t = L.conData(G), 0; for i, id in ipairs(d.on) do local c = L.CONBY[id]; if c and i <= L.conSlots(G) and c[7][stat] then local v = c[7][stat]; t += v < 0 and v or v * (1 + 0.15 * ((d.own[id] or 1) - 1)) end end return t end
+-- v26: constitutions are not chosen. Every one you own works, at 60% strength now that none sleeps.
+function L.conB(G, stat) local d, t = L.conData(G), 0; for id, lv in pairs(d.own) do local c = L.CONBY[id]; if c and c[7][stat] then local v = c[7][stat]; t += v < 0 and v or v * 0.6 * (1 + 0.15 * ((lv or 1) - 1)) end end return t end
 function L.conText(c, lv) local o = {}; for _, s in ipairs({ "qi", "atk", "hp", "guard", "drain", "crit", "haste", "mind", "luck", "brk", "stones" }) do local v = c[7][s]; if v then v = v < 0 and v or v * (1 + 0.15 * ((lv or 1) - 1)); table.insert(o, ("%s %+g%%"):format(({ qi = "Qi", atk = "Attack", hp = "Vitality", guard = "Damage taken less", drain = "Lifesteal", crit = "Critical", haste = "Cultivate faster", mind = "Ultimate charge", luck = "Luck", brk = "Breakthrough", stones = "Stones" })[s], floor(v * 1000 + (v < 0 and -0.5 or 0.5)) / 10)) end end return table.concat(o, "   ") end
 
 -- ═════════════════════════════════ FOREST: hunts, herbs and pets

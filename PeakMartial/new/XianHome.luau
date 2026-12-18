@@ -211,8 +211,8 @@ function H.body()
 		local new = Life.conCheck(G); for _, x in ipairs(new) do P.toast("Constitution: " .. x[2], rc(x[3]), 6) end; if #new > 0 then task.defer(changed) end
 		local d = Life.conData(G); local slots = Life.conSlots(G)
 		local n = 0; for _ in pairs(d.own) do n += 1 end
-		text(p, ("Constitutions     %d of %d     awake %d / %d"):format(n, #Life.CON, math.min(#d.on, slots), slots), 15, INK, BOLD)
-		text(p, "Earned, never bought. More can be awake at the Foundation and Spirit Refining realms, and after Nirvana. Tempering deepens one by 15% a level.", 12, DIM)
+		text(p, ("Constitutions     %d of %d"):format(n, #Life.CON), 15, INK, BOLD)
+		text(p, "Your body changes through what happens to you in the story. You cannot choose one: every constitution you have works at once. Tempering deepens one by 15% a level.", 12, DIM)
 		for pass = 1, 2 do for _, x in ipairs(Life.CON) do
 			local lv = d.own[x[1]]
 			if (pass == 1) == (lv ~= nil) then
@@ -222,11 +222,11 @@ function H.body()
 					local r = row(kk, 40)
 					text(r, x[4] .. "   " .. x[2] .. (lv > 1 and ("   +" .. (lv - 1)) or ""), 15, rc(x[3]), BOLD, { Size = U(1, -270, 0, 20), AutomaticSize = Enum.AutomaticSize.None })
 					text(r, x[5], 12, DIM, REG, { Position = U(0, 0, 0, 21), Size = U(1, -270, 0, 18), AutomaticSize = Enum.AutomaticSize.None })
-					button(r, on and "Awake" or "Wake", on and GREEN or GREY, function() local ok, why = Life.conToggle(G, x[1]); if not ok then P.toast(why, RED) end; changed(); build() end, { AnchorPoint = V2(1, 0.5), Position = U(1, -134, 0.5, 0), Size = U(0, 120, 0, 34) })
+					text(r, "ACTIVE", 13, GREEN, BOLD, { AnchorPoint = V2(1, 0.5), Position = U(1, -134, 0.5, 0), Size = U(0, 120, 0, 34), AutomaticSize = Enum.AutomaticSize.None, TextXAlignment = Enum.TextXAlignment.Center, TextYAlignment = Enum.TextYAlignment.Center })          -- v26: nothing to choose
 					local ct, hb = Life.temperCost(G, x[1])
 					button(r, lv >= 9 and "Perfect" or ("Temper  " .. Core.fmt(ct)), lv < 9 and GOLD or GREY, function() local ok, why = Life.temper(G, x[1]); if ok then P.toast(x[2] .. " +" .. (d.own[x[1]] - 1), GREEN); changed(); build() else P.toast("Need " .. why, RED) end end, { AnchorPoint = V2(1, 0.5), Position = U(1, 0, 0.5, 0), Size = U(0, 124, 0, 34), TextSize = 12 })
 					text(kk, Life.conText(x, lv) .. (lv < 9 and ("          temper: " .. hb .. " Spirit Herb") or ""), 12, GREEN, BOLD)
-				else text(kk, x[2] .. "   " .. x[3], 14, C3(120, 114, 138), BOLD); text(kk, x[6], 12, DIM) end
+				else text(kk, "???   " .. x[3], 14, C3(120, 114, 138), BOLD); text(kk, "Found in the story.", 12, DIM) end
 			end
 		end end
 	end

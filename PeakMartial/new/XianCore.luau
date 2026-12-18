@@ -83,9 +83,10 @@ function Core.rollFrom(list, pity, luck, rnd)
 	local pool = by[r]
 	return pool[math.max(1, math.ceil(rnd() * #pool))], r
 end
+function Core.artB(G, stat) local n = 0; for _, it in pairs(G.artEq or {}) do if type(it) == "table" and type(it.v) == "table" then n += tonumber(it.v[stat]) or 0 end end return n end          -- v26: worn artifacts count everywhere
 function Core.luck(G)
 	local l = clamp((G.karma or 0) / 250, -1, 1) * 0.6
-	l += Core.abodeBonus(G, "luck") + Core.techBonus(G, "fortune") + Core.treeB(G, "luck") + Core.traitB(G, "luck") + Core.hyB(G, "luck") + Core.conB(G, "luck")
+	l += Core.abodeBonus(G, "luck") + Core.techBonus(G, "fortune") + Core.treeB(G, "luck") + Core.traitB(G, "luck") + Core.hyB(G, "luck") + Core.conB(G, "luck") + Core.artB(G, "luck")
 	if G.gamepasses and G.gamepasses.luckyStar then l += 0.5 end
 	return l
 end
@@ -248,7 +249,7 @@ end
 function Core.meridianCost(n) return math.floor(600 * 1.55 ^ n) end
 function Core.meridianMult(n) return 1 + 0.05 * n + 0.0015 * n * n end
 function Core.incomeMult(G)
-	local m = 1 + Core.hyB(G, "stones") + Core.conB(G, "stones") + Core.traitB(G, "stones") + Core.treeB(G, "purse") + Core.techBonus(G, "purse") + ((G.sectData and G.sectData.ssGainMult or 1) - 1) + Core.abodeBonus(G, "stones") + (G.workData and G.workData.level or 0) * 0.03
+	local m = 1 + Core.hyB(G, "stones") + Core.conB(G, "stones") + Core.artB(G, "stones") + Core.traitB(G, "stones") + Core.treeB(G, "purse") + Core.techBonus(G, "purse") + ((G.sectData and G.sectData.ssGainMult or 1) - 1) + Core.abodeBonus(G, "stones") + (G.workData and G.workData.level or 0) * 0.03
 	for id, v in pairs(G.incomeUpgrades or {}) do if v and tostring(id):find("inc") then m += 0.5 end end
 	if G.gamepasses then if G.gamepasses.supremeTalent then m *= 2 elseif G.gamepasses.chosenTalent then m *= 1.5 end end
 	return m
@@ -375,6 +376,7 @@ function Core.ult(G)
 end
 
 -- ───────────────────────────── multiplier (every source, in order; the Stats tab prints this list)
+Core.SOFTEN = 0.85          -- v26 balance: each Qi factor above x1 is raised to this power
 function Core.breakdown(G, extra)
 	extra = extra or {}
 	local L = {}
@@ -408,7 +410,7 @@ function Core.breakdown(G, extra)
 	if hq > 0 then add("Abode", 1 + hq, "The house, and everything built in its yard.") end
 	local b = G.body or {}
 	add("Body", 1 + ((b.spiritRes or 1) - 1) * 0.01 + ((b.qiAffinity or 1) - 1) * 0.012)
-	local con = Core.conB(G, "qi"); if con ~= 0 then add("Constitution", math.max(0.4, 1 + con), "Awake constitutions, in the Body tab.") end
+	local con = Core.conB(G, "qi"); if con ~= 0 then add("Constitution", math.max(0.4, 1 + con), "Every constitution your story gave you.") end
 	if (G.questMultBonus or 0) > 0 then add("Quests", 1 + (G.questMultBonus) ^ 0.75 * 0.2) end
 	if extra.sect and extra.sect ~= 1 then add("Sect", extra.sect) end
 	if (G.storyQi or 0) ~= 0 then add("Story deeds", math.max(0.5, 1 + G.storyQi)) end
@@ -423,7 +425,7 @@ function Core.breakdown(G, extra)
 	if extra.awaken and extra.awaken > 1 then add("Blood awakening", extra.awaken) end
 	if extra.surge then add("Qi Surge", 5) end
 	local total = 1
-	for _, x in ipairs(L) do total *= x.mult end
+	for _, x in ipairs(L) do if x.mult > 1 then x.mult = x.mult ^ Core.SOFTEN end; total *= x.mult end          -- v26: every bonus is softened, so big stacks stay sane
 	return math.max(1, total), L, best
 end
 function Core.atk(maj, min, talent, str) return math.floor(Core.atkBase(maj, min) * (1 + (talent or 1) / 20000) * (1 + ((str or 1) - 1) * 0.02)) end
@@ -436,7 +438,7 @@ function Core.breakChance(G)
 	c += math.min(0.12, (G.insight or 0) / math.max(1, G.insightMax or 50) * 0.12)
 	c += Core.BLOOD.brk[math.max(1, Core.bloodRank(G))] + Core.abodeBonus(G, "brk") + Core.techBonus(G, "calm") + Core.treeB(G, "brk") + Core.traitB(G, "brk")
 	c += (G.breakPity or 0) * 0.08 + (G.breakPill or 0)
-	c += Core.hyB(G, "brk") + Core.conB(G, "brk")
+	c += Core.hyB(G, "brk") + Core.conB(G, "brk") + Core.artB(G, "brk")
 	return clamp(c, 0.15, 0.99)
 end
 function Core.tryRealm(G, rnd)

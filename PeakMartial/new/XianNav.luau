@@ -9,9 +9,9 @@ local BOLD, REG = Enum.Font.GothamBold, Enum.Font.Gotham
 local GOLD, GREEN, RED, DIM, INK = C3(255, 205, 90), C3(110, 230, 150), C3(235, 95, 90), C3(150, 142, 170), C3(232, 226, 242)
 local BG1, BG2 = C3(12, 11, 18), C3(17, 15, 25)
 N.GROUPS = {
-	{ "Cultivate", C3(150, 120, 255), { { "cultivate", "Cultivate" }, { "realms", "Realms" }, { "body", "Body" }, { "incomeugrade", "Meridians" }, { "abode", "Abode" }, { "forest", "Forest" }, { "alchemy", "Alchemy" } } },
+	{ "Cultivate", C3(150, 120, 255), { { "cultivate", "Cultivate" }, { "realms", "Realms" }, { "body", "Body" }, { "abode", "Abode" }, { "forest", "Forest" }, { "alchemy", "Alchemy" } } },
 	{ "Story", C3(255, 190, 90), { { "story", "Journey" }, { "chronicle", "Chronicle" }, { "storyflow", "Story map" }, { "library", "Secrets" } } },
-	{ "Quests", C3(110, 220, 150), { { "quest", "Quests" }, { "sect", "Sect" }, { "jobs", "Work" } } },
+	{ "Quests", C3(110, 220, 150), { { "quest", "Quests" }, { "jobs", "Work" } } },
 	{ "Fortune", C3(255, 130, 150), { { "gacha", "Rolls" }, { "artifact", "Arsenal" } } },
 	{ "Rebirth", C3(200, 120, 255), { { "reincarnation", "Rebirth" }, { "reinctree", "Path tree" }, { "hybrid", "Hybrid" } } },
 	{ "Self", C3(110, 200, 230), { { "stats", "Cultivator" }, { "inventory", "Inventory" }, { "leaderboard", "Ranks" }, { "store", "Store" } } },          -- v23: Updates moved to the title screen (WHAT'S NEW)
@@ -135,7 +135,7 @@ function N.build(ctx, Shared)
 	local dots = {}
 	local function badge(id)
 		if id == "quest" then if Shared.miles and Shared.miles.ready() > 0 then return true end; for _, v in pairs(G.quests and G.quests.notifications or {}) do if v then return true end end
-		elseif id == "sect" then for _, q in ipairs(G.sectDuties and G.sectDuties.list or {}) do if q.have >= q.need and not q.claimed then return true end end
+		elseif id == "sect" or id == "quest" then for _, q in ipairs(G.sectDuties and G.sectDuties.list or {}) do if q.have >= q.need and not q.claimed then return true end end
 		elseif id == "gacha" then return (G.elementRerolls or 0) + (G.bloodlineRerolls or 0) + (G.weaponRerolls or 0) + (G.clanRerolls or 0) > 0
 		elseif id == "forest" then return G.forest ~= nil and (G.forest.e or 0) >= 30 elseif id == "abode" then return (Core.canUpgradeHouse(G)) elseif id == "reinctree" then return (G.reincPoints or 0) > 0 end
 		return false
@@ -146,7 +146,7 @@ function N.build(ctx, Shared)
 		local g = N.GROUPS[curG]; dots = {}
 		for _, t in ipairs(g[3]) do if N.open(G, t[1]) or t[1] == curT then
 			local on = t[1] == curT
-			local b = round(mk("TextButton", sr, { AutoButtonColor = false, BackgroundColor3 = on and g[2]:Lerp(C3(0, 0, 0), 0.62) or BG2, BorderSizePixel = 0, Size = U(0, 0, 0, 28), AutomaticSize = Enum.AutomaticSize.X, Font = BOLD, TextSize = 13, TextColor3 = on and Color3.new(1, 1, 1) or DIM, Text = t[2], ZIndex = 10 }), 14)
+			local b = round(mk("TextButton", sr, { AutoButtonColor = false, BackgroundColor3 = on and g[2]:Lerp(C3(0, 0, 0), 0.62) or BG2, BorderSizePixel = 0, Size = U(0, 0, 0, 32), AutomaticSize = Enum.AutomaticSize.X, Font = BOLD, TextSize = 15, TextColor3 = on and Color3.new(1, 1, 1) or DIM, Text = t[2], ZIndex = 10 }), 14)
 			mk("UIPadding", b, { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) })
 			if on then line(b, g[2], 1.2) end
 			local d = round(mk("Frame", b, { AnchorPoint = V2(0.5, 0.5), Position = U(1, 8, 0, 6), Size = U(0, 7, 0, 7), BackgroundColor3 = RED, BorderSizePixel = 0, ZIndex = 11, Visible = false }), 9); dots[t[1]] = d

@@ -196,6 +196,7 @@ function B.open(ctx, P, Core, quest, npc)
 			G.quests.completed = G.quests.completed or {}; G.quests.completed[quest.id] = { completedAt = os.time() }; G.quests.active[quest.id] = nil
 		else
 			G.quests.active[quest.id] = nil; if quest.onLose then quest.onLose() end
+			if G.flags and G.flags.arcTest and ctx.arcTestDeath then task.defer(ctx.arcTestDeath) end          -- v26: dying on a test arc resets story and cultivation
 			say(quest.mission and "You are carried home. Nothing is lost." or "You lost. Grow stronger and return.", "r")
 		end
 		for _, f in ipairs({ ctx.updateSidebar, ctx.saveG }) do pcall(f) end

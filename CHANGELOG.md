@@ -22,6 +22,55 @@ Rules:
 
 ---
 
+## 2026-12-17 · tyrengramm (with Claude) · Peak Martial v26 MAJOR UPDATE part 1: tab cleanup and fixes (place v666)
+- **What:** the first part of a major update (whole plan in `PeakMartial/ROADMAP_v26.md`; parts B to E follow).
+  - Fixes:
+    - Only one confirmation at a time.
+    - The karma reset at the start of a life's opening chapter is removed (it fired after breakthroughs).
+    - Alignment needs are open-ended: an evil need means "that or darker", a good need "that or better".
+    - Artifact Luck, Breakthrough and Stone income now count (`Core.artB`).
+    - Artifacts appear in the Inventory with Wear and Melt. The bag holds 120, and past that the weakest spare melts for stones.
+  - Choices:
+    - Cards no longer show the NPC's reaction. It shows in the story as "YOU CHOSE" after picking.
+    - Only `major` choices go into the remembered list.
+  - Tabs:
+    - Meridians subtab removed.
+    - Sect merged into Quests (`T.sectBody`).
+    - Every in-tab pill row replaced by stacked sections (Fortune, Quests, Rebirth, Inventory, Alchemy, Ranks, Sect).
+    - Text in every tab is scaled by the Journey text size (default 1.15). Subtab buttons are bigger.
+  - Constitutions:
+    - No Wake/Sleep. Every owned one works, at 60% strength.
+    - Locked ones read "Found in the story".
+  - Balance: each Qi factor above x1 is raised to `Core.SOFTEN` = 0.85.
+  - Story map:
+    - Side-arc detours are recorded (`storyFlow.jumps`) and drawn as roads.
+    - New GO TO ARC (test) picker with a warning. Losing a battle on a test arc resets story and cultivation (`Shared.arcTestDeath`).
+  - In-game update log entry "v26 MAJOR UPDATE, part 1".
+- **Where:**
+  - `ReplicatedStorage`: `XianStoryX`, `XianCore`, `XianPanels`, `XianTabs`, `XianNav`, `XianLayout`, `XianLife`, `XianHome`, `XianFlow`, `XianBattle`, `XianUpdates`.
+  - `StarterGui.XianGui.XianGame3`.
+  - Art batch `PeakMartial/art/gen_v26.ps1`.
+- **Check:**
+  - All 12 scripts installed with matching hashes and compiled.
+  - Tested on a fresh save (PMTEST20):
+    - The NPC reaction moved into the story.
+    - The six tabs.
+    - Quests with the sect inline.
+    - Artifacts in the Inventory.
+    - The softened multiplier list.
+    - GO TO ARC jumping into an arc.
+    - 0 console errors.
+  - Real key restored (real=1, pmt=0).
+  - NOT tested:
+    - The bag-full melt.
+    - Death on a test arc.
+    - Detour lines on a long save.
+    - The pace of the softened multipliers over many realms.
+- **Watch out:**
+  - The Qi pace is slower: the press target was not changed for the softened multipliers.
+  - New save fields: `storyFlow.jumps` and `flags.arcTest`.
+  - Phase E paintings are being made by Codex in `art/out/screens|paths|gacha` and are not uploaded yet.
+
 ## 2026-12-17 · tyrengramm (with Claude) · Peak Martial v25: story layout, moving pictures, painted realms and houses (place v663)
 - **What:**
   - A drag bar between the story column and the rest of the Journey tab, plus A-/A+ text size and Reset layout. An empty loop column shrinks to a strip.

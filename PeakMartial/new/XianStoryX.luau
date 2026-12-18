@@ -91,9 +91,14 @@ function X.check(G, req, step)
 		for p in req.path:gmatch("%a+") do if p == k or (p == G.path) then ok = true end end
 		if not ok then return false, "Only the " .. req.path:gsub(" ", " or ") .. " path walks here" end
 	end
-	if req.align and (a < req.align[1] or a > req.align[2]) then
-		if a < req.align[1] then return false, "Alignment: " .. C.alignName(req.align[1]) .. (req.align[2] < 7 and " to " .. C.alignName(req.align[2]) or " or higher") end
-		return false, "Alignment: " .. C.alignName(req.align[2]) .. (req.align[1] > -7 and " to " .. C.alignName(req.align[1]) or " or darker")
+	if req.align then          -- v26: an evil need means "this or darker", a good need "this or better"; only a range that crosses neutral keeps both ends
+		local lo, hi = req.align[1], req.align[2]
+		if hi < 0 then lo = -7 elseif lo > 0 then hi = 7 end
+		if a < lo or a > hi then
+			if hi < 0 then return false, "Alignment: " .. C.alignName(hi) .. " or darker" end
+			if lo > 0 then return false, "Alignment: " .. C.alignName(lo) .. " or better" end
+			return false, "Alignment: " .. C.alignName(lo) .. " to " .. C.alignName(hi)
+		end
 	end
 	if req.realm and (G.majorRealm or 0) < req.realm then return false, "Major realm " .. (req.realm + 1) end
 	if req.atk and (G.atk or 0) < req.atk then return false, "Attack " .. C.fmt(req.atk) end
@@ -253,6 +258,14 @@ function X.fallback(G, step)
 end
 
 -- ───────────────────────────── arcs: the road bends according to who walks it
+-- v26: every time the story leaves the drawn road (into a side arc and back), the map gets a line for it
+function X.markJump(G, from, to)
+	if not from or not to or from == to then return end
+	G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.jumps = G.storyFlow.jumps or {}
+	local J = G.storyFlow.jumps
+	for _, j in ipairs(J) do if j[1] == from and j[2] == to then return end end
+	table.insert(J, { from, to }); while #J > 120 do table.remove(J, 1) end
+end
 function X.nextArc(G, targetId)
 	local A = X.arcs; if not A then return nil end
 	if G.path == nil or G.path == "none" then return nil end          -- never inside the prologue
@@ -267,7 +280,7 @@ function X.nextArc(G, targetId)
 			if not best or score > best.s then best = { arc = arc, s = score } end
 		end
 	end
-	if best then G.arcClock = 0; G.arcSeen[best.arc.id] = true; G.flags.arcReturn = targetId; return best.arc.start end
+	if best then G.arcClock = 0; G.arcSeen[best.arc.id] = true; G.flags.arcReturn = targetId; X.markJump(G, G.flags.storyStep, best.arc.start); return best.arc.start end
 end
 
 -- ───────────────────────────── drawing
@@ -291,14 +304,18 @@ local GREEN, RED, AMBER, GREY = Color3.fromRGB(110, 230, 150), Color3.fromRGB(23
 local function go(S, id, why)
 	local G = S.G
 	if running then running.stop = true; running = nil end
-	if id == "__return" then id = G.flags.arcReturn or "ongoing_cultivation"; G.flags.arcReturn = nil end
+	if id == "__return" then
+		local from = G.flags.storyStep
+		id = G.flags.arcReturn or "ongoing_cultivation"; G.flags.arcReturn = nil
+		X.markJump(G, from, id)          -- v26: the way back from a side arc is drawn on the map
+	end
 	do local r = S.STEPS[id]; if r and r.route then local ok, to = pcall(r.route, G); if ok and to and S.STEPS[to] then id = to end end end          -- v12: a person's story picks the chapter that fits where you are with them
 	if not S.STEPS[id] then S.addLog("The road there is not written yet."); return end
 	do local cok, cid = pcall(function() return require(RS.XianCross).due(G, id) end); if cok and cid and S.STEPS[cid] then G.flags.arcReturn = id; id = cid end end          -- v19: a crossroads takes over the chapter it guards, once
 	do local mok, mid = pcall(function() return require(RS.XianMenace).due(G, id, S.STEPS[id]) end); if mok and mid and S.STEPS[mid] then G.flags.arcReturn = id; S.STEPS[mid].route(G); id = mid end end          -- v18: a menace at 10 takes over the next chapter
 	do local wok, wid = pcall(function() return require(RS.XianOrigins2).due(G, id, S.STEPS) end); if wok and wid and S.STEPS[wid] then G.flags.arcReturn = id; id = wid end end          -- v21: let enough things pass and Xian comes to ask why
 	G.flags.storyStep = id
-	do local s0 = S.STEPS[id]; local lk = "karma0_" .. (G.reincarnations or 0) .. "_" .. (G.nirvanas or 0); if s0 and s0.sagaStart and not G.flags[lk] then G.flags[lk] = true; G.karma = 0; S.addLog("Your karma starts at zero, perfectly neutral. What you do from here decides who you become.") end end          -- v21
+	-- v26: the karma reset at the start of a life's opening chapter is gone. It often fired right after a breakthrough and wiped karma players had earned.
 	do local en = S.STEPS[id]; if en and en.ending then G.world = type(G.world) == "table" and G.world or {}; G.world.endings = G.world.endings or {}; if not G.world.endings[id] then G.world.endings[id] = os.time(); S.addLog("ENDING: " .. en.ending .. ". Every ending is a true one.") end end end          -- v20: endings are remembered
 	local st = S.STEPS[id]
 	G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.visited = G.storyFlow.visited or {}; G.storyFlow.visited[id] = true
@@ -368,8 +385,11 @@ local function loopCard(S, step, lp)
 	return function() if not running then click() end end
 end
 
+local openConfirm          -- v26: only one confirmation at a time; a new one replaces the old
 local function confirm(S, par, title, body, col, yes)
+	if openConfirm and openConfirm.Parent then openConfirm:Destroy() end
 	local f = box(S, par, col, 2, 0.7); f.LayoutOrder = -5
+	openConfirm = f
 	txt(f, title, 14, col, Enum.Font.GothamBold); txt(f, body, 12, Color3.fromRGB(230, 220, 230))
 	local row = Instance.new("Frame"); row.BackgroundTransparency = 1; row.Size = UDim2.new(1, 0, 0, 30); row.Parent = f
 	for i, d in ipairs({ { "Do it", col }, { "Not yet", GREY } }) do
@@ -449,7 +469,7 @@ end
 local function preview(S, G, step, c, ch)          -- where a choice goes, what it closes, and who will remember it
 	local L = {}
 	if c.major then local n = 0; for _, o in ipairs(ch) do if o ~= c and o.leadsTo ~= c.leadsTo and not o.side then n += 1 end end; if n > 0 then table.insert(L, ("Closes %d other road%s for this life"):format(n, n > 1 and "s" or "")) end end
-	if c.flag or (type(c.gen) == "table" and (c.gen.dead or c.gen.fact)) then table.insert(L, "Remembered: this comes back later") end
+	if c.major or (type(c.gen) == "table" and (c.gen.dead or c.gen.fact)) then table.insert(L, "A major choice: it will be remembered") end          -- v26: only major choices are flagged
 	local ok, f = pcall(function() return require(RS.XianMenace).feeds(G, c) end)
 	if ok and type(f) == "string" then table.insert(L, f) end
 	return #L > 0 and (NL .. table.concat(L, "   |   ")) or ""
@@ -677,7 +697,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					if c.npc then pcall(function() require(RS.XianSide).act(G, c.npc) end) end
 					if c.men then local mok, me = pcall(function() require(RS.XianMenace).act(G, c.men, S) end); if not mok then warn("XianMenace act: " .. tostring(me)) end end
 					if c.gen then local gok, ge = pcall(function() require(RS.XianGen).act(G, c.gen, S) end); if not gok then warn("XianGen act: " .. tostring(ge)) end end
-					if c.flag then G.flags[c.flag] = true; remember(G, c.flag, c.title); if S.onFlag then pcall(S.onFlag, c.flag) end end
+					if c.flag then G.flags[c.flag] = true; if c.major then remember(G, c.flag, c.title) end; if S.onFlag then pcall(S.onFlag, c.flag) end end
 					if c.setPath and (G.path == nil or G.path == "none") then          -- the prologue's karmic stance is the path
 						G.path = c.setPath; G.stageV = 10
 						pcall(S.recalcMult); pcall(S.recalcHp); pcall(S.updateArt); pcall(S.updateSidebar)
@@ -692,13 +712,14 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					G.storyFlow.choices[step.id] = { title = c.title, leadsTo = c.leadsTo, karma = c.karma or 0, npc = step.npc, recap = c.recap or c.desc or "", branchName = step.branchName or step.title, lockedOut = out }
 					if (c.karma or 0) ~= 0 then G.karma = math.clamp((G.karma or 0) + c.karma, -250, 250) end
 					local res = c.fx and X.apply(G, c.fx, S) or ""
+					if (c.desc or "") ~= "" or (c.recap or "") ~= "" then G._storyNote = { title = "YOU CHOSE:  " .. c.title, text = (c.desc or "") .. (((c.recap or "") ~= "" and c.recap ~= c.desc) and (NL .. NL .. c.recap) or ""), col = Color3.fromRGB(205, 145, 255) } end          -- v26: what happens is told in the story, not on the card
 					S.addLog("Choice: " .. c.title); S.addLogEntry("You chose:", c.title .. NL .. NL .. (c.recap or "") .. (res ~= "" and NL .. res or "") .. NL .. "Karma " .. math.floor(G.karma or 0) .. "  (" .. core().align(G.karma).name .. ")")
 					local to = c.leadsTo
 					if to and to ~= "__return" and not step.arcTitle and not c.ret and not step.crossroads then local arc = X.nextArc(G, to); if arc then to = arc end end
 					if to then go(S, to) else pcall(S.saveG); X.render(S) end
 				end
 				d.act = fn
-				if par then S.mkChoice(par, c.title, (c.desc or "") .. preview(S, G, step, c, ch), c.karma or 0, fn, c.major) end
+				if par then S.mkChoice(par, c.title, (preview(S, G, step, c, ch):gsub("^%s+", "")), c.karma or 0, fn, c.major) end          -- v26: the card no longer says how people react
 			end
 		end
 		if step.crossroads then          -- v19: a crossroads is played on the cinema screen, against the clock
@@ -723,7 +744,18 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 		for _, d in ipairs(cards) do if head[d] and free(d) then draw(d, S.choiceCol) end end          -- the way back always sits last
 	else S.mkLocked(S.choiceCol, CA, "No decision yet. Act, and one will find you.") end
 end
+-- v26: "Go to arc" (a testing door open to everyone). Cultivation is not adjusted; dying there resets story and cultivation.
+function X.goArc(arc)
+	local S = X._S; if not (S and arc and arc.start and S.STEPS[arc.start]) then return false end
+	local G = S.G
+	G.flags.arcTest = arc.id; G.flags.arcReturn = "ongoing_cultivation"
+	G.arcSeen = G.arcSeen or {}; G.arcSeen[arc.id] = true
+	X.markJump(G, G.flags.storyStep, arc.start)
+	go(S, arc.start, "test")
+	return true
+end
 function X.render(S, keepLoop)
+	X._S = S
 	render0(S, keepLoop)
 	local ok, e = pcall(function() require(RS:WaitForChild("XianLayout")).apply(S, S.G, { loopsEmpty = S._loopsEmptyNow }) end)
 	if not ok then warn("XianLayout: " .. tostring(e)) end

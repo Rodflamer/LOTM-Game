@@ -17,8 +17,10 @@ local function mk(cls, par, props) local o = Instance.new(cls); for k, v in pair
 local function round(o, r) mk("UICorner", o, { CornerRadius = UDim.new(0, r or 8) }); return o end
 local function line(o, col, t) return mk("UIStroke", o, { Color = col or C3(60, 50, 84), Thickness = t or 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }) end
 local function grad(o, a, b, rot) return mk("UIGradient", o, { Color = ColorSequence.new(a, b), Rotation = rot or 90 }) end
+-- v26: every tab's text is drawn larger. The player's A-/A+ setting (G.world.ui.text, shared with the Journey tab) scales it; the default is 1.15.
+local function tscale() local u = G and type(G.world) == "table" and G.world.ui; return (u and tonumber(u.text)) or 1.15 end
 local function text(par, s, size, col, font, p)
-	local t = mk("TextLabel", par, { BackgroundTransparency = 1, Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, Font = font or REG, TextSize = size, TextColor3 = col or INK, TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, Text = s })
+	local t = mk("TextLabel", par, { BackgroundTransparency = 1, Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, Font = font or REG, TextSize = math.floor((size or 14) * tscale() + 0.5), LineHeight = 1.1, TextColor3 = col or INK, TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, Text = s })
 	for k, v in pairs(p or {}) do t[k] = v end
 	return t
 end
@@ -27,7 +29,7 @@ local function card(par, col, padn)
 	line(f, col or C3(44, 40, 58), col and 1.4 or 1)
 	local n = padn or 12
 	mk("UIPadding", f, { PaddingTop = UDim.new(0, n), PaddingBottom = UDim.new(0, n), PaddingLeft = UDim.new(0, n), PaddingRight = UDim.new(0, n) })
-	mk("UIListLayout", f, { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
+	mk("UIListLayout", f, { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder })
 	return f
 end
 local function row(par, h) local f = mk("Frame", par, { BackgroundTransparency = 1, Size = U(1, 0, 0, h) }); return f end
@@ -37,7 +39,7 @@ local function bar(par, col, h)
 	return f
 end
 local function button(par, s, col, fn, p)
-	local b = round(mk("TextButton", par, { BackgroundColor3 = col:Lerp(C3(0, 0, 0), 0.45), BorderSizePixel = 0, AutoButtonColor = false, Size = U(1, 0, 0, 34), Font = BOLD, TextSize = 13, TextColor3 = Color3.new(1, 1, 1), Text = s, TextWrapped = true }), 7)
+	local b = round(mk("TextButton", par, { BackgroundColor3 = col:Lerp(C3(0, 0, 0), 0.45), BorderSizePixel = 0, AutoButtonColor = false, Size = U(1, 0, 0, 36), Font = BOLD, TextSize = math.floor(13 * tscale() + 0.5), TextColor3 = Color3.new(1, 1, 1), Text = s, TextWrapped = true }), 7)
 	line(b, col, 1.2)
 	for k, v in pairs(p or {}) do b[k] = v end
 	b.MouseEnter:Connect(function() Tween:Create(b, TweenInfo.new(0.1), { BackgroundColor3 = col:Lerp(C3(0, 0, 0), 0.25) }):Play() end)
@@ -142,11 +144,37 @@ function P.forge()
 	local s = Core.SLOTS[math.random(1, #Core.SLOTS)]; local rk = Core.rank(r)
 	local it = { slot = s.id, rarity = r, name = ({ "Cracked", "Plain", "Fine", "Runed", "Starlit", "Celestial", "Sovereign", "Primordial", "Heavenly" })[rk] .. " " .. s.name, v = {} }
 	for i, st in ipairs(s.stats) do if i == 1 or rk >= 3 then it.v[st] = math.floor(ARTV[st] * rk ^ 1.35 * (0.85 + math.random() * 0.3) * 10000) / 10000 end end
-	G.artBag = G.artBag or {}; table.insert(G.artBag, it); while #G.artBag > 40 do table.remove(G.artBag, 1) end
+	G.artBag = G.artBag or {}; table.insert(G.artBag, it)
+	P.trimArtBag()
 	return it
 end
 local function artLine(it) local t = {}; for s, v in pairs(it.v) do table.insert(t, ("%s +%.1f%%"):format(ARTN[s], v * 100)) end return table.concat(t, "   ") end
-local function score(it) local n = 0; for s, v in pairs(it.v) do n += v / ARTV[s] end return n end
+local function score(it) local n = 0; for s, v in pairs(it.v) do n += v / (ARTV[s] or 1) end return n end
+-- v26: artifacts live in the inventory too. The bag holds ART_MAX; past that the WEAKEST spare melts for stones
+-- (never the one you just made), so a full bag never stops you getting more.
+P.ART_MAX = 120
+function P.meltValue(it) return math.floor(P.forgeCost() * 0.04 * Core.rank(it.rarity)) end
+function P.trimArtBag()
+	local bag = G.artBag or {}
+	while #bag > P.ART_MAX do
+		local wi, ws = 1, math.huge
+		for i = 1, #bag - 1 do local sc = score(bag[i]); if sc < ws then wi, ws = i, sc end end
+		local it = table.remove(bag, wi); local v = P.meltValue(it)
+		G.spiritStones = (G.spiritStones or 0) + v
+		P.toast("Bag full: melted " .. it.name .. " for " .. Core.fmt(v) .. " stones", DIM)
+	end
+end
+function P.equipArt(it)
+	G.artEq = G.artEq or {}; G.artBag = G.artBag or {}
+	local cur = G.artEq[it.slot]; G.artEq[it.slot] = it
+	for i, x in ipairs(G.artBag) do if x == it then table.remove(G.artBag, i) break end end
+	if cur then table.insert(G.artBag, cur) end
+end
+function P.meltArt(it)
+	for i, x in ipairs(G.artBag or {}) do if x == it then table.remove(G.artBag, i); local v = P.meltValue(it); G.spiritStones = (G.spiritStones or 0) + v; return v end end
+	return 0
+end
+P.artLine, P.artScore = artLine, score
 function P.arsenal()
 	local p = panels.artifact
 	local function build()
@@ -191,12 +219,12 @@ function P.arsenal()
 			if not it then P.toast(why, RED) return end
 			P.count("refine"); P.toast(it.name .. "  (" .. it.rarity .. ")", rarityCol(it.rarity))
 			local cur = G.artEq[it.slot]
-			if not cur or score(it) > score(cur) then G.artEq[it.slot] = it; for i, x in ipairs(G.artBag) do if x == it then table.remove(G.artBag, i) break end end; if cur then table.insert(G.artBag, cur) end end
+			if not cur or score(it) > score(cur) then P.equipArt(it) end
 			changed(); build()
 		end)
 		if #G.artBag > 0 then
 			button(p, "MELT " .. #G.artBag .. " SPARE ARTIFACTS for stones", C3(150, 120, 90), function()
-				local t = 0; for _, it in ipairs(G.artBag) do t += math.floor(P.forgeCost() * 0.04 * Core.rank(it.rarity)) end
+				local t = 0; for _, it in ipairs(G.artBag) do t += P.meltValue(it) end
 				G.artBag = {}; G.spiritStones = (G.spiritStones or 0) + t; P.toast("+" .. Core.fmt(t) .. " stones", GREEN); changed(); build()
 			end)
 		end
@@ -375,7 +403,7 @@ function P.qol()
 	end)
 	-- hotkeys: 1-9 = row one tabs, Shift+1-9 = row two, hold C (or the button) to keep cultivating, H = help
 	P.hot = {}
-	local R1 = { "cultivate", "story", "quest", "inventory", "sect", "storyflow", "jobs", "alchemy", "store" }
+	local R1 = { "cultivate", "story", "quest", "inventory", "storyflow", "jobs", "alchemy", "store" }
 	local R2 = { "gacha", "bloodline", "reincarnation", "reinctree", "abode", "artifact", "stats", "hybrid", "leaderboard" }
 	local NUM = { One = 1, Two = 2, Three = 3, Four = 4, Five = 5, Six = 6, Seven = 7, Eight = 8, Nine = 9 }
 	UIS.InputBegan:Connect(function(i, gp)
@@ -398,12 +426,12 @@ function P.qol()
 		if not G.weapon then return "Discover your weapon soul", "Fortune, then Weapon: the first roll is free", "gacha" end
 		if not G.bloodline then return "Awaken a bloodline", "Fortune, then Bloodline", "gacha" end
 		if (G.elementRerolls or 0) > 0 and #(G.elements or {}) == 0 then return "Roll your first element", "Fortune", "gacha" end
-		if pp >= 8 and (not G.sect or G.sect.name == "None") then return "Join a sect", "Only members get sect quests", "sect" end
-		if G.sectMissions then for _, q in ipairs(G.sectMissions.list or {}) do if not q.done then return "Fight a sect mission", q.name, "sect" end end end
+		if pp >= 8 and (not G.sect or G.sect.name == "None") then return "Join a sect", "Only members get sect quests", "quest" end
+		if G.sectMissions then for _, q in ipairs(G.sectMissions.list or {}) do if not q.done then return "Fight a sect mission", q.name, "quest" end end end
 		local ok = pp >= 5 and Core.canUpgradeHouse(G); if ok then return "Upgrade your house", "You can afford the next tier", "abode" end
 		for _, u in ipairs(pp >= 5 and Life.UPS[Core.abode(G).level] or {}) do if Life.canUp(G, u[1]) then return "Build a " .. u[2]:lower(), "Abode tab", "abode" end end
-		if (G.spiritStones or 0) >= Core.meridianCost(G.meridians or 0) then return "Temper your meridians", "Stones tab", "incomeugrade" end
-		for _, q in ipairs(G.sectDuties and G.sectDuties.list or {}) do if q.have >= q.need and not q.claimed then return "Claim a sect duty", q.text, "sect" end end
+		-- v26: the Meridians tab is gone, so it is no longer suggested
+		for _, q in ipairs(G.sectDuties and G.sectDuties.list or {}) do if q.have >= q.need and not q.claimed then return "Claim a sect duty", q.text, "quest" end end
 		if #Life.options(G) == 0 and (G.reincarnations or 0) > 0 then return "Walk a second path", "Two paths fuse into a hybrid", "hybrid" end
 		return "Cultivate", math.floor((G.qi or 0) / Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0) * 100) .. "% to the next stage", "cultivate"
 	end
