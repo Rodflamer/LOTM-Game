@@ -109,9 +109,9 @@ function X.check(G, req, step)
 	if req.notFlag and G.flags and G.flags[req.notFlag] then return false, req.notText or "Closed by something you did" end
 	if req.deed then for t, n in pairs(req.deed) do if (X.deeds(G)[t] or 0) < n then return false, ("Deeds of %s (%d/%d)"):format(t, X.deeds(G)[t] or 0, n) end end end
 	if req.stones and (G.spiritStones or 0) < req.stones then return false, C.fmt(req.stones) .. " Spirit Stones" end
-	if step and (req.loops or req.loop) then
+	if step and (req.loops or req.loop) then          -- v23: loop actions are optional; a count of them (req.loops) never locks a choice
 		local done, total = X.loopsDone(G, step)
-		if req.loops and done < math.min(req.loops, total) then return false, ("Finish %d loop action%s (%d done)"):format(math.min(req.loops, total), req.loops > 1 and "s" or "", done) end
+		if false and req.loops and done < math.min(req.loops, total) then return false, ("Finish %d loop action%s (%d done)"):format(math.min(req.loops, total), req.loops > 1 and "s" or "", done) end
 		if req.loop then local p = X.prog(G, step.id); for _, lp in ipairs(X.loops(G, step)) do if lp.key == req.loop and (p.loops[lp.key] or 0) < lp.goal then return false, "Finish: " .. lp.title end end end
 	end
 	return true
@@ -147,6 +147,7 @@ function X.loopsDone(G, step)
 end
 -- how many loop goals open the way forward (linear steps): authored, or 1-3 by length
 function X.gateOf(G, step)
+	do return 0 end          -- v23: loop actions are optional; they never hold up the way forward
 	if step.gateLoops then return step.gateLoops end
 	local n = #X.loops(G, step)
 	if n == 0 or step.isHub or step.location == "void" or step.location == "real_world" then return 0 end
@@ -235,7 +236,6 @@ function X.allowed(G, c, step)
 	do local pok, pw = pcall(function() return require(RS.XianPower) end); if pok and pw then local ok, why = pw.allowed(G, c); if not ok then return false, why end end end          -- v22: some roads need the strength to walk them
 	local _, total = X.loopsDone(G, step)
 	local ok, why = X.check(G, c.req, step)
-	if not c.req and c.major and total > 0 then ok, why = X.check(G, { loops = 2 }, step) end              -- a major choice always asks you to have lived here a little
 	if not c.req and ok and math.abs(c.karma or 0) >= 20 then ok, why = X.check(G, { align = (c.karma > 0) and { -2, 7 } or { -7, 2 } }, step) end   -- extremes are out of character for the other extreme
 	return ok, why
 end
@@ -243,7 +243,6 @@ end
 function X.fallback(G, step)
 	if step.nextStep or step.isHub or step.isVariantNode then return nil end
 	local p = X.prog(G, step.id)
-	local done, total = X.loopsDone(G, step); if done < total then return nil end
 	local best
 	for _, c in ipairs(step.choices or {}) do
 		local g = not c.gate or select(2, pcall(c.gate, G)) == true
@@ -337,7 +336,7 @@ local function loopCard(S, step, lp)
 	local goalF = fill:Clone(); goalF.BackgroundColor3 = AMBER; goalF.Parent = goalT
 	local function show(on)
 		local n = math.min(p.loops[lp.key] or 0, lp.goal)
-		st.Text = (on and "RUNNING" or "IDLE") .. "   " .. (n >= lp.goal and "GOAL REACHED" or ("goal " .. n .. " / " .. lp.goal))
+		st.Text = (on and "RUNNING" or "IDLE") .. "   " .. (n >= lp.goal and "DONE" or (n .. " / " .. lp.goal))          -- v23: no "goal" wording, loops are optional
 		st.TextColor3 = n >= lp.goal and AMBER or on and GREEN or GREY
 		goalF.Size = UDim2.fromScale(n / lp.goal, 1)
 		f.BackgroundColor3 = LA:Lerp(Color3.new(0, 0, 0), on and 0.62 or 0.84)
@@ -357,7 +356,7 @@ local function loopCard(S, step, lp)
 				p.loops[lp.key] = before + 1
 				X.tick(G, lp, S)
 				pcall(S.updateArt); pcall(S.updateSidebar)
-				if before + 1 == lp.goal then S.addLog("Goal reached: " .. lp.title); pcall(function() require(RS.XianPanels).count("loop") end); local dil = G.gamepasses and G.gamepasses.diligentHands; me.keep = not dil; X.render(S, (not dil) and me or nil); break end          -- v22: Diligent Hands moves on by itself       -- opens whatever this unlocks
+				if before + 1 == lp.goal then S.addLog("Done: " .. lp.title); pcall(function() require(RS.XianPanels).count("loop") end); local dil = G.gamepasses and G.gamepasses.diligentHands; me.keep = not dil; X.render(S, (not dil) and me or nil); break end          -- v22: Diligent Hands moves on by itself       -- opens whatever this unlocks
 				show(true)
 				if (G.qi or 0) >= core().qiNeed(G.majorRealm or 0, G.minorRealm or 0) and (G.majorRealm or 0) < 30 then task.spawn(S.doBreakthrough) end
 			end
@@ -608,7 +607,8 @@ function X.render(S, keepLoop)
 	local loops = X.loops(G, step)
 	if #loops == 0 then S.mkLocked(S.loopCol, Color3.fromRGB(80, 210, 145), "Nothing to repeat here. Read on.")
 	else
-		txt(S.loopCol, ("LOOP ACTIONS   %d / %d goals"):format(done, total), 12, Color3.fromRGB(80, 210, 145), Enum.Font.GothamBold)
+		txt(S.loopCol, ("LOOP ACTIONS   (optional)   %d / %d done"):format(done, total), 12, Color3.fromRGB(80, 210, 145), Enum.Font.GothamBold)
+		txt(S.loopCol, "You never have to do these to move on. They give Qi, stones and insight, and some open extra actions or choices.", 11, Color3.fromRGB(150, 160, 190))
 		local starters = {}
 		for _, lp in ipairs(loops) do starters[lp] = loopCard(S, step, lp) end
 		if G.gamepasses and G.gamepasses.diligentHands and not running then          -- v22: Diligent Hands picks up the next unfinished loop
@@ -738,6 +738,7 @@ function X.install(STEPS)
 	local ok3, e3 = pcall(function() require(RS:WaitForChild("XianMenace")).install(STEPS) end); if not ok3 then warn("XianMenace: " .. tostring(e3)) end          -- v18
 	local ok4, e4 = pcall(function() require(RS:WaitForChild("XianCross")).install(STEPS, X.arcs) end); if not ok4 then warn("XianCross: " .. tostring(e4)) end          -- v19: crossroads and fate roads
 	local ok5, e5 = pcall(function() require(RS:WaitForChild("XianOrigins")).install(STEPS) end); if not ok5 then warn("XianOrigins: " .. tostring(e5)) end          -- v20: five beginnings, many true endings
+	local ok7, e7 = pcall(function() require(RS:WaitForChild("XianMix")).install(STEPS) end); if not ok7 then warn("XianMix: " .. tostring(e7)) end          -- v23: good, neutral and dark choices in every chapter
 	local ok6, e6 = pcall(function() require(RS:WaitForChild("XianPower")).install(STEPS) end); if not ok6 then warn("XianPower: " .. tostring(e6)) end          -- v22: cultivation shapes the story
 end
 return X

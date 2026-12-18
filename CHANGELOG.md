@@ -22,6 +22,22 @@ Rules:
 
 ---
 
+## 2026-12-17 · tyrengramm (with Claude) · Peak Martial v23: mixed-karma choices everywhere, optional loop actions (place v653)
+- **New module `ReplicatedStorage.XianMix`.** It runs at story install, after XianOrigins and before XianPower. Every chapter that asks for a choice now has at least one good, one neutral and one dark choice, and at least four in all.
+  - Added choices come from a 60-line pool (20 good, 20 neutral, 20 dark). Karma is +3 to +6 for good, 0 for neutral, -6 to -3 for dark.
+  - Each one walks the same road as the written choice nearest it in karma: same leadsTo, flags, req and return.
+  - Result: 487 choices added; 1,644 of 1,651 chapters have all three tones. The other 7 are side scenes that already have 10 varied choices.
+- **Cultivation gates.** XianPower now tags 319 choices, up from 254, because the new ones ("Crush the one who stands in your way", "Defend the village…" and so on) can need strength too. Locked choices stay visible and greyed out, with "Cultivation: reach <realm>. You are not strong enough for this yet."
+- **Loop actions are optional.**
+  - The column header reads "LOOP ACTIONS (optional) n / m done", with a line underneath: "You never have to do these to move on…".
+  - Cards show "DONE" or "n / m", never "GOAL REACHED". The log says "Done: <loop>".
+  - `X.gateOf` returns 0, so Continue and Do nothing are never locked behind loops.
+  - A count requirement (`req.loops`) no longer locks a choice. One specific loop (`req.loop`) can still open a bonus choice. Major choices no longer ask for 2 loops first.
+  - The fallback no longer waits for every loop to be done.
+- **Text updates.** XianPanels guide text and the daily "Finish %d loop actions" quest, the XianTabs sect duty and the Diligent Hands description no longer mention goals.
+- **Watch out:** the Diligent Hands pass description on the Roblox store page still says "when a goal is reached". Only the in-game text was changed.
+- **Tested on PMTEST16.** The header, the explanation line, the greyed cultivation choice with its reason, and a mixed spread (+10, -10, 0, 0) all appear, with no errors. Key reverted (real=1, test=0).
+
 ## 2026-12-17 · tyrengramm (with Claude) · Peak Martial: the prologue's "turn away" choices get their own roads (place v651)
 - **"Try to refund it"** no longer leads straight to installing the game. The refund goes through after forty minutes on hold. You walk to the corner store planning to be responsible (3 choices). At home, a white figure is standing in your apartment. You step back, trip over the box of desk things and hit your head on the doorknob. Then comes the White Room, with its own text and choices ("You were IN MY APARTMENT.", "I got the refund. I was being responsible.").
 - **"It's a bug. It's a voice line."** no longer carries on as if you hadn't tried to close the game. You Alt-F4, then pull the plug. The voice says "That will not help." You lock yourself in the bathroom, see something white in the tub in the mirror, slip on the bath mat and hit the tub. Then the White Room ("You were in my BATHTUB.").

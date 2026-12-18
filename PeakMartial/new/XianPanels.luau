@@ -197,7 +197,7 @@ end
 -- ═══════════════════════════════════════════════ SECT DUTIES: 3 daily + 1 weekly, counted as you play, and a contribution shop
 local DUTY = {
 	{ id = "cultivate", text = "Cultivate %d times", n = { 120, 250, 500 }, xp = 25 }, { id = "work", text = "Finish %d jobs", n = { 6, 12, 20 }, xp = 30 }, { id = "stage", text = "Break through %d stages", n = { 3, 6, 10 }, xp = 35 },
-	{ id = "fight", text = "Win %d battles", n = { 1, 2, 4 }, xp = 45 }, { id = "loop", text = "Finish %d story goals", n = { 2, 4, 6 }, xp = 35 }, { id = "stones", text = "Invest in %d upgrades", n = { 2, 4, 8 }, xp = 30 }, { id = "refine", text = "Refine or forge %d times", n = { 1, 3, 5 }, xp = 30 },
+	{ id = "fight", text = "Win %d battles", n = { 1, 2, 4 }, xp = 45 }, { id = "loop", text = "Finish %d loop actions", n = { 2, 4, 6 }, xp = 35 }, { id = "stones", text = "Invest in %d upgrades", n = { 2, 4, 8 }, xp = 30 }, { id = "refine", text = "Refine or forge %d times", n = { 1, 3, 5 }, xp = 30 },
 }
 function P.count(id, n)
 	G.counters = G.counters or {}; G.counters[id] = (G.counters[id] or 0) + (n or 1)
@@ -454,7 +454,7 @@ local TUT = {
 	{ "Welcome to Peak Martial", "You died at your desk. Now you start over as a cultivator. Two things drive everything: CULTIVATE to grow stronger, and the STORY to decide who you become. New tabs open as you grow. Press H any time to see this again.", "story" },
 	{ "Cultivate", "Press CULTIVATE or hold C to gather Qi. Qi never grows by itself: you only gain it while cultivating. Fill the bar to reach the next stage. Ten stages make a realm, and each new realm is a TRIBULATION: a chance you can see, raised by Insight, pills and your bloodline.", "cultivate" },
 	{ "Your stats", "Left side: QI is your progress. VITALITY is your health in battle. INSIGHT raises tribulation odds and buys Secrets. KARMA is your alignment, from Saint to Fiend, and it opens or locks story choices. Spirit Stones are money.", "cultivate" },
-	{ "Story", "Middle: LOOP ACTIONS. Run one until it reaches its goal; it pays out and opens the way on. Left: INSTANTS happen once. Right: CHOICES decide where you go. Some instants close a choice, and the card warns you first.", "story" },
+	{ "Story", "Middle: LOOP ACTIONS (optional). Run one until it is done; it pays out Qi, stones and insight, and some open extra actions. You never need them to move on. Left: INSTANTS happen once. Right: CHOICES decide where you go. Some instants close a choice, and the card warns you first.", "story" },
 	{ "Arcs, endings, death", "Personal arcs about your path and your past will cut into the main road. Most end in an aftermath you choose. Turn away too soon and you can die: Xian brings you back, but it costs permanent Qi. The Story map shows every road.", "story" },
 	{ "Fortune", "Roll for a WEAPON SOUL, BLOODLINE, ELEMENTS and a CLAN. Your first weapon roll is free. Rarity runs from Common to Divine, the odds are shown exactly, and bad-luck protection guarantees a good roll in the end. Arsenal refines your weapon.", "gacha" },
 	{ "Growing stronger", "MERIDIANS turn Spirit Stones into permanent Qi. BODY trains six stats. WORK pays stones. ABODE is your house: every tier and room is a bonus. Later come SECT (duties, missions), FOREST (spirit beasts) and ALCHEMY (pills).", "cultivate" },
