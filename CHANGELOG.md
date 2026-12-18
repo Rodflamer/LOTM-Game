@@ -22,6 +22,25 @@ Rules:
 
 ---
 
+## 2026-12-18 · tyrengramm (with Claude) · Peak Martial v27 part 2b: no more fans, hand-written branches (place v675)
+- **What:** Phase B2 of `PeakMartial/ROADMAP_v26.md`.
+  - Branch checker `XianFate.check` (Studio only): counts chapters with one way on, "fans" (many choices, one destination) and forks whose roads all meet at the next chapter; the report goes on the player as attribute `FateCheck`.
+  - New module `XianBraid`: every fan is split by choice kind. Good, neutral and dark choices each open a road of their own, two chapters long, that cross over before they meet again (24 + 12 new written scene templates). One-exit chapters went from 686 to 37 and fans from 682 to 33 (what is left is the prologue, Xian and key-person scenes, skipped on purpose).
+  - Hand-written: "Xian Addresses Your Nature" no longer funnels its four questions into one chapter; each opens a two-chapter conversation with Xian, and the conversations lead into each other.
+  - Hand-written branches (new module `XianArcsB`) for the 8 flattest arcs the checker found. Each adds one new choice at the arc's decision chapter that opens a 6-7 chapter branch with its own forks, real rewards (Qi, insight, karma, flags) and a bad ending that sends you back to try again:
+    - Reliquary Terraces: "Climb to the ninth shelf" (a living relic; give her a view, or swallow her war).
+    - Reliquary siege: "Open the gate and walk out to them" (the siege is families; can skip the Act 21 battle into Act 22).
+    - Monastery of Nine Names: "Ask about the tenth name" (become the Tenth, refuse, or steal it).
+    - Threshold Between: "Stay in the Gray" (a gray room, Xian explains itself, or shut Xian in).
+    - First Archive: "Wake the Archive itself" (its diary; a shortcut north, or it burns).
+    - Eastern Valley: "Dig under the door" (the children's schoolroom; take the ninth thread alone and die of it).
+    - Sealed Throne: "Sit on the throne for one night only" (listen to the world, pull a river, or become the world).
+    - Elder Xu: "Go to Elder Xu yourself, alone" (his wife's plum trees; grieve with him, stop him, or kill him and face his disciples).
+  - Studio-only test door: fire `ReplicatedStorage.FateJump` with a step id to jump there (test saves only).
+- **Where:** `ReplicatedStorage.XianFate` (check, report, installReveal, FateJump, calls XianArcsB and XianBraid), new `ReplicatedStorage.XianBraid`, new `ReplicatedStorage.XianArcsB`.
+- **Check:** playtest on PMTEST22: checker numbers above, the new Xian conversations and a dark braid road ("Crows") played, 0 errors. PMTEST24: all 8 branches installed (4372 chapters), played the tenth-name branch to its bad ending and back to the Convocation, and the siege branch's good exit into Act 22; rewards applied; 0 errors. NOT checked: story map speed with the new chapters, every braid road, the other 6 hand-written branches in play.
+- **Watch out:** new step ids `<id>_b[gmd][12]`, `xr_<key>_[12]` and `hb_<branch>_<node>`; new flags hb_<branch>, tenth_name, gray_room, archive_awake, door_school, throne_listened, xu_branch, xu_spared; a save sitting on an old fan still works (only where choices lead changed).
+
 ## 2026-12-17 · tyrengramm (with Claude) · Peak Martial v27 MAJOR UPDATE part 2: story fate systems (place v669)
 - **What:** Phase B of `PeakMartial/ROADMAP_v26.md`, in a new module `XianFate`.
   - Prologue: "Try to refund it" opens a chain of 9 ways to get rid of the game (uninstall, wipe, sell the PC, hammer, dump, neighbour's kid, river, burn, motel). Each player gets 5-10 tries (random); using them all angers the game and sets **HARD** (realm need +1, enemy attack x1.3, battle foes x1.25, Qi x0.8 "Angered game").

@@ -482,6 +482,87 @@ local function installBodies(STEPS, A)
 	return n
 end
 
+-- ══════════════════════════════════════════════ hand-written: Xian Addresses Your Nature (the fan the owner pointed at)
+local REVEAL = {
+	{ key = "ready", q = "'I understand. I am ready.'", flag = "xian_ready", karma = 0,
+		{ "Ready Is a Big Word", [[Xian tilts its head, and the light tilts with it.
+
+"Ready," it says, tasting the word. "The last one who told me that was ready for about a day and a half. Then she met a river with opinions."
+
+It does not sound unkind. It sounds like someone who has watched a great many people step off a great many edges.
+
+"Tell me what you think ready means."]],
+			{ { "'It means I won't run.'", "A promise to yourself, said out loud.", 3, "ready2" }, { "'It means I don't know, and I'm going anyway.'", "Honest, at least.", 1, "ready2" }, { "'It means I'll take what I need.'", "Xian's light cools a shade.", -3, "ready2" }, { "'Actually, tell me about karma first.'", "Ready can wait.", 0, "karma1" } } },
+		{ "The Edge of the White", [["Good," says Xian, whatever you said. "Then hear the only advice I give everyone, because everyone ignores it.
+
+"The world below will offer you power many times, and most of those times the price will be written very small. Read the small writing. That is all."
+
+The white thins under your feet like ice in spring.]],
+			{ { "Step through", "Into the world.", 0, "enter_world" }, { "'Will you be watching?'", "\"Always. It is rude, I know.\"", 1, "enter_world" }, { "'Wait. What happens if I walk every path?'", "One more question.", 0, "hybrid1" } } } },
+	{ key = "karma", q = "'Tell me more about karma.'", flag = "asked_karma", karma = 3,
+		{ "Karma Is Resonance", [["Karma," says Xian, "is not a scale and I am not holding it."
+
+It lifts a hand, and the white rings faintly, like a struck bowl.
+
+"Everything you do strikes the world. The world rings back. Kindness rings sweetly and a long way. Cruelty rings loud and close. Cultivators who forget this go deaf, and then they wonder why heaven answers them in thunder."]],
+			{ { "'Then I'll be kind.'", "\"Easy to say in a white room.\"", 3, "karma2" }, { "'Loud and close sounds useful.'", "Xian looks at you a long time.", -3, "karma2" }, { "'And if I do nothing at all?'", "\"Silence rings too.\"", 1, "karma2" } } },
+		{ "What Rings Back", [["You will see it in small ways first," Xian says. "Doors that open. Doors that don't. A dog that likes you. Crows that do.
+
+"Later you will see it in large ways. Sects will choose you or hunt you by it. Some paths will only open for the saintly, and some only for the damned.
+
+"I don't mind which you are. I mind that you know."]],
+			{ { "'I'll remember.'", "You won't. Not always.", 2, "enter_world" }, { "'Can I change what I am?'", "\"Every day. That is the whole point.\"", 2, "path1" }, { "Step into the world", "Enough talking.", 0, "enter_world" } } } },
+	{ key = "path", q = "'Can I choose a different path than the one you see?'", flag = "challenged_path", karma = 2,
+		{ "Tendencies, Not Destiny", [[Xian laughs, and it is the first time you have heard it laugh. It sounds like wind chimes in an empty house.
+
+"You think I see a path and nail you to it? No. I see the way you lean. A tree leans toward the light, but a gardener with patience can grow it any shape at all."
+
+"Are you the gardener?" you ask.
+
+"You are," says Xian. "I just own the garden."]],
+			{ { "'Then I'll lean where I choose.'", "Defiant, and fair.", 2, "path2" }, { "'What do you see me leaning toward?'", "It tells you, plainly.", 0, "path2" }, { "'What if I lean toward the dark?'", "\"Then lean carefully.\"", -2, "path2" } } },
+		{ "The Gardener", [["Choose your road in the world, not here," Xian says. "Here is only talk. There, every choice will pull you a little toward demon, or beast, or human, or something between. You will feel it in your meridians before you see it in your face.
+
+"And if you change your mind halfway?" It shrugs, a ripple through the white. "Then you will be interesting."]],
+			{ { "Step into the world", "Lean.", 0, "enter_world" }, { "'Tell me about karma, then.'", "If choices pull, karma must be the rope.", 1, "karma1" }, { "'And all three paths at once?'", "Xian goes very still.", 0, "hybrid1" } } } },
+	{ key = "hybrid", q = "'What happens if I walk all three paths?'", flag = "asked_hybrid", karma = 5,
+		{ "That Has Happened Once", [[Xian is quiet for a long moment. The white around it dims, as if it is remembering something it would rather not.
+
+"Once," it says. "A woman who wanted to be everything. Demon in her hunger, beast in her body, human in her heart. She climbed further than any of them alone.
+
+"Then she climbed past the place where a self can hold together."]],
+			{ { "'What happened to her?'", "You ask gently.", 2, "hybrid2" }, { "'Show me how she did it.'", "Xian's light flickers.", -2, "hybrid2" }, { "'I'll be more careful than she was.'", "\"She said that too.\"", 0, "hybrid2" } } },
+		{ "What Was Left of Her", [["She is still out there," says Xian. "In pieces. A sect worships one of them. A mountain is another. Some nights I think the wind is a third.
+
+"If you walk her road, you will meet her. Be kind to whatever you find. She was my friend."
+
+The white begins to thin.]],
+			{ { "'I will.'", "A promise you might keep.", 4, "enter_world" }, { "Say nothing, and step through", "Some promises are better not said.", 0, "enter_world" }, { "'Is that what you want from me?'", "\"I want you to be ready.\"", 1, "ready1" } } } },
+}
+local function installReveal(STEPS)
+	local st = STEPS.xian_path_reveal
+	if not st or type(st.choices) ~= "table" or st.revealWeb then return end
+	local loc = st.location or "void"
+	local ids = {}
+	for _, r in ipairs(REVEAL) do ids[r.key .. "1"] = "xr_" .. r.key .. "_1"; ids[r.key .. "2"] = "xr_" .. r.key .. "_2" end
+	for _, r in ipairs(REVEAL) do
+		for n = 1, 2 do
+			local node = r[n]
+			local ch = {}
+			for _, c in ipairs(node[3]) do
+				local to = c[4]
+				table.insert(ch, { title = c[1], desc = c[2], karma = c[3], leadsTo = ids[to] or to })
+			end
+			local id = "xr_" .. r.key .. "_" .. n
+			STEPS[id] = { id = id, title = node[1], logTitle = node[1], logText = node[2], desc = "Xian, in the white.", location = loc, loops = {}, noLoops = true, noInstants = true, bespoke = true, choices = ch, nextStep = "enter_world" }
+		end
+	end
+	for _, c in ipairs(st.choices) do
+		for _, r in ipairs(REVEAL) do if c.flag == r.flag then c.leadsTo = "xr_" .. r.key .. "_1" end end
+	end
+	st.revealWeb = true
+end
+
 -- ══════════════════════════════════════════════ the world hates you (HARD)
 local function installHard(STEPS, A)
 	local function hardTest(G) return F.hard(G) end
@@ -538,20 +619,91 @@ local function installWeb(STEPS)
 	return n
 end
 
+-- the checker (roadmap B2): chapters with one way on, fans whose choices all go to one place, and forks whose roads meet again within N chapters
+local function dests(st)
+	local d = {}
+	for _, c in ipairs(st.choices or {}) do if type(c) == "table" and c.leadsTo and c.leadsTo ~= "__return" then d[c.leadsTo] = true end end
+	return d
+end
+function F.check(STEPS, N)
+	N = N or 3
+	local out = { single = {}, fans = {}, rejoin = {}, byArc = {}, n = 0 }
+	local function reach(start)
+		local seen, frontier = { [start] = 0 }, { start }
+		for depth = 1, N do
+			local nxt = {}
+			for _, id in ipairs(frontier) do local st = STEPS[id]; if type(st) == "table" then for to in pairs(dests(st)) do if seen[to] == nil then seen[to] = depth; table.insert(nxt, to) end end end end
+			frontier = nxt
+		end
+		return seen
+	end
+	local function note(kind, id, st, extra)
+		local a = st.arcTitle or (st.side and "side") or st.location or "?"
+		out.byArc[a] = out.byArc[a] or { single = 0, fans = 0, rejoin = 0 }
+		out.byArc[a][kind] += 1
+		table.insert(out[kind], { id = id, t = st.title, arc = a, x = extra })
+	end
+	for id, st in pairs(STEPS) do
+		if type(st) == "table" and type(st.choices) == "table" and #st.choices > 0 and not st.ending and not st.badEnding and not st.route and not st.router then
+			out.n += 1
+			local d, k = dests(st), 0
+			for _ in pairs(d) do k += 1 end
+			if k == 1 then
+				note("single", id, st, #st.choices)
+				if #st.choices >= 2 then note("fans", id, st, #st.choices) end
+			elseif k >= 2 then
+				local sets, ids = {}, {}
+				for to in pairs(d) do table.insert(ids, to); sets[to] = reach(to) end
+				local best          -- every road meets at one chapter, and the longest of them is shorter than N
+				for node, d0 in pairs(sets[ids[1]]) do
+					local worst = d0
+					for i = 2, #ids do local di = sets[ids[i]][node]; if not di then worst = nil break end; if di > worst then worst = di end end
+					if worst and (not best or worst < best) then best = worst end
+				end
+				if best and best < N then note("rejoin", id, st, best) end
+			end
+		end
+	end
+	return out
+end
+local function report(STEPS)
+	local RunService = game:GetService("RunService")
+	if not (RunService:IsClient() and RunService:IsStudio()) then return end          -- a dev check: Studio only
+	local ok, r = pcall(F.check, STEPS, 2)
+	if not ok then warn("XianFate.check: " .. tostring(r)); return end
+	local arcs = {}
+	for a, v in pairs(r.byArc) do table.insert(arcs, { a = a, s = v.single, f = v.fans, r = v.rejoin }) end
+	table.sort(arcs, function(x, y) return (x.s + x.r) > (y.s + y.r) end)
+	local function cap(t, n) local o = {}; for i = 1, math.min(n, #t) do o[i] = t[i] end; return o end
+	local lp = game:GetService("Players").LocalPlayer
+	if lp then lp:SetAttribute("FateCheck", game:GetService("HttpService"):JSONEncode({ stats = F.stats, n = r.n, single = #r.single, fans = #r.fans, rejoin = #r.rejoin, arcs = cap(arcs, 60), fanList = cap(r.fans, 80) })) end
+	if lp and not F._jump then          -- Studio-only test door: fire RS.FateJump with a step id to jump there (test saves only)
+		F._jump = true
+		local be = Instance.new("BindableEvent"); be.Name = "FateJump"; be.Parent = RS
+		be.Event:Connect(function(id) pcall(function() require(RS:WaitForChild("XianStoryX")).goArc({ id = "fate_test", title = "Test", start = id }) end) end)
+	end
+end
+
 -- ══════════════════════════════════════════════ install (called last by XianStoryX.install)
 function F.install(STEPS, A)
 	A = A or {}; A.list = A.list or {}
 	local before = F.audit(STEPS)
 	installRid(STEPS)
+	installReveal(STEPS)
+	local aok, hand = pcall(function() return require(RS:WaitForChild("XianArcsB")).install(STEPS) end)          -- hand-written branches
+	if not aok then warn("XianArcsB: " .. tostring(hand)); hand = 0 end
 	installCameos(STEPS, A)
 	installHunt(STEPS, A)
 	local bodies = installBodies(STEPS, A)
 	installHard(STEPS, A)
 	local kills = installKills(STEPS)
+	local bok, fans, braids = pcall(function() return require(RS:WaitForChild("XianBraid")).install(STEPS) end)          -- fans become three roads
+	if not bok then warn("XianBraid: " .. tostring(fans)); fans, braids = 0, 0 end
 	local webbed = installWeb(STEPS)
 	pcall(F.installSects)
 	local after, total = F.audit(STEPS)
-	F.stats = { kills = kills, bodies = bodies, webbed = webbed, singleBefore = before, singleAfter = after, steps = total }
+	F.stats = { kills = kills, bodies = bodies, hand = hand, fans = fans, braids = braids, webbed = webbed, singleBefore = before, singleAfter = after, steps = total }
+	pcall(report, STEPS)
 	return F.stats
 end
 return F
