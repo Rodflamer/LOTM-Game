@@ -22,6 +22,13 @@ Rules:
 
 ---
 
+## 2026-12-18 Peak Martial v28 part 18: cultivation-genre research applied to the cross roads
+- Researched what readers praise and criticise in cultivation novels and manhwa (Reverend Insanity, Lord of the Mysteries, Shadow Slave, Return of the Blossoming Blade, ORV, web-serial craft, Daoist terms). Notes in Obsidian "Peak Martial/19 Story craft research".
+- Applied to 35 chapters (cx_formation/throne/xian, cxf_*, cxt_*, cxw_*, cxx_*, xr_*): companions act on their own, a light beat inside heavy scenes, a hook at each chapter end. Fixed the heir's pronoun in cxw_kin1 (she).
+- New module XianBeats14; XianUpdates line added. Tested on PMTEST45, 0 errors; real key restored (real=1 pmt=0 stray=0).
+- Chapters under 450 chars: 147 -> 116 (left: the eastern/archive/stonegate main arc and some side roads).
+
+
 ## 2026-12-18 Peak Martial v28 part 17: path sagas and hidden trials rewritten
 - 120 chapters at full length: Architect (ar_*), Beast (bt_*), Demon (dm_*), Human (hm_*), No Path (nn_*), Weaver (wv_*), Hybrid (hy_*), the Watcher (wt_*), and the four hidden trials (hb_archive/door/throne/xu, incl. their bad endings). Same events and choices.
 - New modules XianBeats11-13. XianUpdates line added.
