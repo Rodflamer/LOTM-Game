@@ -468,7 +468,7 @@ local function take(G, t, seed, salt)
 end
 local memo = {}          -- the same chapter reads the same every time it is drawn this session
 function P.wrap(G, step, body)
-	if type(body) ~= "string" or #body >= 650 or not step or not step.arcTitle or step.braid or step.detour or step.badEnding then return body end
+	if type(body) ~= "string" or #body >= 650 or not step or not step.arcTitle or step.braid or step.detour or step.badEnding or step.novel then return body end
 	local id = tostring(step.id or "")
 	local mk = id .. "|" .. #body
 	if memo[mk] then return memo[mk] end

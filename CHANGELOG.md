@@ -22,6 +22,13 @@ Rules:
 
 ---
 
+## 2026-12-18 Peak Martial v28 part 15: arc beats rewritten (place v709)
+- All 461 short arc beats (companions, fates, cross-roads, consequence quests, mirror/third-road/gate trials) rewritten by hand as 3-5 paragraph scenes, same events and choices. Avg ~600 chars (was ~200).
+- New modules XianBeats1-6 (chapter id -> text). XianStoryX.install applies any RS `XianBeatsN` module over STEPS (logText + `novel` flag); XianProse.wrap skips `novel` steps.
+- XianUpdates line added. Tested on PMTEST42: rewritten text shown in game, pager pages long beats, 0 errors; real key restored.
+- Not covered: menace_* (dynamic text), hard_* and gen_* (hard mode / generated).
+
+
 ## v28 part 14: the story told like a novel (2026-12-18, place v704)
 - New module `XianProse`:
   - Full-length rewrites of the 36 braided-road scenes (`XianBraid` S1/S2), the 12 detours, and 8 "After" chapters (`XianExpand`, up from 6). Same events and same choices, told at 3 to 5 paragraphs instead of 2 sentences. These shared scenes carry about 2,300 of the 3,404 chapters.

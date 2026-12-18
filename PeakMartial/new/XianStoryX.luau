@@ -889,5 +889,12 @@ function X.install(STEPS)
 	local ok8, e8 = pcall(function() return require(RS:WaitForChild("XianFate")).install(STEPS, X.arcs) end); if not ok8 then warn("XianFate: " .. tostring(e8)) end          -- v27: HARD, kills as fights, sects, bodies, the web
 	local ok9, e9 = pcall(function() return require(RS:WaitForChild("XianWeb")).install(STEPS, X.arcs) end); if not ok9 then warn("XianWeb: " .. tostring(e9)) end          -- v28: every arc crosses two others
 	local ok10, e10 = pcall(function() return require(RS.XianWeb).widen(STEPS) end); if not ok10 then warn("XianWeb.widen: " .. tostring(e10)) end          -- v28: three ways on, everywhere
+	for _, m in ipairs(RS:GetChildren()) do          -- v28 part 15: the story beats rewritten at novel length (XianBeats1, 2, ...: chapter id -> text)
+		if m:IsA("ModuleScript") and m.Name:match("^XianBeats%d+$") then
+			local okB, B = pcall(require, m)
+			if okB and type(B) == "table" then for id, t in pairs(B) do local s = STEPS[id]; if s and type(t) == "string" then s.logText = t; s.novel = true end end
+			else warn("XianStoryX: " .. m.Name .. ": " .. tostring(B)) end
+		end
+	end
 end
 return X
