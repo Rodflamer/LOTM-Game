@@ -7,7 +7,7 @@ pg:SetAttribute("XianIntroShown", true)
 local Art = require(RS:WaitForChild("XianTitleArt"))
 local C3, U, V2 = Color3.fromRGB, UDim2.new, Vector2.new
 local sg = Instance.new("ScreenGui"); sg.Name = "XianIntroScreen"; sg.DisplayOrder = 999; sg.IgnoreGuiInset = true; sg.ResetOnSpawn = false; sg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling; sg.Parent = pg
-local art = Art.build(sg, 1)
+local art = { stop = function() end }          -- v28: the drawn scenery is built only when there is no painting (it flashed between the intro and the title screen)
 -- v27 part 4: the painted cold open sits over the drawn one once its image is imported (XianArt "intro")
 local paint do
 	local ok, PA = pcall(function() return require(RS:WaitForChild("XianArt", 5)) end)
@@ -25,6 +25,8 @@ local paint do
 		local bg = Instance.new("UIGradient"); bg.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.22, 0), NumberSequenceKeypoint.new(0.78, 0), NumberSequenceKeypoint.new(1, 1) }); bg.Parent = band
 	end
 end
+if not paint then art = Art.build(sg, 1) end
+task.spawn(function() pcall(function() local Cin = require(RS:WaitForChild("XianCinema", 5)); if Cin and Cin.TITLE then game:GetService("ContentProvider"):PreloadAsync({ Cin.TITLE }) end end) end)          -- v28: the title painting is ready when the intro lifts
 local function lbl(s, size, col, y, font)
 	local l = Instance.new("TextLabel"); l.BackgroundTransparency = 1; l.AnchorPoint = V2(0.5, 0.5); l.Position = U(0.5, 0, y, 0); l.Size = U(1, 0, 0, size + 8)
 	l.Font = font or Enum.Font.GothamBold; l.TextSize = size; l.TextColor3 = col; l.Text = s; l.TextTransparency = 1; l.ZIndex = 20; l.Parent = sg

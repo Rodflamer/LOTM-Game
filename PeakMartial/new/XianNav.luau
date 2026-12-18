@@ -269,7 +269,10 @@ function N.start(ctx, Shared, again)          -- again: after Nirvana, choose a 
 	if sm and not again then sm.Visible = false; sm:GetPropertyChangedSignal("Visible"):Connect(function() if sm.Visible then sm.Visible = false end end) end
 	local Z = 230
 	local f = mk("Frame", gui, { Name = "XStart", Size = U(1, 0, 1, 0), BackgroundColor3 = C3(9, 8, 15), BorderSizePixel = 0, ZIndex = 200 })
-	local art = require(RS:WaitForChild("XianTitleArt")).build(f, 200)
+	local art do          -- v28: no drawn scenery under the title painting (it showed while the painting loaded)
+		local okT, CinT = pcall(function() return require(RS:WaitForChild("XianCinema")) end)
+		art = (okT and CinT and CinT.TITLE) and { stop = function() end } or require(RS:WaitForChild("XianTitleArt")).build(f, 200)
+	end
 	do          -- v24: the painted key art over the drawn scenery, and a soft dark band so the title and buttons stay readable
 		local okC, Cin = pcall(function() return require(RS:WaitForChild("XianCinema")) end)
 		if okC and Cin and Cin.TITLE then

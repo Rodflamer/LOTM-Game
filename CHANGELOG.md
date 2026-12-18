@@ -22,6 +22,13 @@ Rules:
 
 ---
 
+## v28 part 13: loading screen, White Room questions, update log, chapter paintings started (2026-12-18, place v703)
+- The old drawn title scenery no longer flashes between the painted intro and the BEGIN screen. `XianIntro` and `XianNav.start` build the drawn scenery only when there is no painting, and the intro preloads the title painting.
+- Xian's twenty questions are now an instant action in the White Room ("Answer Xian's questions"; in hard mode, "Answer what asks you"). They no longer pop up on their own, and the card stays until the questions are answered (`XianStoryX.instants` and `act`, `XianMind.page`).
+- In-game update log (`XianUpdates`): a new "v28 part 3: Who You Are" entry covering personality, drift, Righteous and Unhinged, habit echoes, the story web, battles and arsenal, cinematic mode, the new paintings, Where am I?, and Restore.
+- Chapter paintings: `art/gen_v28e.py` writes 3,356 jobs (`jobs_v28e.json`), one per chapter that has no painting yet. That covers every story, plus 6 hard-mode chapters with a colder, crueller look. They run in play order: prologue, beginnings, main roads, then arcs. `gen_v28e.ps1` writes to `art/out/chapters/<chapter id>.png` and can be re-run (it skips files that exist).
+- Check: PMTEST40 showed only KeyArt behind the title (no drawn frames); the White Room showed the instant card and no popup; clicking it opened "Xian asks"; 0 errors.
+
 ## v28 part 12: the last missing paintings (2026-12-18, place v700)
 - 151 paintings from the retry run wired into `XianArt` (one `MORE` table merged into the lookup):
   - 61 weapons (`wp_`)

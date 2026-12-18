@@ -163,6 +163,15 @@ end
 function X.instants(G, step)
 	local out = {}
 	for _, i in ipairs(step.instants or {}) do table.insert(out, i) end
+	if tostring(step.id):find("^pm_pro_white") then          -- v28: Xian's twenty questions, as the White Room's first instant action, until you have answered them
+		local okM, Mi = pcall(function() return require(RS.XianMind) end)
+		if okM and Mi and not Mi.type(G) then
+			local hard = G.flags and G.flags.hard
+			table.insert(out, 1, { id = "xian_questions", title = hard and "Answer what asks you" or "Answer Xian's questions",
+				text = hard and "Something in the white wants to know what you are. Twenty questions. It does not say why." or "Xian wants to know you before the road begins. Twenty questions, about two minutes. Your answers decide who you are.",
+				need = 0, mindQuiz = true })
+		end
+	end
 	for _, e in ipairs(X.echoesOf(G, step)) do table.insert(out, { id = e.id, title = e.title, text = e.text, fx = e.fx, tag = e.tag, need = 0, echo = e.line, flag = e.flag }) end
 	local have = #out
 	if step.noInstants or step.id == "pregame" or step.location == "void" or step.location == "real_world" then return out end
@@ -634,6 +643,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					if #shut > 0 then d = d .. NL .. "WARNING: closes the choice \"" .. table.concat(shut, "\", \"") .. "\"" end
 					if pc then d = d .. NL .. "Prepares the choice \"" .. pc .. "\": it opens even if you lack its needs." end
 					local function act()
+						if i.mindQuiz then pcall(function() require(RS.XianMind).quiz(S) end); return end          -- v28: the questions open; the card stays until they are answered
 						prog.inst[key] = true
 						if pc then prog.prep = prog.prep or {}; prog.prep[pc] = i.title end
 						if cost then G.spiritStones = math.max(0, (G.spiritStones or 0) - cost) end

@@ -286,8 +286,7 @@ function M.page(S, step)
 	local G = S.G; local X = require(RS.XianStoryX)
 	if not M.type(G) then
 		local white = step.id and step.id:find("^pm_pro_white")
-		X.slim(S.instCol, "\u{2753}  " .. (F(G).hard and "Something asks who you are. Answer it." or "Xian has questions for you. Answer them (2 minutes)."), C3(200, 220, 255), function() M.quiz(S) end)
-		if white and not M._asked then M._asked = true; task.delay(1.2, function() if not M.type(G) then M.quiz(S) end end) end
+		if not white then X.slim(S.instCol, "\u{2753}  " .. (F(G).hard and "Something asks who you are. Answer it." or "Xian has questions for you. Answer them (2 minutes)."), C3(200, 220, 255), function() M.quiz(S) end) end          -- v28: in the White Room it is an instant action
 		return
 	end
 	local s = M.strain(G)
