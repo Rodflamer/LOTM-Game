@@ -22,6 +22,15 @@ Rules:
 
 ---
 
+## 2026-12-18 Peak Martial v28 part 21: admin panel rework, Xian questions fix
+- Xian's twenty questions no longer show before the White Room: the Journey prompt only appears after a pm_pro_white* chapter was visited, never on real-world prologue chapters (XianMind.page).
+- Admin panel fits any screen (scales to 92% x 84% up to 460x680, scrolls inside, two-column buttons with scaled text, close X).
+- Separate story setters: ORIGINAL STORY (jump to chapter / restart, clears flags.hard) and HARD STORY (jump / restart, sets flags.hard).
+- Target picker: ALL PLAYERS or any player; every give goes to the picked target (server fans "ALL" out to every client).
+- GLOBAL section: announce, luck x2, Qi x2, luck+Qi x3, end server event, heal everyone. Moderation split out.
+- Synced to Studio (hashes match); not playtested yet (the user's playtest was running), place not saved yet.
+
+
 ## 2026-12-18 Peak Martial v28 part 20: endings remember your life
 - XianDepth.afterword: every good ending (not bad endings, not hard mode) closes with an AFTERWARDS passage of up to four lines: what became of main-road people whose chapters you visited (Bao, Dao Wei, the ruins scholar, the frozen ascetic, the temple nun, the spring stag, Ironveil, the bandits, the silent village, the Stonegate girl, the Archivist, Shan/Riv/Bai Feng), then one friend, one of the dead, one enemy and one debt from G.world by name. Lines are worded to hold whatever you chose.
 - Tested on PMTEST47 (hm_end_master, wv_end_free): passage shown with road lines and a remembered friend, 0 game errors; real key restored (real=1 pmt=0 stray=0).

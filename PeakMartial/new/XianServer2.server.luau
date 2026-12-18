@@ -6,7 +6,7 @@ local OWNER = 101860718                     -- tyrengramm (by UserId: names can 
 local admins = { [OWNER] = true }
 local last = {}
 local OK = {}
-for w in ("stones realm stage karma talent insight path rerolls house facilities meridians work mastery refine harmony contribution reincarnations nirvanas story heal qi paths arcs tutorial storyreset essence vigour pets constitutions"):gmatch("%S+") do OK[w] = true end
+for w in ("stones realm stage karma talent insight path rerolls house facilities meridians work mastery refine harmony contribution reincarnations nirvanas story heal qi paths arcs tutorial storyreset essence vigour pets constitutions storyorig storyhard resetorig resethard"):gmatch("%S+") do OK[w] = true end
 cmd.OnServerEvent:Connect(function(plr, action, target, value)
 	if type(action) ~= "string" then return end
 	if action == "@hello" then if admins[plr.UserId] then show:FireClient(plr) end return end
@@ -18,7 +18,11 @@ cmd.OnServerEvent:Connect(function(plr, action, target, value)
 	if action == "@say" and type(value) == "string" then
 		local ok, r = pcall(function() return game:GetService("TextService"):FilterStringAsync(value, plr.UserId):GetNonChatStringForBroadcastAsync() end)
 		if ok then apply:FireAllClients("say", r) end
-	elseif action == "@luck" or action == "@qi" then apply:FireAllClients("event", action:sub(2), 2)
+	elseif action == "@luck" or action == "@qi" or action == "@both" then apply:FireAllClients("event", action:sub(2), math.clamp(tonumber(value) or 2, 1, 5))
+	elseif action == "@endevent" then apply:FireAllClients("event", "end")
+	elseif action == "@allheal" then apply:FireAllClients("set", "heal")
+	elseif target == "ALL" then          -- v28 part 21: give to every player in this server
+		if OK[action] and (value == nil or type(value) == "number" and value == value or type(value) == "string") then apply:FireAllClients("set", action, value) end
 	elseif typeof(target) == "Instance" and target:IsA("Player") then
 		if action == "@kick" then if target.UserId ~= OWNER then target:Kick("Removed by an admin: " .. tostring(value)) end
 		elseif action == "@grant" or action == "@revoke" then

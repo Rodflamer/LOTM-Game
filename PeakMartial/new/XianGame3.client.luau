@@ -63,7 +63,10 @@ local DO = {
 	house = function(v) Core.abode(G).level = math.clamp(math.floor(v), 1, 10) end, facilities = function(v) for h, l in ipairs(Core.Life.UPS) do if h <= (tonumber(v) or 10) then for _, u in ipairs(l) do Core.Life.yard(G)[u[1]] = true end end end end, vigour = function() Core.Life.forest(G).e = 30 end, pets = function() for _, x in ipairs(Core.Life.PETS) do Core.Life.forest(G).pets[x[1]] = { lv = 5, xp = 0, n = 1 } end end, constitutions = function() for _, c in ipairs(Core.Life.CON) do Core.Life.conData(G).own[c[1]] = 1 end end,
 	meridians = function(v) G.meridians = math.max(0, math.floor(v)) end, work = function(v) Core.work(G).level = math.clamp(math.floor(v), 0, 100) end, mastery = function(v) Core.weaponData(G).mastery = math.clamp(math.floor(v), 0, 50) end, refine = function(v) Core.weaponData(G).refine = math.clamp(math.floor(v), 0, 20) end,
 	harmony = function(v) G.hybridLevel = math.clamp(math.floor(v), 0, 30) end, contribution = function(v) G.contribution = math.max(0, (G.contribution or 0) + v) end, reincarnations = function(v) G.reincarnations = math.max(0, math.floor(v)) end, nirvanas = function(v) G.nirvanas = math.max(0, math.floor(v)) end,
-	story = function(v) if type(v) == "string" and #v < 60 then G.flags.storyStep = v; if Shared.storyRender then Shared.storyRender() end end end, heal = function() G.hp = G.hpMax end, qi = function() G.qi = Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0) - 1 end,
+	story = function(v) if type(v) == "string" and #v < 60 then G.flags.storyStep = v; if Shared.storyRender then Shared.storyRender() end end end,
+	storyorig = function(v) if type(v) == "string" and #v < 60 then G.flags.hard = nil; G.flags.storyStep = v; if Shared.storyRender then Shared.storyRender() end end end,          -- v28 part 21: original story only
+	storyhard = function(v) if type(v) == "string" and #v < 60 then G.flags.hard = true; G.flags.storyStep = v; if Shared.storyRender then Shared.storyRender() end end end,
+	heal = function() G.hp = G.hpMax end, qi = function() G.qi = Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0) - 1 end,          -- v28 part 21: storyorig / storyhard above
 	paths = function() G.pathsExperienced = { "beast", "demon", "human", "architect", "weaver" } end, essence = function(v) G.essence = math.max(0, (G.essence or 0) + v) end,
 	storyreset = function()
 		local f = {}; for k, v in pairs(G.flags or {}) do if k == "tutorialDone" or k == "tutorial11" or k == "quiet" then f[k] = v end end
@@ -74,6 +77,8 @@ local DO = {
 		if Shared.miles then Shared.miles.reset() end
 		pcall(Flow.rebuild)
 	end,
+	resetorig = function() DO.storyreset(); G.flags.hard = nil; if Shared.storyRender then Shared.storyRender() end end,
+	resethard = function() DO.storyreset(); G.flags.hard = true; if Shared.storyRender then Shared.storyRender() end end,
 	arcs = function() G.arcSeen = {}; G.arcClock = 9 end, tutorial = function() P.tutorial(true) end,
 }
 Shared.storyReset = function() G._undo = nil; DO.storyreset(); P.toast("Story reset. Everything else is kept.", GOLD) end
@@ -87,7 +92,8 @@ ctx.arcTestDeath = Shared.arcTestDeath          -- v22: Settings > Reset story
 if apply then apply.OnClientEvent:Connect(function(kind, a, b)
 	if kind == "set" and DO[a] then DO[a](b); refresh(); P.toast("Admin: " .. a .. " " .. tostring(b or ""), GOLD)
 	elseif kind == "say" then P.toast(tostring(a), GOLD, 8)
-	elseif kind == "event" then Shared.event = { luck = a == "luck" and b or nil, qi = a == "qi" and b or nil, till = os.clock() + 600 }; P.toast((a == "luck" and "Server luck event" or "Server Qi event") .. " x" .. tostring(b) .. " for 10 minutes", GREEN, 6) end
+	elseif kind == "event" and a == "end" then Shared.event = nil; P.toast("Server event ended", GOLD, 4)
+	elseif kind == "event" then Shared.event = { luck = (a == "luck" or a == "both") and b or nil, qi = (a == "qi" or a == "both") and b or nil, till = os.clock() + 600 }; P.toast((a == "luck" and "Server luck event" or a == "both" and "Server luck and Qi event" or "Server Qi event") .. " x" .. tostring(b) .. " for 10 minutes", GREEN, 6) end
 end) end
 local function adminPanel()
 	local pg = Players.LocalPlayer.PlayerGui
@@ -95,38 +101,46 @@ local function adminPanel()
 	for _, d in ipairs(pg:GetDescendants()) do if d.Name == "XianAdminPanel" then d:Destroy() end end
 	local sg = kit.mk("ScreenGui", pg, { Name = "XianAdmin11", DisplayOrder = 90, ResetOnSpawn = false, IgnoreGuiInset = true })
 	local open = kit.button(sg, "ADMIN", Color3.fromRGB(200, 100, 255), nil, { Size = UDim2.new(0, 70, 0, 24), AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -10, 1, -10) })
-	local f = kit.round(kit.mk("Frame", sg, { Size = UDim2.new(0, 420, 0, 470), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.45, 0), BackgroundColor3 = Color3.fromRGB(14, 9, 26), Visible = false, Active = true, Draggable = true }), 10); kit.line(f, Color3.fromRGB(200, 100, 255), 1.5)
+	local f = kit.round(kit.mk("Frame", sg, { Size = UDim2.new(0.92, 0, 0.84, 0), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0), BackgroundColor3 = Color3.fromRGB(14, 9, 26), Visible = false, Active = true, Draggable = true }), 10); kit.line(f, Color3.fromRGB(200, 100, 255), 1.5)
 	local s = kit.mk("ScrollingFrame", f, { Size = UDim2.new(1, -16, 1, -16), Position = UDim2.new(0, 8, 0, 8), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 4, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y }); kit.mk("UIListLayout", s, { Padding = UDim.new(0, 7), SortOrder = Enum.SortOrder.LayoutOrder })
+	kit.mk("UISizeConstraint", f, { MaxSize = Vector2.new(460, 680), MinSize = Vector2.new(260, 220) })          -- v28 part 21: fits any screen, scrolls inside
 	open.MouseButton1Click:Connect(function() f.Visible = not f.Visible end)
-	kit.text(s, "ADMIN", 17, Color3.fromRGB(215, 150, 255), Enum.Font.GothamBold)
+	local function fit(b) if typeof(b) == "Instance" and b:IsA("GuiButton") then b.TextScaled = true; b.TextWrapped = true; kit.mk("UITextSizeConstraint", b, { MaxTextSize = 12, MinTextSize = 7 }) end return b end
+	local head = kit.mk("Frame", s, { BackgroundTransparency = 1, Size = UDim2.new(1, -6, 0, 26) })
+	local ttl = kit.text(head, "ADMIN", 17, Color3.fromRGB(215, 150, 255), Enum.Font.GothamBold); if typeof(ttl) == "Instance" then ttl.Size = UDim2.new(1, -34, 1, 0) end
+	fit(kit.button(head, "X", RED, function() f.Visible = false end, { Size = UDim2.new(0, 28, 0, 24), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 0) }))
 	local target = Players.LocalPlayer
 	local who = kit.text(s, "", 13, GOLD, Enum.Font.GothamBold)
 	local list = kit.row(s, 30); kit.mk("UIListLayout", list, { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 4), Wraps = true }); list.AutomaticSize = Enum.AutomaticSize.Y
-	local function players()
-		kit.wipe(list); who.Text = "Target: " .. target.Name
-		for _, pl in ipairs(Players:GetPlayers()) do kit.button(list, pl.Name, pl == target and GOLD or Color3.fromRGB(110, 100, 140), function() target = pl; players() end, { Size = UDim2.new(0, 120, 0, 26), TextSize = 11 }) end
+	local function players()          -- v28 part 21: pick any player, or ALL PLAYERS; every give below goes to the target
+		kit.wipe(list); who.Text = "Giving to: " .. (target == "ALL" and "ALL PLAYERS in this server" or target.Name .. (target == Players.LocalPlayer and " (you)" or ""))
+		fit(kit.button(list, "ALL PLAYERS", target == "ALL" and GOLD or GREEN, function() target = "ALL"; players() end, { Size = UDim2.new(0.31, 0, 0, 26) }))
+		for _, pl in ipairs(Players:GetPlayers()) do fit(kit.button(list, pl.Name, pl == target and GOLD or Color3.fromRGB(110, 100, 140), function() target = pl; players() end, { Size = UDim2.new(0.31, 0, 0, 26) })) end
 	end
-	players(); Players.PlayerAdded:Connect(players); Players.PlayerRemoving:Connect(function() task.wait(); if not target.Parent then target = Players.LocalPlayer end; players() end)
+	players(); Players.PlayerAdded:Connect(players); Players.PlayerRemoving:Connect(function() task.wait(); if target ~= "ALL" and not target.Parent then target = Players.LocalPlayer end; players() end)
 	local box = kit.round(kit.mk("TextBox", s, { Size = UDim2.new(1, -6, 0, 32), BackgroundColor3 = Color3.fromRGB(28, 20, 46), TextColor3 = Color3.new(1, 1, 1), PlaceholderText = "value (1000, 1e9, demon, a message...)", Text = "", Font = Enum.Font.Gotham, TextSize = 13, ClearTextOnFocus = false }), 6)
 	local function section(name, items)
 		kit.text(s, name, 12, Color3.fromRGB(170, 160, 200), Enum.Font.GothamBold)
-		local g = kit.mk("Frame", s, { BackgroundTransparency = 1, Size = UDim2.new(1, -6, 0, 0), AutomaticSize = Enum.AutomaticSize.Y }); kit.mk("UIGridLayout", g, { CellSize = UDim2.new(1 / 3, -4, 0, 30), CellPadding = UDim2.new(0, 4, 0, 4) })
+		local g = kit.mk("Frame", s, { BackgroundTransparency = 1, Size = UDim2.new(1, -6, 0, 0), AutomaticSize = Enum.AutomaticSize.Y }); kit.mk("UIGridLayout", g, { CellSize = UDim2.new(0.5, -4, 0, 30), CellPadding = UDim2.new(0, 4, 0, 4) })
 		for _, it in ipairs(items) do
-			kit.button(g, it[1], it[4] or Color3.fromRGB(150, 110, 220), function()
+			fit(kit.button(g, it[1], it[4] or Color3.fromRGB(150, 110, 220), function()
 				local v = box.Text
 				if it[3] == "n" then v = tonumber(v); if not v then P.toast("Type a number in the box", RED) return end
 				elseif it[3] == "s" then if v == "" then P.toast("Type a value in the box", RED) return end
 				else v = it[3] end
-				cmd:FireServer(it[2], target, v)
-			end, { TextSize = 11 })
+				cmd:FireServer(it[2], it[5] and Players.LocalPlayer or target, v)
+			end, { TextSize = 11 }))
 		end
 	end
 	section("PROGRESS", { { "Realm (0-30)", "realm", "n" }, { "Stage (0-9)", "stage", "n" }, { "Fill Qi", "qi" }, { "Talent", "talent", "n" }, { "Insight", "insight", "n" }, { "Karma", "karma", "n" }, { "Path", "path", "s" }, { "Reincarnations", "reincarnations", "n" }, { "Nirvanas", "nirvanas", "n" } })
 	section("ECONOMY", { { "Give stones", "stones", "n" }, { "Give rerolls", "rerolls", "n" }, { "Give essence", "essence", "n" }, { "Contribution", "contribution", "n" }, { "Meridians", "meridians", "n" }, { "Work level", "work", "n" }, { "House tier", "house", "n" }, { "Yards to house", "facilities", "n" }, { "Full vigour", "vigour" }, { "All pets", "pets" }, { "Constitutions", "constitutions" } })
 	section("COMBAT AND HYBRID", { { "Mastery", "mastery", "n" }, { "Refine", "refine", "n" }, { "Heal", "heal" }, { "Harmony", "harmony", "n" }, { "Walk all paths", "paths" } })
-	section("STORY", { { "Jump to step id", "story", "s" }, { "Reset whole story", "storyreset", nil, RED }, { "Reset arcs", "arcs" }, { "Show tutorial", "tutorial" } })
-	section("SERVER", { { "Announce", "@say", "s", GREEN }, { "Luck x2, 10 min", "@luck", 2, GREEN }, { "Qi x2, 10 min", "@qi", 2, GREEN }, { "Kick target", "@kick", "s", RED }, { "Make admin", "@grant", nil, RED }, { "Remove admin", "@revoke", nil, RED } })
-	kit.text(s, "Everything you press is logged on the server.", 11, Color3.fromRGB(140, 130, 160))
+	section("ORIGINAL STORY (normal mode)", { { "Jump to chapter id", "storyorig", "s" }, { "Restart original story", "resetorig", nil, RED } })
+	section("HARD STORY (the world hates you)", { { "Jump to chapter id", "storyhard", "s", Color3.fromRGB(150, 60, 70) }, { "Restart hard story", "resethard", nil, RED } })
+	section("STORY TOOLS", { { "Reset arcs", "arcs" }, { "Show tutorial", "tutorial" } })
+	section("GLOBAL (every player in this server)", { { "Announce", "@say", "s", GREEN }, { "Luck x2, 10 min", "@luck", 2, GREEN }, { "Qi x2, 10 min", "@qi", 2, GREEN }, { "Luck+Qi x3, 10 min", "@both", 3, GREEN }, { "End server event", "@endevent", nil, GREEN }, { "Heal everyone", "@allheal", nil, GREEN } })
+	section("MODERATION (target)", { { "Kick target", "@kick", "s", RED }, { "Make admin", "@grant", nil, RED }, { "Remove admin", "@revoke", nil, RED } })
+	kit.text(s, "Pick ALL PLAYERS above to give anything to everyone. Everything you press is logged on the server.", 11, Color3.fromRGB(140, 130, 160))
 end
 local show = RS:WaitForChild("AdminShow", 20)
 if show then show.OnClientEvent:Connect(adminPanel) end
