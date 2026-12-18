@@ -22,6 +22,11 @@ Rules:
 
 ---
 
+## v28 part 7: painted cold open (2026-12-18, place v693)
+- **What:** the opening screen no longer shows the old flat vector mountains and moon. Until its own painting (art/out/screens/intro.png) is imported, it uses the title-screen painting, with the same dark band behind the words as the title screen, so it dissolves straight into it.
+- **Where:** `StarterGui.XianIntro`.
+- **Check:** PMTEST34: the cold open shows the painting, title readable, 0 errors.
+
 ## v28 part 6: prologue paintings wired (2026-12-18, place v692)
 - **What:** the 14 prologue and wake-up paintings (the five wake-ups, meeting Xian, the pregame and the seven White Room scenes, hard road included) now show on the story card and the cinema screen.
 - **Where:** `ReplicatedStorage.XianArt` (A.STEPS; XianCinema reads it as Cin.ART.steps).

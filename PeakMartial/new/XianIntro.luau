@@ -12,10 +12,17 @@ local art = Art.build(sg, 1)
 local paint do
 	local ok, PA = pcall(function() return require(RS:WaitForChild("XianArt", 5)) end)
 	local id = ok and PA and PA.id("intro")
+	if not id then          -- v28: no intro painting yet? use the title painting, so the cold open never shows the old flat drawing
+		local okC, Cin = pcall(function() return require(RS:WaitForChild("XianCinema", 5)) end)
+		id = okC and Cin and Cin.TITLE or nil
+	end
 	if id then
 		paint = Instance.new("ImageLabel"); paint.Name = "IntroArt"; paint.BackgroundTransparency = 1; paint.AnchorPoint = Vector2.new(0.5, 0.5); paint.Position = UDim2.new(0.5, 0, 0.5, 0)
 		paint.Size = UDim2.new(1.06, 0, 1.06, 0); paint.Image = id; paint.ScaleType = Enum.ScaleType.Crop; paint.ZIndex = 10; paint.Parent = sg
 		TS:Create(paint, TweenInfo.new(14, Enum.EasingStyle.Sine), { Size = UDim2.new(1.14, 0, 1.14, 0) }):Play()
+		local band = Instance.new("Frame"); band.Name = "Band"; band.AnchorPoint = Vector2.new(0.5, 0); band.Position = UDim2.new(0.5, 0, 0, 0); band.Size = UDim2.new(0, 860, 1, 0)
+		band.BackgroundColor3 = Color3.fromRGB(6, 5, 10); band.BackgroundTransparency = 0.3; band.BorderSizePixel = 0; band.ZIndex = 11; band.Parent = sg          -- keeps the title readable over the painting
+		local bg = Instance.new("UIGradient"); bg.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.22, 0), NumberSequenceKeypoint.new(0.78, 0), NumberSequenceKeypoint.new(1, 1) }); bg.Parent = band
 	end
 end
 local function lbl(s, size, col, y, font)
