@@ -26,6 +26,67 @@ function B.family(name)
 	for _, f in ipairs(FAM) do for _, w in ipairs(f[2]) do if string.find(n, w, 1, true) then return f[1], f[3] end end end
 	return "pierce", "Breaks through guards."
 end
+-- v28: real move sets. Each element family and each weapon type has 4 arts; you carry 4 (your arsenal) into every fight.
+-- m = damage x attack, n = hits, fx = burn / stun / chill / drain / mend / pierce / guard / focus
+local function mv(id, name, cost, m, n, fx, desc) return { id = id, name = name, cost = cost, m = m, n = n or 1, fx = fx, desc = desc } end
+B.MOVES = {
+	burn = { mv("burn1", "Ember Palm", 1, 0.9, 1, "burn", "A hot palm. Burns for three rounds."), mv("burn2", "Ash Wind", 2, 0.6, 3, "burn", "Three gusts of cinders."),
+		mv("burn3", "Furnace Heart", 2, 0.4, 1, "focus", "Stoke your core: +2 Focus."), mv("burn4", "Sunfall", 3, 2.4, 1, "burn", "The sky's fire, brought down.") },
+	stun = { mv("stun1", "Spark Finger", 1, 0.8, 1, "stun", "A jolt to a nerve. May stun."), mv("stun2", "Rolling Thunder", 2, 0.55, 3, "stun", "Three cracks of lightning."),
+		mv("stun3", "Storm Step", 1, 0.7, 1, "guard", "Strike and slip aside: you are guarding."), mv("stun4", "Heaven's Verdict", 3, 2.2, 1, "stun", "A bolt that judges.") },
+	chill = { mv("chill1", "Frost Touch", 1, 0.8, 1, "chill", "Numbs. Its next attack is weaker."), mv("chill2", "River Coil", 2, 0.5, 3, "chill", "Water wraps and squeezes."),
+		mv("chill3", "Still Pond", 1, 0.3, 1, "mend", "Calm water closes your wounds."), mv("chill4", "Glacier Fall", 3, 2.3, 1, "chill", "A mountain of ice.") },
+	drain = { mv("drain1", "Shadow Bite", 1, 0.9, 1, "drain", "Takes a little of its life."), mv("drain2", "Hungry Dark", 2, 0.55, 3, "drain", "Three mouths in the dark."),
+		mv("drain3", "Void Veil", 1, 0.4, 1, "guard", "Wrap yourself in nothing: you are guarding."), mv("drain4", "Night Eats the Sun", 3, 2.2, 1, "drain", "Everything it has, yours.") },
+	mend = { mv("mend1", "Green Breath", 1, 0.7, 1, "mend", "A blow that heals you."), mv("mend2", "Thorn Rain", 2, 0.5, 3, "pierce", "Thorns through any guard."),
+		mv("mend3", "Root and Bough", 2, 0.3, 1, "mend", "Deep roots: a large heal."), mv("mend4", "Dawn Bloom", 3, 2.0, 1, "mend", "Light that cuts and mends.") },
+	pierce = { mv("pierce1", "Needle Qi", 1, 0.9, 1, "pierce", "Through any guard."), mv("pierce2", "Split the Seam", 2, 0.55, 3, "pierce", "Three hits at the weak point."),
+		mv("pierce3", "Mountain Stance", 1, 0.4, 1, "focus", "Root yourself: +2 Focus."), mv("pierce4", "The Unbroken Line", 3, 2.3, 1, "pierce", "One line that nothing stops.") },
+	sword = { mv("sword1", "Rising Swallow", 1, 1.0, 1, nil, "A clean upward cut."), mv("sword2", "Plum Blossom Thrusts", 2, 0.5, 4, nil, "Four quick points."),
+		mv("sword3", "Sword Wall", 1, 0.5, 1, "guard", "Cut and keep the blade between you."), mv("sword4", "Sword Intent", 3, 2.5, 1, "pierce", "The idea of a sword, through anything.") },
+	sabre = { mv("sabre1", "Wolf Cleave", 1, 1.1, 1, nil, "A heavy chop."), mv("sabre2", "Tide Slashes", 2, 0.7, 2, nil, "Two crashing cuts."),
+		mv("sabre3", "Reverse Edge", 1, 0.6, 1, "guard", "The back of the blade, and a guard."), mv("sabre4", "Crimson Wave", 3, 2.6, 1, "burn", "A cut that leaves the wound burning.") },
+	spear = { mv("spear1", "Dragon Fang", 1, 1.0, 1, "pierce", "A thrust through the guard."), mv("spear2", "Hundred Bird Rain", 2, 0.35, 5, nil, "Five thrusts like falling birds."),
+		mv("spear3", "Planted Shaft", 1, 0.5, 1, "guard", "Brace the spear: you are guarding."), mv("spear4", "Piercing the Clouds", 3, 2.5, 1, "pierce", "All your weight behind the point.") },
+	fist = { mv("fist1", "Iron Knuckle", 1, 1.0, 1, nil, "A straight punch."), mv("fist2", "Hundred Palms", 2, 0.3, 6, nil, "Six palms faster than thought."),
+		mv("fist3", "Mountain Breath", 1, 0.3, 1, "focus", "Settle and breathe: +2 Focus."), mv("fist4", "Collapse", 3, 2.6, 1, "stun", "A blow that stops the heart for a moment.") },
+	bow = { mv("bow1", "Quick Shot", 1, 0.9, 1, nil, "An arrow from the hip."), mv("bow2", "Crescent Volley", 2, 0.45, 4, nil, "Four arrows in an arc."),
+		mv("bow3", "Distance", 1, 0.5, 1, "guard", "Step back and loose: you are guarding."), mv("bow4", "Star Hunter", 3, 2.4, 1, "pierce", "An arrow that finds the gap.") },
+	staff = { mv("staff1", "Sweep", 1, 0.9, 1, "chill", "Knocks its feet away: weaker next attack."), mv("staff2", "Wheel of Blows", 2, 0.5, 3, nil, "The staff spins and lands three times."),
+		mv("staff3", "Pillar Guard", 1, 0.4, 1, "guard", "The staff upright between you."), mv("staff4", "Sea-Turning Sweep", 3, 2.4, 1, "stun", "A sweep that turns the world over.") },
+	whip = { mv("whip1", "Serpent Flick", 1, 0.8, 1, "chill", "Stings and slows."), mv("whip2", "Nine Lashes", 2, 0.3, 5, nil, "Five cracks in a breath."),
+		mv("whip3", "Coil", 1, 0.5, 1, "stun", "Wrap its arm. May stun."), mv("whip4", "Binding of Fate", 3, 2.2, 1, "stun", "The whip ties it to the ground.") },
+	dual = { mv("dual1", "Twin Swallows", 1, 0.55, 2, nil, "Two blades at once."), mv("dual2", "Yin-Yang Storm", 2, 0.4, 4, nil, "Four cuts, left and right."),
+		mv("dual3", "Crossed Blades", 1, 0.5, 1, "guard", "Cross them and catch the blow."), mv("dual4", "Mirror of Two Suns", 3, 1.25, 2, "burn", "Two great cuts that burn.") },
+	dagger = { mv("dagger1", "Ghost Step", 1, 0.9, 1, "pierce", "From where it isn't looking."), mv("dagger2", "Thousand Cuts", 2, 0.25, 6, nil, "Small wounds, many of them."),
+		mv("dagger3", "Vanish", 1, 0.3, 1, "guard", "You are not where it strikes."), mv("dagger4", "Heartseeker", 3, 2.7, 1, "drain", "Straight for the heart.") },
+	hidden = { mv("hidden1", "Needle Rain", 1, 0.3, 3, nil, "Three needles."), mv("hidden2", "Poisoned Darts", 2, 0.5, 2, "drain", "Darts that keep taking."),
+		mv("hidden3", "Smoke Pellet", 1, 0.2, 1, "guard", "Smoke, and you are guarding."), mv("hidden4", "Shadow Bloom", 3, 0.5, 6, "pierce", "A flower of blades from every side.") },
+	body = { mv("body1", "Shoulder Charge", 1, 1.0, 1, "stun", "All of you, at once. May stun."), mv("body2", "Iron Body Rush", 2, 0.7, 2, nil, "Two crushing rushes."),
+		mv("body3", "Iron Shirt", 1, 0.2, 1, "mend", "Harden and heal."), mv("body4", "Titan's Descent", 3, 2.6, 1, "stun", "You fall on it like a mountain.") },
+	blunt = { mv("blunt1", "Earth Drum", 1, 1.1, 1, "stun", "A booming blow. May stun."), mv("blunt2", "Meteor Hammer", 2, 0.8, 2, nil, "Two falling stars."),
+		mv("blunt3", "Gong Guard", 1, 0.4, 1, "guard", "Ring it and stand behind it."), mv("blunt4", "World-Splitting Gong", 3, 2.6, 1, "pierce", "Through guard, bone and stone.") },
+}
+B.MOVE = {}; for fam, l in pairs(B.MOVES) do for _, m in ipairs(l) do m.fam = fam; B.MOVE[m.id] = m end end
+function B.wtype(G) local t = G.weapon and G.weapon.weaponType or nil; if t == "saber" then t = "sabre" end; return t and B.MOVES[t] and t or nil end
+-- the arts you know: your element family's four, and your weapon's four
+function B.known(G)
+	local out = {}
+	for _, m in ipairs(B.MOVES[(B.family(G.elementAffinity and G.elementAffinity.name))] or {}) do table.insert(out, m.id) end
+	local w = B.wtype(G); if w then for _, m in ipairs(B.MOVES[w]) do table.insert(out, m.id) end end
+	return out
+end
+-- your arsenal: the four you carry (G.flags.arsenal = "id|id|id|id"); by default two of each
+function B.arsenal(G)
+	local k, set = B.known(G), {}; for _, id in ipairs(k) do set[id] = true end
+	local out = {}
+	for id in tostring((G.flags or {}).arsenal or ""):gmatch("[^|]+") do if set[id] and #out < 4 then table.insert(out, id) end end
+	if #out == 0 then
+		local pick = { k[1], k[2], k[5] or k[3], k[6] or k[4] }
+		for _, id in ipairs(pick) do if id and #out < 4 then table.insert(out, id) end end
+	end
+	return out
+end
 local function nextIntent(s)
 	if s.intent == "gather" then return "release" end
 	local r = s.rnd()
@@ -39,6 +100,7 @@ end
 function B.can(s, id)
 	if s.over then return false end
 	if id == "ult" then return s.me.ult ~= nil and s.charge >= s.me.ult.charge end
+	if B.MOVE[id] then return s.focus >= B.MOVE[id].cost end
 	for _, a in ipairs(B.ARTS) do if a.id == id then return s.focus >= a.cost end end
 	return false
 end
@@ -57,6 +119,15 @@ function B.act(s, id, fmt)
 	end
 	local guard, stun = false, false
 	for _, a in ipairs(B.ARTS) do if a.id == id then s.focus -= a.cost end end
+	local mvx = B.MOVE[id]
+	if mvx then
+		s.focus -= mvx.cost
+		local fx = mvx.fx
+		for i = 1, mvx.n do if foe.hp > 0 then hit(mvx.m, fx == "pierce", mvx.n > 1 and (mvx.name .. " " .. i) or mvx.name) end end
+		if fx == "burn" then s.burn = 3 elseif fx == "stun" then stun = s.rnd() < 0.45 elseif fx == "chill" then s.chill = true
+		elseif fx == "drain" then me.hp = math.min(me.max, me.hp + me.max * 0.08) elseif fx == "mend" then local h = me.max * (mvx.m < 0.35 and 0.22 or 0.1); me.hp = math.min(me.max, me.hp + h); say("You restore " .. fmt(r0(h)), "b")
+		elseif fx == "guard" then guard = true; say("You are guarding", "b") elseif fx == "focus" then s.focus += 2; say("+2 Focus", "b") end
+	end
 	if id == "strike" then hit(1, false, "Strike"); s.focus += 1
 	elseif id == "twin" then hit(0.75, false, "First strike"); hit(0.75, false, "Second strike")
 	elseif id == "guard" then guard = true; say("You raise your guard", "b")
@@ -100,9 +171,13 @@ function B.instinct(s)
 	if B.can(s, "burst") then return "burst" end
 	return B.can(s, "twin") and "twin" or "strike"
 end
+function B.clanUlt(G)          -- v28: no weapon soul? your clan has a secret art
+	if not (G.clan and G.clan.name) then return nil end
+	return { name = G.clan.name .. ": Secret Art", form = 1, mult = 2.6 + (G.clan.tier or 0) * 0.25, charge = 100 }
+end
 function B.me(G, P, Core, XC)
 	local br, ws = Core.bloodRank(G), Core.weaponStats(G)
-	return { hp = G.hpMax or 50, max = G.hpMax or 50, atk = math.max(1, XC.getPlayerAtk(G)), crit = ws.crit, ult = Core.ult(G), rank = ws.rank, family = (B.family(G.elementAffinity and G.elementAffinity.name)), regen = br >= 6 and 0.02 or 0, revive = br >= 7, tide = Core.hasSign(G, "tide"), iron = Core.hasSign(G, "iron"), guard = math.min(0.6, Core.traitB(G, "guard") + Core.hyB(G, "guard") + Core.conB(G, "guard")), mind = Core.traitB(G, "mind") + Core.conB(G, "mind"), steal = math.min(0.6, Core.traitB(G, "drain") + Core.hyB(G, "drain") + Core.conB(G, "drain") + (br >= 8 and 0.1 or 0)) }
+	return { hp = G.hpMax or 50, max = G.hpMax or 50, atk = math.max(1, XC.getPlayerAtk(G)), crit = ws.crit, ult = Core.ult(G) or B.clanUlt(G), rank = ws.rank, family = (B.family(G.elementAffinity and G.elementAffinity.name)), regen = br >= 6 and 0.02 or 0, revive = br >= 7, tide = Core.hasSign(G, "tide"), iron = Core.hasSign(G, "iron"), guard = math.min(0.6, Core.traitB(G, "guard") + Core.hyB(G, "guard") + Core.conB(G, "guard")), mind = Core.traitB(G, "mind") + Core.conB(G, "mind"), steal = math.min(0.6, Core.traitB(G, "drain") + Core.hyB(G, "drain") + Core.conB(G, "drain") + (br >= 8 and 0.1 or 0)) }
 end
 function B.quick(me, foe) local s = B.new(me, foe); local n = 0; while not s.over and n < 60 do n += 1; B.act(s, B.instinct(s)) end return s.over == "won", n, s end
 
@@ -127,6 +202,12 @@ function B.open(ctx, P, Core, quest, npc)
 	mk("UIPadding", box, { PaddingTop = UDim.new(0, 16), PaddingBottom = UDim.new(0, 16), PaddingLeft = UDim.new(0, 18), PaddingRight = UDim.new(0, 18) })
 	mk("UIListLayout", box, { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder })
 	text(box, quest.name, 20, INK, BOLD)
+	pcall(function()          -- v28: a painted battle screen (your weapon, or your element)
+		local A = require(RS.XianArt)
+		local wt = B.wtype(G); if wt == "sabre" then wt = "saber" end
+		local key = (wt and A.ID[wt] and wt) or (G.elementAffinity and A.rollKey(G.elementAffinity, "Element"))
+		if key then A.banner(box, key, 110) end
+	end)
 	local hp = row(box, 60)
 	local function side(x, name, col)
 		local f = round(mk("Frame", hp, { Position = U(x, x > 0 and 5 or 0, 0, 0), Size = U(0.5, -5, 1, 0), BackgroundColor3 = C3(22, 20, 31), BorderSizePixel = 0 }), 10)
@@ -143,12 +224,42 @@ function B.open(ctx, P, Core, quest, npc)
 	for i = 1, B.FOCUS do pips[i] = round(mk("Frame", fr, { AnchorPoint = V2(0, 0.5), Position = U(0, 40 + i * 22, 0.5, 0), Size = U(0, 14, 0, 14), BackgroundColor3 = BLUE, BorderSizePixel = 0 }), 7) end
 	local gr = mk("Frame", box, { BackgroundTransparency = 1, Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y }); mk("UIGridLayout", gr, { CellSize = U(1 / 3, -6, 0, 62), CellPadding = U(0, 8, 0, 8), SortOrder = Enum.SortOrder.LayoutOrder })
 	local btn, act = {}, nil
-	for i, a in ipairs(B.ARTS) do
+	local show = {}
+	for _, a in ipairs(B.ARTS) do if a.id == "strike" or a.id == "guard" or a.id == "breathe" then table.insert(show, a) end end
+	local ars = B.arsenal(G)
+	for _, id in ipairs(ars) do table.insert(show, B.MOVE[id]) end
+	if #ars == 0 then for _, a in ipairs(B.ARTS) do if a.id == "twin" or a.id == "element" or a.id == "burst" then table.insert(show, a) end end end
+	for i, a in ipairs(show) do
 		local b = button(gr, "", a.cost > 0 and C3(70, 100, 160) or GREY, function() act(a.id) end, { LayoutOrder = i, ClipsDescendants = true })
 		text(b, a.name, 14, INK, BOLD, { Position = U(0, 10, 0, 8), Size = U(1, -70, 0, 18), AutomaticSize = Enum.AutomaticSize.None, TextWrapped = false })
 		text(b, a.cost > 0 and (a.cost .. " Focus") or "free", 12, a.cost > 0 and BLUE or DIM, BOLD, { Position = U(0, 10, 0, 8), Size = U(1, -20, 0, 18), AutomaticSize = Enum.AutomaticSize.None, TextXAlignment = Enum.TextXAlignment.Right })
 		text(b, a.id == "element" and famText or a.desc, 12, C3(200, 198, 214), REG, { Position = U(0, 10, 0, 27), Size = U(1, -20, 0, 32), AutomaticSize = Enum.AutomaticSize.None, TextYAlignment = Enum.TextYAlignment.Top })
 		btn[a.id] = b
+	end
+	if #B.known(G) > 4 then          -- v28: choose the four arts you carry, before the first blow
+		local cb = button(box, "Your arsenal: choose 4 arts", C3(60, 56, 84), function()
+			if s.round > 1 or s.over then return end
+			local pk = mk("Frame", box, { Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = C3(28, 25, 40), BorderSizePixel = 0, LayoutOrder = -1, ZIndex = 205 }); round(pk, 10)
+			mk("UIPadding", pk, { PaddingTop = UDim.new(0, 10), PaddingBottom = UDim.new(0, 10), PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12) })
+			mk("UIListLayout", pk, { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
+			local chosen = {}; for _, id in ipairs(B.arsenal(G)) do chosen[id] = true end
+			local function count() local n = 0; for _ in pairs(chosen) do n += 1 end; return n end
+			text(pk, "Pick the four arts you carry into every fight.", 14, GOLD, BOLD, { ZIndex = 206 })
+			for _, id in ipairs(B.known(G)) do
+				local m = B.MOVE[id]
+				local b2; b2 = button(pk, "", chosen[id] and C3(70, 100, 160) or GREY, function()
+					if chosen[id] then chosen[id] = nil elseif count() < 4 then chosen[id] = true end
+					b2.BackgroundColor3 = chosen[id] and C3(70, 100, 160) or GREY
+				end, { Size = U(1, 0, 0, 40), ZIndex = 206 })
+				text(b2, ("%s  (%d Focus)   %s"):format(m.name, m.cost, m.desc), 13, INK, REG, { Position = U(0, 10, 0, 0), Size = U(1, -20, 1, 0), AutomaticSize = Enum.AutomaticSize.None, ZIndex = 207 })
+			end
+			button(pk, "Done", GREEN, function()
+				local l = {}; for _, id in ipairs(B.known(G)) do if chosen[id] then table.insert(l, id) end end
+				G.flags = G.flags or {}; G.flags.arsenal = #l > 0 and table.concat(l, "|") or nil
+				pcall(ctx.saveG); B.open(ctx, P, Core, quest, npc)
+			end, { Size = U(1, 0, 0, 36), ZIndex = 206 })
+		end, { Size = U(1, 0, 0, 30), TextSize = 13 })
+		cb.Text = "Your arsenal: choose 4 arts  (before the first blow)"
 	end
 	local ub = s.me.ult and button(box, "", C3(255, 140, 80), function() act("ult") end, { Size = U(1, 0, 0, 40), TextSize = 14 }) or nil
 	local uf = ub and round(mk("Frame", ub, { BackgroundColor3 = C3(255, 140, 80), BackgroundTransparency = 0.65, BorderSizePixel = 0, Size = U(0, 0, 1, 0) }), 7) or nil
@@ -220,7 +331,28 @@ function B.open(ctx, P, Core, quest, npc)
 		ov:Destroy()
 	end)
 	if npc.description and npc.description ~= "" then say(npc.description, "n") end
+	if G.flags and G.flags.hard then say("HARD: this foe is 25% stronger.", "r") end          -- v28: HARD shows where it bites
 	draw()
 	return s
+end
+-- v28: Seek Battle. Someone on the road wants a fight; stones and mastery if you win. Once a minute.
+local FOES = { "a bandit chief", "a sect's sword-for-hire", "a rogue cultivator", "a starving spirit wolf", "an arrogant young master", "a tomb guardian", "a bounty hunter with your face on a poster", "a drunk who used to be famous" }
+function B.seek()
+	local RS = game:GetService("ReplicatedStorage")
+	local sh = require(RS.XianShared); local cx = sh and sh.ctx; if not (cx and cx.tabPanels) then return false end
+	local G = cx.G; G.flags = G.flags or {}
+	local now = os.time(); if (G.flags.seekAt or 0) > now then return false, "You are still catching your breath." end
+	G.flags.seekAt = now + 60
+	local P, Core, XC = require(RS.XianPanels), require(RS.XianCore), require(RS.XianCombat)
+	local diff = 0.8 + math.random() * 0.8
+	local atk = math.max(5, XC.getPlayerAtk(G)); local hp = math.floor(atk * 6 * diff)
+	local name = FOES[math.random(#FOES)]
+	local npc = { name = (name:gsub("^%l", string.upper)), maxHp = hp, currentHp = hp, atk = math.max(1, math.floor((G.hpMax or 50) * 0.11 * diff)) }
+	local reward = math.floor(120 * 2.2 ^ math.min(G.majorRealm or 0, 20) * diff * Core.incomeMult(G))
+	B.open(cx, P, Core, { mission = true, id = "seek_battle", name = "Seek battle:  " .. name, onWin = function()
+		G.spiritStones = (G.spiritStones or 0) + reward; Core.addMastery(G, 10)
+		return { ("You win. %s stones, and the road remembers your name a little better."):format(Core.fmt(reward)) }
+	end }, npc)
+	return true
 end
 return B

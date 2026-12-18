@@ -22,6 +22,16 @@ Rules:
 
 ---
 
+## v28 part 5: fights, three ways on, arc art queued (2026-12-18, place v691)
+- **What:**
+  - **Fights (XianBattle):** 4 arts for each of the 6 element families and each of the 12 weapon types (72 arts: burns, stuns, chills, drains, heals, guard-piercers, multi-hits, guard and Focus arts). You carry 4 (your arsenal), picked on the battle screen before the first blow; by default two element and two weapon arts. Strike, Guard and Circulate are always there. No weapon soul? Your clan's Secret Art is your ultimate. The battle screen is painted (your weapon or element). HARD says so in the fight log.
+  - **Seek Battle:** a line on the Journey (outside the prologue) starts a fight with someone on the road, once a minute; win stones and mastery.
+  - **Three ways on (XianWeb.widen):** 183 chapters that offered only one or two choices now offer three: approaches to the same road (watch, ask, go alone, pay, bluff, rush, train, pray), each with its own small reward or cost, its own tone for XianMind, and a remembered flag `w_<chapter>_<approach>`. 6 thin chapters remain where no road could be copied.
+  - **Art:** jobs_v28d.json queues 52 arc paintings (the path and anyone arcs, the six people, the 25 trials), to run after the Codex retry.
+- **Where:** `ReplicatedStorage.XianBattle`, `XianWeb` (widen), `XianStoryX` (Seek Battle line, widen install); art/gen_v28d.py, gen_v28d.ps1.
+- **Check:** PMTEST32: 287 approach choices added; Seek battle opened a painted fight with 4 arts, Needle Qi hit, the foe answered, 0 errors. Headless: 200 sim fights with the new arts. Not tested: the arsenal picker with a weapon soul, the clan ultimate in a live fight.
+- **Watch out:** new flags `arsenal`, `seekAt`, `w_*` (all in flags, no SAVE_KEYS change).
+
 ## v28 part 4: phase C round 1, depth and item art (2026-12-18, place v690)
 - **What:**
   - New `XianDepth`: every chapter in the world now opens with its place (what it looks like, smells and sounds like, who is there), picked per chapter from 9 place kinds. The weather follows your alignment (gold mornings when kind, red dusk when cruel, mist when neutral); HARD mode is colder and shorter. No weather indoors. The prologue, the real world and the void are left as written.

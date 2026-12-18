@@ -136,4 +136,55 @@ function W.pop(G)
 	G.flags.webStack = #s > 0 and table.concat(s, "|") or nil
 	return back
 end
+
+-- v28 phase C: no thin decisions. A chapter that offers only one or two ways on gets up to three, as different APPROACHES to the
+-- same road (branch and bottleneck): each leads where an existing choice leads, but costs or gives something different, carries its
+-- own tone for XianMind, and is remembered (flag w_<chapter>_<approach>) for later chapters to read.
+local APPROACH = {
+	{ "watch", "Watch for a while before you move", "You hang back and look. Who stands near whom, what the place is hiding.", { insight = 1 }, "cautious" },
+	{ "ask", "Ask the people here what they know", "A few questions, a little patience, and the place tells you more than it meant to.", { insight = 1, karma = 1 }, "social" },
+	{ "alone", "Go on alone, the quiet way", "You slip off before anyone can make it their business.", { qi = 0.05 }, "solitary" },
+	{ "pay", "Pay someone to make it easier", "Stones change hands, and doors that were stuck come open.", { stones = -0.5, insight = 1 }, "greedy" },
+	{ "bluff", "Talk your way through it", "You tell a story about yourself. Some of it is even true.", { karma = -1, stones = 0.3 }, "deceit" },
+	{ "rush", "Rush it before you can change your mind", "No plan, just speed. It works, mostly.", { qi = 0.08 }, "reckless" },
+	{ "train", "Stop and train first, then go", "An hour of forms in the cold, and your body is readier for what comes.", { body = 1 }, "proud" },
+	{ "pray", "Say a word for the dead of this place, then go", "Nobody hears it but you. That is enough.", { karma = 2 }, "kind" },
+}
+local function skipStep(id, s)
+	if s.ending or s.crossroads or s.isHub or not s.choices then return true end
+	if tostring(id):find("^pm_") or id == "pregame" then return true end
+	local loc = tostring(s.location or ""):lower()
+	return loc:find("real", 1, true) or loc:find("void", 1, true) or loc:find("white", 1, true)
+end
+function W.widen(STEPS)
+	if W.widened then return W.widened end
+	local n, added = 0, 0
+	local ids = {}; for id in pairs(STEPS) do table.insert(ids, id) end; table.sort(ids)
+	for _, id in ipairs(ids) do
+		local s = STEPS[id]
+		if type(s) == "table" and not skipStep(id, s) then
+			local open = {}
+			for _, c in ipairs(s.choices) do if type(c) == "table" and not c.hidden and not c.web and c.leadsTo and (STEPS[c.leadsTo] or c.leadsTo == "__return") then table.insert(open, c) end end
+			if #open >= 1 and #open < 3 then
+				n += 1
+				local used = {}; for _, c in ipairs(open) do used[c.title] = true end
+				local k = 0
+				for j = 0, #APPROACH - 1 do
+					if #open + k >= 3 then break end
+					local a = APPROACH[((hash(id) + j * 3) % #APPROACH) + 1]
+					if not used[a[2]] then
+						used[a[2]] = true; k += 1
+						local base = open[((k - 1) % #open) + 1]
+						local fx = table.clone(a[4]); fx.flag = "w_" .. id .. "_" .. a[1]
+						table.insert(s.choices, { title = a[2], desc = a[3], leadsTo = base.leadsTo, fx = fx, woven = a[1], tone = a[5],
+							karma = base.karma, gate = base.gate, req = base.req, recap = base.recap, fight = base.fight })
+						added += 1
+					end
+				end
+			end
+		end
+	end
+	W.widened = { steps = n, choices = added }
+	return W.widened
+end
 return W
