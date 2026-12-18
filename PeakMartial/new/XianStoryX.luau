@@ -191,8 +191,27 @@ function X.echoesOf(G, step)
 	end
 	return out
 end
+-- v28: a one-line button (Second Thoughts was a full card and took too much room)
+function X.slim(par, text, col, fn)
+	local b = Instance.new(fn and "TextButton" or "TextLabel"); b.Name = "Slim"; b.Size = UDim2.new(1, 0, 0, 24); b.BackgroundColor3 = col:Lerp(Color3.new(0, 0, 0), 0.82); b.BorderSizePixel = 0
+	b.Font = Enum.Font.GothamBold; b.TextSize = 12; b.TextColor3 = col; b.TextXAlignment = Enum.TextXAlignment.Left; b.TextTruncate = Enum.TextTruncate.AtEnd; b.Text = "   " .. text
+	if fn then b.AutoButtonColor = true; b.MouseButton1Click:Connect(fn) end
+	local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0, 6); c.Parent = b
+	b.Parent = par
+	return b
+end
 -- which choices an instant closes: "kind" = the kindest, "cruel" = the cruellest, or an explicit list of titles
+-- v28 (owner's option A): instants prepare, choices decide. An instant never closes a choice and never ends the chapter.
+-- A kind instant prepares the kindest choice, a cruel one the cruellest: that choice opens even when you lack its needs.
+function X.preparing(step, inst)
+	local ch, pick = step.choices or {}, nil
+	local want = inst.closes == "cruel" and 1 or inst.closes == "kind" and -1 or nil
+	if not want then return nil end
+	for _, c in ipairs(ch) do local k = (c.karma or 0) * want; if k > 0 and (not pick or k > (pick.karma or 0) * want) then pick = c end end
+	return pick and pick.title or nil
+end
 function X.closing(step, inst)
+	do return {} end
 	local out, ch = {}, step.choices or {}
 	if type(inst.closes) == "table" then for _, t in ipairs(inst.closes) do out[t] = true end return out end
 	if not inst.closes or #ch < 3 then return out end          -- never closes a choice when fewer than three exist
@@ -387,13 +406,13 @@ local function loopCard(S, step, lp)
 end
 
 local openConfirm          -- v26: only one confirmation at a time; a new one replaces the old
-local function confirm(S, par, title, body, col, yes)
+local function confirm(S, par, title, body, col, yes, labels)
 	if openConfirm and openConfirm.Parent then openConfirm:Destroy() end
 	local f = box(S, par, col, 2, 0.7); f.LayoutOrder = -5
 	openConfirm = f
 	txt(f, title, 14, col, Enum.Font.GothamBold); txt(f, body, 12, Color3.fromRGB(230, 220, 230))
 	local row = Instance.new("Frame"); row.BackgroundTransparency = 1; row.Size = UDim2.new(1, 0, 0, 30); row.Parent = f
-	for i, d in ipairs({ { "Do it", col }, { "Not yet", GREY } }) do
+	for i, d in ipairs({ { labels and labels[1] or "Do it", col }, { labels and labels[2] or "Not yet", GREY } }) do
 		local b = Instance.new("TextButton"); b.Size = UDim2.new(0.5, -4, 1, 0); b.Position = UDim2.new((i - 1) * 0.5, (i - 1) * 4, 0, 0); b.BackgroundColor3 = d[2]:Lerp(Color3.new(0, 0, 0), 0.55); b.TextColor3 = Color3.new(1, 1, 1)
 		b.Font = Enum.Font.GothamBold; b.TextSize = 13; b.Text = d[1]; b.BorderSizePixel = 0; S.corner(b, 6); b.Parent = row
 		b.MouseButton1Click:Connect(function() f:Destroy(); if i == 1 then yes() end end)
@@ -515,6 +534,9 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 	if step.id == "xian_path_reveal" or step.id2 == "PATH_REVEAL" then body = S.getXianRevealText() end
 	do local mok, ml = pcall(function() return require(RS.XianMenace).banner(G) end); if mok and type(ml) == "string" then txt(b, ml, 11, Color3.fromRGB(255, 120, 130), Enum.Font.GothamBold) end end
 	if not step.crossroads then pcall(function() require(RS.XianCinema).strip(S, step) end) end          -- v19: the chapter's picture and the cinema screen
+	X.slim(S.instCol, "\u{1F3AC}  Cinematic mode: " .. (G.flags.cineMode and "ON  (every chapter plays on the big screen, choices over the art)" or "OFF  (click to watch every chapter on the big screen)"), Color3.fromRGB(230, 190, 110), function()
+		G.flags.cineMode = not G.flags.cineMode or nil; X._cineSeen = nil; pcall(S.saveG); X.render(S)
+	end)          -- v28
 	if G._storyNote then local n = G._storyNote; G._storyNote = nil; local f = box(S, S.instCol, n.col or GREEN, 1.4, 0.8); txt(f, n.title or "", 12, n.col or GREEN, Enum.Font.GothamBold); txt(f, n.text or "", 13, Color3.fromRGB(225, 218, 238)) end
 	if body ~= "" then          -- v18: long passages come in pages
 		local key = tostring(step.id) .. "|" .. #body
@@ -551,9 +573,11 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 	end
 	-- instants
 	local insts = X.instants(G, step)
+	local moveOn, openInst = {}, {}          -- v28: an instant that would move the story on is shown as a choice instead
+	do local keep = {}; for _, i in ipairs(insts) do if i.leadsTo and S.STEPS[i.leadsTo] then table.insert(moveOn, i) else table.insert(keep, i) end end; insts = keep end
 	if #insts > 0 then
 		txt(S.instCol, "INSTANT ACTIONS", 12, IA, Enum.Font.GothamBold)
-		if #(step.choices or {}) > 2 then txt(S.instCol, "These cannot be undone. Some close a choice in this chapter; the card tells you which.", 11, AMBER) end
+		if #(step.choices or {}) > 2 then txt(S.instCol, "These never end the chapter. Some prepare a choice for you; the card tells you which.", 11, AMBER) end
 		for _, i in ipairs(insts) do
 			local key = i.id or i.title
 			if prog.inst[key] then
@@ -568,13 +592,17 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 				if not iok then
 					local f = box(S, S.instCol, GREY, 1, 0.88); txt(f, i.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. iwhy, 11, AMBER)
 				else
+					table.insert(openInst, i.title)
+					local pc = X.preparing(step, i)
 					local d = (i.echo and (X.why(G, i.flag) .. "." .. NL) or "") .. (i.text or i.desc or "")
 					local fx = {}; for n, v in pairs(i.fx or {}) do if n == "karma" then table.insert(fx, (v > 0 and "+" or "") .. v .. " Karma") end end
 					if cost then table.insert(fx, "Costs " .. core().fmt(cost) .. " stones") end
 					if #fx > 0 then d = d .. NL .. table.concat(fx, "   ") end
 					if #shut > 0 then d = d .. NL .. "WARNING: closes the choice \"" .. table.concat(shut, "\", \"") .. "\"" end
+					if pc then d = d .. NL .. "Prepares the choice \"" .. pc .. "\": it opens even if you lack its needs." end
 					local function act()
 						prog.inst[key] = true
+						if pc then prog.prep = prog.prep or {}; prog.prep[pc] = i.title end
 						if cost then G.spiritStones = math.max(0, (G.spiritStones or 0) - cost) end
 						for _, t in ipairs(shut) do prog.closed[t] = i.title end
 						X.deed(G, i.tag)
@@ -595,8 +623,8 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 	do local u = G._undo          -- v22: Second Thoughts (game pass): once a day, take back the last choice
 		if u and G.gamepasses and G.gamepasses.secondThoughts and u.from ~= id and S.STEPS[u.from] then
 			local today = math.floor(os.time() / 86400)
-			if (G.flags.undoDay or -1) == today then S.mkLocked(S.instCol, Color3.fromRGB(150, 200, 255), "Second Thoughts: used today. It comes back tomorrow.")
-			else S.mkAction(S.instCol, "Second Thoughts:  take back \"" .. tostring(u.title) .. "\"", "Go back to " .. tostring(S.STEPS[u.from].branchName or S.STEPS[u.from].title or u.from) .. " and choose again. Once a day.", Color3.fromRGB(150, 200, 255), function()
+			if (G.flags.undoDay or -1) == today then X.slim(S.instCol, "Second Thoughts used today. Back tomorrow.", Color3.fromRGB(110, 130, 160))
+			else X.slim(S.instCol, "\u{21B6}  Second Thoughts: take back \"" .. tostring(u.title) .. "\"  (once a day)", Color3.fromRGB(150, 200, 255), function()
 				for k2 in pairs(G.flags) do G.flags[k2] = nil end; for k2, v2 in pairs(u.flags) do G.flags[k2] = v2 end; G.karma = u.karma; G.flags.undoDay = today; G.flags.storyStep = u.from
 				if G.storyFlow and G.storyFlow.choices then G.storyFlow.choices[u.from] = u.sf end
 				G._undo = nil; S.addLog("Second thoughts: you went back to choose again."); pcall(S.updateSidebar); pcall(S.saveG); X.render(S)
@@ -642,6 +670,19 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 	end
 	-- choices
 	local ch = step.choices or {}
+	if #moveOn > 0 then          -- v28: story-moving instants become choices
+		local t = table.clone(ch)
+		for _, i in ipairs(moveOn) do
+			local req = i.req or {}; local r = { loops = i.need, align = i.align, path = req.path, realm = req.realm, flag = req.flag, deed = req.deed, weapon = req.weapon, blood = req.blood, loop = req.loop, harmony = req.harmony, mastery = req.mastery }
+			local cost = i.cost and math.floor(i.cost * 120 * 2.2 ^ math.min(G.majorRealm or 0, 20)) or nil
+			r.stones = cost
+			local iok, iwhy = X.check(G, r, step)
+			local fx = table.clone(i.fx or {}); local k = fx.karma; fx.karma = nil
+			table.insert(t, { title = i.title, desc = i.text or i.desc, leadsTo = i.leadsTo, karma = k, fx = fx, tag = i.tag, cost = cost, fromInst = true,
+				gate = function() return iok end, gateWhy = function() return "Needs: " .. tostring(iwhy) end })
+		end
+		ch = t
+	end
 	local opN, weakN = 0, 0
 	do local pok, pw = pcall(function() return require(RS.XianPower) end)          -- v22: a cultivator far above this place sees other ways through it
 		if pok and pw then
@@ -659,13 +700,14 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 		-- v18: work out every card first, then show the strongest few and fold the rest under "Other paths"
 		local cards = {}
 		for _, c in ipairs(ch) do
-			local shutBy = prog.closed[c.title]
+			local shutBy = nil          -- v28: instants never close a choice
 			local gateOk = not c.gate or select(2, pcall(c.gate, G)) == true
 			local cok, cwhy = X.allowed(G, c, step)
+			local prepBy = prog.prep and prog.prep[c.title]; if prepBy then cok = true end
 			if fb == c then shutBy, gateOk, cok = nil, true, true end
 			local st = shutBy and "shut" or (gateOk and cok) and "open" or "locked"
 			local gw = st == "locked" and not gateOk and c.gateWhy and select(2, pcall(c.gateWhy, G)) or nil
-			if not (st == "locked" and type(gw) ~= "string" and c.hidden) then table.insert(cards, { c = c, st = st, shutBy = shutBy, gw = gw, cwhy = cwhy }) end
+			if not (st == "locked" and type(gw) ~= "string" and c.hidden) then table.insert(cards, { c = c, st = st, shutBy = shutBy, gw = gw, cwhy = cwhy, prep = prepBy }) end
 		end
 		local head = {}
 		local function free(d) return (d.c.leadsTo == "__return" and d.c.side) or d.c.genEntry end          -- the unwritten road's way back and its side door never count
@@ -693,6 +735,10 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 			else
 				local fn
 				fn = function(won)
+					if won ~= "go" and won ~= true and not step.crossroads and #openInst > 0 then          -- v28: a reminder, never a block
+						confirm(S, S.choiceCol, ("You still have %d thing%s you could do here"):format(#openInst, #openInst > 1 and "s" or ""), table.concat(openInst, ", ") .. NL .. "Once you choose, this chapter is over.", CA, function() fn("go") end, { "Choose anyway", "Do them first" })
+						return
+					end
 					if c.fight and won ~= true then          -- v27: a kill choice is a real fight; lose it and the choice stays unmade
 						local fok, opened = pcall(function() return require(RS.XianFate).fight(S, step, c, function() fn(true) end) end)
 						if fok and opened then return end
@@ -700,6 +746,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					pcall(function() require(RS.XianFate).afterChoice(G, step, c) end)
 					G._undo = { from = step.id, karma = G.karma, flags = table.clone(G.flags), sf = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[step.id], title = c.title }          -- v22: Second Thoughts
 					if c.lockFlag then G.flags[c.lockFlag] = true end
+					if c.cost then G.spiritStones = math.max(0, (G.spiritStones or 0) - c.cost) end
 					if c.cross and c.leadsTo ~= "__return" then G.flags.arcReturn = nil end          -- v19: an extreme road does not come back
 					if c.ret then G.flags.arcReturn = c.ret end          -- a side story gives you back to the road you left
 					if c.npc then pcall(function() require(RS.XianSide).act(G, c.npc) end) end
@@ -728,7 +775,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					if to then go(S, to) else pcall(S.saveG); X.render(S) end
 				end
 				d.act = fn
-				if par then S.mkChoice(par, c.title, (preview(S, G, step, c, ch):gsub("^%s+", "")), c.karma or 0, fn, c.major) end          -- v26: the card no longer says how people react
+				if par then S.mkChoice(par, c.title, (d.prep and ("Prepared by: " .. d.prep .. NL) or "") .. (preview(S, G, step, c, ch):gsub("^%s+", "")), c.karma or 0, fn, c.major) end          -- v26: the card no longer says how people react
 			end
 		end
 		if step.crossroads then          -- v19: a crossroads is played on the cinema screen, against the clock
@@ -751,6 +798,11 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 			upd(); hdr.MouseButton1Click:Connect(function() foldOpen[fk] = not foldOpen[fk]; upd() end)
 		end
 		for _, d in ipairs(cards) do if head[d] and free(d) then draw(d, S.choiceCol) end end          -- the way back always sits last
+		if G.flags.cineMode and not step.crossroads and X._cineSeen ~= step.id then          -- v28: cinematic mode plays each chapter once, choices over the art
+			X._cineSeen = step.id
+			local open = {}; for _, d in ipairs(cards) do if d.st == "open" and d.act then table.insert(open, d) end end
+			if #open > 0 then local n = #openInst; task.defer(function() pcall(function() require(RS.XianCinema).play(S, step, { pick = { cards = open, inst = n } }) end) end) end
+		end
 	else S.mkLocked(S.choiceCol, CA, "No decision yet. Act, and one will find you.") end
 end
 -- v26: "Go to arc" (a testing door open to everyone). Cultivation is not adjusted; dying there resets story and cultivation.

@@ -70,7 +70,7 @@ function F.build(c, sh)
 		local f = Life.forest(G)
 		w = w or 1; for i, x in ipairs(Life.WOODS) do if (G.majorRealm or 0) >= x[2] and not meet and tab == "Wood" and not F.picked then w = i end end
 		text(p, "Forest", 22, INK, BOLD)
-		pcall(function() require(RS:WaitForChild("XianArt")).banner(p, tab == "Pets" and "forest2" or ("forest" .. math.clamp(math.ceil(w * 3 / #Life.WOODS), 1, 3)), 140, tab ~= "Pets" and Life.WOODS[w] and Life.WOODS[w][1] or nil) end)          -- v27: deeper woods, deeper paintings
+		pcall(function() local PA = require(RS:WaitForChild("XianArt")); local wk = ({ "wood_whisper", "wood_redroot", "wood_mistfang", "wood_frostpine", "wood_thunder", "wood_sunken", "wood_starfall", "wood_nameless" })[w]; PA.banner(p, tab == "Pets" and "forest2" or (wk and PA.id(wk) and wk) or ("forest" .. math.clamp(math.ceil(w * 3 / #Life.WOODS), 1, 3)), 200, tab ~= "Pets" and Life.WOODS[w] and Life.WOODS[w][1] or nil) end)          -- v27: deeper woods, deeper paintings
 		local r = row(p, 32); mk("UIListLayout", r, { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
 		for _, n in ipairs({ "Wood", "Pets" }) do local b = button(r, n, tab == n and GOLD or C3(70, 64, 92), function() tab = n; build() end, { Size = U(0, 112, 1, 0), TextSize = 12 }); if tab ~= n then b.TextColor3 = DIM end end
 		if tab == "Pets" then

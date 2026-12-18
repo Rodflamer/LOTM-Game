@@ -22,6 +22,46 @@ Rules:
 
 ---
 
+## v28 part 1: phase A, painted tabs and cinematic mode (2026-12-18, place v682)
+- **Painted tabs (new `XianDress`):** one backdrop sits behind the tab content and follows the open tab.
+  - It shows that tab's painting at about a quarter strength, with an ink fade so the text stays readable.
+  - On top: a faint vertical brush title (修炼, 道树 and so on), drifting gold motes and a thin gold frame.
+  - Each tab tries its own painting first (`tab_<name>`, being painted) and falls back to the closest painting the game already has. The story map keeps its own painting.
+  - Panel layouts are not touched, so tabs that rebuild themselves keep working.
+- **Forest:** every wood has its own painting key (`wood_whisper` for Whisper Grove through `wood_nameless`). The banner is taller (200 pixels). Until the art is imported, the old forest paintings stay.
+- **Cinematic mode:** a toggle line on the Story page.
+  - When it is on, each chapter plays once on the big screen, then "WHAT WILL YOU DO?" shows the open choices over the painting.
+  - With many choices the list scrolls. A "Back to the page" button and a note about any open instant actions sit at the bottom.
+  - Choosing works exactly as on the page, including the instant-action reminder. The timed crossroads still use their own timed screen.
+- **Codex:** 23 more paintings (8 woods and 15 tab backdrops) are queued in `art/jobs_v28a.json` / `gen_v28a.ps1`, after the story run.
+- **Tested on PMTEST28:**
+  - The Path tree backdrop, brush title and motes show.
+  - The cinematic toggle, the scene pages, the choice list (scrolling) and picking a choice all worked.
+  - 0 errors. The real key was restored.
+- **Not done in this part:**
+  - The story map "web": the straight lines come from the story itself, so it is part of phase C.
+  - Wider card grids on half-empty tabs.
+
+
+## v28 part 0: instants prepare, smaller Second Thoughts, bigger Cultivate painting, roadmap (2026-12-18, place v682)
+- **Second Thoughts** is now one slim line ("take back ... (once a day)"), not a full card. When it is used up, it shows a dim line instead (`XianStoryX` `X.slim`).
+- **Cultivate tab:** the realm painting is 420 pixels tall, up from 240 (`XianRealmArt.mount`).
+- **ROADMAP_v28.md:** every item of the owner's 2026-12-18 request, sorted into phases:
+  - the look of the tabs;
+  - personality and Strain;
+  - story expansion and the world bible;
+  - story art, with time estimates;
+  - combat and the systems missed in v26;
+  - suggestions for existing systems.
+- The instant-versus-choice fix has three options and waits for the owner to pick one.
+- **Instant actions vs choices: the owner chose option A, "instants prepare, choices decide"** (`XianStoryX`).
+  - An instant action never ends the chapter and never closes a choice (`X.closing` returns nothing).
+  - A kind instant prepares the kindest choice and a cruel one the cruellest (`X.preparing`). That choice opens even if you lack its needs, and its card says "Prepared by: ...".
+  - Instants that used to move the story on (`leadsTo`) are now shown as choices, with the same needs and cost.
+  - If an instant action is still open when you press a choice, a reminder asks first: "Choose anyway" or "Do them first". The timed crossroads skip the reminder.
+- **Tested on PMTEST27:** the reminder showed, "Choose anyway" went through, 0 errors. The real save key was restored. A prepared choice has not been tested in play yet.
+
+
 ## 2026-12-18 · tyrengramm (with Claude) · Peak Martial v27 part 4: hard-mode White Room, a painting for every item (place saved, Team Create)
 - **What:**
   - **Story:** on the HARD road the White Room is a new chapter, `pm_pro_white_hard`. Xian says plainly that he is not the game or the world; he only keeps its door. The world pulled the player in, the player was rude to it, and it is offended. He then lists every HARD penalty, read from one table (`XianFate.HARD`), so the story says exactly what the code does. Four new choices (flags `pro_hard_*`) lead to meet_xian. Xian's normal lines now agree: "It is not mine. I only keep its door."

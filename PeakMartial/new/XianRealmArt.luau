@@ -382,6 +382,7 @@ function A.mount(ctx)
 	local G, panel = ctx.G, ctx.tabPanels.cultivate
 	local host; for _, c in ipairs(panel:GetChildren()) do if c:IsA("Frame") and c.Size.Y.Offset == 240 and c.ClipsDescendants then host = c break end end
 	if not host then return warn("XianRealmArt: no stage") end
+	host.Size = U(host.Size.X.Scale, host.Size.X.Offset, 0, 420)          -- v28: the realm painting is the centre of the tab, not a strip
 	local cur, key, label, line
 	local T, shown = 0, 0
 	Run.Heartbeat:Connect(function(dt)

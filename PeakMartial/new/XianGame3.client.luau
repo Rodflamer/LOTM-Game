@@ -23,6 +23,7 @@ Shared.chooseLife = function() task.spawn(function() local ok, e = pcall(Nav.sta
 task.spawn(function() local ok, e = pcall(Nav.start, ctx, Shared); if not ok then warn("XianGame3 start: " .. tostring(e)) end end)
 
 do local ok, e = pcall(function() require(RS:WaitForChild("XianRealmArt")).mount(ctx) end); if not ok then warn("XianGame3 art: " .. tostring(e)) end end
+do local ok, e = pcall(function() require(RS:WaitForChild("XianDress")).mount(ctx) end); if not ok then warn("XianGame3 dress: " .. tostring(e)) end end          -- v28: painted tabs
 -- story quests still listen for the flags the old chapters set
 task.spawn(function()
 	local ok, XQ = pcall(require, RS:WaitForChild("XianQuests", 30)); if not ok then return end
