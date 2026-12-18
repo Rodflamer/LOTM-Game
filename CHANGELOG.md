@@ -22,6 +22,13 @@ Rules:
 
 ---
 
+## 2026-12-17 · tyrengramm (with Claude) · Peak Martial v24: painted places and title art (place v659)
+- **What:** 9 place paintings and a title key art (made with Codex, imported by the owner as Image assets) are wired in. Chapters show the painting for their place kind; real-world and void chapters keep the old painted stand-in. The title screen shows the painting over the drawn scenery, with a soft dark band behind the title and buttons. New v24 entry in the in-game update log.
+- **Where:** `ReplicatedStorage.XianCinema` (`Cin.ART.places`, new `Cin.TITLE`, `Cin.art` skips real/void locations), `ReplicatedStorage.XianNav` (`N.start`: KeyArt ImageLabel z215 + Band z220), `ReplicatedStorage.XianUpdates` (v24 entry). Source images: `PeakMartial/art/out/`.
+- **Image ids:** town 99384836500181, temple 121575140454085, wild 138322578879922, ruin 85117808190115, war 110533303052398, throne 135426827392681, archive 98011748110958, road 74624505151791, cave 71455682653968, title 129463779815136.
+- **Check:** playtest on test key PMTEST18: title painting loads, text readable, all 9 place images load, first chapter renders, 0 errors. Key reverted (real=1, test=0). NOT checked: every place kind inside a live chapter, phone screens.
+- **Watch out:** the Assistant can't upload images in this Studio (asset:read/write never reach the place's MCP permissions), so new art has to be imported by hand in the Asset Manager.
+
 ## 2026-12-17 · tyrengramm (with Claude) · Peak Martial: in-game update log on the title screen (place v654)
 - **New `ReplicatedStorage.XianUpdates`.** It holds the player-facing update log (`U.LOG`, newest first), `U.LATEST`, and `U.show(parent, z)`, a full-screen reader with a scrolling card for each version and the newest marked LATEST.
 - **New entries for v17 to v23:** the Unwritten Road, the Road Remembers, Crossroads, Five Beginnings, No Path, Passes and Power, and Every Kind of Choice. The v11 to v16 entries are kept.

@@ -9,7 +9,11 @@
 -- Best image shape: 16:9 or wider, at least 1280 px wide; keep faces and the subject in the middle third (it is cropped).
 local RS, TS, RunS, Players = game:GetService("ReplicatedStorage"), game:GetService("TweenService"), game:GetService("RunService"), game:GetService("Players")
 local Cin = {}
-Cin.ART = { steps = {}, arcs = {}, acts = {}, places = {} }
+Cin.ART = { steps = {}, arcs = {}, acts = {}, places = {          -- v24 (2026-12-17): the nine place paintings
+	town = "rbxassetid://99384836500181", temple = "rbxassetid://121575140454085", wild = "rbxassetid://138322578879922",
+	ruin = "rbxassetid://85117808190115", war = "rbxassetid://110533303052398", throne = "rbxassetid://135426827392681",
+	archive = "rbxassetid://98011748110958", road = "rbxassetid://74624505151791", cave = "rbxassetid://71455682653968" } }
+Cin.TITLE = "rbxassetid://129463779815136"          -- the title-screen painting (XianNav.start)
 local U, V2, C3 = UDim2.new, Vector2.new, Color3.fromRGB
 local GOLD, INK, DIM, RED = C3(255, 210, 120), C3(240, 234, 250), C3(170, 160, 190), C3(235, 80, 80)
 -- placeholder palettes per place kind: sky, ground
@@ -25,7 +29,9 @@ local function nice(s) return (tostring(s or ""):gsub("_", " ")):upper() end
 
 function Cin.art(step)
 	local A = Cin.ART
-	return A.steps[step.id] or (step.arcTitle and A.arcs[step.arcTitle]) or (step.act and A.acts[step.act]) or A.places[kindOf(step)]
+	local loc = tostring(step.location or "")
+	local offWorld = loc:find("real", 1, true) or loc:find("void", 1, true)          -- v24: no mountain painting in an apartment
+	return A.steps[step.id] or (step.arcTitle and A.arcs[step.arcTitle]) or (step.act and A.acts[step.act]) or (not offWorld and A.places[kindOf(step)]) or nil
 end
 
 -- the painted stand-in: the place's colours, drifting mist, the place name very large and very faint

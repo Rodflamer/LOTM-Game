@@ -1,0 +1,82 @@
+[
+  {
+    "kind": "places",
+    "key": "wild",
+    "file": "out/places/wild.png",
+    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+    "status": "live",
+    "assetId": "rbxassetid://138322578879922"
+  },
+  {
+    "kind": "places",
+    "key": "town",
+    "file": "out/places/town.png",
+    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+    "status": "live",
+    "assetId": "rbxassetid://99384836500181"
+  },
+  {
+    "kind": "places",
+    "key": "throne",
+    "file": "out/places/throne.png",
+    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+    "status": "live",
+    "assetId": "rbxassetid://135426827392681"
+  },
+  {
+    "kind": "places",
+    "key": "temple",
+    "file": "out/places/temple.png",
+    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+    "status": "live",
+    "assetId": "rbxassetid://121575140454085"
+  },
+  {
+    "kind": "places",
+    "key": "road",
+    "file": "out/places/road.png",
+    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+    "status": "live",
+    "assetId": "rbxassetid://74624505151791"
+  },
+  {
+    "kind": "places",
+    "key": "ruin",
+    "file": "out/places/ruin.png",
+    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+    "status": "live",
+    "assetId": "rbxassetid://85117808190115"
+  },
+  {
+    "kind": "places",
+    "key": "archive",
+    "file": "out/places/archive.png",
+    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+    "status": "live",
+    "assetId": "rbxassetid://98011748110958"
+  },
+  {
+    "kind": "places",
+    "key": "cave",
+    "file": "out/places/cave.png",
+    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+    "status": "live",
+    "assetId": "rbxassetid://71455682653968"
+  },
+  {
+    "kind": "places",
+    "key": "war",
+    "file": "out/places/war.png",
+    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+    "status": "live",
+    "assetId": "rbxassetid://110533303052398"
+  },
+  {
+    "kind": "title",
+    "key": "title",
+    "file": "out/title/title.png",
+    "prompt": "Codex imagegen, title key art",
+    "status": "live",
+    "assetId": "rbxassetid://129463779815136"
+  }
+]

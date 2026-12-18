@@ -258,6 +258,14 @@ function N.start(ctx, Shared, again)          -- again: after Nirvana, choose a 
 	local Z = 230
 	local f = mk("Frame", gui, { Name = "XStart", Size = U(1, 0, 1, 0), BackgroundColor3 = C3(9, 8, 15), BorderSizePixel = 0, ZIndex = 200 })
 	local art = require(RS:WaitForChild("XianTitleArt")).build(f, 200)
+	do          -- v24: the painted key art over the drawn scenery, and a soft dark band so the title and buttons stay readable
+		local okC, Cin = pcall(function() return require(RS:WaitForChild("XianCinema")) end)
+		if okC and Cin and Cin.TITLE then
+			mk("ImageLabel", f, { Name = "KeyArt", Size = U(1, 0, 1, 0), BackgroundTransparency = 1, Image = Cin.TITLE, ScaleType = Enum.ScaleType.Crop, ZIndex = 215 })
+			local band = mk("Frame", f, { Name = "Band", AnchorPoint = V2(0.5, 0), Position = U(0.5, 0, 0, 0), Size = U(0, 860, 1, 0), BackgroundColor3 = C3(6, 5, 10), BackgroundTransparency = 0.3, BorderSizePixel = 0, ZIndex = 220 })
+			mk("UIGradient", band, { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.22, 0), NumberSequenceKeypoint.new(0.78, 0), NumberSequenceKeypoint.new(1, 1) }) })
+		end
+	end
 	local function lbl(s, size, col, y, font, tr)
 		return mk("TextLabel", f, { BackgroundTransparency = 1, AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, y, 0), Size = U(1, 0, 0, size + 8), Font = font or BOLD, TextSize = size, TextColor3 = col, Text = s, TextTransparency = tr or 0, ZIndex = Z })
 	end
