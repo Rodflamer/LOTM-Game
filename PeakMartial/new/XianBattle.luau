@@ -120,7 +120,7 @@ function B.open(ctx, P, Core, quest, npc)
 	G.quests = G.quests or {}; for _, k in ipairs({ "active", "completed", "notifications" }) do if type(G.quests[k]) ~= "table" then G.quests[k] = {} end end
 	local _, famText = B.family(G.elementAffinity and G.elementAffinity.name)
 	local s = B.new(B.me(G, P, Core, XC),
-		{ name = npc.name, hp = npc.currentHp, max = npc.maxHp, atk = npc.atk }, { rounds = quest.surviveRounds })
+		{ name = npc.name, hp = math.floor(npc.currentHp * ((G.flags and G.flags.hard) and 1.25 or 1)), max = math.floor(npc.maxHp * ((G.flags and G.flags.hard) and 1.25 or 1)), atk = math.max(1, math.floor(npc.atk * ((G.flags and G.flags.hard) and 1.25 or 1))) }, { rounds = quest.surviveRounds })          -- v27: HARD foes hit harder
 	local ov = mk("TextButton", gui, { Name = "XBattle", Size = U(1, 0, 1, 0), BackgroundColor3 = C3(4, 3, 9), BackgroundTransparency = 0.12, AutoButtonColor = false, Text = "", ZIndex = 200 })
 	local box = mk("ScrollingFrame", ov, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.5, 0), Size = U(1, -32, 1, -24), BackgroundColor3 = C3(15, 14, 21), BorderSizePixel = 0, ScrollBarThickness = 3, CanvasSize = U(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 201 })
 	round(box, 12); line(box, C3(60, 54, 80), 1); mk("UISizeConstraint", box, { MaxSize = V2(760, 560) })

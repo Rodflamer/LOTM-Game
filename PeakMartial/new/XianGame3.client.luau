@@ -45,6 +45,7 @@ do
 			if #new > 3 or first then if #new > 0 then P.toast(#new .. " milestones reached. Claim them under Quests", GREEN, 5) end else for _, m in ipairs(new) do P.toast("Milestone: " .. m.name, GREEN, 4) end end
 			first = false
 			if #new > 0 then pcall(ctx.saveG) end
+			pcall(function() require(RS.XianFate).sectTick(G, ctx) end)          -- v27: sects throw out (or hunt) those who drift too far
 			task.wait(2)
 		end
 	end)

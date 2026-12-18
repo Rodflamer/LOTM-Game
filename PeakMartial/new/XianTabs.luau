@@ -229,6 +229,7 @@ function T.sectBody(p, build)          -- v26: the sect lives inside the Quests 
 						local ok, why = ctx.XianSystems.canJoinSect(G, x)
 						local c = card(p, pass == 1 and GOLD or nil, 12)
 						text(c, (x.icon or "") .. "   " .. x.name, 17, INK, BOLD); text(c, x.path:gsub("^%l", string.upper) .. " sect" .. (pass == 1 and "   (your path)" or ""), 12, pass == 1 and GOLD or DIM, BOLD)
+						if x.alignTag then text(c, x.alignTag .. ((x.alignKind == "good" and "  (drift into evil and they expel you)") or (x.alignKind == "evil" and "  (go soft and they expel you)") or "  (stray too far either way and they expel you)"), 12, x.alignKind == "good" and C3(130, 195, 255) or x.alignKind == "evil" and C3(235, 95, 90) or DIM, BOLD) end          -- v27
 						text(c, (x.desc:match("^[^%.]+%.") or x.desc), 13, DIM)
 						local gd, bd = Core.sectFacts(x); text(c, table.concat(gd, "    "), 13, GREEN, BOLD); if #bd > 0 then text(c, table.concat(bd, "    "), 12, RED) end
 						if why then text(c, (why:gsub("⚠ ", "")), 12, C3(255, 170, 90)) end

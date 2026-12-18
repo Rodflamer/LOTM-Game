@@ -100,8 +100,9 @@ function X.check(G, req, step)
 			return false, "Alignment: " .. C.alignName(lo) .. " to " .. C.alignName(hi)
 		end
 	end
-	if req.realm and (G.majorRealm or 0) < req.realm then return false, "Major realm " .. (req.realm + 1) end
-	if req.atk and (G.atk or 0) < req.atk then return false, "Attack " .. C.fmt(req.atk) end
+	local hard = G.flags and G.flags.hard          -- v27: HARD mode asks more of you
+	if req.realm and (G.majorRealm or 0) < req.realm + (hard and 1 or 0) then return false, "Major realm " .. (req.realm + 1 + (hard and 1 or 0)) .. (hard and " (HARD)" or "") end
+	if req.atk and (G.atk or 0) < req.atk * (hard and 1.3 or 1) then return false, "Attack " .. C.fmt(req.atk * (hard and 1.3 or 1)) end
 	if req.weapon and C.weaponRank(G) < req.weapon then return false, C.RARITIES[req.weapon] .. " weapon soul" end
 	if req.blood and C.bloodRank(G) < req.blood then return false, C.RARITIES[req.blood] .. " bloodline" end
 	if req.mastery and C.weaponData(G).mastery < req.mastery then return false, "Weapon mastery " .. req.mastery end
@@ -275,7 +276,7 @@ function X.nextArc(G, targetId)
 	if G.arcClock < 2 then return nil end                       -- at least two decisions between arcs
 	local k, best = X.kind(G), nil
 	for _, arc in ipairs(A.list) do
-		if not G.arcSeen[arc.id] and (arc.who == k or arc.who == "any") and X.check(G, arc.req) then
+		if not G.arcSeen[arc.id] and (arc.who == k or arc.who == "any") and X.check(G, arc.req) and (not arc.test or select(2, pcall(arc.test, G)) == true) then          -- v27: arcs may test anything
 			local score = (arc.prio or 0) + (arc.who == k and 2 or 0) + hash(arc.id .. (G.reincarnations or 0)) % 10 / 10
 			if not best or score > best.s then best = { arc = arc, s = score } end
 		end
@@ -472,6 +473,7 @@ local function preview(S, G, step, c, ch)          -- where a choice goes, what 
 	if c.major or (type(c.gen) == "table" and (c.gen.dead or c.gen.fact)) then table.insert(L, "A major choice: it will be remembered") end          -- v26: only major choices are flagged
 	local ok, f = pcall(function() return require(RS.XianMenace).feeds(G, c) end)
 	if ok and type(f) == "string" then table.insert(L, f) end
+	if c.fight then local fok, fl = pcall(function() return require(RS.XianFate).fightLine(G, step, c) end); if fok and fl then table.insert(L, 1, fl) end end          -- v27: a kill is a fight, and you see who you would face
 	return #L > 0 and (NL .. table.concat(L, "   |   ")) or ""
 end
 local function render0(S, keepLoop)          -- v25: X.render (below) lays the columns out after this draws them
@@ -689,7 +691,13 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 				if type(d.gw) == "string" then local f = box(S, par, RED, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, d.gw, 11, RED)
 				else local f = box(S, par, GREY, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. (d.cwhy or "something you have not become yet"), 11, AMBER) end
 			else
-				local fn = function()
+				local fn
+				fn = function(won)
+					if c.fight and won ~= true then          -- v27: a kill choice is a real fight; lose it and the choice stays unmade
+						local fok, opened = pcall(function() return require(RS.XianFate).fight(S, step, c, function() fn(true) end) end)
+						if fok and opened then return end
+					end
+					pcall(function() require(RS.XianFate).afterChoice(G, step, c) end)
 					G._undo = { from = step.id, karma = G.karma, flags = table.clone(G.flags), sf = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[step.id], title = c.title }          -- v22: Second Thoughts
 					if c.lockFlag then G.flags[c.lockFlag] = true end
 					if c.cross and c.leadsTo ~= "__return" then G.flags.arcReturn = nil end          -- v19: an extreme road does not come back
@@ -779,5 +787,6 @@ function X.install(STEPS)
 	local ok5, e5 = pcall(function() require(RS:WaitForChild("XianOrigins")).install(STEPS) end); if not ok5 then warn("XianOrigins: " .. tostring(e5)) end          -- v20: five beginnings, many true endings
 	local ok7, e7 = pcall(function() require(RS:WaitForChild("XianMix")).install(STEPS) end); if not ok7 then warn("XianMix: " .. tostring(e7)) end          -- v23: good, neutral and dark choices in every chapter
 	local ok6, e6 = pcall(function() require(RS:WaitForChild("XianPower")).install(STEPS) end); if not ok6 then warn("XianPower: " .. tostring(e6)) end          -- v22: cultivation shapes the story
+	local ok8, e8 = pcall(function() return require(RS:WaitForChild("XianFate")).install(STEPS, X.arcs) end); if not ok8 then warn("XianFate: " .. tostring(e8)) end          -- v27: HARD, kills as fights, sects, bodies, the web
 end
 return X

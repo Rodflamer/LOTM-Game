@@ -22,6 +22,19 @@ Rules:
 
 ---
 
+## 2026-12-17 · tyrengramm (with Claude) · Peak Martial v27 MAJOR UPDATE part 2: story fate systems (place v669)
+- **What:** Phase B of `PeakMartial/ROADMAP_v26.md`, in a new module `XianFate`.
+  - Prologue: "Try to refund it" opens a chain of 9 ways to get rid of the game (uninstall, wipe, sell the PC, hammer, dump, neighbour's kid, river, burn, motel). Each player gets 5-10 tries (random); using them all angers the game and sets **HARD** (realm need +1, enemy attack x1.3, battle foes x1.25, Qi x0.8 "Angered game").
+  - Kill choices start a fight. The card shows "STARTS A FIGHT: name, realm stage N (stronger/weaker/your equal)". Losing or withdrawing does not take the road.
+  - Cameos: a key NPC you turned away (and did not kill) can come back in a rare meeting as a friend.
+  - Sects: every sect is tagged good/neutral/evil (two new sects: Penitent Flame, Hollow Crown). Drifting too far from it gets you expelled; very far gets you hunted (a "Hunted" arc: fight, run, pay or kneel). Expelled sects refuse you.
+  - Constitutions: now come only from story trials, with a death chance by rarity that falls with your realm. New Dragon Bone body from "The Dragon Graveyard" arc (realm 3+).
+  - HARD-only arcs: hard_inn, hard_rain, hard_price.
+  - Web: main-road chapters with only one exit get a side-road detour that returns to the original road; `XianFate.audit` counts single-exit chapters.
+- **Where:** new `ReplicatedStorage.XianFate`; `XianStoryX` (HARD checks, arc `test`, fight preview, fight-before-choice wrapper, installs XianFate last), `XianCore` (HARD Qi factor), `XianBattle` (HARD foes), `XianTabs` (sect alignment on join cards), `XianGui.XianGame3` (sect drift check every 2s).
+- **Check:** playtested on test key PMTEST21: refund chain to the white room, kill card + fight + win carries on, Dragon Graveyard with death %, new trial/hunt arcs listed, 0 game errors. NOT tested: HARD factor in the Qi breakdown (multiplier dropped x6.3 to x5.1 as expected but not read from the breakdown), expulsion/hunt in play, cameos, a trial death, 2nd player.
+- **Watch out:** constitutions no longer come from stat tests; old saves keep bodies they already have. New save flags: hard, ridMax, con_<id>, expelled_<sect>, huntedBy. Pacing is slower since v26.
+
 ## 2026-12-17 · tyrengramm (with Claude) · Peak Martial v26 MAJOR UPDATE part 1: tab cleanup and fixes (place v666)
 - **What:** the first part of a major update (whole plan in `PeakMartial/ROADMAP_v26.md`; parts B to E follow).
   - Fixes:

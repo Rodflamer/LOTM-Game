@@ -419,6 +419,7 @@ function Core.breakdown(G, extra)
 	local al = Core.align(G.karma)
 	if al.rank ~= 0 then add("Alignment: " .. al.name, 1 + math.abs(al.rank) * 0.02, "Walking far in either direction has power.") end
 	if (G.taintBreakthroughs or 0) > 0 then add("Demonic taint", G.taintDebuffMult or 0.8) end
+	if G.flags and G.flags.hard then add("Angered game (HARD)", 0.8, "You tried to get rid of it. It noticed.") end          -- v27
 	local boost = 1
 	for _, x in ipairs(G.activeBoosts or {}) do if (x.endsAt or 0) > (extra.now or 0) then boost += x.qiMultBonus or 0 end end
 	if boost > 1 then add("Pills and boosts", boost) end
