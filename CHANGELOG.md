@@ -22,6 +22,11 @@ Rules:
 
 ---
 
+## 2026-12-18 Peak Martial v28 part 20: endings remember your life
+- XianDepth.afterword: every good ending (not bad endings, not hard mode) closes with an AFTERWARDS passage of up to four lines: what became of main-road people whose chapters you visited (Bao, Dao Wei, the ruins scholar, the frozen ascetic, the temple nun, the spring stag, Ironveil, the bandits, the silent village, the Stonegate girl, the Archivist, Shan/Riv/Bai Feng), then one friend, one of the dead, one enemy and one debt from G.world by name. Lines are worded to hold whatever you chose.
+- Tested on PMTEST47 (hm_end_master, wv_end_free): passage shown with road lines and a remembered friend, 0 game errors; real key restored (real=1 pmt=0 stray=0).
+
+
 ## 2026-12-18 Peak Martial v28 part 19: main road rewritten, tribulation scenes
 - 58 main-arc chapters at full length (XianBeats15-16): the opening wilds, temple, ruins, ravine, cursed village, sect war, falling city, demon market, merchant road, Ironveil, the Throne road and gate, the seventh and eighth holders, the formation, Stonegate, the eastern door, the Archive and the Northern Depths. Prologue chapters (loading_screen, sucked_in, enter_world, xian_path_reveal) left as they are.
 - Fixed Riv's pronoun in the door trial (she, as in the main arc).
