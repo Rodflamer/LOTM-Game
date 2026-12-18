@@ -22,6 +22,13 @@ Rules:
 
 ---
 
+## 2026-12-18 Peak Martial v28 part 17: path sagas and hidden trials rewritten
+- 120 chapters at full length: Architect (ar_*), Beast (bt_*), Demon (dm_*), Human (hm_*), No Path (nn_*), Weaver (wv_*), Hybrid (hy_*), the Watcher (wt_*), and the four hidden trials (hb_archive/door/throne/xu, incl. their bad endings). Same events and choices.
+- New modules XianBeats11-13. XianUpdates line added.
+- Tested on PMTEST44: new text shown, 0 errors; real key restored (real=1 pmt=0 stray=0).
+- Chapters under 450 chars: 265 -> 147 (left: cross chapters cx*/xr_*, the eastern/archive main arc, a few side roads).
+
+
 ## 2026-12-18 Peak Martial v28 part 16: hybrid sagas rewritten
 - All 26 hybrid sagas (182 chapters, hz_*): the templated "While You Lay Still", "One Blood Rises" and first-harmony chapters now have their own scene per hybrid (figure, place, stakes); wake, reckoning and both endings expanded to full scenes. Same choices.
 - New modules XianBeats7-10 (same override path as part 15). XianUpdates line added.
