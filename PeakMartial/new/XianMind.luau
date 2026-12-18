@@ -157,7 +157,93 @@ function M.weigh(G, c)
 	local T, t, d, why = M.TYPES[id], M.tones(c), 0, {}
 	for _, x in ipairs(T.harm) do if t[x] then d += 9; table.insert(why, x) end end
 	for _, x in ipairs(T.calm) do if t[x] then d -= 6 end end
+	local st = M.STATES[M.state(G) or ""]          -- v28: Righteous and Unhinged weigh on top of who you are
+	if st then
+		for _, x in ipairs(st.harm) do if t[x] then d += 12; table.insert(why, 1, x) end end
+		for _, x in ipairs(st.calm) do if t[x] then d -= 6 end end
+	end
 	return d, why
+end
+
+-- ─────────────────────────────────────────────── v28: who you are becoming
+-- Every choice you make is counted by its tones (flags mt_<tone>). Two running scores sit under your personality:
+-- Light (kindness, humility, company) and Madness (cruelty, recklessness, deceit, breakdowns). Fill one to 100 and you
+-- become RIGHTEOUS or UNHINGED; let it fall under 55 and the state leaves you. And when one tone outweighs the rest
+-- by enough, your personality itself starts to turn into the one that lives on that tone: you can let it, or hold on.
+M.DRIFT_TO = { kind = "gentle", cautious = "stoic", greedy = "glutton", social = "hound", curious = "wanderer", cruel = "vengeful",
+	deceit = "schemer", proud = "proud", solitary = "hollow", reckless = "feral", humble = "martyr" }
+M.STATES = {
+	righteous = { name = "RIGHTEOUS", col = C3(255, 225, 140), calm = { "kind", "humble" }, harm = { "cruel", "deceit" },
+		blurb = "You have chosen the right thing so many times that it has become who you are. People feel it before you speak. Cruelty and lies are now beyond you, except when the whole road turns on them.",
+		lock = "You are Righteous now. You will not act with %s.",
+		lines = { "A mother pulls her child out of your way, then sees your face and lets go of his arm.", "Someone here was waiting for a person like you. They say so, out loud, and are not embarrassed.",
+			"You notice the one person in this place who is being treated unfairly. You always notice now.", "The guards straighten when you pass. Not out of fear. Out of something worse: hope.",
+			"An old monk bows to you and you have no idea why. Then you remember a choice you made months ago, very far from here.", "You feel the weight of being good. It is heavier than you thought, and you carry it anyway." } },
+	unhinged = { name = "UNHINGED", col = C3(235, 70, 90), calm = { "cruel", "reckless" }, harm = { "cautious", "humble" },
+		blurb = "Too much blood, too many lies, too many nights with the voices. Something in you has come loose, and it likes it out here. Caution and humility now cost you dearly; cruelty feels like breathing.",
+		lock = "Something loose in you laughs at the idea of %s.",
+		lines = { "You laugh at something nobody else heard. The innkeeper decides not to charge you.", "The trees here are whispering. You answer them. They stop.",
+			"You catch your reflection in a puddle smiling, a second before you do.", "A dog looks at you and walks backwards out of the street.",
+			"Someone says your name and you can't remember, for a moment, whether it is yours.", "You count the people here and decide, quite calmly, the order you would kill them in. Then you smile and say good morning." } },
+}
+function M.state(G) local s = F(G).mindState; return s and M.STATES[s] and s or nil end
+function M.scores(G) local f = F(G); return math.clamp(f.mLight or 0, 0, 120), math.clamp(f.mMad or 0, 0, 120) end
+function M.tally(G, c, S)
+	local t, f = M.tones(c), F(G)
+	for x in pairs(t) do f["mt_" .. x] = (f["mt_" .. x] or 0) + 1 end
+	local L = (t.kind and 6 or 0) + (t.humble and 4 or 0) + (t.social and 2 or 0) - (t.cruel and 6 or 0) - (t.deceit and 3 or 0)
+	local Md = (t.cruel and 6 or 0) + (t.reckless and 3 or 0) + (t.deceit and 3 or 0) - (t.kind and 3 or 0) - (t.cautious and 2 or 0)
+	if M.strain(G) >= 75 then Md += 2 end
+	f.mLight = math.clamp((f.mLight or 0) + L, 0, 120); f.mMad = math.clamp((f.mMad or 0) + Md, 0, 120)
+	local was = M.state(G)
+	if was == "righteous" and f.mLight < 55 then f.mindState = nil; pcall(S.addLog, "You are no longer Righteous. It went quietly, the way it came.")
+	elseif was == "unhinged" and f.mMad < 55 then f.mindState = nil; pcall(S.addLog, "The loose thing in you settles. You are yourself again, mostly.") end
+	if not M.state(G) then
+		if f.mMad >= 100 and f.mMad >= f.mLight then f.mindState = "unhinged"; task.delay(1.5, function() M.becomeScene(S, "unhinged") end)
+		elseif f.mLight >= 100 then f.mindState = "righteous"; task.delay(1.5, function() M.becomeScene(S, "righteous") end) end
+	end
+end
+-- the tone you lean on most, and how far ahead of the next it is
+function M.lean(G)
+	local f, best, bn, second = F(G), nil, 0, 0
+	for x in pairs(M.DRIFT_TO) do local n = f["mt_" .. x] or 0; if n > bn then best, second, bn = x, bn, n elseif n > second then second = n end end
+	return best, bn, bn - second
+end
+function M.drift(G, S)
+	local id = M.type(G); if not id or M.strain(G) >= 100 then return end
+	local tone, n, gap = M.lean(G); if not tone then return end
+	local to = M.DRIFT_TO[tone]
+	local f = F(G)
+	local need = 12 + 8 * (f.mindDrifts or 0)
+	if to == id or not M.TYPES[to] or n < need or gap < 4 or (f.driftHeld or 0) >= n then return end
+	f.driftHeld = n + 6          -- asked once per stretch; the next ask comes six choices later at the earliest
+	task.delay(1.5, function()
+		local T, N = M.TYPES[id], M.TYPES[to]
+		M.scene("YOU ARE CHANGING", ("%d choices of %s.\n\nYou were %s. You are becoming %s:  %s"):format(n, M.TONE_NAME[tone] or tone, T.name:gsub("^The ", "the "), N.name:gsub("^The ", "the "), N.blurb), C3(190, 160, 255), {
+			{ "Let it  (become " .. N.name:gsub("^The ", "the ") .. ")", function()
+				f.mindSecond = id; f.mindType = to; f.mindDrifts = (f.mindDrifts or 0) + 1; f.mindStrain = math.max(0, M.strain(G) - 25)
+				pcall(S.addLog, "Your choices have changed you: you are now " .. N.name .. ".")
+				pcall(S.saveG); pcall(function() require(RS.XianStoryX).render(S) end)
+			end },
+			{ "Hold on  (stay " .. T.name:gsub("^The ", "the ") .. ", +15 Strain)", function()
+				f.mindStrain = math.clamp(M.strain(G) + 15, 0, 100)
+				pcall(S.addLog, "You held on to who you were. It cost you.")
+				pcall(S.saveG)
+			end },
+		})
+	end)
+end
+function M.becomeScene(S, key)
+	local st = M.STATES[key]; if not st then return end
+	M.scene("YOU HAVE BECOME " .. st.name, st.blurb, st.col, { { key == "righteous" and "Stand up straight" or "Smile", function() pcall(function() require(RS.XianStoryX).render(S) end) end } })
+	pcall(S.addLog, "You have become " .. st.name .. ".")
+end
+-- a line at the top of a chapter, now and then, from the state you are in
+function M.stateLine(G, seed)
+	local st = M.STATES[M.state(G) or ""]; if not st then return nil end
+	local h = 5381; for i = 1, #seed do h = (h * 33 + seed:byte(i)) % 2147483647 end
+	if h % 3 ~= 0 then return nil end
+	return st.lines[(h // 3) % #st.lines + 1]
 end
 
 -- ─────────────────────────────────────────────── hooks the story calls
@@ -173,6 +259,10 @@ function M.cardLine(G, c)
 end
 -- at 75% Strain, the choices that would strain you most are ones you can't make (never a major choice, never with fewer than 3 roads)
 function M.locks(G, c, step)
+	local st = M.STATES[M.state(G) or ""]
+	if st and not c.major and #(step.choices or {}) >= 3 then          -- v28: Righteous cannot be cruel; Unhinged cannot be careful
+		local t = M.tones(c); for _, x in ipairs(st.harm) do if t[x] then return st.lock:format(M.TONE_NAME[x] or x) end end
+	end
 	local id = M.type(G); if not id or M.strain(G) < 75 or c.major or #(step.choices or {}) < 3 then return nil end
 	local d, why = M.weigh(G, c)
 	if d >= 9 then return ("a steadier mind. Your Strain is %d%% and you can't bring yourself to act with %s"):format(M.strain(G), M.TONE_NAME[why[1]] or why[1]) end
@@ -188,6 +278,8 @@ function M.onChoice(G, c, step, S)
 	if before < 50 and f.mindStrain >= 50 then pcall(S.addLog, "STRAIN 50%: you start to hear yourself differently.") end
 	if before < 75 and f.mindStrain >= 75 then pcall(S.addLog, "STRAIN 75%: some choices are now beyond you, and thoughts that aren't yours come.") end
 	if f.mindStrain >= 100 then task.delay(1.5, function() M.breakdown(S) end) end
+	pcall(M.tally, G, c, S)          -- v28: who you are becoming
+	if f.mindStrain < 100 then pcall(M.drift, G, S) end
 end
 -- on the Journey page: the questions (if not answered) and the intrusive thought
 function M.page(S, step)
@@ -200,7 +292,9 @@ function M.page(S, step)
 	end
 	local s = M.strain(G)
 	local col = s >= 75 and RED or s >= 50 and C3(240, 180, 110) or C3(170, 200, 230)
-	X.slim(S.instCol, ("\u{1F9E0}  %s   |   Strain %d%%"):format(M.TYPES[M.type(G)].name, s), col)
+	local stt = M.STATES[M.state(G) or ""]
+	X.slim(S.instCol, ("\u{1F9E0}  %s   |   Strain %d%%"):format(M.TYPES[M.type(G)].name, s) .. (stt and ("   |   " .. stt.name) or ""), stt and stt.col or col)
+	if M.state(G) == "unhinged" and s < 75 then X.slim(S.instCol, "A thought that isn't yours:  \"" .. M.TYPES[M.type(G)].intr .. "\"", RED) end
 	if s >= 75 then X.slim(S.instCol, "A thought that isn't yours:  \"" .. M.TYPES[M.type(G)].intr .. "\"", RED) end
 end
 
@@ -294,13 +388,14 @@ local function scene(titleTxt, body, col, buttons)
 	end
 	return gui
 end
+M.scene = scene          -- v28: for the drift scenes defined above
 function M.breakdown(S)
 	local G = S.G; local id = M.type(G); if not id or M.strain(G) < 100 then return end
 	local T = M.TYPES[id]; local b = T.brk; local to = M.TYPES[b[3]]
 	scene("BREAKDOWN:  " .. b[1]:upper(), b[2] .. "\n\nYour Strain has reached its limit. You can let it change you, or hold on.", RED, {
 		{ "Let it change me  (become " .. to.name:gsub("^The ", "the ") .. ")", function()
 			local f = F(G); f.mindBreaks = (f.mindBreaks or 0) + 1; f["brk_" .. id] = true
-			f.mindSecond = id; f.mindType = b[3]; f.mindStrain = 30
+			f.mindSecond = id; f.mindType = b[3]; f.mindStrain = 30; f.mMad = math.clamp((f.mMad or 0) + 25, 0, 120)          -- v28: a breakdown feeds the Madness
 			pcall(S.addLog, "BREAKDOWN (" .. b[1] .. "): you are now " .. to.name .. ".")
 			pcall(S.saveG); pcall(function() require(RS.XianStoryX).render(S) end)
 		end },
@@ -357,6 +452,24 @@ function M.card(p, ctx, rebuild)
 	local bar = mk("Frame", barBg, { Size = U(s / 100, 0, 1, 0), BackgroundColor3 = col, BorderSizePixel = 0 }); corner(bar, 7)
 	t(("Strain %d%%   |   50%%: you hear yourself differently   75%%: some choices are beyond you   100%%: Breakdown"):format(s), 12, col)
 	if (F(G).mindBreaks or 0) > 0 then t("Breakdowns survived: " .. F(G).mindBreaks, 12, DIM) end
+	do          -- v28: who you are becoming
+		local st = M.STATES[M.state(G) or ""]
+		if st then t(st.name, 18, st.col, Enum.Font.GothamBlack); t(st.blurb, 13, DIM) end
+		local L, Md = M.scores(G)
+		local function meter(label, v, c2)
+			t(("%s  %d / 100"):format(label, math.min(100, v)), 12, c2)
+			local bg2 = mk("Frame", f, { Size = U(1, 0, 0, 8), BackgroundColor3 = C3(40, 34, 52), BorderSizePixel = 0 }); corner(bg2, 4)
+			local b2 = mk("Frame", bg2, { Size = U(math.min(1, v / 100), 0, 1, 0), BackgroundColor3 = c2, BorderSizePixel = 0 }); corner(b2, 4)
+		end
+		meter("Light  (kindness, humility, company)", L, C3(255, 225, 140))
+		meter("Madness  (cruelty, recklessness, deceit, breakdowns)", Md, C3(235, 70, 90))
+		local tone, n = M.lean(G)
+		if tone and n > 0 then
+			local to = M.TYPES[M.DRIFT_TO[tone]]
+			t(("You lean on %s (%d choices).%s"):format(M.TONE_NAME[tone] or tone, n, (to and M.DRIFT_TO[tone] ~= id) and ("  Keep it up and you may become " .. to.name:gsub("^The ", "the ") .. ".") or ""), 12, DIM)
+		end
+		if (F(G).mindDrifts or 0) > 0 then t("Times your choices changed who you are: " .. F(G).mindDrifts, 12, DIM) end
+	end
 	return f
 end
 

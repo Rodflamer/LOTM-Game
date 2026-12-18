@@ -22,6 +22,21 @@ Rules:
 
 ---
 
+## v28 part 10: your choices change who you are (2026-12-18, place v698)
+- **Personality now moves with your choices** (XianMind):
+  - Every choice is counted by its tones (kindness, cruelty, deceit, caution...). The Stats tab shows what you lean on: "You lean on kindness (14 choices). Keep it up and you may become the Gentle."
+  - **YOU ARE CHANGING:** when one tone runs well ahead of the rest (12 choices, then 20, 28... for each later change), a scene offers to turn you into the personality that lives on it: kindness becomes the Gentle, cruelty the Vengeful, deceit the Schemer, recklessness the Feral, solitude the Hollow, greed the Glutton, and so on. Let it (Strain drops by 25) or hold on (+15 Strain).
+  - **Light and Madness:** two meters under the personality. Kindness, humility and company fill Light; cruelty, recklessness, lies, high Strain and every breakdown (+25) fill Madness.
+  - **RIGHTEOUS** at 100 Light: cruelty and lies are locked on ordinary choices (never on major ones) and strain you hard. **UNHINGED** at 100 Madness: caution and humility are locked, cruelty steadies you, and the voice keeps talking even at low Strain. Both come with 6 hand-written lines that open chapters now and then (a dog walks backwards out of the street; the guards straighten out of hope). Fall under 55 and the state leaves you.
+- **Fix: playtests on a test key no longer write the real daily backup.** Today's backup had been written from a test save. The backup is now only kept when the real save store is in use.
+- **Tested:**
+  - **Personality:** the drift scene at 12 kind choices; Righteous and Unhinged both trigger, lock and show on the Journey line and the Stats card.
+  - **Arsenal:** works with every weapon type (bad ids dropped; a weapon with no arts falls back to the element's four).
+  - **Weapon-soul ultimates:** 160 fights, all won, ults fired.
+  - **Crossings:** 400 three-deep chains came back in the right order with the depth cap holding.
+  - **Restore:** done end to end on PMTEST37 (the test save was replaced by the backup, the player was sent out, and the leave-save did not overwrite it).
+- **Where:** `XianMind`, `XianDepth`, `ServerScriptService.XianServer` (repo copy `PeakMartial/src/XianServer.luau` now matches Studio).
+
 ## v28 part 9: habits that follow you, foes with moves, smaller cinematic choices, the missing systems (2026-12-18, place v696)
 - **Story:**
   - **The road remembers how you go.** Every approach choice (watch, ask, go alone, pay, bluff, rush, train, pray) is counted. At 3, 6 and 10 of one kind, a later chapter opens with what the habit has made of you, with a small reward or cost: a broker who raises his prices for the one who pays, two of your lies waiting at one table, a ghost who bows to the one who prays. 24 hand-written lines (XianDepth ECHO).

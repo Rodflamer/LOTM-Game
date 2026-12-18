@@ -225,6 +225,7 @@ function D.open(G, step, body)
 	local tr = step.arcTitle and step.arcTitle:match("^Trial: (.+)$")
 	if tr and TRIAL[tr] and id:match("_1$") then table.insert(parts, TRIAL[tr]) end
 	do local ok, ln = pcall(echo, G); if ok and ln then table.insert(parts, ln) end end          -- v28: your habits catch up with you
+	do local ok, ln = pcall(function() return require(RS:WaitForChild("XianMind")).stateLine(G, id) end); if ok and ln then table.insert(parts, ln) end end          -- v28: Righteous / Unhinged
 	if #parts == 0 then return body end
 	return table.concat(parts, "\n\n") .. "\n\n" .. body
 end

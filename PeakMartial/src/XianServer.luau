@@ -356,8 +356,9 @@ local function funnel(player, g)
 	end
 end
 local function finite(n, lo, hi) return type(n) == "number" and n == n and math.clamp(n, lo, hi) or nil end
+local resetting = {}          -- v22: players erasing their progress; nothing of theirs is saved again this session
 local function savePlayerData(player, rawG)
-	if type(rawG) ~= "table" then return end
+	if type(rawG) ~= "table" or resetting[player] then return end
 	if os.clock() - (lastSaveReq[player] or 0) < 2 then return end
 	lastSaveReq[player] = os.clock()
 	rawG.majorRealm = finite(rawG.majorRealm, 0, 30); rawG.minorRealm = finite(rawG.minorRealm, 0, 14); rawG.karma = finite(rawG.karma, -250, 250); rawG.talent = finite(rawG.talent, 0, 10000)
@@ -406,7 +407,7 @@ local function loadPlayerData(player)
 			funnelAt[player] = 1
 			pcall(function() Analytics:LogOnboardingFunnelStepEvent(player, 1, "Joined") end)
 		end
-		if type(data) == "table" then
+		if type(data) == "table" and playerDataStore.Name == "XianPlayerData_v1" then          -- v28: a playtest on a test key must never write the real backup
 			task.spawn(function()
 				local today = os.date("!%Y-%m-%d")
 				pcall(function()
@@ -425,6 +426,48 @@ end
 XianSaveData.OnServerEvent:Connect(function(player, rawG)
 	savePlayerData(player, rawG)
 end)
+
+-- v22: Settings > Reset all progress. The save is removed and the player rejoins to a fresh start.
+-- The daily backup copy is kept, so a reset made by mistake can still be recovered by a developer.
+local XianResetData = getOrCreate(remotes, "RemoteEvent", "XianResetData")
+XianResetData.OnServerEvent:Connect(function(player, word)
+	if word ~= "ERASE" or resetting[player] then return end
+	resetting[player] = true
+	local userId = tostring(player.UserId)
+	local was = loadedOk[player]
+	loadedOk[player] = nil
+	playerDataCache[userId] = nil
+	local ok, err = pcall(function() playerDataStore:RemoveAsync("player_" .. userId) end)
+	if ok then
+		print("XianServer: progress erased for " .. userId)
+		player:Kick("Your progress has been erased. Rejoin to start again from the very beginning.")
+	else
+		warn("XianServer: reset failed for " .. userId .. ": " .. tostring(err))
+		resetting[player] = nil; loadedOk[player] = was
+	end
+end)
+-- v28: Settings > Restore an earlier save. The daily backup (kept at the first join of each UTC day) goes back in, and the player rejoins.
+-- Asked with no word, it only says which day the backup is from. While restoring, nothing of this session is saved again.
+local XianRestoreBackup = getOrCreate(remotes, "RemoteFunction", "XianRestoreBackup")
+XianRestoreBackup.OnServerInvoke = function(player, word)
+	local userId = tostring(player.UserId)
+	local okB, b = pcall(function() return backupStore:GetAsync("player_" .. userId) end)
+	if not okB then return false, "Could not reach the backup. Try again later." end
+	if type(b) ~= "table" or type(b.data) ~= "table" then return false, "No earlier save yet. One is kept each day you play." end
+	if word ~= "RESTORE" then return true, tostring(b.day) end
+	if resetting[player] then return false, "Already working on it." end
+	resetting[player] = true
+	local was = loadedOk[player]; loadedOk[player] = nil; playerDataCache[userId] = nil
+	local ok, err = pcall(function() playerDataStore:UpdateAsync("player_" .. userId, function() return b.data end) end)
+	if ok then
+		print("XianServer: restored the " .. tostring(b.day) .. " backup for " .. userId)
+		task.delay(1, function() player:Kick("Your save from " .. tostring(b.day) .. " is back. Rejoin to carry on from there.") end)
+		return true, b.day
+	end
+	resetting[player] = nil; loadedOk[player] = was
+	return false, "Restore failed: " .. tostring(err)
+end
+Players.PlayerRemoving:Connect(function(player) task.delay(5, function() resetting[player] = nil end) end)
 
 -- Load on join
 Players.PlayerAdded:Connect(function(player)
