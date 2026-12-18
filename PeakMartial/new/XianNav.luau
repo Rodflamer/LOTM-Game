@@ -87,23 +87,34 @@ function N.build(ctx, Shared)
 				local q = opt("", -2); local function qt() q.Text = "Pop-up messages   " .. ((G.flags or {}).quiet and "OFF" or "ON") end; qt()
 				q.MouseButton1Click:Connect(function() G.flags = G.flags or {}; G.flags.quiet = not G.flags.quiet or nil; qt(); pcall(ctx.saveG) end)
 				opt("How to play", -1).MouseButton1Click:Connect(function() d.Visible = false; P.tutorial(true) end)
-				do          -- v22: start completely over, after a clear warning and a second click
-					local rb = opt("Reset all progress", 50); rb.BackgroundColor3 = C3(120, 40, 50)
-					rb.MouseButton1Click:Connect(function()
+				do          -- v22: Settings > Reset story / Reset all progress, each after a clear warning and a second click
+					local function ask(title, body, yesText, onYes)
 						d.Visible = false
 						local sg = mk("Frame", main, { Name = "XResetConfirm", Size = U(1, 0, 1, 0), BackgroundColor3 = C3(0, 0, 0), BackgroundTransparency = 0.35, ZIndex = 300, Active = true })
 						local bx = mk("Frame", sg, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.5, 0), Size = U(0, 420, 0, 230), BackgroundColor3 = C3(22, 14, 26), BorderSizePixel = 0, ZIndex = 301 })
 						mk("UICorner", bx, { CornerRadius = UDim.new(0, 12) }); mk("UIStroke", bx, { Color = C3(200, 70, 80), Thickness = 1.5 })
-						mk("TextLabel", bx, { BackgroundTransparency = 1, Position = U(0, 20, 0, 16), Size = U(1, -40, 0, 26), Text = "Erase all your progress?", TextColor3 = C3(255, 140, 140), Font = Enum.Font.GothamBold, TextSize = 20, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 302 })
-						mk("TextLabel", bx, { BackgroundTransparency = 1, Position = U(0, 20, 0, 50), Size = U(1, -40, 0, 96), TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.Gotham, TextSize = 14, TextColor3 = C3(225, 215, 235), ZIndex = 302,
-							Text = "Your realm, items, story, endings, lives and everything else will be deleted, and you will start again from the very beginning. This cannot be undone.\n\nGame passes you bought stay yours." })
-						local yes = mk("TextButton", bx, { AnchorPoint = V2(0, 1), Position = U(0, 20, 1, -18), Size = U(0.5, -26, 0, 40), Text = "Yes, erase everything", BackgroundColor3 = C3(150, 45, 55), TextColor3 = C3(255, 255, 255), Font = Enum.Font.GothamBold, TextSize = 14, AutoButtonColor = true, ZIndex = 302 })
+						mk("TextLabel", bx, { BackgroundTransparency = 1, Position = U(0, 20, 0, 16), Size = U(1, -40, 0, 26), Text = title, TextColor3 = C3(255, 140, 140), Font = Enum.Font.GothamBold, TextSize = 20, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 302 })
+						mk("TextLabel", bx, { BackgroundTransparency = 1, Position = U(0, 20, 0, 50), Size = U(1, -40, 0, 96), TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.Gotham, TextSize = 14, TextColor3 = C3(225, 215, 235), ZIndex = 302, Text = body })
+						local yes = mk("TextButton", bx, { AnchorPoint = V2(0, 1), Position = U(0, 20, 1, -18), Size = U(0.5, -26, 0, 40), Text = yesText, BackgroundColor3 = C3(150, 45, 55), TextColor3 = C3(255, 255, 255), Font = Enum.Font.GothamBold, TextSize = 14, AutoButtonColor = true, ZIndex = 302 })
 						local no = mk("TextButton", bx, { AnchorPoint = V2(1, 1), Position = U(1, -20, 1, -18), Size = U(0.5, -26, 0, 40), Text = "Cancel", BackgroundColor3 = C3(70, 64, 90), TextColor3 = C3(255, 255, 255), Font = Enum.Font.GothamBold, TextSize = 14, AutoButtonColor = true, ZIndex = 302 })
 						mk("UICorner", yes, { CornerRadius = UDim.new(0, 8) }); mk("UICorner", no, { CornerRadius = UDim.new(0, 8) })
 						local armed = false
 						no.MouseButton1Click:Connect(function() sg:Destroy() end)
 						yes.MouseButton1Click:Connect(function()
 							if not armed then armed = true; yes.Text = "Click again to confirm"; yes.BackgroundColor3 = C3(200, 40, 50); return end
+							onYes(sg, yes, no)
+						end)
+					end
+					local sb = opt("Reset story", 49); sb.BackgroundColor3 = C3(110, 70, 40)
+					sb.MouseButton1Click:Connect(function()
+						ask("Restart the story?", "Your story goes back to the very first chapter: chapters, choices, endings seen, arcs and story milestones. Your realm, items, karma, passes and everything else stay as they are.", "Yes, restart the story", function(sg)
+							sg:Destroy()
+							if Shared.storyReset then Shared.storyReset() end
+						end)
+					end)
+					local rb = opt("Reset all progress", 50); rb.BackgroundColor3 = C3(120, 40, 50)
+					rb.MouseButton1Click:Connect(function()
+						ask("Erase all your progress?", "Your realm, items, story, endings, lives and everything else will be deleted, and you will start again from the very beginning. This cannot be undone.\n\nGame passes you bought stay yours.", "Yes, erase everything", function(_, yes, no)
 							yes.Text = "Erasing..."; yes.Active = false; no.Visible = false
 							local r = game:GetService("ReplicatedStorage"):FindFirstChild("XianRemotes"); r = r and r:FindFirstChild("XianResetData")
 							if r then r:FireServer("ERASE") else yes.Text = "Could not reach the server" end

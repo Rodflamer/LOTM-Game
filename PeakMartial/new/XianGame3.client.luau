@@ -74,6 +74,7 @@ local DO = {
 	end,
 	arcs = function() G.arcSeen = {}; G.arcClock = 9 end, tutorial = function() P.tutorial(true) end,
 }
+Shared.storyReset = function() G._undo = nil; DO.storyreset(); P.toast("Story reset. Everything else is kept.", GOLD) end          -- v22: Settings > Reset story
 if apply then apply.OnClientEvent:Connect(function(kind, a, b)
 	if kind == "set" and DO[a] then DO[a](b); refresh(); P.toast("Admin: " .. a .. " " .. tostring(b or ""), GOLD)
 	elseif kind == "say" then P.toast(tostring(a), GOLD, 8)
