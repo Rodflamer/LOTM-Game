@@ -501,7 +501,7 @@ function W.merge(O)
 	end end end
 end
 
-local PROLOGUE = { "pregame", "loading_screen", "sucked_in", "meet_xian", "bloodline_reveal", "xian_path_reveal", "pm_pro_boot", "pm_pro_voice", "pm_pro_fall", "pm_pro_white", "pm_pro_stance" }
+local PROLOGUE = { "pregame", "loading_screen", "sucked_in", "meet_xian", "bloodline_reveal", "xian_path_reveal", "pm_pro_boot", "pm_pro_voice", "pm_pro_fall", "pm_pro_white", "pm_pro_stance", "pm_pro_refund", "pm_pro_doorway", "pm_pro_white_door", "pm_pro_unplug", "pm_pro_white_tub" }
 function W.post(STEPS, ends)
 	local n, e = 0, 0
 	-- the hybrids' own roads

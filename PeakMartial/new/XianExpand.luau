@@ -27,7 +27,7 @@ choices = {
 	{ title = "Install it. You've earned one good day.", desc = "Nobody else is going to give you one.", karma = 0, leadsTo = "pm_pro_boot", flag = "pro_earned" },
 	{ title = "Eat the last cup noodle first. Priorities.", desc = "You'll need your strength. For sitting.", karma = 1, leadsTo = "pm_pro_boot", flag = "pro_noodle" },
 	{ title = "Text your mom that you're 'between opportunities'.", desc = "She replies with a thumbs up and a praying-hands emoji. Somehow that's worse.", karma = 3, leadsTo = "pm_pro_boot", flag = "pro_mom" },
-	{ title = "Try to refund it. Be responsible.", desc = "The refund button is greyed out. 'This purchase cannot be refunded.' You don't remember agreeing to that.", karma = 2, leadsTo = "pm_pro_boot", flag = "pro_refund" },
+	{ title = "Try to refund it. Be responsible.", desc = "Forty minutes of hold music. Then a tired voice says, 'Just this once.'", karma = 2, leadsTo = "pm_pro_refund", flag = "pro_refund" },
 } },
 pm_pro_boot = { title = "Every Cultivator Begins as Nothing", desc = "The game starts. Six hours disappear.", location = "real_world",
 logText = [[The install takes four minutes. The fan in your second-hand PC screams like it's being asked to lift a car.
@@ -59,7 +59,7 @@ It is very calm. It sounds like it has asked this question a great many times, a
 choices = {
 	{ title = "\"...Good? I'm good. I think I'm good?\"", desc = "Your voice cracks on the second 'good'.", karma = 4, leadsTo = "pm_pro_fall", flag = "pro_said_good" },
 	{ title = "\"WHO SAID THAT.\"", desc = "You're standing up before you finish the sentence.", karma = 0, leadsTo = "pm_pro_fall", flag = "pro_who" },
-	{ title = "\"It's a bug. It's a voice line. It's a bug.\"", desc = "You reach for the mouse to close it. Your hand is shaking too hard.", karma = -2, leadsTo = "pm_pro_fall", flag = "pro_bug" },
+	{ title = "\"It's a bug. It's a voice line. It's a bug.\"", desc = "You close it. Then you pull the plug, to be sure.", karma = -2, leadsTo = "pm_pro_unplug", flag = "pro_bug" },
 	{ title = "Say nothing. Turn around very slowly.", desc = "There's nobody there. That is not better.", karma = 2, leadsTo = "pm_pro_fall", flag = "pro_turned" },
 } },
 pm_pro_fall = { title = "Exit, Stage Left", desc = "Your body has decided it is leaving. It does not take the stairs.", location = "real_world",
@@ -93,6 +93,90 @@ choices = {
 	{ title = "\"...Is this still the game?\"", desc = "A pause. \"In a manner of speaking. A much better one.\"", karma = 0, leadsTo = "meet_xian", flag = "pro_asked_game" },
 	{ title = "Check whether you still have the sock.", desc = "You do. Small mercies.", karma = 3, leadsTo = "meet_xian", flag = "pro_sock" },
 } },
+-- v22: the roads that turn away from the game still end in the white room, each in its own way
+pm_pro_refund = { title = "The Responsible Thing", desc = "The refund goes through. 39.99, back where it belongs.", location = "real_world",
+logText = [[The refund button is greyed out. 'This purchase cannot be refunded.' You don't remember agreeing to that.
+
+So you do the responsible thing, which is also the most annoying thing: you call. Forty minutes of hold music, the same eight bars of something that might once have been jazz. Then a voice so tired it sounds folded says, "...Okay. Just this once."
+
+39.99. Back in the account. The bank app says 81.16 and, for the first time today, you feel like an adult.
+
+You put on real shoes and walk to the corner store, because adults buy groceries. On the way you make a plan out loud, quietly, like a crazy person: a CV tonight. Three applications tomorrow. No more games until you have a job. Maybe not even then. The cactus would be proud, if it were the kind of cactus that felt things.
+
+It's dark by the time you come back up the stairs with the bag.]],
+choices = {
+	{ title = "Rice, eggs, and a bag of oranges. Adult food.", desc = "Vitamins. You are turning your life around.", karma = 0, leadsTo = "pm_pro_doorway", flag = "pro_groceries" },
+	{ title = "Rice, eggs, and one lottery ticket. Balance.", desc = "It's not gambling if it's only two dollars. That's the rule.", karma = 0, leadsTo = "pm_pro_doorway", flag = "pro_lottery" },
+	{ title = "Nothing. Walk the long way home to think.", desc = "Being responsible is easier when you don't go into shops.", karma = 0, leadsTo = "pm_pro_doorway", flag = "pro_long_walk" },
+} },
+pm_pro_doorway = { title = "Someone Is Home", desc = "You open your door. Someone is already inside.", location = "real_world",
+logText = [[Your key sticks in the lock, the way it always does. You lean on the door with your shoulder and it gives all at once.
+
+The lights are off. You didn't leave them off.
+
+There is someone standing in the middle of your apartment.
+
+Not a burglar. A burglar would move. This just stands there, by the desk, by the computer you didn't turn on, and it is white. Not white like a sheet. White like someone cut the shape of a person out of the world and there was nothing behind it but light.
+
+It turns its head toward you, very slowly, like it is interested in the answer to a question you haven't been asked yet.
+
+You step back. Your heel catches the box of desk things you left by the door. The mug goes one way. The cactus goes the other. You go backwards, and the doorknob is exactly where the back of your head is going to be.
+
+You hear it before you feel it. Then you don't feel anything.
+
+The last thing you see, upside down, is the white figure kneeling beside you. It looks sorry.]],
+choices = {
+	{ title = "...", desc = "There is nothing. Then, slowly, there is white.", karma = 0, leadsTo = "pm_pro_white_door", flag = "pro_died" },
+} },
+pm_pro_white_door = { title = "The White Room", desc = "You wake up. That is the first surprise.", location = "void",
+logText = [[You wake up, which is the first surprise.
+
+There is no pain. There is no doorway, no apartment, no groceries rolling down the stairs. There is a room, if a room can be made entirely of white: no walls you can find, no floor you can feel, a light that comes from everywhere and casts no shadow.
+
+You are standing. You are wearing what you died in. Real shoes, for once.
+
+You touch the back of your head. Nothing. Smooth.
+
+"Ah," says a voice. Calm, interested, and in front of you. The figure from your apartment, except here it fits. "You are awake. Good. I am afraid that was my fault. I was waiting for you, and I forgot how I look to people who are not expecting me."]],
+choices = {
+	{ title = "\"Am I dead?\"", desc = "\"Yes,\" says the voice. \"Quite thoroughly. I am sorry.\"", karma = 0, leadsTo = "meet_xian", flag = "pro_asked_dead" },
+	{ title = "\"You were IN MY APARTMENT.\"", desc = "\"I was. The doorknob was not my idea. But I accept the blame.\"", karma = 0, leadsTo = "meet_xian", flag = "pro_blamed" },
+	{ title = "\"I got the refund. I was being responsible.\"", desc = "\"I know,\" it says. \"That is partly why I came.\"", karma = 0, leadsTo = "meet_xian", flag = "pro_was_responsible" },
+	{ title = "Check whether you still have the lottery ticket.", desc = "You don't. It was probably a winner. It definitely wasn't.", karma = 0, leadsTo = "meet_xian", flag = "pro_ticket" },
+} },
+pm_pro_unplug = { title = "Pull the Plug", desc = "The screen goes black. The voice does not.", location = "real_world",
+logText = [[You close the game. Alt-F4. Nothing. You hold the power button. Nothing. So you crawl under the desk and yank the plug out of the wall, and the fan dies, and the screen goes black, and the apartment is dark and quiet and normal.
+
+You sit on the floor with the plug in your hand and laugh, a little too loudly. A bug. A voice line. Obviously.
+
+"That will not help," says the voice, from the dark, from right beside you, patient as anything.
+
+You are up and moving before you decide to. The bathroom is the only room with a lock. You get the door shut, the bolt across, and your back against it, breathing like you've run a mile. The light over the mirror buzzes on.
+
+In the mirror, behind your shoulder, something white is standing in the bathtub.
+
+You spin round. The bath mat does not spin with you. It goes one way and your feet go the other, and the edge of the tub comes up to meet you like it has been waiting all day.
+
+The last thing you see is the white thing in the tub, leaning down. It looks sorry.]],
+choices = {
+	{ title = "...", desc = "There is nothing. Then, slowly, there is white.", karma = 0, leadsTo = "pm_pro_white_tub", flag = "pro_died" },
+} },
+pm_pro_white_tub = { title = "The White Room", desc = "You wake up. That is the first surprise.", location = "void",
+logText = [[You wake up, which is the first surprise.
+
+There is no pain. There is no bathroom, no mirror, no plug still in your hand. There is a room, if a room can be made entirely of white: no walls you can find, no floor you can feel, a light that comes from everywhere and casts no shadow.
+
+You are standing. You are wearing what you died in. Sweatpants. One sock. The bath mat is, mercifully, gone.
+
+You touch your temple. Nothing. Smooth.
+
+"Ah," says the voice. The same one from the dark. "You are awake. Good. I am afraid that was my fault. You cannot unplug me, by the way. Many have tried. You were the first to try a bathroom."]],
+choices = {
+	{ title = "\"Am I dead?\"", desc = "\"Yes,\" says the voice. \"Quite thoroughly. I am sorry.\"", karma = 0, leadsTo = "meet_xian", flag = "pro_asked_dead" },
+	{ title = "\"You were in my BATHTUB.\"", desc = "\"Briefly. The tub did the rest. But I accept the blame.\"", karma = 0, leadsTo = "meet_xian", flag = "pro_blamed" },
+	{ title = "\"So it wasn't a bug.\"", desc = "A pause. \"No. I have been called worse.\"", karma = 0, leadsTo = "meet_xian", flag = "pro_not_bug" },
+	{ title = "Check whether you still have the sock.", desc = "You do. Small mercies.", karma = 0, leadsTo = "meet_xian", flag = "pro_sock" },
+} },
 pm_pro_stance = { title = "What Is Your Karmic Stance?", desc = "Xian asks again. This time, nobody falls over.", location = "void",
 logText = [["Every soul that enters my world leans," Xian says. "Toward hunger. Toward ambition. Toward order. Not good or evil. Those you will choose a thousand times a day. This is older. It is the shape you take when nobody is watching."
 
@@ -109,7 +193,7 @@ A figure. Pure white against pure white. No face you can hold in memory. When it
 
 "I am Xian," it says. "And I owe you an apology, {name}. I asked you a question in a voice you were not ready for, in a room that was not built for it. I did not mean for you to fall."
 
-It considers you. Sweatpants. One sock.
+It considers you, from the hair down to whatever is on your feet, as if all of it is very interesting.
 
 "Your old world is closed to you now. I cannot open it again. But I have another, and it is very large, and very old, and in it a person can climb as high as they are willing to climb. You came looking for a game. What you found is real enough that every choice you make will matter."]]
 E.STANCE = {

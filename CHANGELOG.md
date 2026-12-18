@@ -22,6 +22,14 @@ Rules:
 
 ---
 
+## 2026-12-17 · tyrengramm (with Claude) · Peak Martial: the prologue's "turn away" choices get their own roads (place v651)
+- **"Try to refund it"** no longer leads straight to installing the game. The refund goes through after forty minutes on hold. You walk to the corner store planning to be responsible (3 choices). At home, a white figure is standing in your apartment. You step back, trip over the box of desk things and hit your head on the doorknob. Then comes the White Room, with its own text and choices ("You were IN MY APARTMENT.", "I got the refund. I was being responsible.").
+- **"It's a bug. It's a voice line."** no longer carries on as if you hadn't tried to close the game. You Alt-F4, then pull the plug. The voice says "That will not help." You lock yourself in the bathroom, see something white in the tub in the mirror, slip on the bath mat and hit the tub. Then the White Room ("You were in my BATHTUB.").
+- New steps in XianExpand: `pm_pro_refund`, `pm_pro_doorway`, `pm_pro_white_door`, `pm_pro_unplug`, `pm_pro_white_tub`. Each one ends at `meet_xian` and is added to XianOrigins2's PROLOGUE list, so it gives no karma.
+- Xian's first speech no longer says "Sweatpants. One sock." (it now fits every road).
+- The other prologue choices already continue in a way that fits them (noodles, texting mom, headset, turning around), so they are unchanged.
+- Tested on PMTEST15: all 6 scenes render with their choices, no errors. Key reverted (real=1, test=0).
+
 ## 2026-12-17 · tyrengramm (with Claude) · Peak Martial v22: game passes that work, cultivation shapes the story, reset progress (place v648)
 - **Game passes fixed.** Before this, nothing checked who owned a pass, and donations were prompted as developer products, so no purchase did anything. New `XianPassServer` checks ownership on join and on purchase, and tells the client (`XianPassOwned`). New `XianPasses` holds the one pass list.
 - **Store:** quality-of-life passes, plus retired passes shown only to owners ("no longer sold, still yours"). Donations now use PromptGamePassPurchase, show "Thank you!" once owned, and give a title (`PassTitle` attribute): Offering-Giver 10, Spirit Donor 50, Benefactor 100, Celestial Patron 500, Immortal Patron 1000.
