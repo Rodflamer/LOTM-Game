@@ -1,82 +1,505 @@
 [
-  {
-    "kind": "places",
-    "key": "wild",
-    "file": "out/places/wild.png",
-    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
-    "status": "live",
-    "assetId": "rbxassetid://138322578879922"
-  },
-  {
-    "kind": "places",
-    "key": "town",
-    "file": "out/places/town.png",
-    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
-    "status": "live",
-    "assetId": "rbxassetid://99384836500181"
-  },
-  {
-    "kind": "places",
-    "key": "throne",
-    "file": "out/places/throne.png",
-    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
-    "status": "live",
-    "assetId": "rbxassetid://135426827392681"
-  },
-  {
-    "kind": "places",
-    "key": "temple",
-    "file": "out/places/temple.png",
-    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
-    "status": "live",
-    "assetId": "rbxassetid://121575140454085"
-  },
-  {
-    "kind": "places",
-    "key": "road",
-    "file": "out/places/road.png",
-    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
-    "status": "live",
-    "assetId": "rbxassetid://74624505151791"
-  },
-  {
-    "kind": "places",
-    "key": "ruin",
-    "file": "out/places/ruin.png",
-    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
-    "status": "live",
-    "assetId": "rbxassetid://85117808190115"
-  },
-  {
-    "kind": "places",
-    "key": "archive",
-    "file": "out/places/archive.png",
-    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
-    "status": "live",
-    "assetId": "rbxassetid://98011748110958"
-  },
-  {
-    "kind": "places",
-    "key": "cave",
-    "file": "out/places/cave.png",
-    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
-    "status": "live",
-    "assetId": "rbxassetid://71455682653968"
-  },
-  {
-    "kind": "places",
-    "key": "war",
-    "file": "out/places/war.png",
-    "prompt": "Codex imagegen, dark night style (AGENTS.md)",
-    "status": "live",
-    "assetId": "rbxassetid://110533303052398"
-  },
-  {
-    "kind": "title",
-    "key": "title",
-    "file": "out/title/title.png",
-    "prompt": "Codex imagegen, title key art",
-    "status": "live",
-    "assetId": "rbxassetid://129463779815136"
-  }
+ {
+  "kind": "places",
+  "key": "wild",
+  "file": "out/places/wild.png",
+  "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+  "status": "live",
+  "assetId": "rbxassetid://138322578879922"
+ },
+ {
+  "kind": "places",
+  "key": "town",
+  "file": "out/places/town.png",
+  "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+  "status": "live",
+  "assetId": "rbxassetid://99384836500181"
+ },
+ {
+  "kind": "places",
+  "key": "throne",
+  "file": "out/places/throne.png",
+  "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+  "status": "live",
+  "assetId": "rbxassetid://135426827392681"
+ },
+ {
+  "kind": "places",
+  "key": "temple",
+  "file": "out/places/temple.png",
+  "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+  "status": "live",
+  "assetId": "rbxassetid://121575140454085"
+ },
+ {
+  "kind": "places",
+  "key": "road",
+  "file": "out/places/road.png",
+  "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+  "status": "live",
+  "assetId": "rbxassetid://74624505151791"
+ },
+ {
+  "kind": "places",
+  "key": "ruin",
+  "file": "out/places/ruin.png",
+  "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+  "status": "live",
+  "assetId": "rbxassetid://85117808190115"
+ },
+ {
+  "kind": "places",
+  "key": "archive",
+  "file": "out/places/archive.png",
+  "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+  "status": "live",
+  "assetId": "rbxassetid://98011748110958"
+ },
+ {
+  "kind": "places",
+  "key": "cave",
+  "file": "out/places/cave.png",
+  "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+  "status": "live",
+  "assetId": "rbxassetid://71455682653968"
+ },
+ {
+  "kind": "places",
+  "key": "war",
+  "file": "out/places/war.png",
+  "prompt": "Codex imagegen, dark night style (AGENTS.md)",
+  "status": "live",
+  "assetId": "rbxassetid://110533303052398"
+ },
+ {
+  "kind": "title",
+  "key": "title",
+  "file": "out/title/title.png",
+  "prompt": "Codex imagegen, title key art",
+  "status": "live",
+  "assetId": "rbxassetid://129463779815136"
+ },
+ {
+  "kind": "realms",
+  "key": "r00",
+  "file": "out/realms/r00.png",
+  "status": "live",
+  "assetId": "107364191512777"
+ },
+ {
+  "kind": "realms",
+  "key": "r01",
+  "file": "out/realms/r01.png",
+  "status": "live",
+  "assetId": "108260237227863"
+ },
+ {
+  "kind": "realms",
+  "key": "r02",
+  "file": "out/realms/r02.png",
+  "status": "live",
+  "assetId": "111854290473224"
+ },
+ {
+  "kind": "realms",
+  "key": "r03",
+  "file": "out/realms/r03.png",
+  "status": "live",
+  "assetId": "130630802064521"
+ },
+ {
+  "kind": "realms",
+  "key": "r04",
+  "file": "out/realms/r04.png",
+  "status": "live",
+  "assetId": "107000769971946"
+ },
+ {
+  "kind": "realms",
+  "key": "r05",
+  "file": "out/realms/r05.png",
+  "status": "live",
+  "assetId": "74680626965896"
+ },
+ {
+  "kind": "realms",
+  "key": "r06",
+  "file": "out/realms/r06.png",
+  "status": "live",
+  "assetId": "96183001881084"
+ },
+ {
+  "kind": "realms",
+  "key": "r07",
+  "file": "out/realms/r07.png",
+  "status": "live",
+  "assetId": "124923041766039"
+ },
+ {
+  "kind": "realms",
+  "key": "r08",
+  "file": "out/realms/r08.png",
+  "status": "live",
+  "assetId": "84902004216967"
+ },
+ {
+  "kind": "realms",
+  "key": "r09",
+  "file": "out/realms/r09.png",
+  "status": "live",
+  "assetId": "94841305585611"
+ },
+ {
+  "kind": "realms",
+  "key": "r10",
+  "file": "out/realms/r10.png",
+  "status": "live",
+  "assetId": "90923415026633"
+ },
+ {
+  "kind": "realms",
+  "key": "r11",
+  "file": "out/realms/r11.png",
+  "status": "live",
+  "assetId": "104460125231064"
+ },
+ {
+  "kind": "realms",
+  "key": "r12",
+  "file": "out/realms/r12.png",
+  "status": "live",
+  "assetId": "91203181134594"
+ },
+ {
+  "kind": "realms",
+  "key": "r13",
+  "file": "out/realms/r13.png",
+  "status": "live",
+  "assetId": "138767260818029"
+ },
+ {
+  "kind": "realms",
+  "key": "r14",
+  "file": "out/realms/r14.png",
+  "status": "live",
+  "assetId": "107897897939396"
+ },
+ {
+  "kind": "realms",
+  "key": "r15",
+  "file": "out/realms/r15.png",
+  "status": "live",
+  "assetId": "107241724606266"
+ },
+ {
+  "kind": "realms",
+  "key": "r16",
+  "file": "out/realms/r16.png",
+  "status": "live",
+  "assetId": "121380945817748"
+ },
+ {
+  "kind": "realms",
+  "key": "r17",
+  "file": "out/realms/r17.png",
+  "status": "live",
+  "assetId": "78526826929793"
+ },
+ {
+  "kind": "realms",
+  "key": "r18",
+  "file": "out/realms/r18.png",
+  "status": "live",
+  "assetId": "114593037467255"
+ },
+ {
+  "kind": "realms",
+  "key": "r19",
+  "file": "out/realms/r19.png",
+  "status": "live",
+  "assetId": "96964673942969"
+ },
+ {
+  "kind": "realms",
+  "key": "r20",
+  "file": "out/realms/r20.png",
+  "status": "live",
+  "assetId": "106207000826257"
+ },
+ {
+  "kind": "realms",
+  "key": "r21",
+  "file": "out/realms/r21.png",
+  "status": "live",
+  "assetId": "121541755251081"
+ },
+ {
+  "kind": "realms",
+  "key": "r22",
+  "file": "out/realms/r22.png",
+  "status": "live",
+  "assetId": "76532329149076"
+ },
+ {
+  "kind": "realms",
+  "key": "r23",
+  "file": "out/realms/r23.png",
+  "status": "live",
+  "assetId": "139580051628034"
+ },
+ {
+  "kind": "realms",
+  "key": "r24",
+  "file": "out/realms/r24.png",
+  "status": "live",
+  "assetId": "75104287028382"
+ },
+ {
+  "kind": "realms",
+  "key": "r25",
+  "file": "out/realms/r25.png",
+  "status": "live",
+  "assetId": "102106851971175"
+ },
+ {
+  "kind": "realms",
+  "key": "r26",
+  "file": "out/realms/r26.png",
+  "status": "live",
+  "assetId": "129981872088528"
+ },
+ {
+  "kind": "realms",
+  "key": "r27",
+  "file": "out/realms/r27.png",
+  "status": "live",
+  "assetId": "98770032858581"
+ },
+ {
+  "kind": "realms",
+  "key": "r28",
+  "file": "out/realms/r28.png",
+  "status": "live",
+  "assetId": "104537568507348"
+ },
+ {
+  "kind": "realms",
+  "key": "r29",
+  "file": "out/realms/r29.png",
+  "status": "live",
+  "assetId": "139466728361931"
+ },
+ {
+  "kind": "realms",
+  "key": "r30",
+  "file": "out/realms/r30.png",
+  "status": "live",
+  "assetId": "108213027722495"
+ },
+ {
+  "kind": "houses",
+  "key": "hut",
+  "tier": 1,
+  "file": "out/houses/hut.png",
+  "status": "live",
+  "assetId": "101979426800256"
+ },
+ {
+  "kind": "houses",
+  "key": "bamboo",
+  "tier": 2,
+  "file": "out/houses/bamboo.png",
+  "status": "live",
+  "assetId": "90818187209323"
+ },
+ {
+  "kind": "houses",
+  "key": "timber",
+  "tier": 3,
+  "file": "out/houses/timber.png",
+  "status": "live",
+  "assetId": "118387687291854"
+ },
+ {
+  "kind": "houses",
+  "key": "stone",
+  "tier": 4,
+  "file": "out/houses/stone.png",
+  "status": "live",
+  "assetId": "103803601242775"
+ },
+ {
+  "kind": "houses",
+  "key": "jade",
+  "tier": 5,
+  "file": "out/houses/jade.png",
+  "status": "live",
+  "assetId": "135851813498709"
+ },
+ {
+  "kind": "houses",
+  "key": "cloud",
+  "tier": 6,
+  "file": "out/houses/cloud.png",
+  "status": "live",
+  "assetId": "139599835457518"
+ },
+ {
+  "kind": "houses",
+  "key": "spirit",
+  "tier": 7,
+  "file": "out/houses/spirit.png",
+  "status": "live",
+  "assetId": "77390425549737"
+ },
+ {
+  "kind": "houses",
+  "key": "floating",
+  "tier": 8,
+  "file": "out/houses/floating.png",
+  "status": "live",
+  "assetId": "105294604596175"
+ },
+ {
+  "kind": "houses",
+  "key": "citadel",
+  "tier": 9,
+  "file": "out/houses/citadel.png",
+  "status": "live",
+  "assetId": "119790086045321"
+ },
+ {
+  "kind": "houses",
+  "key": "origin",
+  "tier": 10,
+  "file": "out/houses/origin.png",
+  "status": "live",
+  "assetId": "90670491237101"
+ },
+ {
+  "kind": "places",
+  "key": "town2",
+  "file": "out/places/town2.png",
+  "status": "live",
+  "assetId": "91433284358981"
+ },
+ {
+  "kind": "places",
+  "key": "town3",
+  "file": "out/places/town3.png",
+  "status": "live",
+  "assetId": "97011939304830"
+ },
+ {
+  "kind": "places",
+  "key": "temple2",
+  "file": "out/places/temple2.png",
+  "status": "live",
+  "assetId": "128381642577946"
+ },
+ {
+  "kind": "places",
+  "key": "temple3",
+  "file": "out/places/temple3.png",
+  "status": "live",
+  "assetId": "82772645363108"
+ },
+ {
+  "kind": "places",
+  "key": "wild2",
+  "file": "out/places/wild2.png",
+  "status": "live",
+  "assetId": "129009827955154"
+ },
+ {
+  "kind": "places",
+  "key": "wild3",
+  "file": "out/places/wild3.png",
+  "status": "live",
+  "assetId": "107503447463942"
+ },
+ {
+  "kind": "places",
+  "key": "ruin2",
+  "file": "out/places/ruin2.png",
+  "status": "live",
+  "assetId": "111791027387567"
+ },
+ {
+  "kind": "places",
+  "key": "ruin3",
+  "file": "out/places/ruin3.png",
+  "status": "live",
+  "assetId": "138370923233040"
+ },
+ {
+  "kind": "places",
+  "key": "war2",
+  "file": "out/places/war2.png",
+  "status": "live",
+  "assetId": "107786965746557"
+ },
+ {
+  "kind": "places",
+  "key": "war3",
+  "file": "out/places/war3.png",
+  "status": "live",
+  "assetId": "109818321083759"
+ },
+ {
+  "kind": "places",
+  "key": "throne2",
+  "file": "out/places/throne2.png",
+  "status": "live",
+  "assetId": "102660570576338"
+ },
+ {
+  "kind": "places",
+  "key": "throne3",
+  "file": "out/places/throne3.png",
+  "status": "live",
+  "assetId": "81192352651248"
+ },
+ {
+  "kind": "places",
+  "key": "archive2",
+  "file": "out/places/archive2.png",
+  "status": "live",
+  "assetId": "107142845505919"
+ },
+ {
+  "kind": "places",
+  "key": "archive3",
+  "file": "out/places/archive3.png",
+  "status": "live",
+  "assetId": "130951633718951"
+ },
+ {
+  "kind": "places",
+  "key": "road2",
+  "file": "out/places/road2.png",
+  "status": "live",
+  "assetId": "82256454689807"
+ },
+ {
+  "kind": "places",
+  "key": "road3",
+  "file": "out/places/road3.png",
+  "status": "live",
+  "assetId": "130914325044129"
+ },
+ {
+  "kind": "places",
+  "key": "cave2",
+  "file": "out/places/cave2.png",
+  "status": "live",
+  "assetId": "93665859595612"
+ },
+ {
+  "kind": "places",
+  "key": "cave3",
+  "file": "out/places/cave3.png",
+  "status": "live",
+  "assetId": "101730666044283"
+ }
 ]

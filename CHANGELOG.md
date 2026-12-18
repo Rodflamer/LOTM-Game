@@ -22,6 +22,30 @@ Rules:
 
 ---
 
+## 2026-12-17 · tyrengramm (with Claude) · Peak Martial v25: story layout, moving pictures, painted realms and houses (place v663)
+- **What:**
+  - A drag bar between the story column and the rest of the Journey tab, plus A-/A+ text size and Reset layout. An empty loop column shrinks to a strip.
+  - Chapter pictures move: a slow pan and zoom, a light layer per place (mist, embers, fireflies, dust, drips), and a slideshow when a place has several paintings.
+  - Hooks for painted realms and houses. They show only once image ids are filled in, and keep the old rules: a realm painting is veiled and fills in from the bottom as you cultivate; the yard you build still stands in front of a house.
+- **Where:**
+  - New module `ReplicatedStorage.XianLayout`, which saves its settings in `G.world.ui`.
+  - `XianStoryX`: `X.render` now draws the chapter, then calls XianLayout.
+  - `XianCinema`: `picture()`, `drift()` and `life()`. `Cin.ART.places` values can be one id or a list of ids.
+  - `XianRealmArt`: `A.IMG[realm]` and `painted()`.
+  - `XianPanels`: `P.HOUSE_ART[tier]`.
+  - `XianUpdates`: a v25 entry.
+- **Art:** `PeakMartial/art/gen_ui.ps1` had Codex paint 59 images into `art/out`: 2 more per place, 10 houses and 31 realms. All 59 are imported (Bulk Import) and wired in: `A.IMG` holds 31 realms, `P.HOUSE_ART` holds 10 houses in tier order, and `Cin.ART.places` holds 3 paintings per place. Two realm uploads got their names filtered to "###" on Creator Hub (r18 and r21); they were matched by picture.
+- **Check:** played on test key PMTEST19.
+  - The drag bar moved the split from 38% to about 55%.
+  - Temple, war and cave strips loaded and animated.
+  - A stand-in realm painting was veiled at 15% and at 60%, and a painted house loaded.
+  - No errors. The key is back to real (real=1, test=0).
+- **Watch out:**
+  - Studio's execute_luau cannot fetch from localhost ("private/reserved IP"), so install code with multi_edit.
+  - All 59 new images load in a test play, checked with IsLoaded. Images outside the viewport stay unloaded, so shrink them into view before you count.
+
+---
+
 ## 2026-12-17 · tyrengramm (with Claude) · Peak Martial v24: painted places and title art (place v659)
 - **What:** 9 place paintings and a title key art (made with Codex, imported by the owner as Image assets) are wired in. Chapters show the painting for their place kind; real-world and void chapters keep the old painted stand-in. The title screen shows the painting over the drawn scenery, with a soft dark band behind the title and buttons. New v24 entry in the in-game update log.
 - **Where:** `ReplicatedStorage.XianCinema` (`Cin.ART.places`, new `Cin.TITLE`, `Cin.art` skips real/void locations), `ReplicatedStorage.XianNav` (`N.start`: KeyArt ImageLabel z215 + Band z220), `ReplicatedStorage.XianUpdates` (v24 entry). Source images: `PeakMartial/art/out/`.

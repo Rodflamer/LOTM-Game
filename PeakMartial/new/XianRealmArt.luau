@@ -345,10 +345,35 @@ A.R = R
 A.kit = { box = box, disc = disc, ring = ring, glow = glow, seg = seg, reseg = reseg, glyph = glyph, hold = hold, figure = figure, shade = shade, motes = motes, cloud = cloud, at = at, stander = stander }
 local PATHC = { demon = C3(235, 60, 90), beast = C3(235, 170, 60), human = C3(90, 180, 255), architect = C3(60, 220, 195), weaver = C3(180, 100, 255) }
 function A.tint(G) return PATHC[G.path] or C3(160, 130, 255) end
+-- v25: painted realms. realm -> rbxassetid. Same rule as the drawn ones: the picture fills in as you cultivate.
+-- It starts under a dark veil; the veil lifts from the bottom as the realm's stages fill (p), with a gold line of Qi at its
+-- edge that brightens with this stage's Qi (f). Your path's colour tints the light.
+A.IMG = { [0] = "rbxassetid://107364191512777", [1] = "rbxassetid://108260237227863", [2] = "rbxassetid://111854290473224", [3] = "rbxassetid://130630802064521", [4] = "rbxassetid://107000769971946", [5] = "rbxassetid://74680626965896", [6] = "rbxassetid://96183001881084", [7] = "rbxassetid://124923041766039", [8] = "rbxassetid://84902004216967", [9] = "rbxassetid://94841305585611", [10] = "rbxassetid://90923415026633", [11] = "rbxassetid://104460125231064", [12] = "rbxassetid://91203181134594", [13] = "rbxassetid://138767260818029", [14] = "rbxassetid://107897897939396", [15] = "rbxassetid://107241724606266", [16] = "rbxassetid://121380945817748", [17] = "rbxassetid://78526826929793", [18] = "rbxassetid://114593037467255", [19] = "rbxassetid://96964673942969", [20] = "rbxassetid://106207000826257", [21] = "rbxassetid://121541755251081", [22] = "rbxassetid://76532329149076", [23] = "rbxassetid://139580051628034", [24] = "rbxassetid://75104287028382", [25] = "rbxassetid://102106851971175", [26] = "rbxassetid://129981872088528", [27] = "rbxassetid://98770032858581", [28] = "rbxassetid://104537568507348", [29] = "rbxassetid://139466728361931", [30] = "rbxassetid://108213027722495" }          -- 2026-12-17, Codex paintings
+local TS = game:GetService("TweenService")
+local function painted(s, id, tint, realm)
+	local img = mk("ImageLabel", s, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.5, 0), Size = U(1.08, 0, 1.08, 0), BackgroundTransparency = 1, Image = id, ScaleType = Enum.ScaleType.Crop, ZIndex = 31 })
+	local dx = ((realm % 5) - 2) * 0.01
+	TS:Create(img, TweenInfo.new(20, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Position = U(0.5 + dx, 0, 0.49, 0), Size = U(1.15, 0, 1.15, 0) }):Play()
+	local wash = mk("Frame", s, { Size = U(1, 0, 1, 0), BackgroundColor3 = tint, BackgroundTransparency = 0.88, BorderSizePixel = 0, ZIndex = 32 })
+	local veil = mk("Frame", s, { Size = U(1, 0, 1, 0), BackgroundColor3 = C3(6, 5, 12), BackgroundTransparency = 0.18, BorderSizePixel = 0, ZIndex = 33 })
+	mk("UIGradient", veil, { Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.9, 0), NumberSequenceKeypoint.new(1, 1) }) })
+	local edge = mk("Frame", s, { AnchorPoint = V2(0, 0.5), Size = U(1, 0, 0, 2), BackgroundColor3 = light(tint, 0.5), BorderSizePixel = 0, ZIndex = 34 })
+	mk("UIGradient", edge, { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0), NumberSequenceKeypoint.new(1, 1) }) })
+	local m = motes(s, 14, light(tint, 0.6), 2, 35)
+	return function(T, f, p)
+		local top = 1 - clamp(p, 0, 1)          -- the veil covers the part not yet earned
+		veil.Size = U(1, 0, top * 1.1, 0)
+		edge.Position = U(0, 0, top, 0); edge.BackgroundTransparency = 0.6 - 0.5 * f + 0.1 * sin(T * 3); edge.Visible = top > 0.01
+		wash.BackgroundTransparency = 0.9 - 0.06 * f
+		for i, o in ipairs(m) do local q = (T * 0.04 + o.k) % 1; o.f.Position = U(((i * 0.618) % 1), sin(T + i) * 6, 1 - q * (1 - top * 0.9), 0); o.f.BackgroundTransparency = 0.3 + 0.6 * q end
+	end
+end
 -- one picture in one frame; returns update(T, f, p)
 function A.draw(host, realm, tint)
 	for _, c in ipairs(host:GetChildren()) do if c.Name == "XArt" then c:Destroy() end end
 	local s = rnd(mk("Frame", host, { Name = "XArt", Size = U(1, 0, 1, 0), BackgroundColor3 = C3(8, 8, 16), BorderSizePixel = 0, ClipsDescendants = true, ZIndex = 30 }), 14)
+	local id = A.IMG[clamp(realm, 0, 30)]
+	if id then local ok, fn = pcall(painted, s, id, tint, realm); if ok then return fn, s end; warn("XianRealmArt painted " .. realm .. ": " .. tostring(fn)) end
 	local ok, fn = pcall(R[clamp(realm, 0, 30)], s, tint)
 	if not ok then warn("XianRealmArt " .. realm .. ": " .. tostring(fn)); return function() end end
 	return fn, s

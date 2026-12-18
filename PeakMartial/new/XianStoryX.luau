@@ -454,9 +454,10 @@ local function preview(S, G, step, c, ch)          -- where a choice goes, what 
 	if ok and type(f) == "string" then table.insert(L, f) end
 	return #L > 0 and (NL .. table.concat(L, "   |   ")) or ""
 end
-function X.render(S, keepLoop)
+local function render0(S, keepLoop)          -- v25: X.render (below) lays the columns out after this draws them
 	local G = S.G
 	if not (S.instCol and S.loopCol and S.choiceCol) then return end
+	S._loopsEmptyNow = false
 	X.VARIANTS = S.VARIANTS; X.STEPS = S.STEPS
 	G.flags = G.flags or {}
 	if running and running ~= keepLoop then running.stop = true end
@@ -605,6 +606,7 @@ function X.render(S, keepLoop)
 	elseif not nxt and #(step.choices or {}) == 0 and not step.isHub and not step.isVariantNode then S.mkLocked(S.instCol, IA, "This road ends here for now. Reincarnate to walk another.") end
 	-- loops
 	local loops = X.loops(G, step)
+	S._loopsEmptyNow = #loops == 0
 	if #loops == 0 then S.mkLocked(S.loopCol, Color3.fromRGB(80, 210, 145), "Nothing to repeat here. Read on.")
 	else
 		txt(S.loopCol, ("LOOP ACTIONS   (optional)   %d / %d done"):format(done, total), 12, Color3.fromRGB(80, 210, 145), Enum.Font.GothamBold)
@@ -720,6 +722,11 @@ function X.render(S, keepLoop)
 		end
 		for _, d in ipairs(cards) do if head[d] and free(d) then draw(d, S.choiceCol) end end          -- the way back always sits last
 	else S.mkLocked(S.choiceCol, CA, "No decision yet. Act, and one will find you.") end
+end
+function X.render(S, keepLoop)
+	render0(S, keepLoop)
+	local ok, e = pcall(function() require(RS:WaitForChild("XianLayout")).apply(S, S.G, { loopsEmpty = S._loopsEmptyNow }) end)
+	if not ok then warn("XianLayout: " .. tostring(e)) end
 end
 function X.busy() return running ~= nil end
 function X.install(STEPS)

@@ -80,7 +80,17 @@ local function block(par, x, y, w, h, col, z, r, rot)          -- x,y = centre b
 	if r then round(f, r) end
 	return f
 end
+P.HOUSE_ART = { "rbxassetid://101979426800256", "rbxassetid://90818187209323", "rbxassetid://118387687291854", "rbxassetid://103803601242775", "rbxassetid://135851813498709", "rbxassetid://139599835457518", "rbxassetid://77390425549737", "rbxassetid://105294604596175", "rbxassetid://119790086045321", "rbxassetid://90670491237101" }          -- v25: tier -> rbxassetid. A painted house replaces the drawn one; the yard you build still stands in front
 function P.drawHouse(par, tier, h, low)          -- low: the house stands back and leaves a yard in front
+	local art = P.HOUSE_ART[tier]
+	if art then
+		local s = round(mk("Frame", par, { Size = U(1, 0, 0, h or 190), BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0, ClipsDescendants = true }), 10)
+		local img = mk("ImageLabel", s, { AnchorPoint = V2(0.5, 0.5), Position = U(0.49, 0, 0.5, 0), Size = U(1.1, 0, 1.1, 0), BackgroundTransparency = 1, Image = art, ScaleType = Enum.ScaleType.Crop, ZIndex = 1 })
+		game:GetService("TweenService"):Create(img, TweenInfo.new(18, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Position = U(0.51, 0, 0.49, 0), Size = U(1.16, 0, 1.16, 0) }):Play()
+		local fl = mk("Frame", s, { AnchorPoint = V2(0, 1), Position = U(0, 0, 1, 0), Size = U(1, 0, 0.45, 0), BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0, ZIndex = 2 })
+		mk("UIGradient", fl, { Rotation = 90, Transparency = NumberSequence.new(1, 0.35) })          -- a darker foreground so the yard reads
+		return s
+	end
 	local s = round(mk("Frame", par, { Size = U(1, 0, 0, h or 190), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, ClipsDescendants = true }), 10)
 	local night = tier >= 7
 	grad(s, night and C3(26, 14, 60) or C3(58, 74, 128), tier >= 9 and C3(190, 130, 220) or tier >= 5 and C3(240, 190, 170) or C3(206, 176, 140), 90)

@@ -9,10 +9,16 @@
 -- Best image shape: 16:9 or wider, at least 1280 px wide; keep faces and the subject in the middle third (it is cropped).
 local RS, TS, RunS, Players = game:GetService("ReplicatedStorage"), game:GetService("TweenService"), game:GetService("RunService"), game:GetService("Players")
 local Cin = {}
-Cin.ART = { steps = {}, arcs = {}, acts = {}, places = {          -- v24 (2026-12-17): the nine place paintings
-	town = "rbxassetid://99384836500181", temple = "rbxassetid://121575140454085", wild = "rbxassetid://138322578879922",
-	ruin = "rbxassetid://85117808190115", war = "rbxassetid://110533303052398", throne = "rbxassetid://135426827392681",
-	archive = "rbxassetid://98011748110958", road = "rbxassetid://74624505151791", cave = "rbxassetid://71455682653968" } }
+Cin.ART = { steps = {}, arcs = {}, acts = {}, places = {          -- v25: three paintings per place, played as a slow slideshow
+	town = { "rbxassetid://99384836500181", "rbxassetid://91433284358981", "rbxassetid://97011939304830" },
+	temple = { "rbxassetid://121575140454085", "rbxassetid://128381642577946", "rbxassetid://82772645363108" },
+	wild = { "rbxassetid://138322578879922", "rbxassetid://129009827955154", "rbxassetid://107503447463942" },
+	ruin = { "rbxassetid://85117808190115", "rbxassetid://111791027387567", "rbxassetid://138370923233040" },
+	war = { "rbxassetid://110533303052398", "rbxassetid://107786965746557", "rbxassetid://109818321083759" },
+	throne = { "rbxassetid://135426827392681", "rbxassetid://102660570576338", "rbxassetid://81192352651248" },
+	archive = { "rbxassetid://98011748110958", "rbxassetid://107142845505919", "rbxassetid://130951633718951" },
+	road = { "rbxassetid://74624505151791", "rbxassetid://82256454689807", "rbxassetid://130914325044129" },
+	cave = { "rbxassetid://71455682653968", "rbxassetid://93665859595612", "rbxassetid://101730666044283" } } }
 Cin.TITLE = "rbxassetid://129463779815136"          -- the title-screen painting (XianNav.start)
 local U, V2, C3 = UDim2.new, Vector2.new, Color3.fromRGB
 local GOLD, INK, DIM, RED = C3(255, 210, 120), C3(240, 234, 250), C3(170, 160, 190), C3(235, 80, 80)
@@ -50,11 +56,88 @@ local function paint(par, step, tint)
 	mk("UIGradient", v, { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(0.3, 1), NumberSequenceKeypoint.new(0.7, 1), NumberSequenceKeypoint.new(1, 0.2) }) })
 	return f
 end
--- a picture (or the stand-in) filling `par`, cropped
-local function picture(par, step, tint)
-	local id = Cin.art(step)
-	if id then return mk("ImageLabel", par, { Size = U(1, 0, 1, 0), BackgroundTransparency = 1, Image = id, ScaleType = Enum.ScaleType.Crop, ZIndex = par.ZIndex }) end
-	return paint(par, step, tint)
+-- v25: living pictures. Art can be one id or a list of ids: a list plays as a slow slideshow (cross-fades), and every
+-- picture drifts (a slow pan and zoom) under a light layer that suits the place: mist, embers, fireflies, dust, drips.
+local FX = {          -- place kind -> { mote colour, rise (+ up / - down), count, mist colour or nil }
+	town = { C3(255, 196, 120), 1, 8, C3(70, 60, 80) }, temple = { C3(255, 226, 160), 1, 10, C3(120, 110, 150) },
+	wild = { C3(200, 255, 140), 0.4, 12, C3(80, 110, 100) }, ruin = { C3(220, 210, 190), 0.3, 10, C3(90, 86, 80) },
+	war = { C3(255, 130, 60), 1.4, 16, nil }, throne = { C3(210, 160, 255), 0.8, 10, C3(70, 50, 100) },
+	archive = { C3(240, 225, 190), 0.25, 12, nil }, road = { C3(255, 220, 150), 0.5, 8, C3(110, 96, 80) },
+	cave = { C3(150, 190, 255), -1.2, 8, C3(40, 50, 80) },
+}
+local function hashOf(s) local h = 0; for i = 1, #tostring(s) do h = (h * 31 + string.byte(tostring(s), i)) % 1000003 end; return h end
+local function drift(img, seed, slow)          -- a slow pan and push, forever, different per picture
+	local dx = ((seed % 7) - 3) * 0.012
+	local dy = (((seed // 7) % 5) - 2) * 0.01
+	img.AnchorPoint = V2(0.5, 0.5); img.Size = U(1.14, 0, 1.14, 0); img.Position = U(0.5 - dx, 0, 0.5 - dy, 0)
+	TS:Create(img, TweenInfo.new(slow or 16, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Position = U(0.5 + dx, 0, 0.5 + dy, 0), Size = U(1.2, 0, 1.2, 0) }):Play()
+end
+local function life(par, kind, z, big)          -- the light layer: motes that rise (or drip) and a band of mist
+	local fx = FX[kind]; if not fx then return end
+	local col, rise, n, mist = fx[1], fx[2], fx[3] * (big and 2 or 1), fx[4]
+	local layer = mk("Frame", par, { Name = "Life", Size = U(1, 0, 1, 0), BackgroundTransparency = 1, ZIndex = z, ClipsDescendants = true })
+	if mist then
+		for i = 1, 2 do
+			local m = mk("Frame", layer, { Size = U(1.8, 0, 0.3, 0), Position = U(-0.8 + i * 0.3, 0, 0.55 + i * 0.14, 0), BackgroundColor3 = mist, BackgroundTransparency = 0.72 + i * 0.06, BorderSizePixel = 0, ZIndex = z })
+			mk("UIGradient", m, { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0), NumberSequenceKeypoint.new(1, 1) }), Rotation = 90 })          -- fades top and bottom; the sides are off-screen
+			TS:Create(m, TweenInfo.new(18 + i * 7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Position = U(-0.1 - i * 0.2, 0, 0.55 + i * 0.14, 0) }):Play()
+		end
+	end
+	for i = 1, n do
+		local s = (big and 3 or 2) + (i % 3)
+		local x0 = ((i * 0.618034) % 1)
+		local y0 = rise >= 0 and 0.75 + ((i * 0.37) % 0.3) or 0.05 + ((i * 0.37) % 0.2)
+		local d = mk("Frame", layer, { AnchorPoint = V2(0.5, 0.5), Size = U(0, s, 0, s), Position = U(x0, 0, y0, 0), BackgroundColor3 = col, BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = z })
+		corner(d, s)
+		local t = (7 + (i % 5) * 1.6) / math.max(0.3, math.abs(rise))
+		local y1 = y0 - 0.55 * (rise >= 0 and 1 or -1) * math.min(1, math.abs(rise) + 0.3)
+		local x1 = x0 + (((i * 0.754877) % 1) - 0.5) * 0.12
+		task.delay((i * 0.83) % t, function()
+			while d.Parent do
+				d.Position = U(x0, 0, y0, 0); d.BackgroundTransparency = 1
+				TS:Create(d, TweenInfo.new(t, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { Position = U(x1, 0, y1, 0) }):Play()
+				TS:Create(d, TweenInfo.new(t * 0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 0.25 }):Play()
+				task.wait(t * 0.6)
+				if not d.Parent then break end
+				TS:Create(d, TweenInfo.new(t * 0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { BackgroundTransparency = 1 }):Play()
+				task.wait(t * 0.4 + 0.2)
+			end
+		end)
+	end
+	return layer
+end
+local function list(a) if type(a) == "table" then return a end; return a and { a } or nil end
+-- a picture (or the stand-in) filling `par`, cropped; o.big for the cinema screen
+local function picture(par, step, tint, o)
+	o = o or {}
+	local ids = list(Cin.art(step))
+	if not ids or #ids == 0 then return paint(par, step, tint) end
+	local holder = mk("Frame", par, { Name = "Picture", Size = U(1, 0, 1, 0), BackgroundTransparency = 1, ClipsDescendants = true, ZIndex = par.ZIndex })
+	local seed = hashOf(step.id)
+	local first = seed % #ids
+	local imgs = {}
+	for i = 1, #ids do
+		local id = ids[(first + i - 1) % #ids + 1]
+		local img = mk("ImageLabel", holder, { BackgroundTransparency = 1, Image = id, ScaleType = Enum.ScaleType.Crop, ImageTransparency = i == 1 and 0 or 1, ZIndex = par.ZIndex })
+		drift(img, seed + i * 13, o.big and 22 or 16)
+		imgs[i] = img
+	end
+	if #imgs > 1 then          -- the slideshow: hold, then cross-fade to the next painting of this place
+		task.spawn(function()
+			local k = 1
+			while holder.Parent do
+				task.wait(o.big and 7 or 9)
+				if not holder.Parent then break end
+				local a, b = imgs[k], imgs[k % #imgs + 1]
+				TS:Create(b, TweenInfo.new(2.2, Enum.EasingStyle.Sine), { ImageTransparency = 0 }):Play()
+				TS:Create(a, TweenInfo.new(2.2, Enum.EasingStyle.Sine), { ImageTransparency = 1 }):Play()
+				k = k % #imgs + 1
+			end
+		end)
+	end
+	pcall(life, holder, kindOf(step), par.ZIndex + 1, o.big)
+	holder:SetAttribute("first", ids[first + 1])
+	return holder, imgs[1]
 end
 
 -- ───────────────────────────── in the Story tab
@@ -86,8 +169,8 @@ function Cin.play(S, step, o)
 	local qte = o.qte
 	local tint = qte and C3(150, 20, 20) or nil
 	local stage = mk("Frame", root, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.5, 0), Size = U(1.04, 0, 1.04, 0), BackgroundTransparency = 1, ClipsDescendants = false })
-	local pic = picture(stage, step, tint)
-	if pic:IsA("ImageLabel") then pic.ImageTransparency = 1; tw(pic, 1, { ImageTransparency = 0 }) end
+	local _, img1 = picture(stage, step, tint, { big = true })
+	if img1 then img1.ImageTransparency = 1; tw(img1, 1, { ImageTransparency = 0 }) end
 	tw(stage, 20, { Size = U(1.14, 0, 1.14, 0) }, Enum.EasingStyle.Linear)          -- a slow push in
 	local shade = mk("Frame", root, { Size = U(1, 0, 0.6, 0), Position = U(0, 0, 0.4, 0), BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0 })
 	mk("UIGradient", shade, { Rotation = 90, Transparency = NumberSequence.new(1, 0.05) })
