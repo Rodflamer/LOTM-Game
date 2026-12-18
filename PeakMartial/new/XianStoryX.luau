@@ -532,6 +532,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 	if step.long then txt(b, "A long chapter: it takes more than three loop actions to see all of it.", 11, AMBER) end
 	if step.isHub then txt(b, "You may linger here as long as you like.", 11, GREEN) end
 	local body = X.text(G, step)
+	do local dok, nb = pcall(function() return require(RS.XianDepth).open(G, step, body) end); if dok and type(nb) == "string" then body = nb elseif not dok then warn("XianDepth: " .. tostring(nb)) end end          -- v28 phase C: the place, the people
 	if step.id == "xian_path_reveal" or step.id2 == "PATH_REVEAL" then body = S.getXianRevealText() end
 	do local mok, ml = pcall(function() return require(RS.XianMenace).banner(G) end); if mok and type(ml) == "string" then txt(b, ml, 11, Color3.fromRGB(255, 120, 130), Enum.Font.GothamBold) end end
 	if not step.crossroads then pcall(function() require(RS.XianCinema).strip(S, step) end) end          -- v19: the chapter's picture and the cinema screen

@@ -336,6 +336,7 @@ function M.card(p, ctx, rebuild)
 	mk("UIPadding", f, { PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 12), PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) })
 	mk("UIListLayout", f, { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
 	local function t(s, size, col, font) return mk("TextLabel", f, { Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Font = font or Enum.Font.Gotham, TextSize = size, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = col, Text = s }) end
+	pcall(function() local look = require(RS:WaitForChild("XianDepth")).look(G); t("How you look", 16, INK, Enum.Font.GothamBold); t(look, 13, DIM) end)          -- v28 phase C
 	t("Who you are", 16, INK, Enum.Font.GothamBold)
 	local id = M.type(G)
 	if not id then

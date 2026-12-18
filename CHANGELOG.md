@@ -22,6 +22,17 @@ Rules:
 
 ---
 
+## v28 part 4: phase C round 1, depth and item art (2026-12-18, place v690)
+- **What:**
+  - New `XianDepth`: every chapter in the world now opens with its place (what it looks like, smells and sounds like, who is there), picked per chapter from 9 place kinds. The weather follows your alignment (gold mornings when kind, red dusk when cruel, mist when neutral); HARD mode is colder and shorter. No weather indoors. The prologue, the real world and the void are left as written.
+  - The six named people (Ash-Mother, Old Huo, Lan Qiu, Brother Nothing, Pebble, Zhou the Third) are described the first time you meet them, in their own arc or an Elsewhere cameo.
+  - The 25 body trials, which all shared one opening, each get a line for what that body does to you.
+  - Self tab: a new "How you look" section above "Who you are": your body by realm, the marks of your path, your clothes and how people react by alignment, and the HARD-mode chill.
+  - Item art: the 193 imported item paintings (elements, demonic elements, bloodlines, clans) are wired into `XianArt` and show on Fortune rolls and the Fortune tab. Weapons and the 14 story pictures are not imported yet.
+- **Where:** new `ReplicatedStorage.XianDepth`; `XianStoryX` (chapter body passes through XianDepth.open); `XianMind.card` ("How you look"); `XianArt` (ITEM ids).
+- **Check:** PMTEST31: the Beast Blood Awakening trial opens with a cave scene and its body line; Old Huo's cameo opens with the town and his description; the Self tab shows the look; 0 errors. Not tested: HARD mode text, a high-realm look.
+- **Watch out:** new flags `seen_<person>` (saved in flags, no SAVE_KEYS change).
+
 ## v28 part 3: phase C, the story web (2026-12-18, place v688)
 - **What:**
   - New `XianWeb`: every story arc now crosses into at least 2 related arcs (264 crossings over 132 arcs; before, 157 arc groups touched fewer than 2 others, which is why the story map looked like a straight line).
