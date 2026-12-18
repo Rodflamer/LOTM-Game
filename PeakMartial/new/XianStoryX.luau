@@ -326,7 +326,8 @@ local function go(S, id, why)
 	if running then running.stop = true; running = nil end
 	if id == "__return" then
 		local from = G.flags.storyStep
-		id = G.flags.arcReturn or "ongoing_cultivation"; G.flags.arcReturn = nil
+		local wb; pcall(function() wb = require(RS.XianWeb).pop(G) end)          -- v28: a crossing brings you back to the arc you left
+		if wb and S.STEPS[wb] then id = wb else id = G.flags.arcReturn or "ongoing_cultivation"; G.flags.arcReturn = nil end
 		X.markJump(G, from, id)          -- v26: the way back from a side arc is drawn on the map
 	end
 	do local r = S.STEPS[id]; if r and r.route then local ok, to = pcall(r.route, G); if ok and to and S.STEPS[to] then id = to end end end          -- v12: a person's story picks the chapter that fits where you are with them
@@ -714,7 +715,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 		local head = {}
 		local function free(d) return (d.c.leadsTo == "__return" and d.c.side) or d.c.genEntry end          -- the unwritten road's way back and its side door never count
 		local function count() local n = 0; for d in pairs(head) do if not free(d) then n += 1 end end; return n end
-		for _, d in ipairs(cards) do if d.c == fb or d.c.major or free(d) then head[d] = true end end
+		for _, d in ipairs(cards) do if d.c == fb or d.c.major or d.c.web or free(d) then head[d] = true end end
 		local nonfree = 0; for _, d in ipairs(cards) do if not free(d) then nonfree += 1 end end
 		if nonfree <= 5 then for _, d in ipairs(cards) do head[d] = true end
 		else
@@ -773,6 +774,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					local res = c.fx and X.apply(G, c.fx, S) or ""
 					if (c.desc or "") ~= "" or (c.recap or "") ~= "" then G._storyNote = { title = "YOU CHOSE:  " .. c.title, text = (c.desc or "") .. (((c.recap or "") ~= "" and c.recap ~= c.desc) and (NL .. NL .. c.recap) or ""), col = Color3.fromRGB(205, 145, 255) } end          -- v26: what happens is told in the story, not on the card
 					S.addLog("Choice: " .. c.title); S.addLogEntry("You chose:", c.title .. NL .. NL .. (c.recap or "") .. (res ~= "" and NL .. res or "") .. NL .. "Karma " .. math.floor(G.karma or 0) .. "  (" .. core().align(G.karma).name .. ")")
+					if c.web then pcall(function() require(RS.XianWeb).take(G, c) end) end          -- v28: the web
 					local to = c.leadsTo
 					if to and to ~= "__return" and not step.arcTitle and not c.ret and not step.crossroads then local arc = X.nextArc(G, to); if arc then to = arc end end
 					if to then go(S, to) else pcall(S.saveG); X.render(S) end
@@ -844,5 +846,6 @@ function X.install(STEPS)
 	local ok7, e7 = pcall(function() require(RS:WaitForChild("XianMix")).install(STEPS) end); if not ok7 then warn("XianMix: " .. tostring(e7)) end          -- v23: good, neutral and dark choices in every chapter
 	local ok6, e6 = pcall(function() require(RS:WaitForChild("XianPower")).install(STEPS) end); if not ok6 then warn("XianPower: " .. tostring(e6)) end          -- v22: cultivation shapes the story
 	local ok8, e8 = pcall(function() return require(RS:WaitForChild("XianFate")).install(STEPS, X.arcs) end); if not ok8 then warn("XianFate: " .. tostring(e8)) end          -- v27: HARD, kills as fights, sects, bodies, the web
+	local ok9, e9 = pcall(function() return require(RS:WaitForChild("XianWeb")).install(STEPS, X.arcs) end); if not ok9 then warn("XianWeb: " .. tostring(e9)) end          -- v28: every arc crosses two others
 end
 return X

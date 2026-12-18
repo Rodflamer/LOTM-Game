@@ -22,6 +22,16 @@ Rules:
 
 ---
 
+## v28 part 3: phase C, the story web (2026-12-18, place v688)
+- **What:**
+  - New `XianWeb`: every story arc now crosses into at least 2 related arcs (264 crossings over 132 arcs; before, 157 arc groups touched fewer than 2 others, which is why the story map looked like a straight line).
+  - A crossing is a choice on an arc's middle chapter ("Follow the rumour of ...", "Buy a guide to ...", 8 tones that XianMind personalities react to). Taking it plays the other arc; when that arc ends you come back to the chapter you left, then your own arc's end returns you to the road as before. Up to 3 deep.
+  - Crossings only appear when you could really start that arc there (same path or "any", realm not higher, no missing story flag, not walked before). They always show on the choice list, never folded under "other paths".
+  - STORY_BREAKDOWN.md section 9: every arc's premise, what its choices do, how people change things, and its crossings. New WORLD_BIBLE.md: the layered normal world, the cold HARD world, how the world and the player look, what cultivation does to the mind by alignment, how to write NPCs, story structure rules.
+- **Where:** new `ReplicatedStorage.XianWeb`; `ReplicatedStorage.XianStoryX` (installs XianWeb last; `__return` pops the web stack first; a choice with `web` pushes it; web choices always on the list).
+- **Check:** PMTEST30: crossings built (264, 0 arcs short, 0 errors); took "Follow the rumour of Trial: Beast Blood Awakening" from *Crows*, played it, "Walk out changed" returned to *Crows*. Not tested: a 3-deep chain, a rebirth with a crossing open.
+- **Watch out:** new save field `flags.webStack` (a "|"-joined list of chapter ids; saved inside flags, no SAVE_KEYS change). Crossings are chosen in a fixed order (sorted arc ids), so they are the same every session; adding arcs reshuffles some of them.
+
 ## v28 part 2: phase B, who you are (2026-12-18, place v685)
 - **New `XianMind`: a personality questionnaire.**
   - In the White Room, Xian asks 20 questions drawn from a pool of 60, framed as getting to know you. In HARD mode, the world asks instead.

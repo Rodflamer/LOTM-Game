@@ -1,6 +1,6 @@
 # Peak Martial: every story, and what your choices do
 
-Updated 2026-12-17 for v21. This is written from the live chapter data:
+Updated 2026-12-18 for v28 (section 9 is new: every arc and the web). First written 2026-12-17 for v21. This is written from the live chapter data:
 - about 2,350 chapters
 - 33 beginnings: one for each of the 7 paths (Demon, Beast, Human, Architect, Weaver, Hybrid fallback, No Path) and one for each of the 26 hybrids
 - 90 endings, every one true
@@ -394,3 +394,67 @@ Put image ids in `Cin.ART` at the top of `ReplicatedStorage.XianCinema`. The mos
 - The wake-up chapters are the best first art: `dm_wake`, `bt_wake`, `hm_wake`, `hy_wake`, `nn_wake`, `ar_wake`, `wv_wake`, and `hz_<hybrid>_wake` for each hybrid.
 - Then the 14 new endings.
 - Use images 16:9 or wider, at least 1280 px wide, with the subject in the middle third.
+
+## 9. Every arc, what its choices do, and the web (v28)
+
+Written from the live arc data on 2026-12-18 (place v686 or later): **132 arcs, 3,035 chapters**.
+
+### How the web works now
+Before v28 every arc hung off the road on its own, so the story map was a string of beads. Now **every arc crosses into at least 2 others** (264 crossings, 0 arcs short):
+- A crossing is a choice on one of an arc's middle chapters, for example *"Follow the rumour of Trial: Beast Blood Awakening"*. Its card says *"A crossing into another story"*, and it opens with the other story's first line.
+- Take it and you play that whole arc. When it ends you come **back to the chapter you left**, then finish your own arc, which returns you to the road. Crossings nest up to 3 deep.
+- A crossing shows only when you could actually start that arc there: same path (or an arc for anyone), not a higher realm than the arc you are in, no story flag you lack, and an arc you have not walked yet.
+- Each crossing has a tone (curious, social, solitary, greedy, deceit, reckless, cautious, proud). Your **personality** (the 20 types from Xian's questions) reads that tone: a crossing that fits you steadies you, one that does not strains you.
+
+### How people change things
+- **Karma range** below is the swing the arc's choices can give. Choices at the ends of that range lock for the opposite alignment.
+- **Remembered people** (Ash-Mother, Old Huo, Lan Qiu, Brother Nothing, Pebble, Zhou the Third) come back as *Elsewhere* cameos in other arcs. How you left them (helped, robbed, killed, owed) decides which version turns up and what it offers.
+- **Flags** an arc sets open its sequels: most `sq_*` "consequence" arcs below only exist because of a choice made years earlier in another arc.
+
+### Path arcs
+- **The Old Alpha** (beast). A shoulder-high mark on a stone: something older than you that never learned fear. Challenge it, follow it, or make it your pack's legend. Karma -10..+10. Crosses: *Beast Blood Awakening*, *Innate Dao Body*.
+- **The Moon That Hunts** (beast, realm 3). Not the moon, the thing wearing it. One fight; you can feed it, bind it or kill it, and the pack remembers which. -14..+8. Crosses: *Three Trails in the Snow*, *Saint's Bone*.
+- **Men with Nets** (beast, realm 1). A market selling spirit beasts by weight. Free them, buy them, or sell your own kind; one bad end. -25..+10. Crosses: *The Stone-Lender's Daughter*, *The Child Who Draws You*.
+- **A Crown Nobody Wears** (demon, realm 4). Seven demons, one empty chair, all of them planning to survive you. Rule, refuse or burn the table. -15..+12. Crosses: *Three Doors in the Dark*, *What Is Left*.
+- **The Ledger of Teeth** (demon). A polite clerk with too many fingers has your debt. Pay in coin, in years or in other people; paying in children sets the flag for *The Ledger's Children*. -22..+10. Crosses: *The Merchant's Price*, *The Stone-Lender's Daughter*.
+- **The Saint at the Well** (demon, realm 1). An old demon-hunter offers you the first cup. Drink with her, kill her or let her kill you; eating her sets *A Taste in the Water*. -24..+12. Crosses: *Your Own Grave*, *Someone You Forgot to Kill*.
+- **The Emperor's Physician** (human, realm 4). The patient is a dying child-emperor. Cure him, poison him for a faction, or teach him (sets *The Emperor Is Fourteen*). -20..+12. Crosses: *Something in the House*, *An Oath in the Rain*.
+- **The Master Who Lied** (human, realm 1). The technique you practised for a year was invented to comfort you. Forgive him, expose him, or make the lie true. -8..+8. Crosses: *Brother Nothing, Elsewhere*, *Three Letters*.
+- **An Oath in the Rain** (human). Four hundred people, one road, a magistrate who locked it for grain. Obey, kill him, or carry them yourself (sets *Two Hundred and Six*). -10..+8. Crosses: *The Innkeeper Has Heard of You*, *Ash-Mother, Elsewhere*.
+- **Three Plans / Three Trails / Three Doors / Three Letters / Three Names / Three Threads** (architect, beast, demon, human, hybrid, weaver; realm 1). Each path's great saga, 53-55 chapters and about 300 choices. Three routes each; the route you finish sets the flag for its **reckoning** at realm 7. Crosses: Architect *Pebble, Elsewhere* + *The Other One Who Came Back*; Beast two trials; Demon *The Saint at the Well* + *The Ledger of Teeth*; Human *The Borrowed Book* + *The Stone-Lender's Daughter*; Hybrid *Two in the Water* + *Someone You Forgot to Kill*; Weaver *Xian's Question* + *Someone Else's Life*.
+- **The 18 reckonings** (realm 7, one per route above, e.g. *The Door That Breathes*, *The Valley Trail*, *Find the Pen*). The bill for the route you chose comes due: the boy you chained, the fence across the province, the house all your mended lines meet in. 26-27 chapters each; karma swings to +14 for a merciful answer. Each crosses back into its own saga and one other.
+- **Two in the Water** (hybrid). Your two natures as two faces in a pool, talking about you. Make peace, let one win, or split. -6..+8. Crosses: *Primordial Chaos Body*, *Eye of the Abyss*.
+- **The Third Road** (hybrid, harmony 4, realm 5). Both halves point where you have been. Two bad ends for forcing it. Crosses: *Two in the Water*, *Dark Core Infusion*.
+- **Both Sides of the Door** (hybrid, realm 2). Your first people on one side, your second on the other, and a war. -18..+10. Crosses: *The Other One Who Came Back*, *Pure Healing Core*.
+- **The Coin with Three Faces** (pathless). A beggar's coin that lands on an edge you did not know it had. One bad end. Crosses: *Rain, Specifically*, *The Lamp That Will Not Go Out*.
+
+### Arcs for anyone
+- **Something in the House** (house 4). Your manor's stone had a family first. Lay them to rest, keep them, or sell the house to someone you dislike. Crosses: *The Borrowed Book*, *The Innkeeper Has Heard of You*.
+- **The Borrowed Book**. The last borrower signed in your hand, from a life you do not remember. Crosses: *The Child Who Draws You*, *The Stone-Lender's Daughter*.
+- **The Stone-Lender's Daughter** (work 8). She has a plan, a wharf and her father's money and needs one person who turns up. Betray her and *She Rebuilt the Wharf* waits. -14..+10.
+- **The Dragon Graveyard**. Once a century the sky tears over a valley of bones; every cultivator for a thousand li comes. Two fights, one bad end. -16..+14. Crosses: *The Other One Who Came Back*, *The Blade Asks*.
+- **The Lamp That Will Not Go Out** (good alignment). Little clay shrines to you, badly made. Accept worship, stamp it out, or deserve it (sets *The Girl with the Lamp*). Crosses: *Hunted*, *Rain, Specifically*.
+- **An Offer from Above** (realm 6). Heaven offers a small seat near a window. -12..+10. Crosses: *The Keeper of Burned Things*, *The Second First Day*.
+- **Someone You Forgot to Kill** (evil alignment). She is nineteen and has trained eleven years for you. -20..+10. Crosses: *Your Own Grave*, *Someone Else's Life*.
+- **The Hall of What You Took** (realm 6). Every ring, tooth and last word you took, labelled. -10..+15. Crosses: *The Table of Yourselves*, *Something in the House*.
+- **The Blade Asks** (weapon mastery 10). You wake with your hand already on it. Crosses: *What Is Left*, *Iron Skin*.
+- **Hunted** (after leaving a sect badly). Three figures in your old robes. One fight; kneel a hundred days, pay or run. Crosses: *The Lamp That Will Not Go Out*, *Lan Qiu, Elsewhere*.
+
+### Rebirth and nirvana arcs
+- **The Second First Day** (rebirth 1), **Someone Else's Life** (1), **Your Own Grave** (2), **The Smallest Daughter** (2, if you killed in a past life), **The Other One Who Came Back** (3), **The Child Who Draws You** (4), **The Table of Yourselves** (6, every past you at one table). Past lives push back: what you did then decides who recognises you now.
+- **What Is Left**, **The Keeper of Burned Things**, **The One Who Burns on Purpose**, **Xian's Question** (Xian admits it makes the worlds), **The Third Fire**. Nirvana arcs: what survives burning, and whether you keep doing it.
+
+### Consequence arcs (sequels to a choice)
+*The Ledger's Children*, *The Village That Stopped Praying*, *The Doorway Is a Town*, *The Girl with the Lamp*, *Two Hundred and Six*, *The Apprentice Has Surpassed You*, *The Pack Comes Back*, *Winter, Again*, *She Won*, *Thirty-Eight to Go*, *A Taste in the Water*, *She Rebuilt the Wharf*, *The Emperor Is Fourteen*, *Something Drinks from You*. Each opens only from the flag named in its parent above, at realm 4-7, and plays the long result of that one choice: the people you saved grown up, the ones you hurt grown strong.
+
+### Side people (the six) and their cameos
+*Ash-Mother*, *Old Huo*, *Lan Qiu*, *Brother Nothing*, *Pebble*, *Zhou the Third*: 7-17 chapters each, 2-5 fights, the widest karma swings in the game (Pebble -40..+10). Their **Elsewhere** cameos are one-chapter meetings in other places; your history with them decides the version. Small side stories: *The Ghost Bride*, *Forty-Nine Days Underground*, *The Red Ledger* (-30..+20), *A Dead Man's Name*, *The Mountain God's Offering*, *The Pig That Would Be a Dragon*, *The Shadow Peddler*.
+
+### HARD mode only
+*The Innkeeper Has Heard of You*, *The Merchant's Price*, *Rain, Specifically*: one-chapter cold-world scenes where your notoriety costs you rooms, prices and the weather.
+
+### Trials (25 body trials)
+An elder stops you: *"You have done it."* One trial per body you can earn (Beast Blood Awakening, Thunder Marrow, Star-Map Body, ...). 6 chapters, one bad end for failing. Every trial crosses two related trials, so trials now chain into each other.
+
+### Fate (12, realm 12)
+*Bond, Control, Dominion, Guile, Harmony, Hunger, Knowledge, Mercy, Ruthless, Sacrifice, Truth, Wild*: the endgame, 220 chapters together. Your deeds pick which one opens; once written, the others close.
