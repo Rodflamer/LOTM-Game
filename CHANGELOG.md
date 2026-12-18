@@ -22,6 +22,11 @@ Rules:
 
 ---
 
+## v28 part 8: the intro's own painting (2026-12-18, place v694)
+- **What:** the cold open now shows its own painting (moonlit peaks, a gold road through the valley) instead of borrowing the title painting.
+- **Where:** `ReplicatedStorage.XianArt` (ID.intro = 135471683200605).
+- **Check:** PMTEST35: the intro shows the painting, title readable, 0 errors.
+
 ## v28 part 7: painted cold open (2026-12-18, place v693)
 - **What:** the opening screen no longer shows the old flat vector mountains and moon. Until its own painting (art/out/screens/intro.png) is imported, it uses the title-screen painting, with the same dark band behind the words as the title screen, so it dissolves straight into it.
 - **Where:** `StarterGui.XianIntro`.

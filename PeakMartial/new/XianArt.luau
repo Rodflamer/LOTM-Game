@@ -5,6 +5,7 @@
 local TS = game:GetService("TweenService")
 local A = {}
 local ID = {
+	intro = 135471683200605,          -- v28: the cold open (XianIntro)
 	loading = 81460015710907, abode1 = 83582024766430, abode2 = 115784047089715, abode3 = 132989116836016,
 	forest1 = 139937388504670, forest2 = 96715553327451, forest3 = 129817949143460, rebirth_tree = 137736459592633,
 	story_map = 112661670701993, hybrid = 112696635007417, nirvana = 113179039677901, reincarnate = 137126758905514, inventory = 116218059424795,
