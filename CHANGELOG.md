@@ -22,6 +22,15 @@ Rules:
 
 ---
 
+## v28 part 12: the last missing paintings (2026-12-18, place v700)
+- 151 paintings from the retry run wired into `XianArt` (one `MORE` table merged into the lookup):
+  - 61 weapons (`wp_`)
+  - 23 clans (`cl_`)
+  - 8 spirit woods (`wood_`, also used by the Forest tab)
+  - 15 tab backdrops (`tab_`, used by XianDress)
+  - 44 story scenes, which also go into `A.STEPS` so the story card and the cinema screen show them: 26 fused-path wakes, the architect and weaver wakes, the throne, council and crossroads chapters
+- Check: PMTEST39 showed the Journey backdrop and the cx_xian scene; the crossroads card had its painting; weapon, clan, wood, tab and fused-wake keys all resolve; 0 errors.
+
 ## v28 part 11: a painting for every personal arc and trial (2026-12-18, place v699)
 - 52 arc paintings wired into `XianArt.ARCS` (arc title -> image id); `XianCinema` copies them into `Cin.ART.arcs`. Every chapter of those 25 personal arcs and 27 body trials now shows its own painting on the story card and the cinema screen, instead of the generic place slideshow.
 - Check: all 25 personal arcs matched headlessly (607 chapters); in PMTEST38 the Saint's Bone trial showed its painting; 0 errors.
