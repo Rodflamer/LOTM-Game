@@ -20,6 +20,7 @@ Cin.ART = { steps = {}, arcs = {}, acts = {}, places = {          -- v25: three 
 	road = { "rbxassetid://74624505151791", "rbxassetid://82256454689807", "rbxassetid://130914325044129" },
 	cave = { "rbxassetid://71455682653968", "rbxassetid://93665859595612", "rbxassetid://101730666044283" } } }
 pcall(function() for k, v in pairs(require(RS:WaitForChild("XianArt")).STEPS) do Cin.ART.steps[k] = "rbxassetid://" .. v end end)          -- v27 part 4: the prologue paintings
+pcall(function() for k, v in pairs(require(RS:WaitForChild("XianArt")).ARCS or {}) do Cin.ART.arcs[k] = "rbxassetid://" .. v end end)          -- v28: one painting per arc
 Cin.TITLE = "rbxassetid://129463779815136"          -- the title-screen painting (XianNav.start)
 local U, V2, C3 = UDim2.new, Vector2.new, Color3.fromRGB
 local GOLD, INK, DIM, RED = C3(255, 210, 120), C3(240, 234, 250), C3(170, 160, 190), C3(235, 80, 80)

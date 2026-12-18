@@ -22,6 +22,11 @@ Rules:
 
 ---
 
+## v28 part 11: a painting for every personal arc and trial (2026-12-18, place v699)
+- 52 arc paintings wired into `XianArt.ARCS` (arc title -> image id); `XianCinema` copies them into `Cin.ART.arcs`. Every chapter of those 25 personal arcs and 27 body trials now shows its own painting on the story card and the cinema screen, instead of the generic place slideshow.
+- Check: all 25 personal arcs matched headlessly (607 chapters); in PMTEST38 the Saint's Bone trial showed its painting; 0 errors.
+- Still to import: the item, weapon, story-scene and tab paintings from the retry run (`art/out/items`, `steps`, `screens`).
+
 ## v28 part 10: your choices change who you are (2026-12-18, place v698)
 - **Personality now moves with your choices** (XianMind):
   - Every choice is counted by its tones (kindness, cruelty, deceit, caution...). The Stats tab shows what you lean on: "You lean on kindness (14 choices). Keep it up and you may become the Gentle."
