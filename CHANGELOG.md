@@ -28,7 +28,7 @@ Rules:
 - Separate story setters: ORIGINAL STORY (jump to chapter / restart, clears flags.hard) and HARD STORY (jump / restart, sets flags.hard).
 - Target picker: ALL PLAYERS or any player; every give goes to the picked target (server fans "ALL" out to every client).
 - GLOBAL section: announce, luck x2, Qi x2, luck+Qi x3, end server event, heal everyone. Moderation split out.
-- Synced to Studio (hashes match); not playtested yet (the user's playtest was running), place not saved yet.
+- Synced to Studio (hashes match), saved as place v721; not playtested yet.
 
 
 ## 2026-12-18 Peak Martial v28 part 20: endings remember your life
