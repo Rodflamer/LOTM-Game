@@ -2,6 +2,7 @@
 -- good, neutral and dark choices each open a road of their own, two chapters long, that cross each other before they meet again.
 -- Installed by XianFate.install, before the web detours.
 local B = {}
+local okPR, PR = pcall(function() return require(game:GetService("ReplicatedStorage"):WaitForChild("XianProse", 5)) end); if not okPR or type(PR) ~= "table" then PR = {} end          -- v28 part 14: novel-length telling
 
 local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + string.byte(s, i)) % 2147483647 end; return h end
 local function fill(t, from, to) return (t:gsub("{from}", (from:gsub("%%", "%%%%"))):gsub("{to}", (to:gsub("%%", "%%%%")))) end
@@ -155,9 +156,9 @@ function B.install(STEPS)
 					end
 					local base = { arcTitle = st.arcTitle, location = st.location, loops = {}, noLoops = true, noInstants = true, bespoke = true, detour = true, braid = true }
 					local a = table.clone(base); a.id = id1; a.title = s1[1]; a.branchName = s1[1]; a.logTitle = s1[1]
-					a.desc = "Where your choice at " .. fromTitle .. " led."; a.logText = fill(s1[2], fromTitle, toTitle); a.choices = ch1
+					a.desc = "Where your choice at " .. fromTitle .. " led."; a.logText = fill((PR.S and PR.S[s1[1]]) or s1[2], fromTitle, toTitle); a.choices = ch1
 					local b = table.clone(base); b.id = id2; b.title = s2[1]; b.branchName = s2[1]; b.logTitle = s2[1]
-					b.desc = "On toward " .. toTitle .. "."; b.logText = fill(s2[2], fromTitle, toTitle); b.choices = ch2
+					b.desc = "On toward " .. toTitle .. "."; b.logText = fill((PR.S and PR.S[s2[1]]) or s2[2], fromTitle, toTitle); b.choices = ch2
 					STEPS[id1] = a; STEPS[id2] = b
 					for _, c in ipairs(groups[t]) do c.leadsTo = id1 end
 					made += 1

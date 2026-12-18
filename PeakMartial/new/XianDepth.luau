@@ -199,6 +199,7 @@ local function echo(G)
 end
 function D.open(G, step, body)
 	if type(body) ~= "string" or not step or offWorld(step) then return body end
+	do local ok, w = pcall(function() return require(RS:WaitForChild("XianProse")).wrap(G, step, body) end); if ok and type(w) == "string" then body = w end end          -- v28 part 14: short beats told like a novel
 	local id = tostring(step.id or step.title or "")
 	local parts = {}
 	-- the place: only on chapters that do not already set their own scene at length

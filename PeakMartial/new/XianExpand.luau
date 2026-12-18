@@ -7,6 +7,7 @@
 --    the same road as an existing choice (same flags, same requirements), or onward from a linear chapter.
 local RS = game:GetService("ReplicatedStorage")
 local E = { done = setmetatable({}, { __mode = "k" }) }
+local okPR, PR = pcall(function() return require(game:GetService("ReplicatedStorage"):WaitForChild("XianProse", 5)) end); if not okPR or type(PR) ~= "table" then PR = {} end          -- v28 part 14: novel-length telling
 local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i)) % 2147483647 end return h end
 
 -- ══════════════════════════════════════════════ prologue
@@ -285,7 +286,7 @@ function E.arcs(STEPS, A)
 						local ch = {}
 						for _, x in ipairs(E.FALLC[h % 2 + 1]) do table.insert(ch, { title = x[1], desc = x[2], karma = x[3], fx = x[4], leadsTo = "__return", flag = a.id .. "_after_" .. x[5], recap = x[2] }) end
 						STEPS[fid] = { id = fid, title = "After: " .. (a.title or "the road"), branchName = "After: " .. (a.title or "the road"), arcTitle = a.title, desc = "What it leaves behind.", logTitle = "After: " .. (a.title or ""),
-							logText = E.FALL[h % #E.FALL + 1] .. "\n\nWhat happened in " .. (a.title or "that place") .. " stays with you. What you do with it is the last thing it asks of you.",
+							logText = ((PR.FALL and #PR.FALL > 0) and PR.FALL[h % #PR.FALL + 1] or E.FALL[h % #E.FALL + 1]) .. "\n\nWhat happened in " .. (a.title or "that place") .. " stays with you. What you do with it is the last thing it asks of you.",
 							location = start.location, bespoke = true, noInstants = true, loopCount = 2, choices = ch }
 					end
 				end
@@ -429,7 +430,7 @@ local function scene(STEPS, did, s, sc, to, toTitle, skipTo)
 		local c = ch[3]; c.leadsTo = skipTo; c.desc = c.desc .. "  You cut past \"" .. tostring(toTitle) .. "\" entirely."
 	end
 	STEPS[did] = { id = did, title = sc[1], branchName = "Detour: " .. sc[1], arcTitle = s.arcTitle, location = s.location, desc = "A side road off " .. tostring(s.title or "the road") .. ".",
-		logTitle = sc[1], logText = sc[2] .. "\n\nThe road you left leads on to " .. tostring(toTitle) .. ". This way gets there too, in its own time.",
+		logTitle = sc[1], logText = ((PR.DETOUR and PR.DETOUR[sc[1]]) or sc[2]) .. "\n\nThe road you left leads on to " .. tostring(toTitle) .. ". This way gets there too, in its own time.",
 		loops = {}, noLoops = true, noInstants = true, bespoke = true, detour = true, choices = ch }
 end
 function E.branch(STEPS)

@@ -22,6 +22,15 @@ Rules:
 
 ---
 
+## v28 part 14: the story told like a novel (2026-12-18, place v704)
+- New module `XianProse`:
+  - Full-length rewrites of the 36 braided-road scenes (`XianBraid` S1/S2), the 12 detours, and 8 "After" chapters (`XianExpand`, up from 6). Same events and same choices, told at 3 to 5 paragraphs instead of 2 sentences. These shared scenes carry about 2,300 of the 3,404 chapters.
+  - `P.wrap`, called from `XianDepth.open`, for story beats still under 650 characters (about 550 arc beats). It adds a lead-in that depends on where the beat falls in its story (start, middle or end), sometimes a line on how your body feels at your realm (5 realm bands), a thought in your personality's voice (all 20 types), and sometimes how your karma sits on you (5 karma bands). A line never repeats within 8 chapters, and a chapter reads the same every time it is drawn in a session.
+- Measured headlessly: median chapter length 208 to 752 characters before the render-time layers; total story text 0.85M to 2.2M characters.
+- `XianUpdates`: a line about the novel-length telling in the v28 part 3 entry.
+- Found: Studio has 18 story acts (`XianStory117` to `XianStory134`, about 750 KB) that are not in this repo, and the repo's `src/XianStory116.luau` is older than Studio's (it has a broken string). The place file has them; the repo backup does not.
+- Check: PMTEST41 showed the new detour and braid texts and the wrapped arc beats; the existing pager splits long chapters ("Read on, page 2 of 5"); 0 errors.
+
 ## v28 part 13: loading screen, White Room questions, update log, chapter paintings started (2026-12-18, place v703)
 - The old drawn title scenery no longer flashes between the painted intro and the BEGIN screen. `XianIntro` and `XianNav.start` build the drawn scenery only when there is no painting, and the intro preloads the title painting.
 - Xian's twenty questions are now an instant action in the White Room ("Answer Xian's questions"; in hard mode, "Answer what asks you"). They no longer pop up on their own, and the card stays until the questions are answered (`XianStoryX.instants` and `act`, `XianMind.page`).
