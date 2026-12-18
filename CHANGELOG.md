@@ -22,6 +22,14 @@ Rules:
 
 ---
 
+## 2026-12-17 · tyrengramm (with Claude) · Peak Martial: in-game update log on the title screen (place v654)
+- **New `ReplicatedStorage.XianUpdates`.** It holds the player-facing update log (`U.LOG`, newest first), `U.LATEST`, and `U.show(parent, z)`, a full-screen reader with a scrolling card for each version and the newest marked LATEST.
+- **New entries for v17 to v23:** the Unwritten Road, the Road Remembers, Crossroads, Five Beginnings, No Path, Passes and Power, and Every Kind of Choice. The v11 to v16 entries are kept.
+- **Title screen:** a "WHAT'S NEW v23" button top-right (XianNav `N.start`) opens the reader before you play. Click X or outside to close.
+- **The Updates tab is gone from the Self menu.** XianTabs `T.LOG` now reads `XianUpdates.LOG`, so the old builder still works if anything calls it.
+- **To add an update:** put a new line at the top of `U.LOG` in XianUpdates. The button picks up the version number by itself.
+- **Tested on PMTEST17:** the button shows, the reader opens with 13 cards and scrolls, no errors. Key reverted (real=1, test=0).
+
 ## 2026-12-17 · tyrengramm (with Claude) · Peak Martial v23: mixed-karma choices everywhere, optional loop actions (place v653)
 - **New module `ReplicatedStorage.XianMix`.** It runs at story install, after XianOrigins and before XianPower. Every chapter that asks for a choice now has at least one good, one neutral and one dark choice, and at least four in all.
   - Added choices come from a 60-line pool (20 good, 20 neutral, 20 dark). Karma is +3 to +6 for good, 0 for neutral, -6 to -3 for dark.

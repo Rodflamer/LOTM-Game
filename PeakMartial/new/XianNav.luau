@@ -14,7 +14,7 @@ N.GROUPS = {
 	{ "Quests", C3(110, 220, 150), { { "quest", "Quests" }, { "sect", "Sect" }, { "jobs", "Work" } } },
 	{ "Fortune", C3(255, 130, 150), { { "gacha", "Rolls" }, { "artifact", "Arsenal" } } },
 	{ "Rebirth", C3(200, 120, 255), { { "reincarnation", "Rebirth" }, { "reinctree", "Path tree" }, { "hybrid", "Hybrid" } } },
-	{ "Self", C3(110, 200, 230), { { "stats", "Cultivator" }, { "inventory", "Inventory" }, { "leaderboard", "Ranks" }, { "store", "Store" }, { "updates", "Updates" } } },
+	{ "Self", C3(110, 200, 230), { { "stats", "Cultivator" }, { "inventory", "Inventory" }, { "leaderboard", "Ranks" }, { "store", "Store" } } },          -- v23: Updates moved to the title screen (WHAT'S NEW)
 }
 -- v2 (2026-12-15): tabs open as you grow, breakthroughs land on screen (idle Qi removed in v3)
 N.GATE = { chronicle = 2, inventory = 1, quest = 1, realms = 2, incomeugrade = 2, body = 3, jobs = 3, leaderboard = 3, artifact = 3, abode = 5, storyflow = 5, library = 8, sect = 8, forest = 10, alchemy = 10, reincarnation = 20, reinctree = 20, hybrid = 20 }
@@ -266,6 +266,15 @@ function N.start(ctx, Shared, again)          -- again: after Nirvana, choose a 
 	mk("Frame", f, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.495, 0), Size = U(0, 260, 0, 1), BorderSizePixel = 0, BackgroundColor3 = C3(220, 172, 100), ZIndex = Z })
 	local subt = lbl("A CULTIVATION STORY", 15, C3(210, 200, 228), 0.53, REG, 0.1)
 	mk("TextLabel", f, { BackgroundTransparency = 1, AnchorPoint = V2(0.5, 1), Position = U(0.5, 0, 1, -12), Size = U(1, 0, 0, 16), Font = REG, TextSize = 11, TextColor3 = C3(150, 140, 170), Text = (game.PlaceVersion > 0 and ("build " .. game.PlaceVersion .. "     ") or "") .. "press H in game for How to play", ZIndex = Z })
+	do          -- v23: the update log, readable before you play
+		local okU, UP = pcall(function() return require(RS:WaitForChild("XianUpdates")) end)
+		if okU and UP then
+			local wb = button(f, "WHAT'S NEW   " .. tostring(UP.LATEST):match("^(v%d+)"), C3(150, 142, 170), function() UP.show(f, Z + 50) end, { AnchorPoint = V2(1, 0), Position = U(1, -18, 0, 18), Size = U(0, 190, 0, 40), TextSize = 14, ZIndex = Z + 2 })
+			local sc = mk("UIScale", wb, {})
+			wb.MouseEnter:Connect(function() Tween:Create(sc, TweenInfo.new(0.12), { Scale = 1.05 }):Play() end)
+			wb.MouseLeave:Connect(function() Tween:Create(sc, TweenInfo.new(0.12), { Scale = 1 }):Play() end)
+		end
+	end
 	local box = mk("Frame", f, { AnchorPoint = V2(0.5, 0), Position = U(0.5, 0, 0.58, 0), Size = U(0, 640, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, ZIndex = Z }); mk("UIListLayout", box, { Padding = UDim.new(0, 12), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center })
 	local c = { TextXAlignment = Enum.TextXAlignment.Center, ZIndex = Z + 2 }
 	local wait0 = text(box, "Opening your life...", 13, DIM, REG, c)
