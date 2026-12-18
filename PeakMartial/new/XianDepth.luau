@@ -197,6 +197,67 @@ local function echo(G)
 	pcall(function() got = require(RS:WaitForChild("XianStoryX")).apply(G, e[3]) or "" end)
 	return e[2] .. (got ~= "" and ("  (" .. got .. ")") or "")
 end
+-- v28 part 20: endings remember the people of this life. On a good ending, an "Afterwards" passage built from
+-- the road you actually walked (main-road companions whose chapters you visited) and from the world's memory
+-- (friends, enemies, debts and the dead in G.world). Lines are worded to hold whatever you chose with them.
+local ROAD = {
+	{ "caravan_life", "Bao the merchant tells your story at every stop for the rest of his life. It gets better each time, and less true. He never charges for that one." },
+	{ "outskirts_hunter", "Dao Wei still boils tea by the same fire at the edge of the wilds. When fresh arrivals fall out of the sky, he tells them about you, and pours a second cup." },
+	{ "ruins_scholar_dialogue", "In the tower in the ruins, the old scholar adds a new shelf. On it is one thin volume, in his best hand, about the stranger who sat at his table and did not pretend to know." },
+	{ "peak_ascetic_path", "On the coldest peak, the frozen ascetic opens his mouth for the first time in a decade and says one word to the wind. Those who climb up later swear it was your name." },
+	{ "temple_enlighten", "At the mountain temple, the old nun still sits on the step you swept. She tells novices it is dirty. Then she asks them who told them so." },
+	{ "beast_spring", "At the spring under the old tree, the stag with moss on its antlers still raises its head when strangers come, and waits to see what kind of animal they are. It remembers what kind you were." },
+	{ "ironveil_elder", "In Ironveil the miners carve a new mark on the oldest waystone. They argue about what it should say. Bao Geng settles it with one word, and buys the first round." },
+	{ "merchant_road_encounter", "Somewhere on the eastern road, three bandits tell the story of the day they picked the wrong traveller. They tell it as a warning. They tell it a lot." },
+	{ "cursed_village_investigation", "The village that stood silent for forty years is spoken of now in the past tense, one way or another. A little girl with a voice like two voices is part of that story. So are you." },
+	{ "stonegate_dao_witnesses", "In Stonegate, a girl who once drew a fire in the sky that was not fire grows up to draw maps. Every one has a small mark in the east, where you went." },
+	{ "archivist_wellbeing", "Somewhere in the First Archive, in handwriting too small for anyone else to read, there is a page about the one who asked whether it was happy." },
+	{ "mechanism_last_moment", "Shan, Riv and Bai Feng each keep one thing from the Northern Depths. They never agree on what it means. They meet once a year to argue about it, and pretend that is the reason they meet." },
+}
+local WORLD = {
+	friend = { "%s, %s, never forgets you. Years later they name a child after you, and the child grows up tired of hearing why.",
+		"%s, %s, keeps a cup at their table for you, in case you come back. Nobody else is allowed to use it." },
+	dead = { "%s, %s, is buried %s. Someone leaves flowers there every spring. Some years it is you.",
+		"You still think of %s, %s, who died %s. You stop expecting it to get easier, and it gets easier." },
+	foe = { "%s, %s, hears how your road ended and is quiet for a long time. Then they laugh, once, and pour two drinks.",
+		"%s, %s, still hates you. It has become one of the steadiest things in their life. In a way, you gave them that." },
+	debt = { "%s still owes you, or you them. Neither of you mentions it any more. It has become a kind of friendship.",
+		"The debt between you and %s is never settled. You both prefer it that way: it is a reason to meet." },
+}
+local function hsh(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i)) % 2147483647 end; return h end
+function D.afterword(G, step)
+	if not step or not step.ending or step.badEnding then return nil end
+	if (G.flags or {}).hard then return nil end
+	local id = tostring(step.id or step.ending)
+	local lines = {}
+	local vis = (G.storyFlow and G.storyFlow.visited) or {}
+	local road = {}
+	for _, r in ipairs(ROAD) do if vis[r[1]] then table.insert(road, r[2]) end end
+	local h = hsh(id)
+	for i = 1, math.min(2, #road) do table.insert(lines, table.remove(road, ((h + i * 7) % #road) + 1)) end
+	local ok, Gen = pcall(function() return require(RS:WaitForChild("XianGen")) end)
+	local w = type(G.world) == "table" and G.world or {}
+	local fr, dd, fo, db = {}, {}, {}, {}
+	for _, pp in pairs(type(w.people) == "table" and w.people or {}) do
+		if type(pp) == "table" and pp.name then
+			if pp.alive == false then table.insert(dd, pp) elseif (pp.att or 0) >= 3 then table.insert(fr, pp) elseif (pp.att or 0) <= -3 then table.insert(fo, pp) end
+			if pp.alive ~= false and (pp.owes or 0) ~= 0 then table.insert(db, pp) end
+		end
+	end
+	local function srt(l) table.sort(l, function(a, b) return tostring(a.name) < tostring(b.name) end) end
+	srt(fr); srt(dd); srt(fo); srt(db)
+	local function lab(pp) return ok and Gen.label(pp.kind) or "someone you met" end
+	local function one(kind, l)
+		if #l == 0 or #lines >= 4 then return end
+		local pp = l[(h % #l) + 1]; local t = WORLD[kind][(h % #WORLD[kind]) + 1]
+		if kind == "dead" then table.insert(lines, t:format(pp.name, lab(pp), pp.where and ("near " .. pp.where) or "on the road"))
+		elseif kind == "debt" then table.insert(lines, t:format(pp.name))
+		else table.insert(lines, t:format(pp.name, lab(pp))) end
+	end
+	one("friend", fr); one("dead", dd); one("foe", fo); one("debt", db)
+	if #lines == 0 then return nil end
+	return "AFTERWARDS\n\n" .. table.concat(lines, "\n\n")
+end
 function D.open(G, step, body)
 	if type(body) ~= "string" or not step or offWorld(step) then return body end
 	do local ok, w = pcall(function() return require(RS:WaitForChild("XianProse")).wrap(G, step, body) end); if ok and type(w) == "string" then body = w end end          -- v28 part 14: short beats told like a novel
@@ -227,6 +288,7 @@ function D.open(G, step, body)
 	if tr and TRIAL[tr] and id:match("_1$") then table.insert(parts, TRIAL[tr]) end
 	do local ok, ln = pcall(echo, G); if ok and ln then table.insert(parts, ln) end end          -- v28: your habits catch up with you
 	do local ok, ln = pcall(function() return require(RS:WaitForChild("XianMind")).stateLine(G, id) end); if ok and ln then table.insert(parts, ln) end end          -- v28: Righteous / Unhinged
+	do local ok, aw = pcall(D.afterword, G, step); if ok and aw then body = body .. "\n\n" .. aw end end          -- v28 part 20: endings remember
 	if #parts == 0 then return body end
 	return table.concat(parts, "\n\n") .. "\n\n" .. body
 end
