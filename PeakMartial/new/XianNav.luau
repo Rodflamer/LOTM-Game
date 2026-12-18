@@ -112,6 +112,18 @@ function N.build(ctx, Shared)
 							if Shared.storyReset then Shared.storyReset() end
 						end)
 					end)
+					local bb = opt("Restore an earlier save", 49.5); bb.BackgroundColor3 = C3(50, 70, 110)          -- v28
+					bb.MouseButton1Click:Connect(function()
+						local r = game:GetService("ReplicatedStorage"):FindFirstChild("XianRemotes"); r = r and r:FindFirstChild("XianRestoreBackup")
+						if not r then bb.Text = "Could not reach the server"; return end
+						local ok, has, day = pcall(function() return r:InvokeServer() end)
+						if not (ok and has) then bb.Text = tostring(day or "Could not reach the server"); return end
+						ask("Go back to your " .. tostring(day) .. " save?", "Each day you play, the game keeps a copy of your save as it was when you first joined that day (UTC). Restoring puts that copy back, and everything since is lost. You will be sent out and can rejoin straight away.", "Yes, restore it", function(sg, yes, no)
+							yes.Text = "Restoring..."; yes.Active = false; no.Visible = false
+							local ok2, done, msg = pcall(function() return r:InvokeServer("RESTORE") end)
+							if not (ok2 and done) then yes.Text = tostring(msg or "Restore failed"); no.Visible = true end
+						end)
+					end)
 					local rb = opt("Reset all progress", 50); rb.BackgroundColor3 = C3(120, 40, 50)
 					rb.MouseButton1Click:Connect(function()
 						ask("Erase all your progress?", "Your realm, items, story, endings, lives and everything else will be deleted, and you will start again from the very beginning. This cannot be undone.\n\nGame passes you bought stay yours.", "Yes, erase everything", function(_, yes, no)

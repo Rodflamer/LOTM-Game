@@ -87,9 +87,15 @@ function B.arsenal(G)
 	end
 	return out
 end
+-- v28: a foe can have a signature move (foe.sig = { name, m, tell, fx }); fx: drain (heals it), rend (takes your Focus), shatter (ignores guard)
+function B.intentOf(s)
+	if s.intent == "sig" and s.foe.sig then return { s.foe.sig.name, s.foe.sig.m, s.foe.sig.tell } end
+	return B.INTENT[s.intent] or B.INTENT.strike
+end
 local function nextIntent(s)
 	if s.intent == "gather" then return "release" end
 	local r = s.rnd()
+	if s.foe.sig and s.intent ~= "sig" and r >= 0.80 and r < 0.92 then return "sig" end
 	return r < 0.5 and "strike" or r < 0.74 and "heavy" or r < 0.88 and "guard" or "gather"
 end
 -- me: hp max atk crit ult(nil or {name mult charge}) rank family regen steal revive     foe: name hp max atk
@@ -141,16 +147,20 @@ function B.act(s, id, fmt)
 	if id ~= "ult" then s.charge = math.min(me.ult and me.ult.charge or 100, s.charge + (18 + (me.rank or 0) * 2) * (1 + (me.mind or 0))) end
 	if foe.hp > 0 and s.burn > 0 then s.burn -= 1; local d = r0(me.atk * 0.35); foe.hp = math.max(0, foe.hp - d); out.dealt += d; say("Fire burns for " .. fmt(d), "g") end
 	-- the foe's turn
-	local I = B.INTENT[s.intent]
+	local I = B.intentOf(s)
 	if foe.hp > 0 then
 		if stun then say(foe.name .. " is stunned", "b")
 		elseif I[2] > 0 then
 			if s.rnd() < 0.08 then say("You slip past " .. foe.name, "b")
 			else
-				local d = r0(foe.atk * I[2] * (0.85 + s.rnd() * 0.3) * (guard and 0.35 or 1) * (s.chill and 0.5 or 1) * (1 - (me.guard or 0)))
+				local d = r0(foe.atk * I[2] * (0.85 + s.rnd() * 0.3) * ((guard and not (s.intent == "sig" and s.foe.sig and s.foe.sig.fx == "shatter")) and 0.35 or 1) * (s.chill and 0.5 or 1) * (1 - (me.guard or 0)))
 				if me.iron then me.iron = false; d = 0; say("Iron Hour: the blow does nothing", "b") end
 				me.hp = math.max(0, me.hp - d); out.taken = d; s.chill = false
 				say(("%s: %s for %s"):format(foe.name, I[1]:lower(), fmt(d)), "r")
+				if s.intent == "sig" and foe.sig then
+					if foe.sig.fx == "drain" then foe.hp = math.min(foe.max, foe.hp + d * 0.5); say(foe.name .. " drinks your strength", "r")
+					elseif foe.sig.fx == "rend" then s.focus = math.max(0, s.focus - 1); say("You lose 1 Focus", "r") end
+				end
 			end
 			if guard and me.hp > 0 then hit(I[2] > 1 and 0.9 or 0.5, true, "Counter") end
 		end
@@ -164,8 +174,8 @@ function B.act(s, id, fmt)
 end
 
 function B.instinct(s)
-	if B.can(s, "ult") and s.intent ~= "heavy" and s.intent ~= "release" then return "ult" end
-	if s.intent == "heavy" or s.intent == "release" then return "guard" end
+	if B.can(s, "ult") and s.intent ~= "heavy" and s.intent ~= "release" and s.intent ~= "sig" then return "ult" end
+	if s.intent == "heavy" or s.intent == "release" or (s.intent == "sig" and s.foe.sig and s.foe.sig.fx ~= "shatter") then return "guard" end
 	if s.me.hp < s.me.max * 0.4 and B.can(s, "breathe") then return "breathe" end
 	if s.intent == "guard" then return (s.me.family == "pierce" and B.can(s, "element")) and "element" or "strike" end
 	if B.can(s, "burst") then return "burst" end
@@ -195,7 +205,7 @@ function B.open(ctx, P, Core, quest, npc)
 	G.quests = G.quests or {}; for _, k in ipairs({ "active", "completed", "notifications" }) do if type(G.quests[k]) ~= "table" then G.quests[k] = {} end end
 	local _, famText = B.family(G.elementAffinity and G.elementAffinity.name)
 	local s = B.new(B.me(G, P, Core, XC),
-		{ name = npc.name, hp = math.floor(npc.currentHp * ((G.flags and G.flags.hard) and 1.25 or 1)), max = math.floor(npc.maxHp * ((G.flags and G.flags.hard) and 1.25 or 1)), atk = math.max(1, math.floor(npc.atk * ((G.flags and G.flags.hard) and 1.25 or 1))) }, { rounds = quest.surviveRounds })          -- v27: HARD foes hit harder
+		{ name = npc.name, hp = math.floor(npc.currentHp * ((G.flags and G.flags.hard) and 1.25 or 1)), max = math.floor(npc.maxHp * ((G.flags and G.flags.hard) and 1.25 or 1)), atk = math.max(1, math.floor(npc.atk * ((G.flags and G.flags.hard) and 1.25 or 1))), sig = npc.sig }, { rounds = quest.surviveRounds })          -- v27: HARD foes hit harder
 	local ov = mk("TextButton", gui, { Name = "XBattle", Size = U(1, 0, 1, 0), BackgroundColor3 = C3(4, 3, 9), BackgroundTransparency = 0.12, AutoButtonColor = false, Text = "", ZIndex = 200 })
 	local box = mk("ScrollingFrame", ov, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.5, 0), Size = U(1, -32, 1, -24), BackgroundColor3 = C3(15, 14, 21), BorderSizePixel = 0, ScrollBarThickness = 3, CanvasSize = U(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 201 })
 	round(box, 12); line(box, C3(60, 54, 80), 1); mk("UISizeConstraint", box, { MaxSize = V2(760, 560) })
@@ -283,7 +293,7 @@ function B.open(ctx, P, Core, quest, npc)
 	local function draw()
 		local function s1(X, c, m) X.v.Text = Core.fmt(math.ceil(c)) .. " / " .. Core.fmt(m); Tween:Create(X.b, TweenInfo.new(0.2), { Size = U(math.clamp(c / m, 0, 1), 0, 1, 0) }):Play() end
 		s1(A, s.me.hp, s.me.max); s1(Z, s.foe.hp, s.foe.max)
-		local I = B.INTENT[s.intent]
+		local I = B.intentOf(s)
 		it.Text = s.over and (s.over == "won" and "Victory" or "Defeat") or (I[3] .. (s.rounds and ("    Endure: round %d of %d"):format(s.round, s.rounds) or ""))
 		it.TextColor3 = s.over == "won" and GREEN or (s.over or I[2] >= 2) and RED or I[2] == 0 and BLUE or GOLD
 		local st = ic:FindFirstChildOfClass("UIStroke"); if st then st.Color = it.TextColor3 end
@@ -336,7 +346,16 @@ function B.open(ctx, P, Core, quest, npc)
 	return s
 end
 -- v28: Seek Battle. Someone on the road wants a fight; stones and mastery if you win. Once a minute.
-local FOES = { "a bandit chief", "a sect's sword-for-hire", "a rogue cultivator", "a starving spirit wolf", "an arrogant young master", "a tomb guardian", "a bounty hunter with your face on a poster", "a drunk who used to be famous" }
+local FOES = {          -- v28: everyone on the road has a move of their own, and a reason to be there
+	{ "a bandit chief", "He has eleven men behind him and wants you to see all of them. He came alone to this part, which tells you something.", { name = "Toll of the Pass", m = 1.6, tell = "He hefts the toll-axe. Guard!", fx = "rend" } },
+	{ "a sect's sword-for-hire", "Paid to test strangers on this road. She looks bored. She stops looking bored when you draw.", { name = "Hired Edge", m = 1.8, tell = "A paid, perfect cut is coming. Guard!", fx = nil } },
+	{ "a rogue cultivator", "Thrown out of three sects for the same reason. He smiles like the reason is a joke you will get soon.", { name = "Stolen Technique", m = 1.5, tell = "He is using someone else's art. It drinks.", fx = "drain" } },
+	{ "a starving spirit wolf", "Ribs like a ladder. It does not want to fight you. It wants to eat, and you are what there is.", { name = "Hunger Bite", m = 1.7, tell = "It crouches to bite. It will drink your strength.", fx = "drain" } },
+	{ "an arrogant young master", "Silk, jade, and a retinue that keeps a careful distance. 'Kneel,' he says, 'and I will forget your face.'", { name = "Family Treasure", m = 2.2, tell = "He pulls out a treasure he did not earn. It breaks guards.", fx = "shatter" } },
+	{ "a tomb guardian", "Stone and old orders. It does not know the dynasty it guards has been gone for four hundred years.", { name = "Seal of the Dead", m = 1.6, tell = "It raises the seal. Your Focus will slip.", fx = "rend" } },
+	{ "a bounty hunter with your face on a poster", "The likeness is poor. The price is good. He folds the poster neatly before he starts.", { name = "Net and Hook", m = 1.5, tell = "The net is coming. Your Focus will slip.", fx = "rend" } },
+	{ "a drunk who used to be famous", "Forty years ago they sang about him. He still knows every word, and the fists that went with them.", { name = "Drunken Old Song", m = 2.0, tell = "He starts to sing. Nothing you hold up will stop this.", fx = "shatter" } },
+}
 function B.seek()
 	local RS = game:GetService("ReplicatedStorage")
 	local sh = require(RS.XianShared); local cx = sh and sh.ctx; if not (cx and cx.tabPanels) then return false end
@@ -346,8 +365,8 @@ function B.seek()
 	local P, Core, XC = require(RS.XianPanels), require(RS.XianCore), require(RS.XianCombat)
 	local diff = 0.8 + math.random() * 0.8
 	local atk = math.max(5, XC.getPlayerAtk(G)); local hp = math.floor(atk * 6 * diff)
-	local name = FOES[math.random(#FOES)]
-	local npc = { name = (name:gsub("^%l", string.upper)), maxHp = hp, currentHp = hp, atk = math.max(1, math.floor((G.hpMax or 50) * 0.11 * diff)) }
+	local F = FOES[math.random(#FOES)]; local name = F[1]
+	local npc = { name = (name:gsub("^%l", string.upper)), maxHp = hp, currentHp = hp, atk = math.max(1, math.floor((G.hpMax or 50) * 0.11 * diff)), description = F[2], sig = F[3] }
 	local reward = math.floor(120 * 2.2 ^ math.min(G.majorRealm or 0, 20) * diff * Core.incomeMult(G))
 	B.open(cx, P, Core, { mission = true, id = "seek_battle", name = "Seek battle:  " .. name, onWin = function()
 		G.spiritStones = (G.spiritStones or 0) + reward; Core.addMastery(G, 10)

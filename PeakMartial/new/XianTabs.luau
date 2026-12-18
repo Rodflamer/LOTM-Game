@@ -765,9 +765,32 @@ function T.stats()
 		kv(c, "Realm", (ctx.MAJOR_REALMS[(G.majorRealm or 0) + 1] or { name = "?" }).name .. ", " .. (ctx.MINOR_STAGES[(G.minorRealm or 0) + 1] or "")); kv(c, "Path", (G.hybridPath and Core.HYBRIDS[G.hybridPath] and Core.HYBRIDS[G.hybridPath].name) or (G.path or "none"):gsub("^%l", string.upper)); kv(c, "Alignment", a.name .. ("  (%+d)"):format(a.rank), Color3.fromRGB(a.col[1], a.col[2], a.col[3]))
 		kv(c, "Talent", Core.fmt(G.talent or 1) .. " / 10K"); kv(c, "Vitality", Core.fmt(G.hp or 0) .. " / " .. Core.fmt(G.hpMax or 0)); local ok, atk = pcall(function() return require(RS.XianCombat).getPlayerAtk(G) end); kv(c, "Attack in battle", ok and Core.fmt(atk) or "?"); kv(c, "Realm breakthrough", ("%.0f%%"):format(Core.breakChance(G) * 100)); kv(c, "Luck", ("%+.0f%%"):format(Core.luck(G) * 100)); kv(c, "Lives / Nirvanas", ((G.reincarnations or 0) + 1) .. " / " .. (G.nirvanas or 0))
 		text(p, "Qi multiplier     x" .. Core.fmt(total), 18, C3(130, 235, 235), BOLD); text(p, "About " .. math.max(1, math.ceil(Core.clickTarget(G.majorRealm or 0) / total)) .. " presses per stage. Everything below multiplies.", 13, DIM)
-		local d = card(p, nil, 14); table.sort(L, function(x, y) return x.mult > y.mult end)
-		for _, x in ipairs(L) do kv(d, x.name, ("x%.2f"):format(x.mult), x.mult >= 1 and GREEN or RED) end
-		local f = P.artBonus("qi", 1); if f > 1 then kv(d, "Artifacts", ("x%.2f"):format(f), GREEN) end
+		do          -- v28: the breakdown in groups (what you were born with, what you trained, what you lived, where you belong, boosts)
+			local f = P.artBonus("qi", 1); if f > 1 then table.insert(L, { name = "Artifacts", mult = f }) end
+			local GROUPS = {
+				{ "Born with", { "Talent", "Bloodline", "Blood awakening", "Constitution", "Affinity", "Traits", "Hybrid lineage", "Path" } },
+				{ "Trained", { "Body", "Meridian", "Techniques", "Path tree", "Work mastery", "Old stone", "Elements", "Weapon soul" } },
+				{ "Lived", { "Story deeds", "Quests", "Secrets", "Alignment", "Demonic taint", "Reincarnation", "Nirvana", "grudge" } },
+				{ "Where you belong", { "Sect", "Clan", "Abode" } },
+				{ "Boosts", { "Pills", "Qi Surge", "Artifacts" } },
+			}
+			local gl = {}; for i = 1, #GROUPS + 1 do gl[i] = {} end
+			for _, x in ipairs(L) do
+				local gi = #GROUPS + 1
+				for _, i in ipairs({ 2, 1, 3, 4, 5 }) do for _, w in ipairs(GROUPS[i][2]) do if x.name:find(w, 1, true) then gi = i break end end; if gi <= #GROUPS then break end end          -- "Path tree" before "Path"
+				table.insert(gl[gi], x)
+			end
+			for i = 1, #GROUPS + 1 do
+				local items = gl[i]
+				if #items > 0 then
+					local prod = 1; for _, x in ipairs(items) do prod *= x.mult end
+					local d = card(p, nil, 14)
+					kv(d, (GROUPS[i] and GROUPS[i][1] or "Other"):upper(), ("x%.2f"):format(prod), C3(130, 235, 235))
+					table.sort(items, function(x, y) return x.mult > y.mult end)
+					for _, x in ipairs(items) do kv(d, "   " .. x.name, ("x%.2f"):format(x.mult), x.mult >= 1 and GREEN or RED) end
+				end
+			end
+		end
 		pcall(function() require(RS:WaitForChild("XianMind")).card(p, ctx, build) end)          -- v28 phase B: who you are
 		do          -- v16: the people of your road, and the marks your choices left
 			local NAMES = { pebble = "Pebble, the gate orphan", huo = "Old Huo, the burned alchemist", lan = "Lan Qiu, the disgraced sword", zhou = "Zhou the Third, merchant heir", monk = "Brother Nothing, the blind monk", ash = "Ash-Mother, keeper of lost children" }

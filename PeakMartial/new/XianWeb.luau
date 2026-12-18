@@ -156,8 +156,19 @@ local function skipStep(id, s)
 	local loc = tostring(s.location or ""):lower()
 	return loc:find("real", 1, true) or loc:find("void", 1, true) or loc:find("white", 1, true)
 end
+local HAND = {          -- v28: hand-written third ways for the two off-world chapters that had only two
+	cxx_home1 = { title = "Tell someone. Anyone.", desc = "Your mother, an old friend, a stranger online. Nobody believes you. Saying it out loud makes it real anyway.", leadsTo = "cxx_home2", karma = 1, flag = "home_told" },
+	wt_2 = { title = "Tear the ledger in half", desc = "'Then stop counting.' For the first time, Xian laughs.", leadsTo = "__return", karma = 0, flag = "o_wt_tear" },
+}
 function W.widen(STEPS)
 	if W.widened then return W.widened end
+	for id, h in pairs(HAND) do
+		local s = STEPS[id]
+		if type(s) == "table" and type(s.choices) == "table" then
+			local has = false; for _, c in ipairs(s.choices) do if c.title == h.title then has = true end end
+			if not has then table.insert(s.choices, table.clone(h)) end
+		end
+	end
 	local n, added = 0, 0
 	local ids = {}; for id in pairs(STEPS) do table.insert(ids, id) end; table.sort(ids)
 	for _, id in ipairs(ids) do

@@ -22,6 +22,24 @@ Rules:
 
 ---
 
+## v28 part 9: habits that follow you, foes with moves, smaller cinematic choices, the missing systems (2026-12-18, place v696)
+- **Story:**
+  - **The road remembers how you go.** Every approach choice (watch, ask, go alone, pay, bluff, rush, train, pray) is counted. At 3, 6 and 10 of one kind, a later chapter opens with what the habit has made of you, with a small reward or cost: a broker who raises his prices for the one who pays, two of your lies waiting at one table, a ghost who bows to the one who prays. 24 hand-written lines (XianDepth ECHO).
+  - The approach choices now carry their tone to XianMind (Strain reads them).
+  - The two off-world chapters that still had only two choices get a hand-written third: "Tell someone. Anyone." (the other room) and "Tear the ledger in half" (the White Room). The prologue's linear scenes stay linear on purpose.
+  - **Seek Battle foes have a story and a move.** Eight foes, each with a line about who they are and a signature move it telegraphs: Toll of the Pass and Seal of the Dead take your Focus, Hunger Bite and Stolen Technique drink your strength, Family Treasure and the Drunken Old Song break through Guard.
+- **Systems:**
+  - **Qi breakdown in groups** (Stats): Born with, Trained, Lived, Where you belong, Boosts, each with its own total.
+  - **How close you are:** locked choices now show your value next to what they need ("Major realm 5 (you: 3)", alignment, attack, mastery, work, harmony).
+  - **Where am I?** on the Journey: the chapter, story, place, the way back (side road or crossing, and how deep), chapters seen.
+  - **Restore an earlier save** (Settings): puts back the daily backup the server already keeps (first join of each UTC day), then sends you out to rejoin. Asking first only reads which day it is from.
+  - Onboarding was already there (tips on every tab, the tutorial, the analytics funnel), so nothing new was added.
+- **Cinematic mode:** choices are smaller (44 px, 15/12 pt text, 46% wide) and sit at the bottom, so the painting stays the scene.
+- **Testing:** FateJump (Studio only) now also takes a table of test fields ({ flags, clan, majorRealm, go, seek }).
+- **Where:** `XianDepth`, `XianWeb`, `XianMind`, `XianBattle`, `XianStoryX`, `XianTabs`, `XianNav`, `XianCinema`, `XianFate`, `ServerScriptService.XianServer` (XianRestoreBackup; edited in Studio only).
+- **Check:** PMTEST36: the "doesn't miss much" habit line opened the Saint's Bone trial (+2 Insight); a Seek battle showed the young master's line, HARD and the Iron Heaven Secret Art; the restore query answered "2026-12-18" (no restore run); Where am I showed the side road back to The Road Continues; cinematic choices compact; Stats groups drawn; 0 errors. Headless: 200 fights, 127 signature moves, drain and rend both fire.
+- **Not tested:** an actual restore (it would replace a save), the arsenal picker with a weapon soul.
+
 ## v28 part 8: the intro's own painting (2026-12-18, place v694)
 - **What:** the cold open now shows its own painting (moonlit peaks, a gold road through the valley) instead of borrowing the title painting.
 - **Where:** `ReplicatedStorage.XianArt` (ID.intro = 135471683200605).

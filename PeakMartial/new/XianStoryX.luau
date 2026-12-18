@@ -95,20 +95,21 @@ function X.check(G, req, step)
 		local lo, hi = req.align[1], req.align[2]
 		if hi < 0 then lo = -7 elseif lo > 0 then hi = 7 end
 		if a < lo or a > hi then
-			if hi < 0 then return false, "Alignment: " .. C.alignName(hi) .. " or darker" end
-			if lo > 0 then return false, "Alignment: " .. C.alignName(lo) .. " or better" end
-			return false, "Alignment: " .. C.alignName(lo) .. " to " .. C.alignName(hi)
+			local you = "  (you: " .. C.alignName(a) .. ")"          -- v28: how close you are
+			if hi < 0 then return false, "Alignment: " .. C.alignName(hi) .. " or darker" .. you end
+			if lo > 0 then return false, "Alignment: " .. C.alignName(lo) .. " or better" .. you end
+			return false, "Alignment: " .. C.alignName(lo) .. " to " .. C.alignName(hi) .. you
 		end
 	end
 	local hard = G.flags and G.flags.hard          -- v27: HARD mode asks more of you
-	if req.realm and (G.majorRealm or 0) < req.realm + (hard and 1 or 0) then return false, "Major realm " .. (req.realm + 1 + (hard and 1 or 0)) .. (hard and " (HARD)" or "") end
-	if req.atk and (G.atk or 0) < req.atk * (hard and 1.3 or 1) then return false, "Attack " .. C.fmt(req.atk * (hard and 1.3 or 1)) end
+	if req.realm and (G.majorRealm or 0) < req.realm + (hard and 1 or 0) then return false, "Major realm " .. (req.realm + 1 + (hard and 1 or 0)) .. (hard and " (HARD)" or "") .. "  (you: " .. ((G.majorRealm or 0) + 1) .. ")" end
+	if req.atk and (G.atk or 0) < req.atk * (hard and 1.3 or 1) then return false, "Attack " .. C.fmt(req.atk * (hard and 1.3 or 1)) .. "  (you: " .. C.fmt(G.atk or 0) .. ")" end
 	if req.weapon and C.weaponRank(G) < req.weapon then return false, C.RARITIES[req.weapon] .. " weapon soul" end
 	if req.blood and C.bloodRank(G) < req.blood then return false, C.RARITIES[req.blood] .. " bloodline" end
-	if req.mastery and C.weaponData(G).mastery < req.mastery then return false, "Weapon mastery " .. req.mastery end
+	if req.mastery and C.weaponData(G).mastery < req.mastery then return false, "Weapon mastery " .. req.mastery .. "  (you: " .. C.weaponData(G).mastery .. ")" end
 	if req.house and C.abode(G).level < req.house then return false, C.HOUSES[req.house].name end
-	if req.work and C.work(G).level < req.work then return false, "Work mastery " .. req.work end
-	if req.harmony and (G.hybridLevel or 0) < req.harmony then return false, "Hybrid harmony " .. req.harmony end
+	if req.work and C.work(G).level < req.work then return false, "Work mastery " .. req.work .. "  (you: " .. C.work(G).level .. ")" end
+	if req.harmony and (G.hybridLevel or 0) < req.harmony then return false, "Hybrid harmony " .. req.harmony .. "  (you: " .. (G.hybridLevel or 0) .. ")" end
 	if req.reinc and (G.reincarnations or 0) < req.reinc then return false, "A soul that has lived " .. (req.reinc + 1) .. " lives" end
 	if req.nirvana and (G.nirvanas or 0) < req.nirvana then return false, "One who has passed through Nirvana" .. (req.nirvana > 1 and (" " .. req.nirvana .. " times") or "") end
 	if req.flag and not (G.flags and G.flags[req.flag]) then return false, req.flagText or "A deed you have not done" end
@@ -542,6 +543,30 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 	if not (step.id or ""):find("^pm_") and step.id ~= "pregame" then          -- v28: Seek Battle, any time outside the prologue
 		X.slim(S.instCol, "\u{2694}  Seek battle: find someone on the road who wants a fight (stones, mastery; once a minute)", Color3.fromRGB(235, 120, 110), function()
 			local ok, why = require(RS.XianBattle).seek(); if not ok and why then pcall(S.addLog, why) end
+		end)
+		X.slim(S.instCol, "\u{1F9ED}  Where am I?  (this story, how you got here, the way back)", Color3.fromRGB(160, 205, 150), function()          -- v28
+			local old = S.instCol:FindFirstChild("WhereAmI"); if old then old:Destroy(); return end
+			local L = {}
+			local function ttl(id) local s2 = X.STEPS and X.STEPS[id]; return s2 and (s2.title or id) or tostring(id) end
+			table.insert(L, "Chapter:  " .. tostring(step.title or step.id))
+			table.insert(L, "Story:  " .. tostring(step.arcTitle or "the main road"))
+			table.insert(L, "Place:  " .. (tostring(step.location or "the road"):gsub("_", " "):gsub("^%l", string.upper)))
+			local ws = G.flags.webStack
+			if type(ws) == "string" and ws ~= "" then
+				local s3 = string.split(ws, "|")
+				table.insert(L, ("You crossed into this story from another one (%d deep). When it ends you go back to:  %s"):format(#s3, ttl(s3[#s3])))
+			elseif G.flags.arcReturn and X.STEPS and X.STEPS[G.flags.arcReturn] then
+				table.insert(L, "This is a side road. When it ends it brings you back to:  " .. ttl(G.flags.arcReturn))
+			else
+				table.insert(L, "You are on your own road. Choices on the right lead on; crossings lead into other stories and come back.")
+			end
+			local v = 0; for _ in pairs((G.storyFlow and G.storyFlow.visited) or {}) do v += 1 end
+			table.insert(L, ("Chapters you have seen in this life:  %d.  The Story tab's map shows them all."):format(v))
+			local f = Instance.new("TextLabel"); f.Name = "WhereAmI"; f.Size = UDim2.new(1, 0, 0, 0); f.AutomaticSize = Enum.AutomaticSize.Y; f.BackgroundColor3 = Color3.fromRGB(22, 30, 24); f.BorderSizePixel = 0
+			f.Font = Enum.Font.Gotham; f.TextSize = 13; f.TextWrapped = true; f.TextXAlignment = Enum.TextXAlignment.Left; f.TextColor3 = Color3.fromRGB(215, 235, 210); f.Text = table.concat(L, "\n")
+			local pd = Instance.new("UIPadding"); pd.PaddingTop = UDim.new(0, 8); pd.PaddingBottom = UDim.new(0, 8); pd.PaddingLeft = UDim.new(0, 10); pd.PaddingRight = UDim.new(0, 10); pd.Parent = f
+			local cr = Instance.new("UICorner"); cr.CornerRadius = UDim.new(0, 8); cr.Parent = f
+			f.Parent = S.instCol
 		end)
 	end
 	do local mok, me = pcall(function() require(RS.XianMind).page(S, step) end); if not mok then warn("XianMind page: " .. tostring(me)) end end          -- v28 phase B: who you are

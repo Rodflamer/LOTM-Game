@@ -719,7 +719,16 @@ local function report(STEPS)
 	if lp and not F._jump then          -- Studio-only test door: fire RS.FateJump with a step id to jump there (test saves only)
 		F._jump = true
 		local be = Instance.new("BindableEvent"); be.Name = "FateJump"; be.Parent = RS
-		be.Event:Connect(function(id) pcall(function() require(RS:WaitForChild("XianStoryX")).goArc({ id = "fate_test", title = "Test", start = id }) end) end)
+		be.Event:Connect(function(id)
+			if type(id) == "table" then          -- v28: Studio only: set test fields on the save ({ flags = {...}, majorRealm = n, clan = {...} }), then id.go / id.seek
+				if not game:GetService("RunService"):IsStudio() then return end
+				local G = require(RS:WaitForChild("XianShared")).ctx.G
+				for k, v in pairs(id) do if k == "flags" then for f, x in pairs(v) do G.flags[f] = x end elseif k ~= "go" and k ~= "seek" then G[k] = v end end
+				if id.seek then pcall(function() require(RS:WaitForChild("XianBattle")).seek() end) end
+				id = id.go; if not id then return end
+			end
+			pcall(function() require(RS:WaitForChild("XianStoryX")).goArc({ id = "fate_test", title = "Test", start = id }) end)
+		end)
 	end
 end
 

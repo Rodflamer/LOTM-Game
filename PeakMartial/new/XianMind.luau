@@ -143,6 +143,7 @@ local WORDS = {
 function M.tones(c)
 	local t, s = {}, ((c.title or "") .. " " .. (c.desc or "")):lower()
 	local k = c.karma or 0
+	if c.tone then t[c.tone] = true end          -- v28: approach choices carry their own tone
 	if k <= -3 or c.tag == "ruthless" or c.fight then t.cruel = true end
 	if k >= 3 or c.tag == "mercy" then t.kind = true end
 	if c.tag == "guile" then t.deceit = true end

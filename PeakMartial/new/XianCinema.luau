@@ -238,12 +238,12 @@ function Cin.play(S, step, o)
 		if qte then box = mk("Frame", root, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.56, 0), Size = U(0.62, 0, 0.6, 0), BackgroundTransparency = 1, ZIndex = 6 })
 		else          -- v28: cinematic mode can have many roads, so they scroll, and the title card makes room
 			card.Visible = false
-			box = mk("ScrollingFrame", root, { AnchorPoint = V2(0.5, 0), Position = U(0.5, 0, 0.11, 6), Size = U(0.62, 0, 0.78, -12), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 6, CanvasSize = U(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 4, ScrollBarImageColor3 = GOLD })
+			box = mk("ScrollingFrame", root, { AnchorPoint = V2(0.5, 1), Position = U(0.5, 0, 0.97, 0), Size = U(0.46, 0, 0.5, 0), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 6, CanvasSize = U(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 4, ScrollBarImageColor3 = GOLD })
 			mk("UIPadding", box, { PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6), PaddingLeft = UDim.new(0, 2), PaddingRight = UDim.new(0, 10) })
 		end
 		mk("UIListLayout", box, { Padding = UDim.new(0, 8), HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = qte and Enum.VerticalAlignment.Center or Enum.VerticalAlignment.Top, SortOrder = Enum.SortOrder.LayoutOrder })
 		local secs = q.seconds or 10
-		local clock = mk("TextLabel", box, { LayoutOrder = 1, Size = U(1, 0, 0, 30), BackgroundTransparency = 1, Text = qte and "CHOOSE" or "WHAT WILL YOU DO?", Font = Enum.Font.GothamBlack, TextSize = 26, TextColor3 = qte and RED or GOLD, ZIndex = 6 })
+		local clock = mk("TextLabel", box, { LayoutOrder = 1, Size = U(1, 0, 0, 30), BackgroundTransparency = 1, Text = qte and "CHOOSE" or "WHAT WILL YOU DO?", Font = Enum.Font.GothamBlack, TextSize = qte and 26 or 18, TextColor3 = qte and RED or GOLD, ZIndex = 6 })
 		local barBg = mk("Frame", box, { LayoutOrder = 2, Size = U(1, 0, 0, 8), BackgroundColor3 = C3(50, 20, 20), BorderSizePixel = 0, ZIndex = 6 }); corner(barBg, 4)
 		local bar = mk("Frame", barBg, { Size = U(1, 0, 1, 0), BackgroundColor3 = GOLD, BorderSizePixel = 0, ZIndex = 7 }); corner(bar, 4)
 		local done, timeout = false, nil
@@ -264,12 +264,15 @@ function Cin.play(S, step, o)
 				local open = d.st == "open"
 				local k = c.karma or 0
 				local col = not open and C3(70, 66, 80) or k <= -15 and C3(200, 60, 60) or k >= 15 and C3(230, 190, 90) or C3(200, 200, 215)
-				local b = mk("TextButton", box, { LayoutOrder = i, Size = U(1, 0, 0, 62), BackgroundColor3 = C3(14, 10, 16), BackgroundTransparency = 0.15, AutoButtonColor = open, Text = "", ZIndex = 6 }); corner(b, 10)
+				local small = not qte          -- v28: in cinematic mode the choices are small and low, so the painting stays the scene
+				local b = mk("TextButton", box, { LayoutOrder = i, Size = U(1, 0, 0, small and 44 or 62), BackgroundColor3 = C3(14, 10, 16), BackgroundTransparency = 0.15, AutoButtonColor = open, Text = "", ZIndex = 6 }); corner(b, 10)
 				mk("UIStroke", b, { Color = col, Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border })
 				mk("UIPadding", b, { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) })
-				mk("TextLabel", b, { Size = U(1, 0, 0, 26), Position = U(0, 0, 0, 6), BackgroundTransparency = 1, Text = c.title, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = col, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 7 })
+				local tl = mk("TextLabel", b, { Size = U(1, 0, 0, small and 18 or 26), Position = U(0, 0, 0, small and 5 or 6), BackgroundTransparency = 1, Text = c.title, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = col, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 7 })
+				if small then mk("UITextSizeConstraint", tl, { MaxTextSize = 15 }) end
 				local sub = open and ((c.desc or ""):match("^[^%.!?]*[%.!?]") or c.desc or "") or ("Needs: " .. tostring(d.cwhy or "something you are not"))
-				mk("TextLabel", b, { Size = U(1, 0, 0, 22), Position = U(0, 0, 0, 34), BackgroundTransparency = 1, Text = sub, Font = Enum.Font.Gotham, TextScaled = true, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 7 })
+				local sl = mk("TextLabel", b, { Size = U(1, 0, 0, small and 15 or 22), Position = U(0, 0, 0, small and 25 or 34), BackgroundTransparency = 1, Text = sub, Font = Enum.Font.Gotham, TextScaled = true, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 7 })
+				if small then mk("UITextSizeConstraint", sl, { MaxTextSize = 12 }) end
 				b.Position = U(0, 0, 0, 30); b.BackgroundTransparency = 1; tw(b, 0.25 + i * 0.05, { BackgroundTransparency = 0.15 })
 				if open then b.MouseButton1Click:Connect(function() pick(d) end) end
 			end

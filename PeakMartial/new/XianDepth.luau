@@ -147,6 +147,56 @@ local function offWorld(step)
 	return loc:find("real", 1, true) or loc:find("void", 1, true) or loc:find("white", 1, true) or id:find("^pm_") or id == "pregame" or step.crossroads
 end
 
+-- v28: the road remembers HOW you go. Every approach choice (XianWeb.widen) leaves a flag w_<chapter>_<approach>;
+-- at 3, 6 and 10 of one kind, a later chapter opens with what that habit has made of you, once each.
+local ECHO = {
+	watch = { { 3, "You have started to notice things before anyone points them out: where people stand, what they keep glancing at.", { insight = 1 } },
+		{ 6, "A guard at the crossroads tells his friend about you: 'That one doesn't miss much.' He says it like a warning.", { insight = 2 } },
+		{ 10, "Watching has become how you breathe. Here you see the ambush before it is an ambush, and simply walk round it.", { qi = 0.1 } } },
+	ask = { { 3, "People here have heard of the stranger who asks good questions. An old woman waves you over before you can ask her anything.", { karma = 1 } },
+		{ 6, "Someone you once asked for directions has told the story twice since. Here they know your face and put the kettle on.", { insight = 2 } },
+		{ 10, "You have asked so many people so many things that the roads talk back. A child runs up with a message: someone three towns away wants your advice.", { stones = 0.5 } } },
+	alone = { { 3, "You have learned to walk without being noticed. Here nobody remembers you came in.", { qi = 0.05 } },
+		{ 6, "Solitude has made you quiet inside. Your Qi settles faster when nobody is near, and nobody is.", { qi = 0.08 } },
+		{ 10, "A hermit on the hill nods at you as one of his own. 'Most people need others to tell them who they are,' he says. 'You stopped needing that.'", { insight = 3 } } },
+	pay = { { 3, "Word travels that you pay. The prices here go up a little when you walk in.", { stones = -0.2 } },
+		{ 6, "A broker finds you before you find him. 'For you, special rates.' They are not special.", { stones = -0.3, insight = 1 } },
+		{ 10, "Your money has bought you a name. Doors open before you knock, and some of the people behind them would sell you just as fast.", { stones = 1, karma = -2 } } },
+	bluff = { { 3, "Someone here half-remembers a different name for you. You let them.", { stones = 0.2 } },
+		{ 6, "A man stops you in the street: 'You told my cousin you were a sect elder.' You did. You talk your way out of this too, but it costs you.", { karma = -2 } },
+		{ 10, "Your lies have started to meet each other on the road. Here two of them are sitting at the same table, waiting for you.", { karma = -3, insight = 2 } } },
+	rush = { { 3, "You arrive before anyone expects you, again. It is becoming a habit.", { qi = 0.05 } },
+		{ 6, "Speed has kept you alive. It has also left a trail of half-finished things behind you.", { body = 1 } },
+		{ 10, "Your body has learned to move before your mind agrees. Here that saves your life once before you even know why.", { hp = true } } },
+	train = { { 3, "Your forms have grown steadier. The children here copy your stance when they think you are not looking.", { body = 1 } },
+		{ 6, "A sect scout watches you practise at dawn and writes something down.", { body = 1, insight = 1 } },
+		{ 10, "Your training has worn a path in you, the way water wears stone. Here the ground seems to remember your feet.", { body = 2 } } },
+	pray = { { 3, "You have said words for a lot of dead people now. Here the air is a little lighter when you arrive.", { karma = 1 } },
+		{ 6, "A grieving family asks you to speak at a grave, because someone told them you do this. You do.", { karma = 3 } },
+		{ 10, "The dead seem to know your name. Here a ghost steps aside to let you pass, and bows.", { karma = 3, insight = 2 } } },
+}
+function D.habits(G)
+	local n = {}
+	for k, v in pairs(G.flags or {}) do
+		if v and type(k) == "string" and k:sub(1, 2) == "w_" then local a = k:match("_(%a+)$"); if a and ECHO[a] then n[a] = (n[a] or 0) + 1 end end
+	end
+	return n
+end
+local function echo(G)
+	local n = D.habits(G)
+	local best, bn = nil, 0
+	for a, c in pairs(n) do
+		for _, e in ipairs(ECHO[a]) do
+			if c >= e[1] and not G.flags["echo_" .. a .. e[1]] and e[1] > bn then best, bn = { a, e }, e[1] end
+		end
+	end
+	if not best then return nil end
+	local a, e = best[1], best[2]
+	G.flags["echo_" .. a .. e[1]] = true
+	local got = ""
+	pcall(function() got = require(RS:WaitForChild("XianStoryX")).apply(G, e[3]) or "" end)
+	return e[2] .. (got ~= "" and ("  (" .. got .. ")") or "")
+end
 function D.open(G, step, body)
 	if type(body) ~= "string" or not step or offWorld(step) then return body end
 	local id = tostring(step.id or step.title or "")
@@ -174,6 +224,7 @@ function D.open(G, step, body)
 	-- a trial's body
 	local tr = step.arcTitle and step.arcTitle:match("^Trial: (.+)$")
 	if tr and TRIAL[tr] and id:match("_1$") then table.insert(parts, TRIAL[tr]) end
+	do local ok, ln = pcall(echo, G); if ok and ln then table.insert(parts, ln) end end          -- v28: your habits catch up with you
 	if #parts == 0 then return body end
 	return table.concat(parts, "\n\n") .. "\n\n" .. body
 end
