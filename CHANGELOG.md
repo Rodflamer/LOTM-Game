@@ -22,6 +22,11 @@ Rules:
 
 ---
 
+## v28 part 6: prologue paintings wired (2026-12-18, place v692)
+- **What:** the 14 prologue and wake-up paintings (the five wake-ups, meeting Xian, the pregame and the seven White Room scenes, hard road included) now show on the story card and the cinema screen.
+- **Where:** `ReplicatedStorage.XianArt` (A.STEPS; XianCinema reads it as Cin.ART.steps).
+- **Check:** PMTEST33: "Day One of Nothing" shows its painting, 0 errors.
+
 ## v28 part 5: fights, three ways on, arc art queued (2026-12-18, place v691)
 - **What:**
   - **Fights (XianBattle):** 4 arts for each of the 6 element families and each of the 12 weapon types (72 arts: burns, stuns, chills, drains, heals, guard-piercers, multi-hits, guard and Focus arts). You carry 4 (your arsenal), picked on the battle screen before the first blow; by default two element and two weapon arts. Strike, Guard and Circulate are always there. No weapon soul? Your clan's Secret Art is your ultimate. The battle screen is painted (your weapon or element). HARD says so in the fight log.
