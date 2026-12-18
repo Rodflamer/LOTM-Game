@@ -22,6 +22,13 @@ Rules:
 
 ---
 
+## 2026-12-18 Peak Martial v28 part 16: hybrid sagas rewritten
+- All 26 hybrid sagas (182 chapters, hz_*): the templated "While You Lay Still", "One Blood Rises" and first-harmony chapters now have their own scene per hybrid (figure, place, stakes); wake, reckoning and both endings expanded to full scenes. Same choices.
+- New modules XianBeats7-10 (same override path as part 15). XianUpdates line added.
+- Tested on PMTEST43: new text shown, 0 errors; real key restored (real=1 pmt=0 stray=0).
+- Chapters under 450 chars: 443 -> 265 (left: hb_* body trials, path endings, a few cross chapters).
+
+
 ## 2026-12-18 Peak Martial v28 part 15: arc beats rewritten (place v709)
 - All 461 short arc beats (companions, fates, cross-roads, consequence quests, mirror/third-road/gate trials) rewritten by hand as 3-5 paragraph scenes, same events and choices. Avg ~600 chars (was ~200).
 - New modules XianBeats1-6 (chapter id -> text). XianStoryX.install applies any RS `XianBeatsN` module over STEPS (logText + `novel` flag); XianProse.wrap skips `novel` steps.
