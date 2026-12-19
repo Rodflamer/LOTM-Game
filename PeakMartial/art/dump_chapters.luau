@@ -20,7 +20,7 @@ for _, f in { "XianStory", "XianStory2", "XianStory3", "XianStory110", "XianStor
 end
 X.install(STEPS)
 local total, arcsN = 0, #X.arcs.list
-pcall(function() local F = load_("new/XianFate.luau"); if F.install then F.install(STEPS) end end)
+-- v28 part 31: XianFate is installed inside X.install (before XianDeep); installing it again here overwrote the rewired trial and cameo steps
 local serde = require("@lune/serde")
 
 local fsx=require("@lune/fs")

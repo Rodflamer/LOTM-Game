@@ -22,6 +22,16 @@ Rules:
 
 ---
 
+## v28 part 31 (place v743, 2026-12-19): movesets, Heaven that acts, stubs become stories
+- Fights are Pokemon-style. Every element you own teaches 4 moves named after it (Molten Vein Palm, Unnamed Avalanche...), and your weapon teaches 4 (its finisher carries the weapon's name). Damage is a % of ATK, scaled by rarity (Common x1.0 to Divine x1.8).
+- You carry 5 moves (G.flags.moveset). Basics can fill slots: Strike, Punch (new), Kick (new), Guard, Circulate, Twin Strike, Qi Burst. Pick them in the Arsenal tab (MOVESET card) or before the first blow of a fight; the battle shows only your five, each with its % of ATK.
+- Elements with no telling word in the name pick a move family from their first trait.
+- Heaven no longer keeps a ledger. It judges you (Watched, Sinner, Opposer, Blessed; a note shows when the verdict changes) and acts: names you a Sinner, sends Heaven's Favoured (Lu Tianming, a lucky young master) to kill you, offers lightning that helps you break through but binds you, and strikes Opposers out of a clear sky. New nodes hv_sinner, hv_chosen, hv_gift, hv_strike. Ledger wording removed from XianSoul, XianDeep and XianDeepT.
+- 53 new sagas (7 acts each) where stories still stopped: one per person of the road (28, "Ask X what is really wrong"), one per arrival town (16, "Look for the story under this place"), one per romance ("Ask X what they're afraid of") and the short return scenes. Added as new choices (once each); nothing removed. 214 sagas, 25,844 chapters, 0 dangling.
+- Map fix: art/dump_chapters.luau installed XianFate twice, which undid the saga links on trials and cameos, so the story map showed them as dead ends. They already led into sagas in game.
+- Playtested on PMTEST50: moveset picker in battle (equip/unequip, save, battle rebuilds), won a fight with element + weapon + basic moves, people/arrival/romance hooks, saga entry, all new Heaven nodes, no console errors.
+
+
 ## Peak Martial v28 part 30b (saga playtest)
 - Playtested a saga on a test save (PMTEST49): entry, Act I roads, a hidden-strength fight (won, Close reachable, story moved on), the finale's five major choices, a wound and the later act remembering the enemy's wound and the ally.
 - Fix: XianMix was still padding saga chapters at runtime (extra generic choices, and it pushed out the stage-2 fight). It now skips saga chapters.

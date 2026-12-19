@@ -104,7 +104,7 @@ local function words(st)
 	local d = st.deep; local E = M.ARCS[d.k]; local h = hash(st.id)
 	local T = d.a > 0 and M.TYPES[E.acts[d.a]] or nil
 	local out = {}
-	if d.s == -1 then table.insert(out, ENTRY)
+	if d.s == -1 then table.insert(out, E.entry or ENTRY)
 	elseif d.s == 0 then table.insert(out, T.o)
 	elseif d.s == 6 then table.insert(out, T.x)
 	else table.insert(out, T.s[d.s]); table.insert(out, pick(SENSE[E.reg] or SENSE.road, h // 7)); table.insert(out, pick(STYLE[STYLES[d.b]].how[d.s], h)) end
@@ -151,7 +151,7 @@ local function choices(st)
 	local other = b % 3 + 1
 	local altK = b == 3 and 5 or -5
 	local alt = ch(sty.alt[s][1], sty.alt[s][2], altK, nxt, { tag = b == 3 and "mercy" or "ruthless", fx = b == 2 and { stones = 4 } or b == 1 and { mastery = 2, hp = -8 } or { harmony = 2 } })
-	if b ~= 3 and altK < 0 and s >= 2 then alt.flag = "lx_hurt_dp" .. k .. a .. b .. s end          -- cruelty is written in Heaven's ledger
+	if b ~= 3 and altK < 0 and s >= 2 then alt.flag = "lx_hurt_dp" .. k .. a .. b .. s end          -- cruelty is seen by Heaven, and Heaven judges
 	if s == 4 then alt.flag = "dpq_tr_" .. T.tr .. "_" .. k .. a; alt.desc ..= " It will cost you something that doesn't heal." end
 	add(ch(sty.go[s][1], sty.go[s][2], sty.k, nxt, { tag = sty.tag, fx = sty.fx }))
 	add(alt)
@@ -234,7 +234,82 @@ function M.install(STEPS)
 			end
 		end
 	end
-	M.made = { chapters = made, sagas = sagas }
+	-- v28 part 31: the stubs. Small stories that still just stop (trials, chance meetings, side branches the first pass could not
+	-- rewire) and every person of the road get a whole saga of their own, reached by a new choice where they end. Nothing is removed.
+	local okLoc = {}; for _, t in ipairs(order) do local a = arcs[t]; if a.ok and a.loc then table.insert(okLoc, a.loc) end end
+	local SYS = { "^Hunted", "^Fate$", "^The Watcher", "^HARD", "BREAKS LOOSE", "^Romance", "^The Heavens", "^Old Wounds", "^More Than One", "^Detour" }
+	local groups, gorder = {}, {}
+	for id, st in pairs(STEPS) do
+		if type(id) == "string" and type(st) == "table" and not rawget(st, "deep") and not id:match("^hard_") and not st.hard and type(st.choices) == "table"
+			and (st.arrival or id:match("^rm_[^_]+_%d+$") or not (st.ending or st.badEnding or st.life or st.wander or st.cast or st.isHub or st.crossroads or st.returning or st.isVariantNode or st.skipDetour)) then
+			local exit = false
+			for _, c in ipairs(st.choices) do if type(c) == "table" and c.leadsTo == "__return" and not c.side and not c.genEntry and not c.setPath then exit = true end end
+			local person = st.people and id:match("^pp_([^_]+)_") and not id:match("_dead") and not id:match("_eaten") and id:match("^pp_([^_]+)_")
+			if (exit and not st.people) or person then
+				local rom = id:match("^rm_([^_]+)_%d+$")
+				local g = person and ("~pp_" .. person) or (st.arrival and ("~arr_" .. id)) or (rom and ("~rm_" .. rom)) or st.arcTitle or ("~" .. (id:match("^(.-)_[^_]+$") or id))
+				local sys = false; for _, p in ipairs(SYS) do if g:find(p) then sys = true end end
+				if g:match("^~rm_") or g:match("^~arr_") then sys = false end
+				if not sys then
+					if not groups[g] then groups[g] = { ids = {}, loc = nil, person = person, arrival = st.arrival and st.title, lover = rom and tostring(st.arcTitle or ""):match("^Romance: (.+)$"), title = st.arcTitle or st.title }; table.insert(gorder, g) end
+					table.insert(groups[g].ids, id); groups[g].loc = groups[g].loc or st.location
+				end
+			end
+		end
+	end
+	table.sort(gorder)
+	local P; pcall(function() P = require(RS.XianPeople) end)
+	local who = {}; for _, p in ipairs(P and P.PEOPLE or {}) do who[p[1]] = p end
+	for _, g in ipairs(gorder) do
+		local G0 = groups[g]
+		table.sort(G0.ids)
+		local pp = G0.person and who[G0.person]
+		local short = pp and ((pp[2]:match("^(.-),") or pp[2]):match("^(.-) the ") or (pp[2]:match("^(.-),") or pp[2]):match("^(.-) of ") or (pp[2]:match("^(.-),") or pp[2]):match("^(.-) and ") or pp[2]:match("^(.-),") or pp[2])
+		local title = pp and (short .. "'s Trouble") or (G0.arrival and ("The Secrets of " .. tostring(G0.arrival):gsub("^The ", "the "))) or (G0.lover and (G0.lover .. ", and After")) or tostring(G0.title or g):gsub("^~", "")
+		local k = ("%06x"):format(hash(title .. "|stub") % 16777216)
+		if not M.ARCS[k] then
+			local loc = G0.loc
+			if not loc or loc == "void" or loc == "real_world" or loc == "white_room" or loc == "within" then loc = #okLoc > 0 and okLoc[hash(title) % #okLoc + 1] or "road" end
+			local E = cast(title, loc); E.loc = loc; E.reg = region(loc); E.k = k
+			if pp then
+				E.allyN = short; E.ally = short .. ", " .. tostring(pp[6] or "an old acquaintance")
+				E.entry = "You have known " .. short .. " a while now. Long enough to see what they hide: the letters they burn unread, the name they flinch at, the way they look over their shoulder in crowded streets.\n\nTonight they stop pretending. 'There's a man called {foe},' they say, 'of {faction}. He wants {item}, and he thinks I have it. I don't. But I know who does, and I can't do this alone.'\n\nThey look at you for a long moment. 'You don't owe me anything. I'm asking anyway.'"
+			elseif G0.lover then
+				E.allyN = G0.lover; E.ally = G0.lover .. ", who has chosen you, and whom you chose"
+				E.entry = "It is the quiet after, when love stops being a story and starts being a life. Mornings. Arguments about nothing. " .. G0.lover .. " asleep with one hand on your sleeve, as if you might vanish.\n\nThen a letter comes for " .. G0.lover .. ", sealed in the colours of {faction}, and they read it twice and burn it, and will not look at you. 'There's something I never told you,' they say at last. '{foe} is coming for {item}. And for me.'"
+			elseif G0.arrival then
+				E.entry = "Every place has the story it tells strangers, and the story under that one. You have heard the first. Tonight, in {place}, you hear the second.\n\n{who} tells it to you for the price of a cup of wine: how {faction} came here a generation ago looking for {item}, how they never found it, and how {foe} has come back to finish the search, and does not care who is standing in the way.\n\n'Ask {ally},' the old voice says. 'They were there the first time.'"
+			else
+				E.entry = "It should have ended there. {arc}: done, survived, put behind you.\n\nBut the world is not a scroll you can roll up and put on a shelf. Three days later {who} stops you on the road out of {place} and says your name like a warning. Somebody called {foe}, of {faction}, has heard what you did. They think it means you know where to find {item}.\n\nAnd {ally} is already waiting for you at the crossroads, as if they knew you'd come."
+			end
+			local h = hash(title .. "acts"); E.acts = {}
+			local PHS = { 1, 2, 2, 3, 4, 4, 5 }          -- every stub is small, so every stub gets the long form
+			for p, ph in ipairs(PHS) do
+				local pool = PH[ph]; local i = (h // (p * 7 + 3)) % #pool + 1
+				if p > 1 and PHS[p - 1] == ph and pool[i] == E.acts[p - 1] then i = i % #pool + 1 end
+				E.acts[p] = pool[i]
+			end
+			M.ARCS[k] = E; table.insert(M.LIST, k)
+			made += mk(STEPS, E, k, 0, -1, 0)
+			for ai = 1, #E.acts do
+				made += mk(STEPS, E, k, ai, 0, 0)
+				for bb = 1, 3 do for ss = 1, 5 do made += mk(STEPS, E, k, ai, ss, bb) end end
+				made += mk(STEPS, E, k, ai, 6, 0)
+			end
+			sagas += 1; M.stubs = (M.stubs or 0) + 1
+			local flag = "dps_" .. k
+			for _, id in ipairs(G0.ids) do
+				local st = STEPS[id]
+				local t, dsc = "Follow where this leads", "It isn't over. You can feel it."
+				if pp then t, dsc = "Ask " .. short .. " what is really wrong", "They have been carrying something heavy for a long time."
+				elseif G0.lover then t, dsc = "Ask " .. G0.lover .. " what they're afraid of", "Love means knowing the worst of each other."
+				elseif G0.arrival then t, dsc = "Look for the story under this place", "Every town has one. This one is still being written." end
+				table.insert(st.choices, ch(t, dsc, 0, sid(k, 0, -1),
+					{ flag = flag, gate = function(G) return not F(G)[flag] end, recap = "You followed the story of " .. title .. " further than anyone expected." }))
+			end
+		end
+	end
+	M.made = { chapters = made, sagas = sagas, stubs = M.stubs or 0 }
 	return made
 end
 

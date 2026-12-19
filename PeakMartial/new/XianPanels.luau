@@ -206,6 +206,22 @@ function P.arsenal()
 				text(uc, ("%s  Form %d  %s     mastery %d     x%.1f"):format(d.mastery >= f.mastery and "●" or "○", k, names[k], f.mastery, f.mult * st.ult), 12, d.mastery >= f.mastery and GREEN or DIM)
 			end
 		end
+		do          -- v28 part 31: the moveset, five moves from your elements, your weapon and the basics
+			local okB, XB = pcall(require, RS:WaitForChild("XianBattle", 5))
+			if okB and XB.moveset then
+				local mc = card(p, C3(130, 195, 255))
+				text(mc, "MOVESET", 16, C3(130, 195, 255), BOLD)
+				text(mc, "Every element you own teaches four moves, and your weapon teaches four. Rarer elements and weapons hit harder. You carry five into every fight.", 12, DIM)
+				local cur = XB.moveset(G, XB.els(P))
+				for i, m in ipairs(cur) do local pc = XB.pct(m); text(mc, ("%d.  %s%s     %s"):format(i, m.name, pc ~= "" and ("   " .. pc) or "", m.src or ""), 13, INK) end
+				local open = false
+				local eb = button(mc, "EDIT MOVESET", C3(70, 100, 160), function()
+					if open then return end; open = true
+					XB.picker(mc, P.kit, G, XB.els(P), function() changed(); build() end)
+				end)
+				eb.Name = "PMT_EditMoves"
+			end
+		end
 		text(p, "ARTIFACTS", 14, GOLD, BOLD)
 		G.artEq = G.artEq or {}; G.artBag = G.artBag or {}
 		for _, s in ipairs(Core.SLOTS) do

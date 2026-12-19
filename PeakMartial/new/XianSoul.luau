@@ -4,7 +4,9 @@
 --  * trauma: some arcs leave wounds instead of death. A wound locks choices that touch it until you face it, bury it, or let it harden you
 --  * nemesis: kill someone loved and the one who loved them comes for you, on the road and inside other stories, until it ends
 --  * romance and harem: friendships can become more; two at once can become a reckoning
---  * the heavens: Heaven keeps a ledger. Defiance is sin, obedience is blessing, and both have a price
+--  * the heavens (v28 part 31): Heaven does not keep accounts. It judges, and acts. It names its favourites Blessed and its enemies Sinners,
+--    sends its Favoured to cut Sinners down, offers its lightning as a gift that is really a leash, and strikes anyone who refuses its rule
+--    out of a clear sky (shapes from Paragon of Sin's Blessed and Sinners and Lightning Is the Only Way's Heaven and its tribulations)
 --  * exploration: between and inside the great arcs you wander (XianWander), meet people who matter to nobody's story but their own,
 --    and stumble into side plots that open other storylines
 -- Effects of choices are carried by flags named lx_<action>_<key>; M.process turns them into state on the next chapter.
@@ -245,11 +247,12 @@ local function buildLove()
 end
 
 -- ═════════════════════════════════════════ THE HEAVENS
--- Heaven keeps a ledger. Defiance is written as sin: killing people the world needs, eating people, usurping thrones, unmaking
--- what Heaven made. Obedience is written as blessing, and a blessing is a leash. In hard mode the ledger was full before you arrived.
+-- Heaven judges. Killing people the world needs, eating people, usurping thrones, unmaking what Heaven made: Heaven sees it and
+-- decides what you are. Watched, then Sinner, then Opposer, the one who refuses its rule. Obey, and you are Blessed, and a
+-- blessing is a leash. In hard mode Heaven had already judged you before you arrived.
 local function buildHeaven()
 	local A = "The Heavens"
-	node("hv_note", "The Heavens Take Note", "It starts with small things. Birds go quiet when you pass. Rain falls on you and nobody else. An old fortune-teller in the market looks at you, drops her bones, and runs.\n\nThat night you dream of a vast cold hall above the clouds, and of a brush writing your name in a ledger, in red. You wake up knowing it was not a dream. The Heavens have noticed you, and they did not like what they saw.", {
+	node("hv_note", "The Heavens Take Note", "It starts with small things. Birds go quiet when you pass. Rain falls on you and nobody else. An old fortune-teller in the market looks at you, drops her bones, and runs.\n\nThat night you dream of a vast cold hall above the clouds, and a voice with no mouth that says one word, and the word is your name. You wake up knowing it was not a dream. The Heavens have looked at you, and they have begun to decide what you are.", {
 		ch("Look up at the sky and laugh", "Let them write whatever they like.", -4, "__return", { flag = "lx_hvdefy", tag = "dominion" }),
 		ch("Burn incense, and ask what you did wrong", "Maybe it isn't too late to be forgiven.", 4, "__return", { flag = "lx_hvrepent", tag = "sacrifice" }),
 		ch("Find the fortune-teller and ask what she saw", "Know your enemy.", 0, "__return", { fx = { insight = 4 }, tag = "knowledge" }) },
@@ -281,6 +284,27 @@ local function buildHeaven()
 		ch("Go and warn him to run", "Heaven doesn't have to know. Probably.", 6, "__return", { flag = "lx_hvwarn", tag = "mercy" }),
 		ch("Tear the scroll in half", "Take your blessing back, if you can.", -2, "__return", { flag = "lx_hvbreak", fx = { qi = -15 } }) },
 		{ arc = A, loc = "ashfall_village" })
+	-- v28 part 31: Heaven acts
+	node("hv_sinner", "Heaven Names You", "Thunder, once, out of a clear sky, and every bell in the city rings by itself. People in the street look up. Then, one by one, they look at you.\n\nThe word is in the air, in the smell after the lightning, in the way the dogs back away. Heaven has finished deciding. You are a Sinner. From now on the world will feel it: doors close a little faster, luck turns its face away, and somewhere far off, someone Heaven loves has just woken from a dream about you.", {
+		ch("Wear the name", "If Heaven calls you a Sinner, be the best Sinner it has ever seen.", -4, "__return", { flag = "lx_hvwear", tag = "dominion" }),
+		ch("Hide what you are", "A sinner who keeps quiet lives longer.", 0, "__return", { flag = "lx_hvhush", fx = { insight = 3 }, tag = "guile" }),
+		ch("Try to wash it off", "Temples, alms, kneeling in the rain. Maybe Heaven can change its mind.", 4, "__return", { flag = "lx_hvrepent", tag = "sacrifice" }) },
+		{ arc = A, loc = "oracle_shrine_peak" })
+	node("hv_chosen", "Heaven's Favoured", "You hear about the young master before you meet him. Lu Tianming, nineteen, from nowhere. He fell off a cliff and landed in a hermit's cave full of manuals. He was poisoned and the poison opened his meridians. Every disaster that should have killed him made him stronger. Heaven loves him. Everyone can see it.\n\nAnd Heaven has shown him your face in a dream.\n\nHe finds you at a river crossing, sword already drawn, with the light behind him the way light always is behind people like him. 'I don't hate you,' he says, sounding surprised by it. 'Heaven says you have to die. I've never known Heaven to be wrong.'", {
+		ch("Fight Heaven's Favoured", "Luck runs out. Make his run out here.", -4, "__return", { fight = { name = "Lu Tianming, Heaven's Favoured", realm = 2 }, flag = "lx_hvfavkill", major = true, tag = "courage" }),
+		ch("Ask him what Heaven showed him", "He might be the only honest person Heaven has ever spoken to.", 3, "__return", { flag = "lx_hvfavtalk", fx = { insight = 6 }, tag = "knowledge" }),
+		ch("Run, and let his luck chase you", "Luck can't follow you everywhere. Can it?", 0, "__return", { flag = "lx_hvfavrun" }) },
+		{ arc = A, loc = "riverbend_town" })
+	node("hv_gift", "The Lightning That Helps", "Your breakthrough is close, and the sky knows it. The clouds gather gently this time, white and gold, and the lightning that comes down does not burn. It pours into you like warm water, opening every blocked meridian at once, doing in one night what would have taken ten years.\n\nYou understand, as it fills you, that this is how Heaven raises its children: it gives, and the gift has its shape. Every channel it opens, it opens its own way. Take all of it, and you will be strong, and you will be Heaven's, all the way down.", {
+		ch("Take all of it", "Ten years in a night. Whatever the price is, it can't be worse than weakness.", 2, "__return", { flag = "lx_hvgift", fx = { qi = 25, insight = 4 }, major = true }),
+		ch("Take half, and close your meridians against the rest", "Help is fine. Ownership isn't.", 0, "__return", { flag = "lx_hvhalf", fx = { qi = 10, insight = 6 } }),
+		ch("Refuse it, and break through your own way", "Never again under Heaven's hand. Not even its kind hand.", -6, "__return", { flag = "lx_hvrefuse", fx = { hp = -30, insight = 10 }, major = true, tag = "defiance" }) },
+		{ arc = A, loc = "heaven_garden_peak" })
+	node("hv_strike", "Lightning From a Clear Sky", "No clouds. No warning. The sky is blue and empty, and then it isn't: a bolt as thick as a tree comes down where you were standing a breath ago, and the ground there is glass.\n\nHeaven does not send dogs or envoys for you any more. You refused it, and Heaven answers refusal the oldest way it knows. It will try again. It will always try again.", {
+		ch("Stand still and let it come", "If it wants you, let it look you in the eye.", -3, "__return", { fight = { name = "Heaven's Lightning", realm = 3 }, flag = "lx_hvstruck", fx = { insight = 4 } }),
+		ch("Keep moving", "A target that never stops is hard to hit.", 0, "__return", { fx = { hp = -15 } }),
+		ch("Shout back at the sky", "It hears you. It hates that it hears you.", -2, "__return", { fx = { insight = 2 }, tag = "defiance" }) },
+		{ arc = A, loc = "heaven_garden_peak" })
 end
 
 -- ═════════════════════════════════════════ TRAUMA SCENES (facing it)
@@ -314,6 +338,7 @@ local function sinOf(G)
 		if v == true and type(k) == "string" and not f.sinSeen[k] then
 			local w = (k:match("^cs_dead_") and 6) or (k:match("^lx_ate_") and 5) or (k:match("^lx_hurt_") and 3) or (k == "cs_usurper" and 15) or (k == "wc_ruin" and 25) or (k == "wc_devoured" and 25)
 				or (k == "se_killed" and 15) or (k == "lx_hvdefy" and 4) or (k == "lx_hvhoundwon" and 8) or (k == "lx_hvsurvived" and 10) or (k == "lx_hvbreak" and 10) or (k == "lx_hvdefied" and 20)
+				or (k == "lx_hvwear" and 6) or (k == "lx_hvfavkill" and 15) or (k == "lx_hvrefuse" and 20) or (k == "lx_hvgift" and -20) or (k == "lx_hvfavtalk" and -4)
 				or (k == "lx_hvrepent" and -6) or (k == "lx_hvbrand" and -10) or (k == "lx_hvoffer" and -15) or (k == "lx_hvkneel" and -40) or (k == "se_helped" and -8) or (k == "wc_dead" and -10)
 			if w then f.sinSeen[k] = true; add += w * (f.hard and 2 or 1) end
 		end
@@ -389,10 +414,18 @@ function M.due(G, id, STEPS)
 	local sin = sinOf(G)
 	local hv = f.hvStage or 0
 	if not inArc then
+		-- v28 part 31: Heaven judges (Watched, Sinner, Opposer) and acts on it, instead of counting
+		local was = f.hvJudge
+		f.hvJudge = (f.lx_hvrefuse or f.lx_hvdefied or f.lx_hvbreak) and "Opposer" or sin >= 30 and "Sinner" or sin >= 12 and "Watched" or (f.lx_hvblessed or f.lx_hvgift) and "Blessed" or nil
+		if was ~= f.hvJudge and f.hvJudge then G._storyNote = { title = "HEAVEN JUDGES YOU: " .. f.hvJudge:upper(), text = ({ Watched = "The sky has started watching. You feel it on the back of your neck.", Sinner = "Heaven has named you. Luck turns its face from you, and Heaven's Favoured will come.", Opposer = "You refused Heaven's rule. It will not send messengers again. It will send lightning.", Blessed = "Heaven is pleased with you. Heaven will remember that you owe it." })[f.hvJudge] } end
 		if hv < 1 and sin >= 12 then f.hvStage = 1; return "hv_note" end
-		if hv < 2 and sin >= 30 then f.hvStage = 2; return "hv_hound" end
-		if hv < 3 and sin >= 55 then f.hvStage = 3; return "hv_trib" end
-		if hv < 4 and sin >= 85 then f.hvStage = 4; return "hv_war" end
+		if hv < 2 and sin >= 30 then f.hvStage = 2; return "hv_sinner" end
+		if hv < 3 and sin >= 42 then f.hvStage = 3; return "hv_hound" end
+		if hv < 4 and sin >= 55 then f.hvStage = 4; return "hv_chosen" end
+		if hv < 5 and sin >= 70 then f.hvStage = 5; return "hv_trib" end
+		if hv < 6 and sin >= 90 then f.hvStage = 6; return "hv_war" end
+		if not f.hvGiftSeen and (G.majorRealm or 0) >= 3 and sin < 30 then f.hvGiftSeen = true; return "hv_gift" end
+		if f.hvJudge == "Opposer" and N >= (f.hvStrikeN or 0) + 25 then f.hvStrikeN = N; return "hv_strike" end
 		if not f.hvBless and N >= 30 and sin <= 0 and (G.karma or 0) >= 10 then f.hvBless = true; return "hv_bless" end
 		if f.lx_hvblessed and not f.hvLeash and N >= (f.hvBlessN or 0) + 15 then f.hvLeash = true; return "hv_leash" end
 	end
