@@ -276,6 +276,7 @@ function X.allowed(G, c, step)
 		if t then local ok, who = pcall(function() return require(RS.XianMind).deadIn(G, (t.logText or "") .. " " .. (t.desc or "") .. " " .. (t.title or "")) end)
 			if ok and who then return false, who .. " is dead. You killed them, and this road died with them." end end end
 	do local pok, pw = pcall(function() return require(RS.XianPower) end); if pok and pw then local ok, why = pw.allowed(G, c); if not ok then return false, why end end end          -- v22: some roads need the strength to walk them
+	do local tok, tw = pcall(function() return require(RS.XianSoul).locked(G, c, step) end); if tok and tw then return false, tw end end          -- v28 part 29: a wound can make a choice impossible
 	local _, total = X.loopsDone(G, step)
 	local ok, why = X.check(G, c.req, step)
 	if not c.req and ok and math.abs(c.karma or 0) >= 20 then ok, why = X.check(G, { align = (c.karma > 0) and { -2, 7 } or { -7, 2 } }, step) end   -- extremes are out of character for the other extreme
@@ -354,6 +355,7 @@ local function go(S, id, why)
 	do local mok, mid = pcall(function() return require(RS.XianMenace).due(G, id, S.STEPS[id]) end); if mok and mid and S.STEPS[mid] then G.flags.arcReturn = id; S.STEPS[mid].route(G); id = mid end end          -- v18: a menace at 10 takes over the next chapter
 	do local wok, wid = pcall(function() return require(RS.XianOrigins2).due(G, id, S.STEPS) end); if wok and wid and S.STEPS[wid] then G.flags.arcReturn = id; id = wid end end          -- v21: let enough things pass and Xian comes to ask why
 	do local aok, aid = pcall(function() return require(RS.XianArrivals).due(G, id, S.STEPS) end); if aok and aid and S.STEPS[aid] then G.flags.arcReturn = id; id = aid end end          -- v28 part 27: you ARRIVE at great places, and old faces come back
+	do local lok, lid = pcall(function() return require(RS.XianSoul).due(G, id, S.STEPS) end); if lok and lid and S.STEPS[lid] then G.flags.arcReturn = id; id = lid; local r = S.STEPS[lid].route; if r then pcall(r, G) end end end          -- v28 part 29: wandering, nemeses, love, wounds, the heavens
 	do local sok, btxt = pcall(function()          -- v28 part 26: every journey is explained
 			local wasAsked = asked ~= "__return" and asked ~= id and not (S.STEPS[asked] and S.STEPS[asked].route)
 			return require(RS.XianScene).bridge(G, S.STEPS[fromId], S.STEPS[id], how or (wasAsked and "taken" or nil))
@@ -375,6 +377,7 @@ end
 function X.text(G, st)
 	local t = st.logText or st.desc or ""
 	if st.skipDetour then local ok, r = pcall(function() return require(RS.XianScene).skipText(G, t) end); if ok and type(r) == "string" then t = r end end          -- v28 part 26
+	do local ok, r = pcall(function() return require(RS.XianSoul).text(G, st, t) end); if ok and type(r) == "string" then t = r end end          -- v28 part 29
 	do local b = G.flags and G.flags.bridge; if type(b) == "table" and b.to == st.id and type(b.text) == "string" then t = b.text .. NL .. NL .. t end end          -- v28 part 26: why you are here
 	if t:find("{name}", 1, true) then local lp = game:GetService("Players").LocalPlayer; t = t:gsub("{name}", lp and lp.Name or "You") end
 	if st.tail then
@@ -920,6 +923,7 @@ function X.install(STEPS)
 	local ok, e = pcall(function() require(RS:WaitForChild("XianBridges")).install(STEPS) end); if not ok then warn("XianBridges: " .. tostring(e)) end
 	do local sok, se = pcall(function() require(RS:WaitForChild("XianScene", 10)).install(STEPS) end); if not sok then warn("XianScene: " .. tostring(se)) end end          -- v28 part 26: detours
 	do local aok, ae = pcall(function() require(RS:WaitForChild("XianArrivals", 10)).install(STEPS) end); if not aok then warn("XianArrivals: " .. tostring(ae)) end end          -- v28 part 27: arrivals
+	do local lok, le = pcall(function() require(RS:WaitForChild("XianSoul", 10)).install(STEPS) end); if not lok then warn("XianSoul: " .. tostring(le)) end end          -- v28 part 29: personality choices, nemeses, love, wounds, heavens, wandering
 	local ok2, e2 = pcall(function() require(RS:WaitForChild("XianExpand")).install(STEPS, X.arcs) end); if not ok2 then warn("XianExpand: " .. tostring(e2)) end
 	local ok3, e3 = pcall(function() require(RS:WaitForChild("XianMenace")).install(STEPS) end); if not ok3 then warn("XianMenace: " .. tostring(e3)) end          -- v18
 	local ok4, e4 = pcall(function() require(RS:WaitForChild("XianCross")).install(STEPS, X.arcs) end); if not ok4 then warn("XianCross: " .. tostring(e4)) end          -- v19: crossroads and fate roads

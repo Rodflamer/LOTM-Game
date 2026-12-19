@@ -22,6 +22,22 @@ Rules:
 
 ---
 
+## Peak Martial v28 part 29 (place v732): a living world
+- **Hidden strength** (XianFate): fights no longer show realms. You get context clues ("the air is heavy", "their hands are shaking"). Mysterious people (old men, beggars, monks, blind, children) roll hidden strength: often a master, sometimes nobody. The real realm shows after the fight. Losing leaves a "defeat" wound.
+- **Skips become storylines** (XianScene): walking past an instant that matters to another story leads into that story (Sparrow, the world-child, Wen, the tea-stall master, the Coffin, Huo, Lian, Mo, Kang, the fallen star, Qingyu), with a lead-in line. The old detours stay as a fallback.
+- **XianSoul**:
+  - Personality-only choices (169 injected): dark, cunning, bright, free, proud and scholar minds each get their own options. "Eat them" (135) appears only for dark minds, insane ones, or a broken mind.
+  - Trauma: 7 wounds that lock choices until you face, bury or harden them.
+  - Nemeses: killing a loved character sends their avenger after you (Huo for Yue Lian, and others). They ambush you on the road, join enemies inside arcs, and end it in a final showdown.
+  - Romance (6 partners × 3 beats), plus harem / choose one / let go / lie, with an exposed lie becoming a nemesis.
+  - The Heavens: a sin ledger with Heaven's notice, the Hound, a tribulation and an Envoy; a blessing that becomes a leash.
+- **XianWander**: 25 exploration places with side NPCs and side plots linking into storylines, between arcs and inside them.
+- **XianPeople**: 28 recurring NPCs (merchants, healers, rivals, thieves, a bounty hunter, an inspector, an assassin, mentors in disguise). Each relationship turns friend, neutral or enemy. They come back on the road and as cameos inside arcs (helping you or siding with your enemy), then reach a final reckoning: sworn kin or a last fight. Some have avengers.
+- **XianArcs8**: the Child Who Was a World (merge, bloom, daughter, ruin, devour), the Old Man with the Tea Stall (secret master or nobody), the Coffin Under the Mountain, the Star That Fell, and new cast Lian Shuang, Bai Qingyu and Mo Han.
+- **XianArcs9**: a long origin saga for every path.
+- **Art**: the job order now goes pre-install chapters first, then arcs in play order.
+
+
 ## v28 part 28: the cast (2026-12-19)
 - New module XianArcs7 adds 8 people who live in more than one story. Each has their own thread, and who they are to you depends on your path and on what you did to the others:
   - **Princess Yue Lian** (16 chapters):

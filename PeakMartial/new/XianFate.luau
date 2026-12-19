@@ -215,24 +215,45 @@ local function strength(text)
 	return nil
 end
 local NPCNAME = { pebble = "Pebble", huo = "Old Huo", lan = "Lan Qiu", zhou = "Zhou the Third", monk = "Brother Nothing", ash = "Ash-Mother" }
-function F.foe(G, step, c)          -- who you would be fighting, and how strong they are
+-- v28 part 29: strength is never shown. Who they are gives clues, and some people are not what they look like: a mysterious old man
+-- is more likely a hidden master than a fool, and a beggar may be either. The real number shows only after the fight.
+local MYST = { "old man", "old woman", "old sweeper", "old drunk", "hermit", "beggar", "blind", "sweeper", "drunk", "monk", "stranger", "child", "granny", "fisherman", "woodcutter", "cripple", "nun", "tea" }
+local function mystery(text) text = tostring(text or ""):lower(); for _, w in ipairs(MYST) do if text:find(w, 1, true) then return true end end return false end
+function F.foe(G, step, c)          -- who you would be fighting, and how strong they really are
 	local f = c.fight or {}
 	local name = f.name or (type(c.npc) == "table" and NPCNAME[c.npc.id]) or step.npcName or step.arcTitle or "Your enemy"
 	local me = G.majorRealm or 0
 	local h = hash(tostring(step.id) .. tostring(c.title))
-	local r = math.max(0, me + (f.realm or strength(tostring(c.title) .. " " .. tostring(c.desc or "") .. " " .. tostring(f.name or "")) or ((h % 3) - 1)))          -- v28 part 26: some are far stronger than you
-	return { name = name, realm = r, stage = (h // 7) % 9 + 1 }
+	local blob = tostring(c.title) .. " " .. tostring(c.desc or "") .. " " .. tostring(f.name or "")
+	local off = f.realm or strength(blob)
+	local myst = mystery(f.name or c.title)
+	if off == nil and myst then          -- some quiet old people are the strongest thing on the mountain
+		local r = hash(tostring(name) .. tostring((G.world and G.world.seed) or 7)) % 20
+		off = (r < 7 and 5) or (r < 10 and 3) or (r < 12 and 0) or -3
+	end
+	off = off or ((h % 3) - 1)
+	if not f.realm and not myst then off += ((h // 11) % 3) - 1 end          -- nobody is exactly what their title says
+	local r = math.max(0, me + off)
+	return { name = name, realm = r, stage = (h // 7) % 9 + 1, myst = myst, gap = r - me }
 end
 function F.realmName(r)
 	local cx = ctx(); local R = cx and cx.MAJOR_REALMS
 	return (R and R[r + 1] and R[r + 1].name) or ("Realm " .. (r + 1))
 end
+local CLUE = {
+	far = { "The air around them is heavy, the way it is before a storm.", "Your instincts are screaming at you to run.", "Insects have gone silent for a hundred paces around them.", "They haven't even looked at you yet, and your knees want to bend." },
+	above = { "They stand like someone who has done this many times.", "There is no wasted movement in anything they do.", "Their weapon is old, well kept, and has been used.", "They are watching your feet, not your hands. That is a bad sign." },
+	even = { "You can't tell who would win. Neither can they.", "They look about as nervous as you feel.", "Their breathing is steady. So is yours. For now." },
+	below = { "Their stance is wrong, and they don't know it.", "Their hands are shaking, just slightly.", "They keep glancing at the way out." },
+	myst = { "They look frail. The birds nearby have stopped singing.", "Nothing about them should frighten you. Something does.", "They don't look worried. People who should be worried usually look worried.", "Their eyes are old and calm and very, very patient." },
+}
 function F.fightLine(G, step, c)
 	local f = F.foe(G, step, c)
-	local me = G.majorRealm or 0
-	local tag = f.realm > me and "  (stronger than you)" or f.realm < me and "  (weaker than you)" or "  (your equal)"
-	return ("STARTS A FIGHT:  %s,  %s stage %d%s"):format(f.name, F.realmName(f.realm), f.stage, tag)
+	local h = hash(tostring(f.name))
+	local set = f.myst and CLUE.myst or (f.gap >= 3 and CLUE.far) or (f.gap >= 1 and CLUE.above) or (f.gap <= -1 and CLUE.below) or CLUE.even
+	return ("STARTS A FIGHT:  %s.  %s"):format(f.name, set[h % #set + 1])
 end
+F.CLUE = CLUE
 -- opens the battle; after(true) runs the choice when you win. Returns false if the battle screen is not available.
 function F.fight(S, step, c, after)
 	local cx = ctx(); if not cx or not cx.tabPanels then return false end
@@ -244,9 +265,10 @@ function F.fight(S, step, c, after)
 		local atk = math.max(5, XC.getPlayerAtk(G))
 		local hp = math.floor(atk * 6 * diff)
 		local npc = { name = f.name, maxHp = hp, currentHp = hp, atk = math.max(1, math.floor((G.hpMax or 50) * 0.11 * diff)) }
-		B.open(cx, P, Core, { mission = true, id = "story_fight", name = "Fight:  " .. f.name .. "  (" .. F.realmName(f.realm) .. " " .. f.stage .. ")",
-			onWin = function() task.defer(function() after() end); return { "You win. What happens next is up to you." } end,
-			onLose = function() S.addLog(f.name .. " beat you. You get away with your life, and the choice stays unmade."); pcall(S.saveG) end }, npc)
+		local real = F.realmName(f.realm) .. " stage " .. f.stage
+		B.open(cx, P, Core, { mission = true, id = "story_fight", name = "Fight:  " .. f.name .. "  (strength unknown)",
+			onWin = function() task.defer(function() after() end); return { "You win. They were " .. real .. ". What happens next is up to you." } end,
+			onLose = function() S.addLog(f.name .. " beat you. They were " .. real .. ". You get away with your life, and the choice stays unmade."); pcall(function() require(RS.XianSoul).trauma(G, "defeat", "the day " .. f.name .. " beat you") end); pcall(S.saveG) end }, npc)
 	end)
 	if not ok then warn("XianFate.fight: " .. tostring(err)) end
 	return ok

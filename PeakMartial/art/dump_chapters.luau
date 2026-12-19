@@ -2,7 +2,7 @@
 local fs, luau = require("@lune/fs"), require("@lune/luau")
 local mods, children = {}, {}
 local function inst(n) return { Name = n, IsA = function(_, c) return c == "ModuleScript" end } end
-for _, n in { "XianCore", "XianArcs", "XianArcs2", "XianArcs3", "XianArcs7" } do table.insert(children, inst(n)) end
+for _, n in { "XianCore", "XianArcs", "XianArcs2", "XianArcs3", "XianArcs7", "XianArcs8", "XianArcs9" } do table.insert(children, inst(n)) end
 local RS = { GetChildren = function() return children end, WaitForChild = function(_, n) return inst(n) end }
 RS.XianPanels = inst("XianPanels")
 local game_ = { GetService = function() return RS end, ReplicatedStorage = RS }
@@ -54,5 +54,6 @@ for id, s in STEPS do
 		map[id] = { t = tostring(s.logTitle or s.title or id), l = s.location, a = s.arcTitle, o = s.origin or s.saga, k = s.cast, c = cs, h = hard, e = s.ending and 1 or nil }
 	end
 end
+do local al = {}; for _, a in X.arcs.list do table.insert(al, { id = a.id, start = a.start, title = a.title, who = a.who, loc = STEPS[a.start or ""] and STEPS[a.start].location }) end; fsx.writeFile("art/arcs.json", serde.encode("json", al)) end
 fsx.writeFile("art/storymap.json", serde.encode("json", map))
 print("chapters", n)

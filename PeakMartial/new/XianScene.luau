@@ -178,6 +178,14 @@ end
 local DETOUR_OF = { mercy = "need", bond = "need", sacrifice = "need", knowledge = "known", truth = "known", control = "known", harmony = "known",
 	guile = "rival", dominion = "rival", order = "rival", hunger = "hunt", ruthless = "hunt", wild = "hunt", pact = "hunt" }
 -- called when you choose a road; returns a detour chapter id if something you skipped follows you
+-- v28 part 29: a skipped moment that matters to another storyline leads into it (first one not yet met), else the old detour
+local SKIPTO = { need = { "cs_sparrow", "sp_wc", "cs_gu" }, known = { "cs_wen", "sp_om", "sp_sc" }, rival = { "cs_huo", "cs_lian", "cs_mo" }, hunt = { "cs_kang", "sp_se", "cs_qing" } }
+local SKIPLEAD = {
+	need = "You didn't stop to {what} back in {place}. Somebody else did, and what they told you about it is how you ended up here, in somebody else's story.",
+	known = "You walked past the chance to {what} in {place}. The question stayed with you, and followed you down a road you didn't plan to take.",
+	rival = "You let someone else {what} in {place}. They took the chance you didn't, and the people it brought them to are the people you meet now.",
+	hunt = "You left it unfinished in {place}: you never chose to {what}. Unfinished things leave trails, and something has been following yours.",
+}
 function M.skipDetour(G, step, skipped, to)
 	if not to or to == "__return" or step.arcTitle or step.crossroads or step.isHub or step.ending or step.location == "void" or step.location == "real_world" then return nil end
 	if G.flags.arcReturn then return nil end
@@ -192,6 +200,16 @@ function M.skipDetour(G, step, skipped, to)
 			local who = M.who(step)
 			G.flags.skip = { place = M.placeName(step.location), who = who, what = i.title, from = step.id }
 			G.flags.arcReturn = to
+			-- v28 part 29: what you walked past grows into someone else's story when it matters to one
+			local X_ = M._STEPS
+			for _, sid in ipairs(SKIPTO[d] or {}) do
+				local key = sid:match("^%a+_(%a+)")
+				if X_ and X_[sid] and not G.flags["met_" .. sid] and not G.flags["cs_dead_" .. key] and not G.flags[sid .. "_done"] then
+					G.flags["met_" .. sid] = true
+					G.flags.skipLead = ((SKIPLEAD[d] or ""):gsub("{what}", ((i.title or "it"):lower():gsub("%%", "%%%%"))):gsub("{place}", ((G.flags.skip.place or "that place"):gsub("%%", "%%%%"))))
+					return sid
+				end
+			end
 			return "sk_" .. d .. "_1"
 		end
 	end
@@ -227,6 +245,7 @@ local DET = {
 		{ c("Go on", "Back to the road you meant to take.", 0, "__return") }, { qi = 0.3 } },
 }
 function M.install(STEPS)
+	M._STEPS = STEPS
 	for _, d in ipairs(DET) do
 		STEPS[d[1]] = { id = d[1], title = d[2], branchName = d[2], logTitle = d[2], logText = d[3], desc = "", location = "road", choices = d[4], fx = d[5], noInstants = true, noLoops = true, skipDetour = true }
 	end
