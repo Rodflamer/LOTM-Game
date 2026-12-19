@@ -22,6 +22,15 @@ Rules:
 
 ---
 
+## v28 part 32 (place v746, 2026-12-19): the stubs keep going, 45 new people, the web crosses
+- 45 new people of the road (XianPeopleB), 73 in all: a lantern mender, an executioner who smiles, a duck girl, a matchmaker, a smuggler queen, a painted ghost bride, a tomb robber and more. Each has the full road (meet, again, foe, trade, in-arc help or betrayal, sworn kin or the bridge) and a 7-act saga of their own.
+- Every stub saga (98 now: the people of the road, arrival towns, romances, short return scenes) gets a SECOND BOOK: 5 more acts (Act VIII-XII) from 15 new act shapes (XianDeepT2): what was left behind, two stories cross, the ally's secret, the price, the end. A new foe inherits the old one's work; the first book's finale now leads into it, and the second book's opening remembers what you did with the first item and the first foe.
+- The web: every second book crosses into one or two other sagas from the same kind of country. In the crossing act (and at the very end) you can go with that story's ally into their story ("Go with X into their story").
+- Short-name fix: people named "X of the Y" got saga titles like "Qiao of's Trouble"; now "Qiao's Trouble".
+- 40,032 chapters headless (was 25,844; +14,188), 259 sagas. In the real Studio engine: 40,623 chapters, 166,809 choices, 0 broken links, 0 errors (10 {slot} texts are filled at play time).
+- Playtested on PMTEST51: rendered every new chapter through the game's own story screen (360 people chapters, 20,188 stub-saga chapters, Books One and Two), console watched throughout.
+
+
 ## v28 part 31 (place v743, 2026-12-19): movesets, Heaven that acts, stubs become stories
 - Fights are Pokemon-style. Every element you own teaches 4 moves named after it (Molten Vein Palm, Unnamed Avalanche...), and your weapon teaches 4 (its finisher carries the weapon's name). Damage is a % of ATK, scaled by rarity (Common x1.0 to Divine x1.8).
 - You carry 5 moves (G.flags.moveset). Basics can fill slots: Strike, Punch (new), Kick (new), Guard, Circulate, Twin Strike, Qi Burst. Pick them in the Arsenal tab (MOVESET card) or before the first blow of a fight; the battle shows only your five, each with its % of ATK.

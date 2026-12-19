@@ -160,6 +160,9 @@ M.PEOPLE = {
 		hook = "cs_huo", gift = { stones = 8, mastery = 2 }, strong = 2, avenger = "the dead general's army" },
 }
 
+do local ok, more = pcall(function() return require(RS:WaitForChild("XianPeopleB")) end)          -- v28 part 32: forty-five more
+	if ok and type(more) == "table" then for _, p in ipairs(more) do table.insert(M.PEOPLE, p) end end end
+
 local ROLE = {
 	merchant = { "Trade with them", "Fair prices. Mostly.", { stones = -4, qi = 6, herbs = 1 } },
 	rogue = { "Do a job together", "Split the take. Watch your back.", { stones = 6 } },

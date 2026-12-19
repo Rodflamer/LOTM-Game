@@ -84,27 +84,36 @@ local STYLES = { "bold", "sly", "kind" }
 M.STYLE = STYLE
 
 -- ═════════════════════════════════════════ BUILDING A SAGA
-M.TYPES = require(RS:WaitForChild("XianDeepT"))
+M.TYPES = {}
+for _, T in ipairs(require(RS:WaitForChild("XianDeepT"))) do table.insert(M.TYPES, T) end
+for _, T in ipairs(require(RS:WaitForChild("XianDeepT2"))) do table.insert(M.TYPES, T) end          -- v28 part 32: second-book acts (ph 6-10)
 M.MIN = 60          -- arcs with fewer chapters than this grow a saga
-local PH = { {}, {}, {}, {}, {} }
+local PH = { {}, {}, {}, {}, {}, {}, {}, {}, {}, {} }
 for i, T in ipairs(M.TYPES) do table.insert(PH[T.ph], i) end
-local ROMAN = { "I", "II", "III", "IV", "V", "VI", "VII" }
+local ROMAN = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII" }
 local SKIPARC = { "^People of the Road", "^Romance", "^Hunted", "^The Heavens", "^Old Wounds", "^More Than One", "^HARD", "^Fate$", "BREAKS LOOSE", "^Detour", "^The Watcher" }
 local ENTRY = "You think it's over. You walk away from {arc} the way you walk away from everything, without looking back.\n\nBut stories don't end just because you've stopped listening to them. A week later, on the road out of {place}, you hear a name for the first time: {foe}, of {faction}. They are looking for {item}. And somebody has told them that you know where it is.\n\nThat night, at the inn, {ally} sits down across from you without asking and says: 'You're the one they're hunting, aren't you? Good. So am I.'"
 local function sid(k, a, s, b)
-	if s == -1 then return "dp_" .. k end
+	if s == -1 then return a > 0 and ("dp_%s_%db"):format(k, a) or "dp_" .. k end          -- a > 0: the second book's way in
 	if s == 0 then return ("dp_%s_%do"):format(k, a) end
 	if s == 6 then return ("dp_%s_%dx"):format(k, a) end
 	return ("dp_%s_%d%s%d"):format(k, a, ("abc"):sub(b, b), s)
 end
 local function region(loc) local W; pcall(function() W = require(RS.XianWander) end); return W and W.region(loc) or "road" end
+local function env(E, a) return (a or 0) >= 8 and E.B or E end          -- the second book has its own foe, item and faction
+local ENTRY2 = "Seasons pass. You tell yourself that {arc} is behind you now, a story you survived, and for a while it is true.\n\nThen {who} finds you on the road out of {place}, and says the name you hoped never to hear again: {oldfoeS}. Not because {oldfoeS} is back. Because of who came after. {foe}, of {faction}, has taken up everything {oldfoeS} left unfinished, and wants {item}, the thing {olditem} was only ever a piece of.\n\n{allyN} is already packing when you get back to the inn. 'I knew it,' they say. 'Stories like ours don't end. They just take a breath.'"
+local function shortName(nm)
+	local s = tostring(nm):match("^(.-),") or tostring(nm)
+	for _, sep in ipairs({ " the ", " of ", " and " }) do local i = s:find(sep, 1, true); if i then s = s:sub(1, i - 1) end end
+	return s
+end
 local function ch(t, d, k, to, o) local c = { title = t, desc = d, karma = k, leadsTo = to }; for kk, v in pairs(o or {}) do c[kk] = v end; return c end
 
 local function words(st)
-	local d = st.deep; local E = M.ARCS[d.k]; local h = hash(st.id)
+	local d = st.deep; local E = env(M.ARCS[d.k], d.a); local h = hash(st.id)
 	local T = d.a > 0 and M.TYPES[E.acts[d.a]] or nil
 	local out = {}
-	if d.s == -1 then table.insert(out, E.entry or ENTRY)
+	if d.s == -1 then table.insert(out, (d.a > 0 and E.entry2) or E.entry or ENTRY)
 	elseif d.s == 0 then table.insert(out, T.o)
 	elseif d.s == 6 then table.insert(out, T.x)
 	else table.insert(out, T.s[d.s]); table.insert(out, pick(SENSE[E.reg] or SENSE.road, h // 7)); table.insert(out, pick(STYLE[STYLES[d.b]].how[d.s], h)) end
@@ -114,10 +123,21 @@ end
 
 local function choices(st)
 	local d = st.deep; local k, a, s, b = d.k, d.a, d.s, d.b
-	local E = M.ARCS[k]; local h = hash(st.id)
+	local E = env(M.ARCS[k], a); local h = hash(st.id)
 	local So = soul()
 	local L = {}
 	local function add(c) table.insert(L, c) end
+	local function cross(xk, why)          -- v28 part 32: the web. Step sideways into a story that is tangled with this one
+		local X = xk and M.ARCS[xk]; if not X then return end
+		add(ch("Go with " .. X.allyN .. " into their story", why or ("Their story, " .. X.arc .. ", is tied up with yours. Follow it a while."), 1, sid(xk, 1, 0),
+			{ flag = "dpx_" .. k .. "_" .. xk, gate = function(G) return not F(G)["dp_" .. xk .. "_done"] and not F(G)["dpx_" .. k .. "_" .. xk] end, recap = "You followed " .. X.allyN .. " into " .. X.arc .. "." }))
+	end
+	if s == -1 and a > 0 then          -- the second book's way in
+		add(ch("Follow it to the end this time", "It was never finished. You both know it.", 0, sid(k, a, 0), { flag = "dp_" .. k .. "_in2" }))
+		add(ch("Go with " .. E.allyN .. ", as before", "Whatever comes, it comes for both of you.", 2, sid(k, a, 0), { flag = "dp_" .. k .. "_ally", tag = "bond" }))
+		add(ch("Let it go. You've done enough", "Some stories you are allowed to put down.", 0, "__return", { flag = "dp_" .. k .. "_left2" }))
+		return L
+	end
 	if s == -1 then
 		add(ch("Follow the story", "It isn't finished with you. You might as well find out how it ends.", 0, sid(k, 1, 0), { flag = "dp_" .. k .. "_in" }))
 		add(ch("Take " .. E.allyN .. " with you", "Two people hunted by the same enemy might as well walk the same road.", 2, sid(k, 1, 0), { flag = "dp_" .. k .. "_ally", tag = "bond" }))
@@ -131,17 +151,30 @@ local function choices(st)
 		return L
 	end
 	if s == 6 then
-		if a < #E.acts then
+		local B = M.ARCS[k].B
+		local last = a == #E.acts or (B and a == 7)
+		local two = a >= 8
+		if not last then
 			add(ch("Press on", "There is more of this story, and it is coming whether you are ready or not.", 0, sid(k, a + 1, 0)))
 			add(ch("Rest first, and tend your wounds", "One night of sleep. Maybe two.", 1, sid(k, a + 1, 0), { fx = { hp = 20 } }))
 			add(ch("Walk away now", "You have done enough. Let someone else carry the rest.", 0, "__return", { flag = "dp_" .. k .. "_left" }))
+			if T.ph == 7 then cross(E.xk) end
+		elseif two then          -- the end of the second book
+			local done = { flag = "dp_" .. k .. "_done2" }
+			add(ch("Take " .. E.item .. " for yourself", "Two books of blood. It's yours now, all of it.", -3, "__return", { flag = "dp_" .. k .. "_power2", fx = { insight = 5, mastery = 5, flag = done.flag }, major = true, recap = "You took " .. E.item .. " for yourself." }))
+			add(ch("Destroy " .. E.item .. ", and every piece of it", "End the whole story, not just this chapter of it.", 8, "__return", { flag = "dp_" .. k .. "_destroy2", fx = { harmony = 5, flag = done.flag }, major = true, recap = "You destroyed " .. E.item .. " for good." }))
+			add(ch("Give " .. E.item .. " to " .. E.allyN, "They have earned it twice over.", 5, "__return", { flag = "dp_" .. k .. "_gift2", fx = { harmony = 4, flag = done.flag }, major = true, recap = "You gave " .. E.item .. " to " .. E.allyN .. "." }))
+			add(ch("Kill " .. E.foeS, "No heirs this time. No one left to come after.", -10, "__return", { flag = "lx_hurt_dpkill2_" .. k, fight = { name = E.foe }, fx = { flag = done.flag }, major = true, tag = "ruthless", recap = "You killed " .. E.foe .. "." }))
+			add(ch("Let " .. E.foeS .. " go, and end the feud", "Somebody has to be the first to stop.", 6, "__return", { flag = "dp_" .. k .. "_spare2", fx = { flag = done.flag }, major = true, tag = "mercy", recap = "You let " .. E.foe .. " go, and the feud ended with you." }))
+			cross(E.xk2 or E.xk, "It's over here. But " .. tostring(E.xarc or "another story") .. " isn't, and you could still help.")
 		else
+			local nxt = B and sid(k, 8, -1) or "__return"          -- a stub saga's first book leads into its second
 			local done = { flag = "dp_" .. k .. "_done" }
-			add(ch("Take " .. E.item .. " for yourself", "You bled for it. It's yours.", -3, "__return", { flag = "dp_" .. k .. "_power", fx = { insight = 4, mastery = 4, flag = done.flag }, major = true, recap = "You took " .. E.item .. " for yourself." }))
-			add(ch("Destroy " .. E.item, "Nobody should have this. Not even you.", 8, "__return", { flag = "dp_" .. k .. "_destroy", fx = { harmony = 4, flag = done.flag }, major = true, recap = "You destroyed " .. E.item .. "." }))
-			add(ch("Give " .. E.item .. " to " .. E.allyN, "They stood with you all the way here. Let them carry it.", 5, "__return", { flag = "dp_" .. k .. "_gift", fx = { harmony = 3, flag = done.flag }, major = true, recap = "You gave " .. E.item .. " to " .. E.allyN .. "." }))
-			add(ch("Kill " .. E.foeS, "End it. Here. Forever.", -10, "__return", { flag = "dpq_nem_" .. k, fight = { name = E.foe }, fx = { flag = done.flag }, major = true, tag = "ruthless", recap = "You killed " .. E.foe .. "." }))
-			add(ch("Let " .. E.foeS .. " go", "They have lost everything already. That will have to be enough.", 6, "__return", { flag = "dp_" .. k .. "_spare", fx = { flag = done.flag }, major = true, tag = "mercy", recap = "You let " .. E.foe .. " walk away." }))
+			add(ch("Take " .. E.item .. " for yourself", "You bled for it. It's yours.", -3, nxt, { flag = "dp_" .. k .. "_power", fx = { insight = 4, mastery = 4, flag = done.flag }, major = true, recap = "You took " .. E.item .. " for yourself." }))
+			add(ch("Destroy " .. E.item, "Nobody should have this. Not even you.", 8, nxt, { flag = "dp_" .. k .. "_destroy", fx = { harmony = 4, flag = done.flag }, major = true, recap = "You destroyed " .. E.item .. "." }))
+			add(ch("Give " .. E.item .. " to " .. E.allyN, "They stood with you all the way here. Let them carry it.", 5, nxt, { flag = "dp_" .. k .. "_gift", fx = { harmony = 3, flag = done.flag }, major = true, recap = "You gave " .. E.item .. " to " .. E.allyN .. "." }))
+			add(ch("Kill " .. E.foeS, "End it. Here. Forever.", -10, nxt, { flag = "dpq_nem_" .. k, fight = { name = E.foe }, fx = { flag = done.flag }, major = true, tag = "ruthless", recap = "You killed " .. E.foe .. "." }))
+			add(ch("Let " .. E.foeS .. " go", "They have lost everything already. That will have to be enough.", 6, nxt, { flag = "dp_" .. k .. "_spare", fx = { flag = done.flag }, major = true, tag = "mercy", recap = "You let " .. E.foe .. " walk away." }))
 		end
 		return L
 	end
@@ -178,8 +211,9 @@ end }
 local function mk(STEPS, E, k, a, s, b)
 	local id = sid(k, a, s, b)
 	local T = a > 0 and M.TYPES[E.acts[a]] or nil
-	local title = s == -1 and "What Came After" or s == 0 and ("Act " .. ROMAN[a] .. ": " .. fill(T.name, E)) or s == 6 and (fill(T.name, E) .. ": What It Cost") or fill(T.t[s], E)
-	local st = setmetatable({ id = id, title = title, branchName = title, road = s >= 1 and s <= 5 and fill(T.br[b], E) or nil, logTitle = title, location = E.loc, arcTitle = E.arc,
+	local V = env(E, a)
+	local title = s == -1 and (a > 0 and (E.arc .. ", Book Two") or "What Came After") or s == 0 and ("Act " .. ROMAN[a] .. ": " .. fill(T.name, V)) or s == 6 and (fill(T.name, V) .. ": What It Cost") or fill(T.t[s], V)
+	local st = setmetatable({ id = id, title = title, branchName = title, road = s >= 1 and s <= 5 and fill(T.br[b], V) or nil, logTitle = title, location = E.loc, arcTitle = E.arc,
 		noInstants = true, noLoops = true, bespoke = true, tenDone = true, deep = { k = k, a = a, s = s, b = b } }, MT)          -- every chapter gets its own painting (by id), none shared
 	STEPS[id] = st
 	return 1
@@ -264,7 +298,7 @@ function M.install(STEPS)
 		local G0 = groups[g]
 		table.sort(G0.ids)
 		local pp = G0.person and who[G0.person]
-		local short = pp and ((pp[2]:match("^(.-),") or pp[2]):match("^(.-) the ") or (pp[2]:match("^(.-),") or pp[2]):match("^(.-) of ") or (pp[2]:match("^(.-),") or pp[2]):match("^(.-) and ") or pp[2]:match("^(.-),") or pp[2])
+		local short = pp and shortName(pp[2])
 		local title = pp and (short .. "'s Trouble") or (G0.arrival and ("The Secrets of " .. tostring(G0.arrival):gsub("^The ", "the "))) or (G0.lover and (G0.lover .. ", and After")) or tostring(G0.title or g):gsub("^~", "")
 		local k = ("%06x"):format(hash(title .. "|stub") % 16777216)
 		if not M.ARCS[k] then
@@ -296,6 +330,23 @@ function M.install(STEPS)
 				for bb = 1, 3 do for ss = 1, 5 do made += mk(STEPS, E, k, ai, ss, bb) end end
 				made += mk(STEPS, E, k, ai, 6, 0)
 			end
+			-- v28 part 32: the second book. Same ally, a new foe who inherits the old one's work, five more acts
+			local c2 = cast(title .. "|II", loc)
+			if c2.item == E.item then c2 = cast(title .. "|III", loc) end
+			local B = setmetatable({ foe = c2.foe, foeS = c2.foeS, faction = c2.faction, item = c2.item, who = c2.who, minion = c2.minion,
+				oldfoe = E.foe, oldfoeS = E.foeS, olditem = E.item, oldfaction = E.faction, entry2 = ENTRY2, xarc = "another story", xallyN = "a stranger", xfoe = "a stranger" }, { __index = E })
+			if B.foeS == E.foeS then B.foeS = c2.allyN; B.foe = "Heir " .. c2.allyN end
+			B.minion = fill(B.minion:gsub(c2.foeS, B.foeS), B)
+			E.B = B
+			local h2 = hash(title .. "book2")
+			for p = 1, 5 do local pool = PH[5 + p]; E.acts[7 + p] = pool[(h2 // (p * 7 + 3)) % #pool + 1] end
+			made += mk(STEPS, E, k, 8, -1, 0)
+			for ai = 8, 12 do
+				made += mk(STEPS, E, k, ai, 0, 0)
+				for bb = 1, 3 do for ss = 1, 5 do made += mk(STEPS, E, k, ai, ss, bb) end end
+				made += mk(STEPS, E, k, ai, 6, 0)
+			end
+			M.book2 = (M.book2 or 0) + 1
 			sagas += 1; M.stubs = (M.stubs or 0) + 1
 			local flag = "dps_" .. k
 			for _, id in ipairs(G0.ids) do
@@ -309,7 +360,19 @@ function M.install(STEPS)
 			end
 		end
 	end
-	M.made = { chapters = made, sagas = sagas, stubs = M.stubs or 0 }
+	-- v28 part 32: the web. Every second book crosses into one or two other sagas from the same kind of country
+	for _, k in ipairs(M.LIST) do
+		local E = M.ARCS[k]
+		if E.B then
+			local cands = {}
+			for _, x in ipairs(M.LIST) do if x ~= k and M.ARCS[x].reg == E.reg then table.insert(cands, x) end end
+			if #cands < 2 then for _, x in ipairs(M.LIST) do if x ~= k then table.insert(cands, x) end end end
+			local xk = cands[hash(k .. "x") % #cands + 1]; local X = M.ARCS[xk]
+			E.B.xk = xk; E.B.xarc = X.arc; E.B.xallyN = X.allyN; E.B.xfoe = X.foe
+			local x2 = cands[hash(k .. "y") % #cands + 1]; if x2 ~= xk then E.B.xk2 = x2 end
+		end
+	end
+	M.made = { chapters = made, sagas = sagas, stubs = M.stubs or 0, book2 = M.book2 or 0 }
 	return made
 end
 
@@ -347,6 +410,14 @@ function M.text(G, st, t)
 		for ai = 1, d.a - 1 do if f["lx_ate_dp" .. k .. ai] then table.insert(mem, "People have started whispering about what you ate. They step aside when you pass, and do not look at your mouth."); break end end
 		for ai = 1, d.a - 1 do if f["dp_" .. k .. "_fought" .. ai] then table.insert(mem, "Word of the fight has spread. Some people want to test you now. Some just want to stay out of your way."); break end end
 	end
+	if d.s == -1 and d.a > 0 then
+		if f["dp_" .. k .. "_power"] then table.insert(mem, "You kept " .. E.item .. ". Some nights you can feel it pulling at you, like a tide.")
+		elseif f["dp_" .. k .. "_destroy"] then table.insert(mem, "You destroyed " .. E.item .. ". You were sure that would be the end of it.")
+		elseif f["dp_" .. k .. "_gift"] then table.insert(mem, E.allyN .. " still carries " .. E.item .. ". They have never once complained about the weight.") end
+		if f["dp_" .. k .. "_killed"] then table.insert(mem, E.foeS .. " is dead by your hand. Dead people leave a lot behind.")
+		elseif f["dp_" .. k .. "_spare"] then table.insert(mem, "You let " .. E.foeS .. " go. You have wondered, since, whether that was kindness or a mistake.") end
+	end
+	if d.a >= 9 and d.s == 0 and E.B then for kk, v in pairs(f) do if v == true and type(kk) == "string" and kk:sub(1, #("dpx_" .. k)) == "dpx_" .. k then table.insert(mem, "You have walked in " .. tostring(E.B.xallyN) .. "'s story too. Some of it is still on your boots."); break end end end
 	if #mem == 0 then return t end
 	return table.concat(mem, " ") .. NL .. NL .. t
 end
