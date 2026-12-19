@@ -257,6 +257,51 @@ function M.cardLine(G, c)
 	elseif d < 0 then return "Steadies you.\n" end
 	return ""
 end
+-- v28 part 23: your personality colours how a choice is SAID (about one in three; never changes what it does)
+-- q = words you say before a spoken line; a = how you do a deed. Picked by the choice's tone where the type has one, else "any".
+local VOICE = {
+	stoic = { q = { any = { "Flatly: ", "Without raising your voice: " } }, a = { any = { ", unhurried", ", without comment" } } },
+	zealot = { q = { any = { "With conviction: ", "As if it were scripture: " } }, a = { any = { ", certain it is right", ", without a flicker of doubt" } } },
+	schemer = { q = { any = { "With a pleasant smile: ", "Choosing every word: " } }, a = { any = { ", already two moves ahead", ", smiling the whole time" } } },
+	deranged = { q = { any = { "Giggling: ", "To someone who isn't there: ", "Far too cheerfully: " } }, a = { any = { ", humming", ", because the voices think it's funny", ", grinning at nothing" } } },
+	gentle = { q = { any = { "Softly: ", "As kindly as you can: " } }, a = { any = { ", as gently as you can", ", careful not to hurt anyone" } } },
+	coward = { q = { any = { "Quietly, ready to run: ", "Very politely: " } }, a = { any = { ", from a safe distance", ", one eye on the way out" } } },
+	glutton = { q = { any = { "Hungrily: ", "Already thinking of the reward: " } }, a = { any = { ", for what it will get you", ", counting the gain" } } },
+	hound = { q = { any = { "Loyally: ", "Standing by your people: " } }, a = { any = { ", for your people", ", shoulder to shoulder" } } },
+	wanderer = { q = { any = { "Lightly, already half gone: ", "With a shrug: " } }, a = { any = { ", then on down the road", ", travel-easy" } } },
+	vengeful = { q = { any = { "Coldly: ", "Remembering every slight: " } }, a = { any = { ", and write it in the ledger", ", keeping score" } } },
+	joker = { q = { any = { "With a grin: ", "Making a joke of it: " } }, a = { any = { ", and make a joke of it", ", winking" } } },
+	martyr = { q = { any = { "Putting yourself first in line: ", "Ready to pay for it: " } }, a = { any = { ", and take the cost yourself", ", whatever it costs you" } } },
+	miser = { q = { any = { "Weighing the price: ", "Tightly: " } }, a = { any = { ", cheaply", ", counting every stone" } } },
+	romantic = { q = { any = { "Warmly: ", "With feeling: " } }, a = { any = { ", with your whole heart", ", because it is beautiful" } } },
+	scholar = { q = { any = { "Curiously: ", "Precisely: " } }, a = { any = { ", taking careful notes", ", to see what happens" } } },
+	paranoid = { q = { any = { "Watching their hands: ", "Suspiciously: " } }, a = { any = { ", back to the wall", ", trusting nobody" } } },
+	proud = { q = { any = { "Head high: ", "As an equal, at least: " } }, a = { any = { ", without bowing", ", so they remember your name" } } },
+	hollow = { q = { any = { "Tonelessly: ", "Without much feeling: " } }, a = { any = { ", because it needs doing", ", feeling very little" } } },
+	feral = { q = { any = { "Through your teeth: ", "Low, almost a growl: " } }, a = { any = { ", on instinct", ", fast, before thinking" } } },
+	saint = { q = { any = { "Honestly: ", "Kindly but firmly: " } }, a = { any = { ", the right way", ", as it should be done" } } },
+}
+local STATEV = {
+	righteous = { q = { "With quiet certainty: ", "As a righteous cultivator: " }, a = { ", as a righteous cultivator would", ", with a clear conscience" } },
+	unhinged = { q = { "Laughing a little too long: ", "With a crooked smile: ", "Eyes far too bright: " }, a = { ", laughing", ", and enjoy it a little too much" } },
+}
+function M.voice(G, c, step)
+	local t = c.title
+	if type(t) ~= "string" or #t < 6 or c.genEntry or c.leadsTo == "__return" or t:find("^%.%.%.") or t:find("^Let it pass") or t:find("^Go back") then return t end
+	local id, st = M.type(G), M.state(G)
+	if not id and not st then return t end
+	local h = 5381; for i = 1, #t do h = (h * 33 + t:byte(i)) % 2147483647 end
+	local pool
+	if st and h % 2 == 0 then pool = STATEV[st] elseif id then local v = VOICE[id]; pool = v and { q = v.q.any, a = v.a.any } end
+	if not pool or ((h * 7919) // 1009) % (st and 2 or 3) ~= 0 then return t end          -- slight: about one choice in three (one in two once your mind has tipped)
+	if t:sub(1, 1) == "\"" or t:sub(1, 3) == "\u{201C}" then
+		local q = pool.q[((h // 13) % #pool.q) + 1]
+		return q .. t
+	end
+	if t:find("[%?\"]") or #t > 70 then return t end
+	local a = pool.a[((h // 13) % #pool.a) + 1]
+	return (t:gsub("[%.!]+$", "")) .. a
+end
 -- at 75% Strain, the choices that would strain you most are ones you can't make (never a major choice, never with fewer than 3 roads)
 function M.locks(G, c, step)
 	local st = M.STATES[M.state(G) or ""]

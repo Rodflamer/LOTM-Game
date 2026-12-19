@@ -827,7 +827,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					if to then go(S, to) else pcall(S.saveG); X.render(S) end
 				end
 				d.act = fn
-				if par then S.mkChoice(par, c.title, (d.prep and ("Prepared by: " .. d.prep .. NL) or "") .. (select(2, pcall(function() return require(RS.XianMind).cardLine(G, c) end)) or "") .. (preview(S, G, step, c, ch):gsub("^%s+", "")), c.karma or 0, fn, c.major) end          -- v26: the card no longer says how people react
+				if par then S.mkChoice(par, (select(2, pcall(function() return require(RS.XianMind).voice(G, c, step) end)) or c.title), (d.prep and ("Prepared by: " .. d.prep .. NL) or "") .. (select(2, pcall(function() return require(RS.XianMind).cardLine(G, c) end)) or "") .. (preview(S, G, step, c, ch):gsub("^%s+", "")), c.karma or 0, fn, c.major) end          -- v26: the card no longer says how people react
 			end
 		end
 		if step.crossroads then          -- v19: a crossroads is played on the cinema screen, against the clock
