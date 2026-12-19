@@ -2,7 +2,7 @@
 local fs, luau = require("@lune/fs"), require("@lune/luau")
 local mods, children = {}, {}
 local function inst(n) return { Name = n, IsA = function(_, c) return c == "ModuleScript" end } end
-for _, n in { "XianCore", "XianArcs", "XianArcs2", "XianArcs3" } do table.insert(children, inst(n)) end
+for _, n in { "XianCore", "XianArcs", "XianArcs2", "XianArcs3", "XianArcs7" } do table.insert(children, inst(n)) end
 local RS = { GetChildren = function() return children end, WaitForChild = function(_, n) return inst(n) end }
 RS.XianPanels = inst("XianPanels")
 local game_ = { GetService = function() return RS end, ReplicatedStorage = RS }
@@ -40,4 +40,19 @@ for _, a in X.arcs.list do
 	for _, st in (a.steps or {}) do if type(st) == "table" and st.id and not out[st.id] then out[st.id] = { t = st.title, loc = st.location, txt = st.text or st.desc or "", arc = a.title, hard = a.hard and true or nil }; n += 1 end end
 end
 fsx.writeFile("art/chapters.json", serde.encode("json", out))
+-- the story map (v28 part 28): every chapter with its choices, arc, origin and cast thread
+local map = {}
+for id, s in STEPS do
+	if type(id) == "string" and type(s) == "table" then
+		local cs = {}
+		for _, c in (type(s.choices) == "table" and s.choices or {}) do
+			if type(c) == "table" and type(c.leadsTo) == "string" then
+				table.insert(cs, { t = tostring(c.title or ""), to = c.leadsTo, f = c.fight and 1 or nil, w = c.web and 1 or nil, g = (c.req or c.gate) and 1 or nil })
+			end
+		end
+		local hard = (id:match("^hard_") or s.hard or (s.arcTitle and tostring(s.arcTitle):match("^HARD"))) and 1 or nil
+		map[id] = { t = tostring(s.logTitle or s.title or id), l = s.location, a = s.arcTitle, o = s.origin or s.saga, k = s.cast, c = cs, h = hard, e = s.ending and 1 or nil }
+	end
+end
+fsx.writeFile("art/storymap.json", serde.encode("json", map))
 print("chapters", n)

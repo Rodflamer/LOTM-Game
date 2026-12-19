@@ -22,6 +22,27 @@ Rules:
 
 ---
 
+## v28 part 28: the cast (2026-12-19)
+- New module XianArcs7 adds 8 people who live in more than one story. Each has their own thread, and who they are to you depends on your path and on what you did to the others:
+  - **Princess Yue Lian** (16 chapters):
+    - rootless: you rescue her from assassins in a ditch
+    - human: she takes you from the Azure Bell as a tithe servant
+    - demon: she comes to burn your cult
+    - hybrid: she inspects your cage
+    - beast: only soldiers searching the forest, which you can ignore and never meet her
+    - She can become a friend, an enemy, a hostage, a queen, a girl who gives up her crown, or a corpse. You can also murder her and take the Red Throne yourself.
+  - **Captain Huo Ren:** a stranger searching for her, a grateful oath-sworn friend who trains you, her hunter, or a man sworn to kill you if you killed her.
+  - **Lady Mei**, the Demon Market fox: you owe her a year, or she offers to sponsor your cult. She wants Sparrow.
+  - **Sparrow**, the bell-tower thief: if you sold her to Mei, you find her caged instead.
+  - **Tie Shou**, Ironveil's counting man: the collapsed shaft, Master Fu who owns the mountain, and a miners' strike.
+  - **Hunter Kang:** hunts you (beast), holds your cage keys (hybrid), or teaches you tracking (others).
+  - **Mother Gu**, Kang's sister: heals you, or refuses if you killed her brother. She plants Sparrow's mother's name.
+  - **Wen Sheng:** a scholar stealing the Regent's poison ledger, which opens a better choice in the Red Court.
+- **Killing is permanent.** Any of them can be killed (always a fight; strengths range from 2 below you to 3 above). A death sets flags.voiceKilled, so every road that needs that person closes. Their thread becomes a memory, and the people tied to them react.
+- **The threads are part of the web.** XianWeb now joins the threads to the rest of the story: 516 choices across the map lead into them. They can also interrupt the road like other arcs.
+- art/dump_chapters.luau now also writes art/storymap.json, which feeds the story map.
+- Synced to Studio (written in Studio, exported, hash checked), saved. Untested in play.
+
 ## v28 part 27: arrivals and returning faces (2026-12-19)
 - New module XianArrivals. **The first time you reach each of 16 great places, you get a hand-written arrival chapter** before the story goes on: Stonegate, the Sealed Throne, the Shattered Waystone, the Dark Ravine, the northern caves, the great formation, the Cold Peak, the eastern valley, the abandoned village, the sect war, Ironveil, the mountain temple, the First Archive, the Demon Market, the cursed village and the Ninefold Ferry. Each has 3 choices with their own flags (arr_*) and rewards. You skip the arrival if you start in that place.
 - **People from part 26's side roads come back** about 8 chapters after you met them:
