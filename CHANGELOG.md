@@ -24,7 +24,7 @@ Rules:
 
 ## 2026-12-18 Peak Martial v28 part 23: choices spoken in your personality's voice
 - XianMind.voice: once Xian's questions have given you a personality (20 types), some choice titles are reworded to how that person would say or do it: a lead-in before spoken lines ("Giggling: ", "Weighing the price: ") or a manner after deeds (", humming", ", counting every stone"). About 28% of choices; 46% once your mind has tipped righteous or unhinged, which adds its own voice. Wording only: what the choice does is unchanged. Skips short, return and "Let it pass" choices.
-- Synced to Studio (hash checked); not playtested.
+- Synced to Studio (hash checked), saved as place v723; not playtested.
 
 
 ## 2026-12-18 Peak Martial v28 part 22: Xian's questions at the end of the White Room
