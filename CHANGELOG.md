@@ -22,6 +22,12 @@ Rules:
 
 ---
 
+## Peak Martial v28 part 30 (IN PROGRESS, not in Studio yet)
+- Playtest fixes (in Studio, not saved): unnamed fight enemies are named from the choice ("The One Who Wronged You") instead of the arc title; the fight window's Close button can be reached after a defeat.
+- XianDeep + XianDeepT (local only): every short arc's ways back to the road open into a five-act saga (25 genre beat types, 3 roads x 5 beats per act, its own enemy, ally, treasure and faction, hidden-strength fights, personality and eat choices, wounds, nemesis on a kill, remembered choices). Headless: 116 sagas, 9,976 new chapters, 0 dangling, every walk ends. Installed last in XianStoryX.install.
+- To do: sync XianDeep/XianDeepT/XianSoul/XianStoryX to Studio, more sagas/acts to reach ~20k, saga art keys (artKey) in Cin.art + art jobs, re-test, story web.
+
+
 ## Peak Martial v28 part 29 (place v732): a living world
 - **Hidden strength** (XianFate): fights no longer show realms. You get context clues ("the air is heavy", "their hands are shaking"). Mysterious people (old men, beggars, monks, blind, children) roll hidden strength: often a master, sometimes nobody. The real realm shows after the fight. Losing leaves a "defeat" wound.
 - **Skips become storylines** (XianScene): walking past an instant that matters to another story leads into that story (Sparrow, the world-child, Wen, the tea-stall master, the Coffin, Huo, Lian, Mo, Kang, the fallen star, Qingyu), with a lead-in line. The old detours stay as a fallback.

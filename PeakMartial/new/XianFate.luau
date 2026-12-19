@@ -219,9 +219,23 @@ local NPCNAME = { pebble = "Pebble", huo = "Old Huo", lan = "Lan Qiu", zhou = "Z
 -- is more likely a hidden master than a fool, and a beggar may be either. The real number shows only after the fight.
 local MYST = { "old man", "old woman", "old sweeper", "old drunk", "hermit", "beggar", "blind", "sweeper", "drunk", "monk", "stranger", "child", "granny", "fisherman", "woodcutter", "cripple", "nun", "tea" }
 local function mystery(text) text = tostring(text or ""):lower(); for _, w in ipairs(MYST) do if text:find(w, 1, true) then return true end end return false end
+-- v28 part 30: a fight with no named enemy used to take the arc's title ("Fight: The Ledger of Teeth"). Name them from what the choice says.
+local ROLEWORD = {
+	{ "grudge", "The One Who Wronged You" }, { "bandit", "A Road Bandit" }, { "thief", "The Thief" }, { "guard", "A Gate Guard" },
+	{ "assassin", "The Assassin" }, { "hunter", "The Hunter" }, { "beast", "A Wild Beast" }, { "wolf", "A Grey Wolf" }, { "elder", "The Elder" },
+	{ "disciple", "A Sect Disciple" }, { "young master", "The Young Master" }, { "merchant", "The Merchant's Guard" }, { "soldier", "A Soldier" },
+	{ "cultist", "A Cultist" }, { "demon", "A Lesser Demon" }, { "ghost", "The Ghost" }, { "corpse", "A Walking Corpse" }, { "monk", "The Monk" },
+	{ "rival", "Your Rival" }, { "champion", "The Champion" }, { "pirate", "A River Pirate" }, { "mercenar", "A Mercenary" }, { "slaver", "The Slaver" },
+}
+local STRANGER = { "A Hard-Faced Cultivator", "A Stranger With a Sword", "A Scarred Wanderer", "A Masked Fighter", "A Man Who Won't Give His Name", "A Woman in Grey" }
+function F.foeName(step, c)
+	local t = (tostring(c.title or "") .. " " .. tostring(c.desc or "")):lower()
+	for _, r in ipairs(ROLEWORD) do if t:find(r[1], 1, true) then return r[2] end end
+	return STRANGER[hash(tostring(step.id) .. tostring(c.title)) % #STRANGER + 1]
+end
 function F.foe(G, step, c)          -- who you would be fighting, and how strong they really are
 	local f = c.fight or {}
-	local name = f.name or (type(c.npc) == "table" and NPCNAME[c.npc.id]) or step.npcName or step.arcTitle or "Your enemy"
+	local name = f.name or (type(c.npc) == "table" and NPCNAME[c.npc.id]) or step.npcName or F.foeName(step, c)
 	local me = G.majorRealm or 0
 	local h = hash(tostring(step.id) .. tostring(c.title))
 	local blob = tostring(c.title) .. " " .. tostring(c.desc or "") .. " " .. tostring(f.name or "")

@@ -210,7 +210,10 @@ function B.open(ctx, P, Core, quest, npc)
 	local box = mk("ScrollingFrame", ov, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.5, 0), Size = U(1, -32, 1, -24), BackgroundColor3 = C3(15, 14, 21), BorderSizePixel = 0, ScrollBarThickness = 3, CanvasSize = U(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 201 })
 	round(box, 12); line(box, C3(60, 54, 80), 1); mk("UISizeConstraint", box, { MaxSize = V2(760, 560) })
 	mk("UIPadding", box, { PaddingTop = UDim.new(0, 16), PaddingBottom = UDim.new(0, 16), PaddingLeft = UDim.new(0, 18), PaddingRight = UDim.new(0, 18) })
-	mk("UIListLayout", box, { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder })
+	local bl = mk("UIListLayout", box, { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder })
+	box.AutomaticCanvasSize = Enum.AutomaticSize.None          -- v28 part 30: automatic sizing left the Close/Flee row below the scroll range
+	local function canvas() box.CanvasSize = U(0, 0, 0, bl.AbsoluteContentSize.Y + 40) end
+	bl:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(canvas); task.defer(canvas)
 	text(box, quest.name, 20, INK, BOLD)
 	pcall(function()          -- v28: a painted battle screen (your weapon, or your element)
 		local A = require(RS.XianArt)
@@ -308,7 +311,7 @@ function B.open(ctx, P, Core, quest, npc)
 	local function finish()
 		if s.over == "won" then
 			pcall(P.count, "fight"); Core.addMastery(G, 15)
-			if quest.onWin then for _, l in ipairs(quest.onWin() or {}) do say(l, "g") end; fb.Text = "Close"; for _, f in ipairs({ ctx.updateSidebar, ctx.saveG }) do pcall(f) end return end
+			if quest.onWin then for _, l in ipairs(quest.onWin() or {}) do say(l, "g") end; fb.Text = "Close"; gr.Visible = false; task.defer(function() box.CanvasPosition = V2(0, 1e5) end); for _, f in ipairs({ ctx.updateSidebar, ctx.saveG }) do pcall(f) end return end
 			G.inventory = G.inventory or {}
 			local got = {}
 			for _, i in ipairs(XQ.rollLoot(quest.npcTemplate and quest.npcTemplate.difficulty or 1, Core.hasSign(G, "reap") and 3 or 2)) do table.insert(G.inventory, i); table.insert(got, i.name) end
@@ -322,6 +325,8 @@ function B.open(ctx, P, Core, quest, npc)
 		end
 		for _, f in ipairs({ ctx.updateSidebar, ctx.saveG }) do pcall(f) end
 		fb.Text = "Close"
+		gr.Visible = false          -- v28 part 30: the fight is over, so hide the moves and bring Close into view
+		task.defer(function() box.CanvasPosition = V2(0, 1e5) end)
 		for _, id in ipairs({ "sect", "quest" }) do if P.rebuild[id] then pcall(P.rebuild[id]) end end
 	end
 	local busy = 0

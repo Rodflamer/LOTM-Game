@@ -44,6 +44,7 @@ M.GROUPS = {
 	{ key = "mind", types = { scholar = true }, t = "Study {who} instead of talking to them", d = "How they stand, what they hide, what they are afraid of. People are books with legs.", k = 0, tag = "knowledge", fx = { insight = 3 } },
 }
 local function groupGate(g) return function(G) local t = mtype(G); if t and g.types[t] then return true end; return g.darkOK and (insane(G) or M.broken(G)) or false end end
+M.groupGate = groupGate
 -- "Eat them": only a mind built for it, or one that has broken
 local function eatGate(G) local t = mtype(G); return (t and DARK[t]) or insane(G) or M.broken(G) or false end
 M.eatGate = eatGate
@@ -437,6 +438,7 @@ end
 function M.text(G, st, t)
 	local f = F(G)
 	if type(t) ~= "string" or type(st) ~= "table" then return t end
+	if rawget(st, "deep") then pcall(function() t = require(RS.XianDeep).text(G, st, t) end) end          -- v28 part 30: sagas remember what you did
 	if st.life then
 		local P = M.partners(G); local names = {}
 		for _, k in ipairs(P) do table.insert(names, M.LOVE[k][1]) end

@@ -940,5 +940,6 @@ function X.install(STEPS)
 			else warn("XianStoryX: " .. m.Name .. ": " .. tostring(B)) end
 		end
 	end
+	do local dok, de = pcall(function() return require(RS:WaitForChild("XianDeep", 10)).install(STEPS) end); if not dok then warn("XianDeep: " .. tostring(de)) end end          -- v28 part 30: short arcs grow sagas (last, so no padder touches them)
 end
 return X

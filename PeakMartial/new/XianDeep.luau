@@ -1,0 +1,275 @@
+-- XianDeep (v28 part 30): no story ends early any more. When a short arc reaches its way back to the road, it goes on as a saga
+-- of five acts (open, three roads of five chapters each, then what came of it). Each saga casts its own enemy, ally, treasure and
+-- faction from the arc it grew out of, so the same names come back act after act and what you did to them is remembered.
+-- Genre shapes (research notes in Obsidian "Peak Martial/19 Story craft research"): the auction and the secret realm (Martial Peak),
+-- a second life's foresight (Tales of Demons and Gods), the sealed god and the price of knowing (Lord of the Mysteries),
+-- a world and a Heaven that keep score and hate you for defying them (Lightning Is the Only Way, Paragon of Sin).
+-- Text and choices are built when they are first read, so twenty thousand chapters cost little until you walk them.
+local RS = game:GetService("ReplicatedStorage")
+local M = { ARCS = {}, LIST = {} }
+local NL = "\n"
+local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i)) % 2147483647 end return h end
+local function F(G) G.flags = G.flags or {}; return G.flags end
+local function pick(t, h) return t[h % #t + 1] end
+local function soul() local ok, S = pcall(function() return require(RS.XianSoul) end); return ok and S or nil end
+local function fill(t, d) return (t:gsub("{(%a+)}", function(k) local v = d[k]; return v ~= nil and tostring(v) or "{" .. k .. "}" end)) end
+local function nice(s) s = tostring(s or "the road"):gsub("_", " "); return s end
+
+-- ═════════════════════════════════════════ WHO A SAGA IS ABOUT (cast once per arc, from its title)
+local SUR = { "Li", "Wang", "Zhao", "Chen", "Lin", "Xu", "Su", "Han", "Gu", "Mo", "Yan", "Qin", "Shen", "Lu", "Feng", "Ye", "Tang", "Jiang", "Wei", "Huang", "Pei", "Ning", "Cao", "Ou" }
+local GIV = { "Tian", "Ming", "Rou", "Jian", "Xue", "Hao", "Lan", "Yun", "Ci", "Ling", "Shan", "Wu", "Yi", "Qiu", "Zhen", "Heng", "Kai", "Yao", "Sheng", "Ruo", "Bing", "Zhi", "Xian", "Ao" }
+local FOET = { "Young Master", "Elder", "Steward", "Envoy", "Hall Master", "Old Ancestor", "Third Prince", "Lady", "Patriarch", "Deacon", "Inspector", "Sword Lord" }
+local ALLY = { "a disciple named {n} who failed every exam but this one", "a hired blade called {n} who laughs at the wrong moments", "an apothecary's daughter called {n} who keeps a knife in her sleeve",
+	"a disgraced guard named {n} who still salutes out of habit", "a beggar boy who calls himself {n} and lies about everything except loyalty", "a one-armed swordswoman named {n}",
+	"a runaway scholar named {n} with ink on every finger", "a quiet mountain girl named {n} who can track a bird by its shadow", "an old servant named {n} who used to be someone important" }
+local WHO = { "an old man selling roasted chestnuts", "a blind woman with a zither", "a beggar who never begs", "a monk with a cracked bowl", "a child who knows too many names", "an old sweeper at the gate", "a drunk who is never quite drunk", "a fisherman with no river" }
+local MINION = { "{foeS}'s guards", "hired swords from {faction}", "{faction} enforcers", "masked men in grey", "{foeS}'s sworn brothers", "a pack of cultivators who work for coin" }
+local ADJ = { "Nine-Dragon", "Withered", "Azure", "Blood-Moon", "Silent", "Thousand-Year", "Starfall", "Hollow", "Burning", "Frost-Lotus", "Black Tortoise", "Heaven-Swallowing", "Ninth-Bell", "Ash-Crane" }
+local NOUN = { "Pearl", "Sword Embryo", "Scripture", "Core", "Seal", "Lamp", "Bell", "Root", "Mirror", "Pill", "Bone", "Map" }
+local FAC = { "the Crimson Cloud Sect", "the Myriad Treasure Pavilion", "the Iron Lotus Guild", "the Ninth Bell Temple", "the Jade Abyss Clan", "the House of Hanging Lanterns", "the Black River Gang",
+	"the Grey Moon Lodge", "the Heavenly Ledger Bureau", "the Seven Star Alliance", "the Bone Orchard Sect", "the Golden Scale Merchants" }
+local function cast(title, loc)
+	local h = hash(title)
+	local function nm(k) return SUR[(h // k) % #SUR + 1] .. " " .. GIV[(h // (k + 7)) % #GIV + 1] end
+	local foeS = nm(3)
+	local E = { arc = title, place = nice(loc), foeS = foeS, foe = FOET[(h // 11) % #FOET + 1] .. " " .. foeS, faction = FAC[(h // 13) % #FAC + 1],
+		item = "the " .. ADJ[(h // 17) % #ADJ + 1] .. " " .. NOUN[(h // 19) % #NOUN + 1], who = WHO[(h // 23) % #WHO + 1] }
+	local an = nm(29); if an == foeS then an = nm(31) end
+	E.allyN = an; E.ally = fill(ALLY[(h // 37) % #ALLY + 1], { n = an })
+	E.minion = fill(MINION[(h // 41) % #MINION + 1], E)
+	return E
+end
+
+-- ═════════════════════════════════════════ THE LOOK OF A PLACE (one line per chapter, by region)
+local SENSE = {
+	peak = { "Up here the wind tastes of iron and snow, and every breath costs something.", "Clouds move below you like a slow grey sea.", "Prayer flags crack in the wind, faded past any colour.", "The stone stairs are worn into bowls by a thousand years of feet.", "A crane lands on a pine branch and watches you with one red eye." },
+	water = { "The river talks to itself all night, and none of it is kind.", "Mist lies on the water so thick the boats seem to float on nothing.", "Wet rope, fish scales, lantern oil: the docks smell like money and drowning.", "Somewhere a ferryman is singing, badly, to keep the ghosts away.", "The water is clear enough to see the bones on the bottom." },
+	deep = { "The dark down here has weight. It sits on your shoulders like a hand.", "Water drips somewhere, slow as a clock.", "Old chisel marks cover the walls. Someone dug this place by hand, for years.", "Your torch makes the shadows dance, and some of them dance wrong.", "The air is warm and wet and smells of stone that has never seen the sun." },
+	war = { "Smoke from a hundred cooking fires hangs over the camp like a lid.", "Every face here is tired in the same way.", "A war drum beats somewhere, too slowly, like a heart about to stop.", "Broken spears are stacked by the gate for firewood.", "Crows sit on the palisade and wait. They are always right in the end." },
+	ruin = { "Vines have pulled down half the walls. The other half are only waiting.", "Carved faces look out from the stone, their eyes worn smooth.", "Dust lies over everything like snow that never melts.", "The silence here is old. It does not like being broken.", "A formation line still glows faintly in the floor, after a thousand years." },
+	wild = { "The forest is loud with insects and louder with things that eat insects.", "Sunlight comes down through the leaves in long green blades.", "Spirit herbs grow in the shade here. So do the snakes that guard them.", "The grass is taller than you, and it moves when there is no wind.", "A waterfall roars somewhere close, and the air is full of cold spray." },
+	town = { "Lanterns, hawkers, frying oil, a hundred arguments at once: the town never sleeps.", "Washing hangs between the upper windows like flags of a poor country.", "A bell sells something nobody wants. A child sells something nobody should.", "The gutters run with rain and rumour.", "Every inn here has a back door, and every back door has a man watching it." },
+	road = { "The road unrolls ahead, grey and patient.", "Milestones lean at angles, half their names worn away.", "A merchant caravan passes, bells ringing, guards counting you with their eyes.", "Dust, sky, and the long ache of walking.", "A shrine by the road has fresh incense. Someone passed here not long ago." },
+}
+
+-- ═════════════════════════════════════════ HOW YOU GO ABOUT IT (three ways down every road)
+-- go = the way forward, alt = the same way with a harder or softer heart. One entry per stage (1 to 5).
+local STYLE = {
+	bold = { k = 0, fx = { mastery = 1 }, tag = "courage",
+		how = { { "You walk straight in. If anyone wants to stop you, they will have to do it to your face.", "You don't hide. Hiding is for people with something to lose, and you have decided you don't." },
+			{ "You meet it head on, the way water meets a rock: again and again until one of you breaks.", "You plant your feet. Whatever this is, it is going to go through you or not at all." },
+			{ "It is not what you thought. You stand there and make yourself look at it anyway.", "The truth hits like a fist. You let it, and stay standing." },
+			{ "Everything is on fire, and you walk into the middle of it because someone has to.", "There is no clever way out of this. There is only through." },
+			{ "You finish it the way you started it: in the open, with everyone watching.", "When it is over, your hands are steady. You are a little surprised by that." } },
+		go = { { "Walk straight in", "No tricks. Let them see you coming." }, { "Break through", "The obstacle is only as strong as you let it be." }, { "Face what you've learned", "Ugly truths don't get prettier for waiting." }, { "Stand your ground", "Someone has to be the wall." }, { "End it openly", "Win where everyone can see it." } },
+		alt = { { "Kick the door in", "Loud, rude, effective." }, { "Make an example of someone", "Fear travels faster than you do." }, { "Demand answers with a blade", "Politeness has had its chance." }, { "Charge, alone", "You don't wait for anyone." }, { "Leave nothing standing", "Finish it so it stays finished." } } },
+	sly = { k = -2, fx = { insight = 1 }, tag = "guile",
+		how = { { "You go in sideways: a borrowed coat, a false name, a smile you don't mean.", "You listen first. People tell you everything if you let them think you're stupid." },
+			{ "You find the crack in it and slide a knife in, gently.", "You don't fight the obstacle. You make it somebody else's problem." },
+			{ "You knew something was wrong. You just didn't know it was this wrong.", "Your lie and their lie meet in the middle and recognise each other." },
+			{ "You keep three plans in your head and two of them are already burning.", "The trap is closing. The only question is whose trap it is." },
+			{ "When it ends, it ends quietly, the way the best knives do.", "Nobody will ever know exactly what you did here. That is the point." } },
+		go = { { "Go in disguised", "A different name, a different walk." }, { "Find the weak point", "Everything has one. Everyone too." }, { "Use what you've learned", "A secret is a key. Find the lock." }, { "Spring your own trap first", "Be the one holding the rope." }, { "End it in the dark", "No witnesses, no songs." } },
+		alt = { { "Bribe your way in", "Every door has a price." }, { "Set them against each other", "Let your enemies do the work." }, { "Sell the secret to the highest bidder", "Information is the only coin that grows." }, { "Sacrifice a pawn", "Someone has to be caught. Make sure it isn't you." }, { "Frame someone else for it", "The story they tell afterwards will be your story." } } },
+	kind = { k = 3, fx = { harmony = 1 }, tag = "mercy",
+		how = { { "You talk to the people nobody bothers to talk to: the cook, the gatekeeper, the widow at the well.", "You offer help first and ask questions later. It opens more doors than threats do." },
+			{ "You get people out of the way before anything else. It costs you time. You pay it.", "Every person you help becomes a pair of eyes that is on your side." },
+			{ "The truth is sad more than it is wicked. You hold on to that.", "You learn why they did it. It doesn't make it right. It makes it human." },
+			{ "You keep everyone together while the world comes apart around you.", "You choose the people over the prize, and hope you won't regret it." },
+			{ "You end it with as few graves as you can manage.", "When it is over, the people you saved come out one by one to see the sky." } },
+		go = { { "Ask the ones nobody asks", "Servants see everything." }, { "Get the innocent clear first", "The fight can wait. They can't." }, { "Try to understand them", "Every enemy was somebody's child." }, { "Protect the others", "Your back is their shield now." }, { "End it with mercy", "Fewer graves. Always fewer graves." } },
+		alt = { { "Pay for everyone's dinner", "Kindness is cheap. Gratitude isn't." }, { "Take a blow meant for someone else", "It hurts. It also matters." }, { "Forgive what you just learned", "Carrying it would only slow you down." }, { "Stay behind so others can run", "Someone has to be last out." }, { "Offer your enemy a way out", "Even now. Especially now." } } },
+}
+local STYLES = { "bold", "sly", "kind" }
+M.STYLE = STYLE
+
+-- ═════════════════════════════════════════ BUILDING A SAGA
+M.TYPES = require(RS:WaitForChild("XianDeepT"))
+M.MIN = 60          -- arcs with fewer chapters than this grow a saga
+local PH = { {}, {}, {}, {}, {} }
+for i, T in ipairs(M.TYPES) do table.insert(PH[T.ph], i) end
+local ROMAN = { "I", "II", "III", "IV", "V" }
+local SKIPARC = { "^People of the Road", "^Romance", "^Hunted", "^The Heavens", "^Old Wounds", "^More Than One", "^HARD", "^Fate$", "BREAKS LOOSE", "^Detour", "^The Watcher" }
+local ENTRY = "You think it's over. You walk away from {arc} the way you walk away from everything, without looking back.\n\nBut stories don't end just because you've stopped listening to them. A week later, on the road out of {place}, you hear a name for the first time: {foe}, of {faction}. They are looking for {item}. And somebody has told them that you know where it is.\n\nThat night, at the inn, {ally} sits down across from you without asking and says: 'You're the one they're hunting, aren't you? Good. So am I.'"
+local function sid(k, a, s, b)
+	if s == -1 then return "dp_" .. k end
+	if s == 0 then return ("dp_%s_%do"):format(k, a) end
+	if s == 6 then return ("dp_%s_%dx"):format(k, a) end
+	return ("dp_%s_%d%s%d"):format(k, a, ("abc"):sub(b, b), s)
+end
+local function region(loc) local W; pcall(function() W = require(RS.XianWander) end); return W and W.region(loc) or "road" end
+local function ch(t, d, k, to, o) local c = { title = t, desc = d, karma = k, leadsTo = to }; for kk, v in pairs(o or {}) do c[kk] = v end; return c end
+
+local function words(st)
+	local d = st.deep; local E = M.ARCS[d.k]; local h = hash(st.id)
+	local T = d.a > 0 and M.TYPES[E.acts[d.a]] or nil
+	local out = {}
+	if d.s == -1 then table.insert(out, ENTRY)
+	elseif d.s == 0 then table.insert(out, T.o)
+	elseif d.s == 6 then table.insert(out, T.x)
+	else table.insert(out, T.s[d.s]); table.insert(out, pick(SENSE[E.reg] or SENSE.road, h // 7)); table.insert(out, pick(STYLE[STYLES[d.b]].how[d.s], h)) end
+	if d.s == 0 or d.s == 6 then table.insert(out, pick(SENSE[E.reg] or SENSE.road, h // 7)) end
+	return fill(table.concat(out, NL .. NL), E)
+end
+
+local function choices(st)
+	local d = st.deep; local k, a, s, b = d.k, d.a, d.s, d.b
+	local E = M.ARCS[k]; local h = hash(st.id)
+	local So = soul()
+	local L = {}
+	local function add(c) table.insert(L, c) end
+	if s == -1 then
+		add(ch("Follow the story", "It isn't finished with you. You might as well find out how it ends.", 0, sid(k, 1, 0), { flag = "dp_" .. k .. "_in" }))
+		add(ch("Take " .. E.allyN .. " with you", "Two people hunted by the same enemy might as well walk the same road.", 2, sid(k, 1, 0), { flag = "dp_" .. k .. "_ally", tag = "bond" }))
+		add(ch("Let it go", "Not every story needs you in it. This one will go on without you.", 0, "__return", { flag = "dp_" .. k .. "_left" }))
+		return L
+	end
+	local T = M.TYPES[E.acts[a]]
+	if s == 0 then
+		for bb = 1, 3 do local sty = STYLE[STYLES[bb]]; add(ch(fill(T.br[bb], E), sty.go[1][2], sty.k, sid(k, a, 1, bb), { tag = sty.tag, fx = sty.fx })) end
+		if a >= 2 then add(ch("Walk away from all of this", "The story will go on without you. Stories do.", 0, "__return", { flag = "dp_" .. k .. "_left" })) end
+		return L
+	end
+	if s == 6 then
+		if a < 5 then
+			add(ch("Press on", "There is more of this story, and it is coming whether you are ready or not.", 0, sid(k, a + 1, 0)))
+			add(ch("Rest first, and tend your wounds", "One night of sleep. Maybe two.", 1, sid(k, a + 1, 0), { fx = { hp = 20 } }))
+			add(ch("Walk away now", "You have done enough. Let someone else carry the rest.", 0, "__return", { flag = "dp_" .. k .. "_left" }))
+		else
+			local done = { flag = "dp_" .. k .. "_done" }
+			add(ch("Take " .. E.item .. " for yourself", "You bled for it. It's yours.", -3, "__return", { flag = "dp_" .. k .. "_power", fx = { insight = 4, mastery = 4, flag = done.flag }, major = true, recap = "You took " .. E.item .. " for yourself." }))
+			add(ch("Destroy " .. E.item, "Nobody should have this. Not even you.", 8, "__return", { flag = "dp_" .. k .. "_destroy", fx = { harmony = 4, flag = done.flag }, major = true, recap = "You destroyed " .. E.item .. "." }))
+			add(ch("Give " .. E.item .. " to " .. E.allyN, "They stood with you all the way here. Let them carry it.", 5, "__return", { flag = "dp_" .. k .. "_gift", fx = { harmony = 3, flag = done.flag }, major = true, recap = "You gave " .. E.item .. " to " .. E.allyN .. "." }))
+			add(ch("Kill " .. E.foeS, "End it. Here. Forever.", -10, "__return", { flag = "dpq_nem_" .. k, fight = { name = E.foe }, fx = { flag = done.flag }, major = true, tag = "ruthless", recap = "You killed " .. E.foe .. "." }))
+			add(ch("Let " .. E.foeS .. " go", "They have lost everything already. That will have to be enough.", 6, "__return", { flag = "dp_" .. k .. "_spare", fx = { flag = done.flag }, major = true, tag = "mercy", recap = "You let " .. E.foe .. " walk away." }))
+		end
+		return L
+	end
+	-- one of the five beats on one of the three roads
+	local sty = STYLE[STYLES[b]]
+	local nxt = s < 5 and sid(k, a, s + 1, b) or sid(k, a, 6)
+	local other = b % 3 + 1
+	local altK = b == 3 and 5 or -5
+	local alt = ch(sty.alt[s][1], sty.alt[s][2], altK, nxt, { tag = b == 3 and "mercy" or "ruthless", fx = b == 2 and { stones = 4 } or b == 1 and { mastery = 2, hp = -8 } or { harmony = 2 } })
+	if b ~= 3 and altK < 0 and s >= 2 then alt.flag = "lx_hurt_dp" .. k .. a .. b .. s end          -- cruelty is written in Heaven's ledger
+	if s == 4 then alt.flag = "dpq_tr_" .. T.tr .. "_" .. k .. a; alt.desc ..= " It will cost you something that doesn't heal." end
+	add(ch(sty.go[s][1], sty.go[s][2], sty.k, nxt, { tag = sty.tag, fx = sty.fx }))
+	add(alt)
+	add(ch("Try another way: " .. fill(T.br[other], E):lower(), "Change your approach before it's too late.", 0, s < 5 and sid(k, a, s + 1, other) or nxt))
+	if s == 2 then
+		local foeName = T.key == "master" and E.who:gsub("^%l", string.upper) or E.minion:gsub("^%l", string.upper)
+		add(ch("Fight " .. foeName, "Nobody tells you how strong they are. You'll find out.", -1, nxt, { fight = { name = foeName }, flag = "dp_" .. k .. "_fought" .. a }))
+	elseif s == 3 and So and So.GROUPS and So.groupGate then
+		local g = So.GROUPS[h % #So.GROUPS + 1]
+		add(ch(fill(g.t, { who = E.foeS }), g.d, g.k, nxt, { tag = g.tag, fx = g.fx, pers = g.key, gate = So.groupGate(g), hidden = true, flag = g.flag and (g.flag .. "_dp" .. k .. a) or nil }))
+	elseif s == 4 then
+		add(ch("Cut " .. E.foeS .. " down", "Not the end of them. But they will carry what you give them today.", -3, nxt, { fight = { name = E.foe }, flag = "dp_" .. k .. "_hurt", tag = "courage" }))
+		if So and So.eatGate then add(ch("Eat one of " .. E.minion, "They caught one. Nobody is watching. You are so hungry.", -15, nxt, { fight = { name = "A captive from " .. E.faction }, gate = So.eatGate, pers = "eat", hidden = true, tag = "hunger", flag = "lx_ate_dp" .. k .. a })) end
+	end
+	return L
+end
+
+local MT = { __index = function(st, key)
+	if key == "logText" then return words(st) end
+	if key == "choices" then local c = choices(st); rawset(st, "choices", c); return c end
+	if key == "desc" then return "" end
+	return nil
+end }
+local function mk(STEPS, E, k, a, s, b)
+	local id = sid(k, a, s, b)
+	local T = a > 0 and M.TYPES[E.acts[a]] or nil
+	local title = s == -1 and "What Came After" or s == 0 and ("Act " .. ROMAN[a] .. ": " .. fill(T.name, E)) or s == 6 and (fill(T.name, E) .. ": What It Cost") or fill(T.t[s], E)
+	local st = setmetatable({ id = id, title = title, branchName = s >= 1 and s <= 5 and fill(T.br[b], E) or title, logTitle = title, location = E.loc, arcTitle = E.arc,
+		noInstants = true, noLoops = true, bespoke = true, tenDone = true, deep = { k = k, a = a, s = s, b = b },
+		artKey = T and ("dp_" .. T.key .. "_" .. (s == 0 and "o" or s == 6 and "x" or tostring(s))) or nil }, MT)
+	STEPS[id] = st
+	return 1
+end
+
+function M.install(STEPS)
+	local arcs, order = {}, {}
+	for id, s in pairs(STEPS) do
+		if type(id) == "string" and type(s) == "table" and type(s.arcTitle) == "string" and not rawget(s, "deep") then
+			local a = arcs[s.arcTitle]
+			if not a then a = { n = 0, ids = {}, ok = true }; arcs[s.arcTitle] = a; table.insert(order, s.arcTitle) end
+			a.n += 1; table.insert(a.ids, id)
+			if s.hard or id:match("^hard_") or s.life or s.people or id:match("^pm_pro") then a.ok = false end
+			local loc = s.location
+			if loc == "void" or loc == "real_world" or loc == "white_room" or loc == "within" then a.ok = false end
+			if type(loc) == "string" and not a.loc then a.loc = loc end
+		end
+	end
+	table.sort(order)
+	local made, sagas = 0, 0
+	for _, title in ipairs(order) do
+		local a = arcs[title]
+		local skip = not a.ok or a.n >= M.MIN
+		for _, p in ipairs(SKIPARC) do if title:find(p) then skip = true end end
+		if not skip then
+			local exits = {}
+			for _, id in ipairs(a.ids) do
+				local s = STEPS[id]
+				if not s.ending and not s.badEnding and type(s.choices) == "table" then
+					for _, c in ipairs(s.choices) do if type(c) == "table" and c.leadsTo == "__return" and not c.side and not c.genEntry and not c.setPath then table.insert(exits, c) end end
+				end
+			end
+			if #exits > 0 then
+				local k = ("%06x"):format(hash(title) % 16777216)
+				local E = cast(title, a.loc); E.loc = a.loc or "road"; E.reg = region(a.loc); E.k = k
+				local h = hash(title .. "acts"); E.acts = {}
+				for p = 1, 5 do local pool = PH[p]; E.acts[p] = pool[(h // (p * 7 + 3)) % #pool + 1] end
+				M.ARCS[k] = E; table.insert(M.LIST, k)
+				for _, c in ipairs(exits) do c.leadsTo = sid(k, 0, -1) end          -- the arc's ways out now lead on into its saga
+				made += mk(STEPS, E, k, 0, -1, 0)
+				for ai = 1, 5 do
+					made += mk(STEPS, E, k, ai, 0, 0)
+					for bb = 1, 3 do for ss = 1, 5 do made += mk(STEPS, E, k, ai, ss, bb) end end
+					made += mk(STEPS, E, k, ai, 6, 0)
+				end
+				sagas += 1
+			end
+		end
+	end
+	M.made = { chapters = made, sagas = sagas }
+	return made
+end
+
+-- ═════════════════════════════════════════ WHAT YOU DID STAYS WITH YOU
+local function process(G)
+	local f = F(G); local todo = {}
+	for key, v in pairs(f) do if v == true and type(key) == "string" and key:match("^dpq_") then table.insert(todo, key) end end
+	local So = soul()
+	for _, key in ipairs(todo) do
+		f[key] = nil
+		local kind, k = key:match("^dpq_tr_(%a+)_(%x%x%x%x%x%x)")
+		if kind and So and So.trauma then local E = M.ARCS[k]; pcall(So.trauma, G, kind, "what happened in the story of " .. (E and E.arc or "that place")) end
+		local nk = key:match("^dpq_nem_(%x+)$")
+		if nk then
+			local E = M.ARCS[nk]
+			f["lx_hurt_dpkill_" .. nk] = true; f["dp_" .. nk .. "_killed"] = true
+			if E and So and So.NEM and So.makeNemesis and hash(nk) % 3 == 0 then
+				local key2 = "dp_" .. nk
+				So.NEM[key2] = So.NEM[key2] or { name = E.faction, look = "riders in " .. E.faction .. "'s colours, with " .. E.foeS .. "'s name stitched in black on their sleeves", group = true, strong = 2 }
+				pcall(So.makeNemesis, G, key2, "You killed " .. E.foe .. ", and " .. E.faction .. " has sworn to bury you beside them.")
+			end
+		end
+	end
+end
+M.process = process
+function M.text(G, st, t)
+	pcall(process, G)
+	local d = rawget(st, "deep"); if type(d) ~= "table" or type(t) ~= "string" then return t end
+	local f = F(G); local E = M.ARCS[d.k]; if not E then return t end
+	local k = d.k
+	local mem = {}
+	if d.s == 0 and d.a >= 2 then
+		if f["dp_" .. k .. "_hurt"] then table.insert(mem, E.foeS .. " still carries the wound you gave them. They have not forgiven it, and they have not forgotten your face.") end
+		if f["dp_" .. k .. "_ally"] then table.insert(mem, E.allyN .. " is still beside you, as they have been since the inn on the road out of " .. E.place .. ".") end
+		for ai = 1, d.a - 1 do if f["lx_ate_dp" .. k .. ai] then table.insert(mem, "People have started whispering about what you ate. They step aside when you pass, and do not look at your mouth."); break end end
+		for ai = 1, d.a - 1 do if f["dp_" .. k .. "_fought" .. ai] then table.insert(mem, "Word of the fight has spread. Some people want to test you now. Some just want to stay out of your way."); break end end
+	end
+	if #mem == 0 then return t end
+	return table.concat(mem, " ") .. NL .. NL .. t
+end
+
+return M
