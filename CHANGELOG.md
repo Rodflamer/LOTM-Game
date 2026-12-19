@@ -22,6 +22,14 @@ Rules:
 
 ---
 
+## v28 part 27: arrivals and returning faces (2026-12-19)
+- New module XianArrivals. **The first time you reach each of 16 great places, you get a hand-written arrival chapter** before the story goes on: Stonegate, the Sealed Throne, the Shattered Waystone, the Dark Ravine, the northern caves, the great formation, the Cold Peak, the eastern valley, the abandoned village, the sect war, Ironveil, the mountain temple, the First Archive, the Demon Market, the cursed village and the Ninefold Ferry. Each has 3 choices with their own flags (arr_*) and rewards. You skip the arrival if you start in that place.
+- **People from part 26's side roads come back** about 8 chapters after you met them:
+  - the boy, grown into a cultivator, who asks whether walking past was worth it
+  - the stranger in the borrowed coat, now doing well from what you skipped (killing them is a fight)
+  - the rival with good boots, who warns you that their sect has your name on a list
+- Synced to Studio (hash checked), saved. Untested in play.
+
 ## v28 part 26: the story between the story (2026-12-19)
 - New module XianScene. **Instant actions now continue the scene.** Every instant action plays out with the people who are actually there: your worshippers in the catacombs, the traders in a market, the miners in Ironveil. It also gives you a thought or plan (buying the truth makes you plan to get more from one of your worshippers). That plan opens a follow-up action in the same chapter, and what you take from it is mentioned when you leave.
 - **Skipping things has consequences.** If you leave a chapter with instant actions undone, sometimes (about 1 road in 4, at most once per kind) what you walked past follows you into a 2-chapter detour before you go back to your road. There are four kinds:
