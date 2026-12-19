@@ -270,6 +270,9 @@ end
 
 -- may this choice be taken? (one rule, used by the screen and by the tests)
 function X.allowed(G, c, step)
+	do local S = X._S; local t = c.leadsTo and S and S.STEPS and S.STEPS[c.leadsTo]          -- v28 part 25: a road that needs someone you killed is closed
+		if t then local ok, who = pcall(function() return require(RS.XianMind).deadIn(G, (t.logText or "") .. " " .. (t.desc or "") .. " " .. (t.title or "")) end)
+			if ok and who then return false, who .. " is dead. You killed them, and this road died with them." end end end
 	do local pok, pw = pcall(function() return require(RS.XianPower) end); if pok and pw then local ok, why = pw.allowed(G, c); if not ok then return false, why end end end          -- v22: some roads need the strength to walk them
 	local _, total = X.loopsDone(G, step)
 	local ok, why = X.check(G, c.req, step)

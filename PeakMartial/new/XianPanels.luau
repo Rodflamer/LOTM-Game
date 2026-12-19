@@ -525,6 +525,15 @@ P.TOUR = {
 	store = "Passes and boosts.",
 	updates = "What changed in each update.",
 }
+local function cinePause(sg, pg)          -- v28 part 25: the tutorial and cinematic mode can't share the screen; pause cinematic mode until the tour ends
+	local c = pg:FindFirstChild("XianCinema"); if c then c:Destroy() end
+	if G.flags and G.flags.cineMode then
+		G.flags.cineMode = nil
+		local back = false
+		local function restore() if back then return end; back = true; G.flags.cineMode = true end
+		sg.Destroying:Connect(restore); sg.AncestryChanged:Connect(function() if not sg.Parent then restore() end end)
+	end
+end
 function P.tutorial(force)
 	G.flags = G.flags or {}
 	if not force and (G.flags.tutorialDone or G.flags.tutorial11) then return end
@@ -545,6 +554,7 @@ function P.tutorial(force)
 	local total = #steps - 2
 	G._tour = true; pcall(N.redraw)
 	local sg = mk("ScreenGui", pg, { Name = "XianTutorial", DisplayOrder = 80, IgnoreGuiInset = ctx.gui and ctx.gui.IgnoreGuiInset or false, ResetOnSpawn = false })
+	cinePause(sg, pg)
 	local sh = {}
 	for j = 1, 4 do sh[j] = mk("TextButton", sg, { Text = "", AutoButtonColor = false, BackgroundColor3 = C3(4, 3, 10), BackgroundTransparency = 0.3, BorderSizePixel = 0, Size = U() }) end
 	local oldTip = pg:FindFirstChild("XianTip"); if oldTip then oldTip:Destroy() end
@@ -624,6 +634,7 @@ function P.tutorialCards(force)
 	local pg = Players.LocalPlayer.PlayerGui
 	if pg:FindFirstChild("XianTutorial") then return end
 	local sg = mk("ScreenGui", pg, { Name = "XianTutorial", DisplayOrder = 80, IgnoreGuiInset = true, ResetOnSpawn = false })
+	cinePause(sg, pg)
 	local f = card(sg, GOLD, 16); f.AnchorPoint = V2(0.5, 1); f.Position = U(0.5, 0, 1, -24); f.Size = U(0, 460, 0, 0); mk("UISizeConstraint", f, { MaxSize = V2(460, 400) }); f.BackgroundColor3 = C3(14, 10, 26)
 	local t = text(f, "", 18, GOLD, BOLD); local b = text(f, "", 14, INK); local dots = text(f, "", 12, DIM)
 	local r = row(f, 36)

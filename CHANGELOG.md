@@ -22,6 +22,12 @@ Rules:
 
 ---
 
+## 2026-12-19 Peak Martial v28 part 25: tutorial vs cinematic mode, the voice's kills are real
+- Opening the tutorial while cinematic mode is on no longer traps the player: the tutorial closes the cinema screen and pauses cinematic mode until the tour ends (XianPanels cinePause).
+- THE OTHER VOICE's choice is now a real fight (story people one realm above you). Win and they die: a remembered NPC is marked dead; a story person (Dao Wei, Bao, Lin Yao, Riv, Shan, Bai Feng, Xian) goes into flags.voiceKilled, every road whose chapter needs them is closed ("X is dead. You killed them, and this road died with them."), and the chapter leaves by a road that does not need them. Lose and nothing happens. No NPC is truly essential: the fallback road keeps the story moving.
+- Synced to Studio (hash checked).
+
+
 ## 2026-12-18 Peak Martial v28 part 24: the other voice
 - XianMind.otherVoice: a broken mind (unhinged state; Deranged at 40% Strain; Paranoid, Feral, Vengeful at 60%; Hollow at 70%; anyone at 85%) hears a second voice. In about one chapter in four (not the White Room, real world, hubs, crossroads or endings) it adds its own choice, titled THE OTHER VOICE: "...", always pinned on show, usually telling you to kill someone: a named story person or remembered NPC in the chapter (Dao Wei, Bao, Lin Yao, Riv, Shan, Bai Feng...), a role in the scene (the innkeeper, the elder... never a child), or whoever speaks next.
 - Obeying it: karma -8, madness +6, light -3, voiceObeyed counter; story people survive (wounded, fleeing, and they remember), a remembered NPC becomes a sworn enemy (att -9) and the world records why. The story then carries on down the chapter's normal road. Ignoring it costs nothing.

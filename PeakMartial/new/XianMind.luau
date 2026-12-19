@@ -326,6 +326,11 @@ local SAY = {
 	{ "%s is lying to you. You know what to do with liars.", "%s will betray you. Do it first." },
 	{ "Nobody would miss %s. I'd be quiet for a whole day. Promise.", "Do %s, and I'll stop talking. For a while." },
 }
+function M.deadIn(G, text)          -- v28 part 25: the story person you killed, if this text needs them
+	local k = F(G).voiceKilled; if type(k) ~= "table" or type(text) ~= "string" then return nil end
+	for who in pairs(k) do if text:find("%f[%a]" .. who .. "%f[%A]") then return who end end
+	return nil
+end
 function M.insane(G)
 	if M.state(G) == "unhinged" then return true end
 	local id = M.type(G); local need = id and DARK[id]
@@ -347,15 +352,25 @@ function M.otherVoice(G, step)
 	local story = who ~= nil
 	local line
 	if story then local set = SAY[(h // 4) % #SAY + 1]; line = set[(h // 16) % #set + 1]:format(who) else line = ANON[(h // 4) % #ANON + 1] end
-	return { title = "THE OTHER VOICE: \"" .. line:sub(1, 1):upper() .. line:sub(2) .. "\"", otherVoice = true, voiceWho = who, voiceId = named and named.id, karma = -8, tone = "cruel", tag = "ruthless", leadsTo = base.leadsTo,
-		desc = story and ("You move before you decide to. For a moment you are watching your own hands go for " .. who .. ". When it is over, " .. who .. " is bleeding, alive, and running, and the look on their face is one you will see again. The voice laughs for a long time.")
-			or "You do what it wants. Afterwards you cannot quite remember the face. The voice is quiet. Satisfied. For now." }
+	local isStory = false; for _, n in ipairs(NAMED) do if n == who then isStory = true end end          -- v28 part 25: a real fight; win it and they are dead
+	return { title = "THE OTHER VOICE: \"" .. line:sub(1, 1):upper() .. line:sub(2) .. "\"", otherVoice = true, voiceWho = who, voiceId = named and named.id, voiceStory = isStory, karma = -8, tone = "cruel", tag = "ruthless", leadsTo = base.leadsTo,
+		fight = { name = who and (who:sub(1, 1):upper() .. who:sub(2)) or "Whoever spoke last", realm = isStory and 1 or (story and 0 or -1) },
+		desc = story and ("Go for " .. who .. ". You will have to win the fight. If you do, " .. who .. " is dead, for good, and any story that needed them dies with them. Lose, and nothing happens but the voice laughing.")
+			or "Do what it wants. You will have to win the fight. Afterwards you will not quite remember the face. The voice will be quiet. Satisfied. For now." }
 end
 function M.onChoice(G, c, step, S)
 	if c.otherVoice then          -- v28 part 24: listening feeds the madness; a named person now fears and hates you
 		local f = F(G); f.mMad = math.clamp((f.mMad or 0) + 6, 0, 120); f.mLight = math.clamp((f.mLight or 0) - 3, 0, 120); f.voiceObeyed = (f.voiceObeyed or 0) + 1
-		local w = G.world; if w and c.voiceId and w.people and w.people[c.voiceId] then w.people[c.voiceId].att = -9; table.insert(w.facts or {}, 1, "You turned on " .. tostring(c.voiceWho) .. " because a voice told you to.") end
-		pcall(S.addLog, "You listened to the other voice.")
+		local who = c.voiceWho
+		local w = G.world; if w and c.voiceId and w.people and w.people[c.voiceId] then w.people[c.voiceId].alive = false; w.people[c.voiceId].att = -9 end
+		if w and who then table.insert(w.facts or {}, 1, "You killed " .. who .. " because a voice told you to.") end
+		if c.voiceStory and who then          -- a story person is gone: every road that needs them is closed, and this chapter leaves by one that doesn't
+			f.voiceKilled = f.voiceKilled or {}; f.voiceKilled[who] = true
+			local ST = S and S.STEPS
+			local function needs(id) local t = ST and ST[id]; return t and M.deadIn(G, (t.logText or "") .. " " .. (t.desc or "") .. " " .. (t.title or "")) ~= nil end
+			if needs(c.leadsTo) then for _, o in ipairs((step and step.choices) or {}) do if o.leadsTo and o.leadsTo ~= "__return" and not needs(o.leadsTo) then c.leadsTo = o.leadsTo; break end end end
+			pcall(S.addLog, who .. " is dead. You killed them. Whatever story they were part of is over.")
+		else pcall(S.addLog, "You listened to the other voice.") end
 	end
 	local id = M.type(G); if not id then return end
 	local d = M.weigh(G, c)
