@@ -11,7 +11,7 @@ local function F(G) G.flags = G.flags or {}; return G.flags end
 local function soul() local ok, s = pcall(function() return require(RS.XianSoul) end); return ok and s or nil end
 local function ch(t, d, k, o) local c = { title = t, desc = d, karma = k, leadsTo = "__return" }; for kk, v in pairs(o or {}) do c[kk] = v end; return c end
 local function node(id, title, text, choices, loc, arc)
-	M.STEPS[id] = { id = id, title = title, branchName = title, logTitle = title, logText = text, desc = "", location = loc, choices = choices, noInstants = true, noLoops = true, people = true, arcTitle = arc }
+	M.STEPS[id] = { id = id, title = title, branchName = title, logTitle = title, logText = text, desc = "", location = loc, choices = choices, noInstants = true, noLoops = true, bespoke = true, tenDone = true, people = true, arcTitle = arc }
 end
 local function eatGate(G) local s = soul(); return s and s.eatGate and s.eatGate(G) or false end
 local function darkGate(G) local s = soul(); return (s and s.eatGate and s.eatGate(G)) or (G.karma or 0) <= -40 end

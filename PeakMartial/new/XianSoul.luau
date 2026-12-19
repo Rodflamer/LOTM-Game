@@ -24,7 +24,7 @@ local function count(t) local n = 0; if type(t) == "table" then for _ in pairs(t
 local function ch(t, d, k, to, o) local c = { title = t, desc = d, karma = k, leadsTo = to or "__return" }; for kk, v in pairs(o or {}) do c[kk] = v end; return c end
 local function node(id, title, text, choices, o)
 	o = o or {}
-	local s = { id = id, title = title, branchName = title, logTitle = title, logText = text, desc = o.desc or "", location = o.loc or "road", choices = choices, noInstants = true, noLoops = true, life = true, arcTitle = o.arc, route = o.route, fx = o.fx }
+	local s = { id = id, title = title, branchName = title, logTitle = title, logText = text, desc = o.desc or "", location = o.loc or "road", choices = choices, noInstants = true, noLoops = true, bespoke = true, tenDone = true, life = true, arcTitle = o.arc, route = o.route, fx = o.fx }
 	M.STEPS[id] = s
 	return s
 end

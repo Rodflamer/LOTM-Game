@@ -36,6 +36,8 @@ Rules:
 - **XianArcs8**: the Child Who Was a World (merge, bloom, daughter, ruin, devour), the Old Man with the Tea Stall (secret master or nobody), the Coffin Under the Mountain, the Star That Fell, and new cast Lian Shuang, Bai Qingyu and Mo Han.
 - **XianArcs9**: a long origin saga for every path.
 - **Art**: the job order now goes pre-install chapters first, then arcs in play order.
+- **Fix (place v733)**: the new scenes are marked bespoke, so the generic detour and ten-choice padders no longer bury them under unrelated choices ("Let the stray dog follow you" in a merchant scene).
+- **Story web**: added sections for the living world and the people of the road, plus legend colours, and refreshed the balance and "still thin" sections. map/build.py turns storymap.json into the page data.
 
 
 ## v28 part 28: the cast (2026-12-19)

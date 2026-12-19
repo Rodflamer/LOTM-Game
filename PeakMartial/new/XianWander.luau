@@ -13,7 +13,7 @@ local function ch(c)
 end
 local function step(id, title, text, choices, loc, arc)
 	local cs = {}; for _, c in ipairs(choices) do table.insert(cs, ch(c)) end
-	M.STEPS[id] = { id = id, title = title, branchName = title, logTitle = title, logText = text, desc = "", location = loc, choices = cs, noInstants = true, noLoops = true, wander = true, arcTitle = arc }
+	M.STEPS[id] = { id = id, title = title, branchName = title, logTitle = title, logText = text, desc = "", location = loc, choices = cs, noInstants = true, noLoops = true, bespoke = true, wander = true, arcTitle = arc }
 end
 -- { key, region, loc, title, text, deep = { title, text, choices }, npc = { short, title, text, choices } }
 local function place(p)
