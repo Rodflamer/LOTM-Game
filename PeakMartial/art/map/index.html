@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Martial story web</title>
+<meta name="claude:search" content="An interactive map of every chapter and choice in the cultivation game Peak Martial, drawn as a spider web of story arcs, places and characters. Click a strand to read its chapters and follow choices from one chapter to the next. Includes an explanation of how the story systems work and where the story is still thin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e1311;--panel:#151c19;--line:#26312c;--ink:#e9efe9;--dim:#9fb1a7;--jade:#45c495;--red:#e5483c;--gold:#e8b64c;--blue:#6aa6ff;--violet:#b48cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Shippori Mincho",Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}h3{font-size:20px;margin:18px 0 6px}
+a{color:var(--jade)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:28px 14px}
+header p{color:var(--dim);max-width:70ch;margin:10px 0 0}
+.figs{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:16px}
+.figs div{font-size:14px;color:var(--dim)}.figs b{display:block;font-size:28px;color:var(--ink);font-family:"Shippori Mincho",serif}
+.scroll{display:flex;gap:18px;overflow-x:auto;padding-block:10px;border-block:1px solid var(--line);font-size:15px}
+.scroll a{flex:none;text-decoration:none}
+#web{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;border-bottom:1px solid var(--line)}
+@media(max-width:900px){#web{grid-template-columns:minmax(0,1fr)}}
+#cv{width:100%;height:min(72vh,720px);display:block;background:radial-gradient(circle at 50% 45%,#16201b,#0b0f0d 75%);cursor:grab;touch-action:none}
+#side{background:var(--panel);padding:18px;height:min(72vh,720px);overflow:auto}
+@media(max-width:900px){#side{height:auto;max-height:80vh}}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--dim);padding:10px 0}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+input{width:100%;font:16px inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#0b100e;color:var(--ink)}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:15px inherit;padding:10px 4px;min-height:44px;cursor:pointer}
+.list button:hover{background:#1b2520}
+.list small{color:var(--dim)}
+.ch h3{margin-top:4px}.meta{color:var(--dim);font-size:14px}
+.choice{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:#0f1513;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:15px inherit;padding:10px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.choice:hover{border-color:var(--jade)}
+.tag{font-size:12px;padding:1px 7px;border-radius:99px;border:1px solid currentColor;flex:none;margin-top:2px}
+.t-f{color:var(--red)}.t-w{color:var(--blue)}.t-g{color:var(--gold)}.t-r{color:var(--dim)}
+section{padding-block:34px;border-bottom:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:8px 32px}
+.cols p,.cols li{color:#cfdad3}
+ul{padding-left:20px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px;margin:5px 0}
+.bar span:nth-child(2){height:12px;border-radius:3px;background:var(--jade)}
+.bar.thin span:nth-child(2){background:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500}
+td:first-child{font-weight:700;white-space:nowrap}
+.note{color:var(--dim);font-size:14px}
+footer{padding-block:26px;color:var(--dim);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--dim);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap">
+  <h1>Peak Martial is one web, not one road</h1>
+  <p>Every chapter and every choice in the regular story, as the game installs it on 19 December 2026 (place v729). Each dot is a story arc, a place, an origin saga or a cast member's thread. Each strand is at least one choice that leads from one to another. Click a dot to read its chapters, then follow the choices.</p>
+  <div class="figs" id="figs"><div><b>…</b>loading the story</div></div>
+</header>
+<nav class="wrap scroll"><a href="#web">The web</a><a href="#how">How the story works</a><a href="#cast">The cast</a><a href="#balance">Balance</a><a href="#next">What is still thin</a></nav>
+
+<div id="web">
+  <canvas id="cv" aria-label="Story web: arcs, places and characters joined by choices"></canvas>
+  <div id="side">
+    <input id="q" type="search" placeholder="Search chapters, places, people…" aria-label="Search chapters">
+    <div class="key">
+      <span><i style="background:var(--red)"></i>Cast threads</span><span><i style="background:var(--gold)"></i>Origin sagas</span>
+      <span><i style="background:var(--violet)"></i>Story arcs</span><span><i style="background:var(--jade)"></i>Places on the road</span>
+    </div>
+    <div id="panel" class="list"><p class="note">Loading 3,600 chapters…</p></div>
+  </div>
+</div>
+
+<main class="wrap">
+<section id="how">
+  <h2>How the story works</h2>
+  <div class="cols">
+    <div>
+      <h3>1. The White Room and your path</h3>
+      <p>You die in the real world and wake in a white room with Xian, who asks how you lived. Your answers and your karmic stance choose your path: <b>demon</b>, <b>beast</b>, <b>human</b>, <b>hybrid</b> or <b>rootless</b>. Before you leave, Xian asks twenty questions that set your personality.</p>
+      <h3>2. Five origins, many true endings</h3>
+      <p>Each path wakes somewhere different: a god summoned by a cult, a moon-marked wolf cub, the lowest servant of a sect, a caged halfblood, or nobody on a refugee road. Each origin has its own sagas and its own endings, and opens onto the shared world at different doors.</p>
+      <h3>3. Arcs that find you</h3>
+      <p>105 story arcs interrupt the road when they fit who you are (path, alignment, realm, flags, deeds). Each arc branches, and its ending leaves something behind: flags, permanent Qi, or roads opened and closed.</p>
+      <h3>4. The web</h3>
+      <p>Every arc has at least two crossings into related arcs. Taking one plays the other story; when it ends you come back to the chapter you left, up to three stories deep. Most chapters offer three ways on, and timed crossroads play on the cinema screen.</p>
+    </div>
+    <div>
+      <h3>5. Instant actions continue the scene</h3>
+      <p>Each chapter has small actions you can take before you choose a road. They play out with the people who are there, give you a thought or plan, and open a follow-up. What you take away is mentioned when you leave. Things you walk past can follow you: the boy you didn't help, the stranger who learned what you skipped, the rival who took it, or the thing you didn't finish.</p>
+      <h3>6. Journeys are explained</h3>
+      <p>When the story moves you to a new place, a passage says why you left and how you got there. The first time you reach one of 16 great places, you get a written arrival chapter.</p>
+      <h3>7. Who you are changes how you speak</h3>
+      <p>20 personality types reword the choices in their own voice. A mind under enough strain starts to hear another voice that offers killing choices, even against people the story needs.</p>
+      <h3>8. Anyone can die</h3>
+      <p>Every kill is a fight, and some people are far stronger than you. A death is permanent. Every road that needs that person closes, and the people who loved them remember: a sworn guard hunts you, a herbalist refuses to heal you.</p>
+    </div>
+    <div>
+      <h3>9. The cast</h3>
+      <p>Eight people live in more than one story, and who they are to you depends on who you are and what you did to the others. See the table below.</p>
+      <h3>10. Cultivation shapes the story</h3>
+      <p>Realm, weapon mastery, sect, house and karma open and close choices. Hard choices name what they need and how close you are.</p>
+      <h3>11. Endings and afterwards</h3>
+      <p>Every ending is a true ending, followed by an afterword about the people you met, killed, befriended and owe. Then the world goes on, and new trouble is already on the road.</p>
+      <h3>12. Hard mode</h3>
+      <p>Hard mode is a separate story in which the world is trying to kill you for disrespecting it. It has its own darker art. Only some people carry over. It is not shown on this map.</p>
+      <h3>13. Art</h3>
+      <p>Every chapter is getting its own comic-style painting. The generator runs whenever the game is being worked on, and new chapters join the queue automatically.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>The cast: one person, many stories</h2>
+  <table class="stack">
+    <thead><tr><th>Person</th><th>Rootless</th><th>Human</th><th>Demon</th><th>Hybrid</th><th>Beast</th><th>If you kill them</th></tr></thead>
+    <tbody>
+      <tr><td>Princess Yue Lian</td><td>You save her from assassins in a ditch</td><td>She takes you from your sect as a tithe servant</td><td>She comes to burn your cult</td><td>She inspects your cage</td><td>Only soldiers in the forest; you may never meet her</td><td>The dynasty mourns, her captain swears to kill you, and her roads close. Or you take her throne.</td></tr>
+      <tr><td>Captain Huo Ren</td><td colspan="5">A stranger searching for her, a sworn friend who trains you, her hunter, or a man who will not sleep under a roof until you die. Which one depends on what you did to her.</td><td>Her last loyal guard is gone</td></tr>
+      <tr><td>Lady Mei</td><td>You owe her a year of your life</td><td>You owe her a year</td><td>She offers to sponsor your cult</td><td>You owe her a year</td><td>You owe her a year</td><td>The Demon Market goes dark and every debt burns</td></tr>
+      <tr><td>Sparrow</td><td colspan="5">A child thief who robs you, or a child you find caged in the Demon Market because you sold her to Lady Mei.</td><td>Her mother's name is never planted</td></tr>
+      <tr><td>Tie Shou</td><td colspan="5">Ironveil's counting man: a boy in a collapsing shaft, the man who owns the mountain, and a strike.</td><td>Through Master Fu, the owner</td></tr>
+      <tr><td>Hunter Kang</td><td>Teaches you tracking</td><td>Teaches you tracking</td><td>Teaches you tracking</td><td>Holds the keys to your cage</td><td>Hunts you</td><td>His sister, Mother Gu, refuses to heal you</td></tr>
+      <tr><td>Mother Gu</td><td colspan="5">Heals you, teaches you herbs, and plants Sparrow's mother's name. Grieves if you killed her brother.</td><td>Mudwater's garden dies, and the village stays sick</td></tr>
+      <tr><td>Wen Sheng</td><td colspan="5">A scholar stealing the Regent's poison ledger, which gives you a better choice in the Red Court.</td><td>You keep the ledger and the guilt</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="balance">
+  <h2 id="balh">Balance</h2>
+  <p class="note" id="balnote"></p>
+  <h3>Chapters in each origin saga</h3>
+  <div id="sagas"></div>
+  <h3>Biggest and smallest arcs</h3>
+  <div id="arcs"></div>
+</section>
+
+<section id="next">
+  <h2>What is still thin</h2>
+  <ul id="thin"></ul>
+</section>
+</main>
+<footer class="wrap">Built from the game's own install code (art/dump_chapters.luau writes art/storymap.json). Hard mode is not shown. In-game, choices can be gated by realm, karma, flags, deaths and personality, so no single life sees every strand.</footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ORIG={demon:'The Red Lantern (demon)',beast:'The Grey Moon (beast)',human:'The Azure Bell (human)',hybrid:'The Twofold Seal (hybrid)',none:'The Rootless Road (rootless)'};
+const pretty=l=>String(l||'the road').replace(/_/g,' ');
+let rows=[],byId={},groups=new Map(),nodes=[],edges=[];
+const keyOf=r=>r.k?'cast|'+r.a:r.a?'arc|'+r.a:r.o?'saga|'+r.o:'place|'+(r.l||'road');
+const colOf=k=>k.startsWith('cast')?'#e5483c':k.startsWith('saga')?'#e8b64c':k.startsWith('arc')?'#b48cff':'#45c495';
+const nameOf=k=>{const [t,v]=k.split('|');return t==='saga'?(ORIG[v]||v+' saga'):t==='place'?pretty(v):v};
+
+fetch('storymap.json').then(r=>r.json()).then(d=>{rows=d;init()}).catch(e=>{document.getElementById('panel').innerHTML='<p class="note">Could not load the story data.</p>'});
+
+function init(){
+  for(const r of rows){byId[r.id]=r;const k=keyOf(r);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
+  const idx=new Map();
+  for(const [k,list] of groups){idx.set(k,nodes.length);nodes.push({k,n:list.length,x:Math.cos(nodes.length)*300+Math.random()*40,y:Math.sin(nodes.length*1.7)*300+Math.random()*40,vx:0,vy:0})}
+  const em=new Map();let choices=0,fights=0,cross=0,gated=0,ends=0;
+  for(const r of rows){if(r.e)ends++;
+    for(const c of r.c){choices++;if(c[2]&1)fights++;if(c[2]&2)cross++;if(c[2]&4)gated++;
+      const t=byId[c[1]];if(!t)continue;const a=keyOf(r),b=keyOf(t);if(a===b)continue;
+      const key=a<b?a+'\n'+b:b+'\n'+a;em.set(key,(em.get(key)||0)+1)}}
+  for(const [key,w] of em){const [a,b]=key.split('\n');edges.push({a:idx.get(a),b:idx.get(b),w})}
+  const cast=[...groups.keys()].filter(k=>k.startsWith('cast')).length,arcs=[...groups.keys()].filter(k=>k.startsWith('arc')).length;
+  document.getElementById('figs').innerHTML=[[rows.length.toLocaleString(),'chapters'],[choices.toLocaleString(),'choices'],[arcs,'story arcs'],[cast,'cast threads'],[edges.length.toLocaleString(),'strands in the web'],[fights.toLocaleString(),'choices that start a fight'],[ends,'true endings']].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
+  layout();draw();showHome();balance();
+}
+
+// ---------- force layout
+function layout(){
+  const N=nodes.length;
+  for(let it=0;it<320;it++){
+    const t=1-it/320;
+    for(let i=0;i<N;i++){const a=nodes[i];for(let j=i+1;j<N;j++){const b=nodes[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+0.01;const f=2600/d2;dx*=f;dy*=f;a.vx+=dx;a.vy+=dy;b.vx-=dx;b.vy-=dy}}
+    for(const e of edges){const a=nodes[e.a],b=nodes[e.b];const dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+0.01;const f=(d-60)*0.004*Math.min(4,1+Math.log(e.w));a.vx+=dx/d*f*d*0.05;a.vy+=dy/d*f*d*0.05;b.vx-=dx/d*f*d*0.05;b.vy-=dy/d*f*d*0.05}
+    for(const n of nodes){n.vx-=n.x*0.002;n.vy-=n.y*0.002;const s=Math.min(1,Math.hypot(n.vx,n.vy));const m=Math.max(0.5,12*t);const v=Math.hypot(n.vx,n.vy)||1;n.x+=n.vx/v*Math.min(v,m);n.y+=n.vy/v*Math.min(v,m);n.vx*=0.5;n.vy*=0.5}
+  }
+}
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let view={s:1,x:0,y:0},sel=-1,hover=-1;
+function fit(){const W=cv.clientWidth,H=cv.clientHeight;let mx=1,my=1;for(const n of nodes){mx=Math.max(mx,Math.abs(n.x));my=Math.max(my,Math.abs(n.y))}view.s=Math.min(W/(mx*2.2),H/(my*2.2));view.x=W/2;view.y=H/2}
+function rad(n){return 2.5+Math.sqrt(n.n)*1.15}
+function draw(){
+  const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;fit()}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const P=n=>[view.x+n.x*view.s,view.y+n.y*view.s];
+  const nb=new Set();if(sel>=0)for(const e of edges){if(e.a===sel)nb.add(e.b);if(e.b===sel)nb.add(e.a)}
+  for(const e of edges){const on=sel>=0&&(e.a===sel||e.b===sel);ctx.strokeStyle=on?'rgba(232,182,76,.75)':(sel>=0?'rgba(120,160,140,.05)':'rgba(120,170,145,.11)');ctx.lineWidth=on?1.4:Math.min(2,0.4+Math.log(e.w)*0.3);const [x1,y1]=P(nodes[e.a]),[x2,y2]=P(nodes[e.b]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+  nodes.forEach((n,i)=>{const [x,y]=P(n);const dim=sel>=0&&i!==sel&&!nb.has(i);ctx.globalAlpha=dim?0.25:1;ctx.fillStyle=colOf(n.k);ctx.beginPath();ctx.arc(x,y,rad(n)*Math.max(0.7,Math.sqrt(view.s)),0,7);ctx.fill();
+    if(i===sel||i===hover||(!dim&&n.n>=40&&!n.k.startsWith('place'))||(sel>=0&&nb.has(i)&&view.s>0.8)){ctx.fillStyle='#e9efe9';ctx.font='12px "Zen Kaku Gothic New",sans-serif';ctx.fillText(nameOf(n.k),x+rad(n)+3,y+4)}});
+  ctx.globalAlpha=1;
+}
+function at(px,py){let best=-1,bd=1e9;nodes.forEach((n,i)=>{const x=view.x+n.x*view.s,y=view.y+n.y*view.s,d=Math.hypot(px-x,py-y);if(d<Math.max(10,rad(n)+4)&&d<bd){bd=d;best=i}});return best}
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.offsetX,y:e.offsetY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(drag){const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw()}else{const h=at(e.offsetX,e.offsetY);if(h!==hover){hover=h;draw()}}});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const h=at(e.offsetX,e.offsetY);sel=h;draw();if(h>=0)showGroup(nodes[h].k);else showHome()}drag=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(-e.deltaY*0.0015);view.x=e.offsetX-(e.offsetX-view.x)*f;view.y=e.offsetY-(e.offsetY-view.y)*f;view.s*=f;draw()},{passive:false});
+const ro=new ResizeObserver(()=>{cv.width=0;draw()});ro.observe(cv);
+
+// ---------- side panel
+const panel=document.getElementById('panel');
+function showHome(){const top=[...groups.entries()].filter(([k])=>!k.startsWith('place')).sort((a,b)=>b[1].length-a[1].length).slice(0,40);
+  panel.innerHTML='<p class="note">Click a dot, or pick a story:</p>'+top.map(([k,l])=>`<button data-g="${esc(k)}"><span style="color:${colOf(k)}">●</span> ${esc(nameOf(k))} <small>${l.length} chapters</small></button>`).join('')}
+function showGroup(k){const list=groups.get(k)||[];const ins=list.filter(r=>!rows.some(()=>false));
+  panel.innerHTML=`<h3>${esc(nameOf(k))}</h3><p class="meta">${list.length} chapters · ${k.split('|')[0]}</p>`+list.slice(0,300).map(r=>`<button data-c="${esc(r.id)}">${esc(r.t)} <small>${esc(pretty(r.l))}${r.e?' · ending':''}</small></button>`).join('')}
+function showChapter(id){const r=byId[id];if(!r)return;const k=keyOf(r);sel=nodes.findIndex(n=>n.k===k);draw();
+  const into=rows.filter(x=>x.c.some(c=>c[1]===id)).slice(0,12);
+  panel.innerHTML=`<div class="ch"><p class="meta"><button data-g="${esc(k)}" class="choice" style="display:inline-flex;width:auto;min-height:0;padding:4px 10px">← ${esc(nameOf(k))}</button></p><h3>${esc(r.t)}</h3><p class="meta">${esc(pretty(r.l))}${r.e?' · a true ending':''} · <code>${esc(r.id)}</code></p>`+
+   (r.c.length?r.c.map(c=>{const t=byId[c[1]];const tags=(c[2]&1?'<span class="tag t-f">fight</span>':'')+(c[2]&2?'<span class="tag t-w">crossing</span>':'')+(c[2]&4?'<span class="tag t-g">needs something</span>':'')+(c[1]==='__return'?'<span class="tag t-r">back to the road</span>':'');
+     return `<button class="choice" ${t?`data-c="${esc(c[1])}"`:''}>${tags}<span>${esc(c[0])}${t?` <small class="meta">→ ${esc(t.t)}</small>`:''}</span></button>`}).join(''):'<p class="note">No choices here.</p>')+
+   (into.length?`<h3>Roads that lead here</h3>`+into.map(x=>`<button data-c="${esc(x.id)}">${esc(x.t)} <small>${esc(nameOf(keyOf(x)))}</small></button>`).join(''):'')+'</div>';
+  panel.scrollTop=0}
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-c],[data-g]');if(!b)return;if(b.dataset.c)showChapter(b.dataset.c);else{const k=b.dataset.g;sel=nodes.findIndex(n=>n.k===k);draw();showGroup(k)}});
+document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();if(q.length<2){showHome();return}
+  const hit=rows.filter(r=>(r.t+' '+r.l+' '+r.a+' '+r.id).toLowerCase().includes(q)||r.c.some(c=>c[0].toLowerCase().includes(q))).slice(0,120);
+  panel.innerHTML=`<p class="note">${hit.length>=120?'120+':hit.length} chapters</p>`+hit.map(r=>`<button data-c="${esc(r.id)}">${esc(r.t)} <small>${esc(nameOf(keyOf(r)))}</small></button>`).join('')});
+
+// ---------- balance
+function balance(){
+  const saga={};for(const r of rows){const p=r.id.slice(0,3);const m={'dm_':'demon','bt_':'beast','hm_':'human','hy_':'hybrid','nn_':'none'}[p];if(m)saga[m]=(saga[m]||0)+1}
+  const mx=Math.max(...Object.values(saga));
+  document.getElementById('sagas').innerHTML=Object.entries(saga).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar ${v<25?'thin':''}"><span>${esc(ORIG[k])}</span><span style="width:${v/mx*100}%"></span><span>${v}</span></div>`).join('');
+  const arcs=[...groups.entries()].filter(([k])=>k.startsWith('arc')||k.startsWith('cast')).map(([k,l])=>[k,l.length]).sort((a,b)=>b[1]-a[1]);
+  const show=[...arcs.slice(0,6),...arcs.slice(-6)],am=arcs[0][1];
+  document.getElementById('arcs').innerHTML=show.map(([k,v])=>`<div class="bar ${v<=4?'thin':''}"><span>${esc(nameOf(k))}</span><span style="width:${v/am*100}%"></span><span>${v}</span></div>`).join('');
+  const small=arcs.filter(([,v])=>v<=4).length,places=[...groups.keys()].filter(k=>k.startsWith('place')).length;
+  document.getElementById('balh').textContent='The shared world is dense; the five origin sagas are thin';
+  document.getElementById('balnote').textContent=`Most of the ${rows.length.toLocaleString()} chapters sit on the shared roads (${places} places) and in ${arcs.length} arcs. Each origin saga has only ${Math.min(...Object.values(saga))} to ${mx} chapters of its own before it opens onto those roads, and ${small} arcs have 4 chapters or fewer.`;
+  document.getElementById('thin').innerHTML=[
+    `The origin sagas: the demon, beast, human, hybrid and rootless openings (${Object.values(saga).join(', ')} chapters) should each grow to at least 60 chapters so that every life starts with a long story of its own.`,
+    `${small} arcs have 4 chapters or fewer. They read as episodes, not storylines.`,
+    'The cast has 8 people. A free-will story needs 25 to 40, spread over every region, with each region holding at least two people who matter to some lives and not to others.',
+    'Killing a cast member closes their roads, but few other arcs react to it yet. Arcs should check cs_dead_* and cs_*_friend flags so that deaths and friendships ripple outward.',
+    'Hard mode has its own story and is not shown here. It needs the same web treatment.'
+  ].map(t=>`<li>${esc(t)}</li>`).join('');
+}
+addEventListener('claude:export',e=>e.detail.setRows('#panel',rows.slice(0,2000).map(r=>({Chapter:r.t,Place:pretty(r.l),Story:nameOf(keyOf(r)),Choices:r.c.map(c=>c[0]).join(' / ')}))));
+}
+</script>
+</body>
+</html>
