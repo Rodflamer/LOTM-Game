@@ -179,7 +179,7 @@ local function mk(STEPS, E, k, a, s, b)
 	local id = sid(k, a, s, b)
 	local T = a > 0 and M.TYPES[E.acts[a]] or nil
 	local title = s == -1 and "What Came After" or s == 0 and ("Act " .. ROMAN[a] .. ": " .. fill(T.name, E)) or s == 6 and (fill(T.name, E) .. ": What It Cost") or fill(T.t[s], E)
-	local st = setmetatable({ id = id, title = title, branchName = s >= 1 and s <= 5 and fill(T.br[b], E) or title, logTitle = title, location = E.loc, arcTitle = E.arc,
+	local st = setmetatable({ id = id, title = title, branchName = title, road = s >= 1 and s <= 5 and fill(T.br[b], E) or nil, logTitle = title, location = E.loc, arcTitle = E.arc,
 		noInstants = true, noLoops = true, bespoke = true, tenDone = true, deep = { k = k, a = a, s = s, b = b } }, MT)          -- every chapter gets its own painting (by id), none shared
 	STEPS[id] = st
 	return 1

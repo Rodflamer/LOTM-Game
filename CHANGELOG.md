@@ -22,6 +22,12 @@ Rules:
 
 ---
 
+## Peak Martial v28 part 30b (saga playtest)
+- Playtested a saga on a test save (PMTEST49): entry, Act I roads, a hidden-strength fight (won, Close reachable, story moved on), the finale's five major choices, a wound and the later act remembering the enemy's wound and the ally.
+- Fix: XianMix was still padding saga chapters at runtime (extra generic choices, and it pushed out the stage-2 fight). It now skips saga chapters.
+- Fix: saga chapter headers showed the road name; they now show the chapter title (the road is kept as `road`).
+
+
 ## Peak Martial v28 part 30 (place v738)
 - Playtest fixes: unnamed fight enemies are named from the choice, not the arc title; the fight window's Close button is reachable after a defeat.
 - XianDeep + XianDeepT: every short arc's ways back to the road now open into a saga (161 sagas). Five acts (seven for arcs of 5 chapters or fewer), each an opening, three roads (bold, sly, kind) of five chapters, and what it cost; a finale of five choices (take, destroy or give the treasure, kill or spare the enemy). 25 story shapes from the genre research (auction, secret realm, ancestral trial, beast tide, tomb, sect war, plague, betrayal, hidden master, second-life memory, sealed god, court, heart demon, the world turning on you, siege, prison, forbidden technique, duel, tribulation, reckoning...). Each saga casts its own enemy, ally, treasure, faction and witness.
