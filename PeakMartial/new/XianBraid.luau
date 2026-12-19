@@ -98,6 +98,7 @@ local function skip(st, id)
 	if st.location == "void" or st.location == "real_world" then return true end
 	if st.ending or st.badEnding or st.route or st.router or st.crossroads or st.braid then return true end
 	if id:match("_b[gmd][12]$") then return true end
+	if rawget(st, "deep") then return true end          -- v28 part 30: sagas are written by hand, never braided
 	for _, c in ipairs(st.choices) do
 		if type(c) ~= "table" or c.ret or c.reopen or c.setPath or c.npc or c.leadsTo == "__return" then return true end
 	end

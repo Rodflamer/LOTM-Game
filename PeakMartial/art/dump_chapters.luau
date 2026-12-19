@@ -5,6 +5,7 @@ local function inst(n) return { Name = n, IsA = function(_, c) return c == "Modu
 for _, n in { "XianCore", "XianArcs", "XianArcs2", "XianArcs3", "XianArcs7", "XianArcs8", "XianArcs9" } do table.insert(children, inst(n)) end
 local RS = { GetChildren = function() return children end, WaitForChild = function(_, n) return inst(n) end }
 RS.XianPanels = inst("XianPanels")
+setmetatable(RS, { __index = function(_, k) if type(k) == "string" and k:match("^Xian") then return inst(k) end end })
 local game_ = { GetService = function() return RS end, ReplicatedStorage = RS }
 local env
 local function load_(p) return luau.load(fs.readFile(p), { environment = env, debugName = p })() end

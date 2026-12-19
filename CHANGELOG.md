@@ -22,11 +22,12 @@ Rules:
 
 ---
 
-## Peak Martial v28 part 30 (IN PROGRESS, not in Studio yet)
-- Playtest fixes (in Studio, not saved): unnamed fight enemies are named from the choice ("The One Who Wronged You") instead of the arc title; the fight window's Close button can be reached after a defeat.
-- XianDeep + XianDeepT (local only): every short arc's ways back to the road open into a five-act saga (25 genre beat types, 3 roads x 5 beats per act, its own enemy, ally, treasure and faction, hidden-strength fights, personality and eat choices, wounds, nemesis on a kill, remembered choices). Headless: 116 sagas, 9,976 new chapters, 0 dangling, every walk ends. Installed last in XianStoryX.install.
-- To do: sync XianDeep/XianDeepT/XianSoul/XianStoryX to Studio, more sagas/acts to reach ~20k, saga art keys (artKey) in Cin.art + art jobs, re-test, story web.
-
+## Peak Martial v28 part 30 (place v738)
+- Playtest fixes: unnamed fight enemies are named from the choice, not the arc title; the fight window's Close button is reachable after a defeat.
+- XianDeep + XianDeepT: every short arc's ways back to the road now open into a saga (161 sagas). Five acts (seven for arcs of 5 chapters or fewer), each an opening, three roads (bold, sly, kind) of five chapters, and what it cost; a finale of five choices (take, destroy or give the treasure, kill or spare the enemy). 25 story shapes from the genre research (auction, secret realm, ancestral trial, beast tide, tomb, sect war, plague, betrayal, hidden master, second-life memory, sealed god, court, heart demon, the world turning on you, siege, prison, forbidden technique, duel, tribulation, reckoning...). Each saga casts its own enemy, ally, treasure, faction and witness.
+- Part-29 systems carry in: hidden-strength fights, personality-only choices, eat (dark minds only), wounds (trauma), Heaven's ledger for cruelty, a nemesis faction after a kill, later acts remembering what you did. Leave at any act.
+- XianBraid no longer braids saga chapters. XianDeep installs last in XianStoryX.install.
+- Total: 20,294 chapters (was ~5,300), 0 dangling, every random walk ends. Every saga chapter is queued for its own painting (20,239 art jobs, none shared).
 
 ## Peak Martial v28 part 29 (place v732): a living world
 - **Hidden strength** (XianFate): fights no longer show realms. You get context clues ("the air is heavy", "their hands are shaking"). Mysterious people (old men, beggars, monks, blind, children) roll hidden strength: often a master, sometimes nobody. The real realm shows after the fight. Losing leaves a "defeat" wound.

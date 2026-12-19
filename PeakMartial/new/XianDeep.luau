@@ -88,7 +88,7 @@ M.TYPES = require(RS:WaitForChild("XianDeepT"))
 M.MIN = 60          -- arcs with fewer chapters than this grow a saga
 local PH = { {}, {}, {}, {}, {} }
 for i, T in ipairs(M.TYPES) do table.insert(PH[T.ph], i) end
-local ROMAN = { "I", "II", "III", "IV", "V" }
+local ROMAN = { "I", "II", "III", "IV", "V", "VI", "VII" }
 local SKIPARC = { "^People of the Road", "^Romance", "^Hunted", "^The Heavens", "^Old Wounds", "^More Than One", "^HARD", "^Fate$", "BREAKS LOOSE", "^Detour", "^The Watcher" }
 local ENTRY = "You think it's over. You walk away from {arc} the way you walk away from everything, without looking back.\n\nBut stories don't end just because you've stopped listening to them. A week later, on the road out of {place}, you hear a name for the first time: {foe}, of {faction}. They are looking for {item}. And somebody has told them that you know where it is.\n\nThat night, at the inn, {ally} sits down across from you without asking and says: 'You're the one they're hunting, aren't you? Good. So am I.'"
 local function sid(k, a, s, b)
@@ -131,7 +131,7 @@ local function choices(st)
 		return L
 	end
 	if s == 6 then
-		if a < 5 then
+		if a < #E.acts then
 			add(ch("Press on", "There is more of this story, and it is coming whether you are ready or not.", 0, sid(k, a + 1, 0)))
 			add(ch("Rest first, and tend your wounds", "One night of sleep. Maybe two.", 1, sid(k, a + 1, 0), { fx = { hp = 20 } }))
 			add(ch("Walk away now", "You have done enough. Let someone else carry the rest.", 0, "__return", { flag = "dp_" .. k .. "_left" }))
@@ -180,8 +180,7 @@ local function mk(STEPS, E, k, a, s, b)
 	local T = a > 0 and M.TYPES[E.acts[a]] or nil
 	local title = s == -1 and "What Came After" or s == 0 and ("Act " .. ROMAN[a] .. ": " .. fill(T.name, E)) or s == 6 and (fill(T.name, E) .. ": What It Cost") or fill(T.t[s], E)
 	local st = setmetatable({ id = id, title = title, branchName = s >= 1 and s <= 5 and fill(T.br[b], E) or title, logTitle = title, location = E.loc, arcTitle = E.arc,
-		noInstants = true, noLoops = true, bespoke = true, tenDone = true, deep = { k = k, a = a, s = s, b = b },
-		artKey = T and ("dp_" .. T.key .. "_" .. (s == 0 and "o" or s == 6 and "x" or tostring(s))) or nil }, MT)
+		noInstants = true, noLoops = true, bespoke = true, tenDone = true, deep = { k = k, a = a, s = s, b = b } }, MT)          -- every chapter gets its own painting (by id), none shared
 	STEPS[id] = st
 	return 1
 end
@@ -217,11 +216,16 @@ function M.install(STEPS)
 				local k = ("%06x"):format(hash(title) % 16777216)
 				local E = cast(title, a.loc); E.loc = a.loc or "road"; E.reg = region(a.loc); E.k = k
 				local h = hash(title .. "acts"); E.acts = {}
-				for p = 1, 5 do local pool = PH[p]; E.acts[p] = pool[(h // (p * 7 + 3)) % #pool + 1] end
+				local PHS = a.n <= 5 and { 1, 2, 2, 3, 4, 4, 5 } or { 1, 2, 3, 4, 5 }          -- the shortest arcs get seven acts
+				for p, ph in ipairs(PHS) do
+					local pool = PH[ph]; local i = (h // (p * 7 + 3)) % #pool + 1
+					if p > 1 and PHS[p - 1] == ph and pool[i] == E.acts[p - 1] then i = i % #pool + 1 end
+					E.acts[p] = pool[i]
+				end
 				M.ARCS[k] = E; table.insert(M.LIST, k)
 				for _, c in ipairs(exits) do c.leadsTo = sid(k, 0, -1) end          -- the arc's ways out now lead on into its saga
 				made += mk(STEPS, E, k, 0, -1, 0)
-				for ai = 1, 5 do
+				for ai = 1, #E.acts do
 					made += mk(STEPS, E, k, ai, 0, 0)
 					for bb = 1, 3 do for ss = 1, 5 do made += mk(STEPS, E, k, ai, ss, bb) end end
 					made += mk(STEPS, E, k, ai, 6, 0)
