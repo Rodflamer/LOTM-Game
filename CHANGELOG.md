@@ -23,9 +23,9 @@ Rules:
 ---
 
 ## 2026-12-18 Peak Martial v28 part 24: the other voice
-- XianMind.otherVoice: a broken mind (unhinged state; Deranged at 40% Strain; Paranoid, Feral, Vengeful at 60%; Hollow at 70%; anyone at 85%) hears a second voice. In about one chapter in four (not the White Room, real world, hubs, crossroads or endings) it adds its own red-titled choice, THE OTHER VOICE: "...", always pinned on show, usually telling you to kill someone: a named story person or remembered NPC in the chapter (Dao Wei, Bao, Lin Yao, Riv, Shan, Bai Feng...), a role in the scene (the innkeeper, the elder... never a child), or whoever speaks next.
+- XianMind.otherVoice: a broken mind (unhinged state; Deranged at 40% Strain; Paranoid, Feral, Vengeful at 60%; Hollow at 70%; anyone at 85%) hears a second voice. In about one chapter in four (not the White Room, real world, hubs, crossroads or endings) it adds its own choice, titled THE OTHER VOICE: "...", always pinned on show, usually telling you to kill someone: a named story person or remembered NPC in the chapter (Dao Wei, Bao, Lin Yao, Riv, Shan, Bai Feng...), a role in the scene (the innkeeper, the elder... never a child), or whoever speaks next.
 - Obeying it: karma -8, madness +6, light -3, voiceObeyed counter; story people survive (wounded, fleeing, and they remember), a remembered NPC becomes a sworn enemy (att -9) and the world records why. The story then carries on down the chapter's normal road. Ignoring it costs nothing.
-- Tested headless on 3,363 chapters: offered in 800 for an unhinged mind (134 naming someone). Synced to Studio (hash checked); not playtested.
+- Tested headless on 3,363 chapters: offered in 800 for an unhinged mind (134 naming someone). Synced to Studio (hash checked); NOT saved yet (playtest running); not playtested.
 
 
 ## 2026-12-18 Peak Martial v28 part 23: choices spoken in your personality's voice
