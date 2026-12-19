@@ -314,7 +314,49 @@ function M.locks(G, c, step)
 	return nil
 end
 function M.costMult(G, c) local id = M.type(G); if id and M.tones(c)[M.TYPES[id].incl] then return 0.75 end return 1 end
+-- v28 part 24: THE OTHER VOICE. A mind that has broken (unhinged, or a dark personality under heavy Strain) sometimes hears a second voice.
+-- In about one chapter in four it adds a choice of its own, nearly always to kill someone, story people included. Never forced: you can ignore it.
+local DARK = { deranged = 40, paranoid = 60, feral = 60, vengeful = 60, hollow = 70 }
+local NAMED = { "Dao Wei", "Bao", "Lin Yao", "Riv", "Shan", "Bai Feng", "Xian" }          -- story people, matched by name
+local ROLES = { "the archivist", "the innkeeper", "the merchant", "the elder", "the nun", "the scholar", "the ascetic", "the hunter", "the stranger", "the guard", "the bandit", "the old man", "the old woman",
+	"the monk", "the disciple", "the cultivator", "the master", "the trader", "the farmer", "the traveller", "the priest", "the smith", "the healer", "the captain", "the soldier", "the sect leader", "the woman", "the man" }          -- never a child
+local ANON = { "Kill the next one who speaks to you. Any of them. It doesn't matter.", "Somebody here has to die before you leave. Pick one. Or I will.", "They are all looking at you. Make one of them stop." }
+local SAY = {
+	{ "Kill %s. Now, while they're close.", "Look at %s's throat. Look how easy." },
+	{ "%s is lying to you. You know what to do with liars.", "%s will betray you. Do it first." },
+	{ "Nobody would miss %s. I'd be quiet for a whole day. Promise.", "Do %s, and I'll stop talking. For a while." },
+}
+function M.insane(G)
+	if M.state(G) == "unhinged" then return true end
+	local id = M.type(G); local need = id and DARK[id]
+	if need and M.strain(G) >= need then return true end
+	return M.strain(G) >= 85
+end
+function M.otherVoice(G, step)
+	if not M.insane(G) or type(step) ~= "table" or step.ending or step.isHub or step.crossroads or step.location == "void" or step.location == "real_world" or step.id == "pregame" then return nil end
+	local base; for _, c in ipairs(step.choices or {}) do if c.leadsTo and c.leadsTo ~= "__return" and not c.side and not c.fight then base = c; break end end
+	if not base then return nil end
+	local sid = tostring(step.id); local h = 5381; for i = 1, #sid do h = (h * 33 + sid:byte(i)) % 2147483647 end
+	h = (h + (((G.world and G.world.seed) or 7) % 9973)) % 2147483647
+	if h % 4 ~= 0 then return nil end
+	local text = ((type(step.logText) == "string" and step.logText) or "") .. " " .. ((type(step.desc) == "string" and step.desc) or "")
+	local who, named
+	for _, p in pairs((G.world and G.world.people) or {}) do if p.alive ~= false and type(p.name) == "string" and #p.name > 2 and text:find(p.name, 1, true) then who, named = p.name, p; break end end
+	if not who then for _, n in ipairs(NAMED) do if text:find("%f[%a]" .. n .. "%f[%A]") and not (n == "Xian" and step.location == "void") then who = n; break end end end
+	if not who then local low = text:lower(); for _, n in ipairs(ROLES) do if low:find("%f[%a]" .. n .. "%f[%A]") then who = n; break end end end
+	local story = who ~= nil
+	local line
+	if story then local set = SAY[(h // 4) % #SAY + 1]; line = set[(h // 16) % #set + 1]:format(who) else line = ANON[(h // 4) % #ANON + 1] end
+	return { title = "THE OTHER VOICE: \"" .. line:sub(1, 1):upper() .. line:sub(2) .. "\"", otherVoice = true, voiceWho = who, voiceId = named and named.id, karma = -8, tone = "cruel", tag = "ruthless", leadsTo = base.leadsTo,
+		desc = story and ("You move before you decide to. For a moment you are watching your own hands go for " .. who .. ". When it is over, " .. who .. " is bleeding, alive, and running, and the look on their face is one you will see again. The voice laughs for a long time.")
+			or "You do what it wants. Afterwards you cannot quite remember the face. The voice is quiet. Satisfied. For now." }
+end
 function M.onChoice(G, c, step, S)
+	if c.otherVoice then          -- v28 part 24: listening feeds the madness; a named person now fears and hates you
+		local f = F(G); f.mMad = math.clamp((f.mMad or 0) + 6, 0, 120); f.mLight = math.clamp((f.mLight or 0) - 3, 0, 120); f.voiceObeyed = (f.voiceObeyed or 0) + 1
+		local w = G.world; if w and c.voiceId and w.people and w.people[c.voiceId] then w.people[c.voiceId].att = -9; table.insert(w.facts or {}, 1, "You turned on " .. tostring(c.voiceWho) .. " because a voice told you to.") end
+		pcall(S.addLog, "You listened to the other voice.")
+	end
 	local id = M.type(G); if not id then return end
 	local d = M.weigh(G, c)
 	if d == 0 then d = -1 end          -- a quiet choice lets you breathe a little

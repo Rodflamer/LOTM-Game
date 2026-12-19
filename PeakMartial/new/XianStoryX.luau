@@ -728,6 +728,9 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 		end
 		ch = t
 	end
+	do local vok, vc = pcall(function() return require(RS.XianMind).otherVoice(G, step) end)          -- v28 part 24: the other voice adds a choice of its own
+		if vok and vc then local t = {}; for _, c in ipairs(ch) do table.insert(t, c) end; table.insert(t, vc); ch = t end
+	end
 	local opN, weakN = 0, 0
 	do local pok, pw = pcall(function() return require(RS.XianPower) end)          -- v22: a cultivator far above this place sees other ways through it
 		if pok and pw then
@@ -758,7 +761,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 		local head = {}
 		local function free(d) return (d.c.leadsTo == "__return" and d.c.side) or d.c.genEntry end          -- the unwritten road's way back and its side door never count
 		local function count() local n = 0; for d in pairs(head) do if not free(d) then n += 1 end end; return n end
-		for _, d in ipairs(cards) do if d.c == fb or d.c.major or d.c.web or free(d) then head[d] = true end end
+		for _, d in ipairs(cards) do if d.c == fb or d.c.major or d.c.web or d.c.otherVoice or free(d) then head[d] = true end end          -- v28 part 24: the other voice is never folded away
 		local nonfree = 0; for _, d in ipairs(cards) do if not free(d) then nonfree += 1 end end
 		if nonfree <= 5 then for _, d in ipairs(cards) do head[d] = true end
 		else
