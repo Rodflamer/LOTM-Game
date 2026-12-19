@@ -343,7 +343,7 @@ local function gateLoops(s)
 end
 local function make(s, kind, sib, toTitle)
 	local p = E.POOL[kind]; local e = p[hash(s.id .. kind) % #p + 1]
-	local c = { title = e[1], desc = e[2] .. (sib and ("  Same road as \"" .. short(sib.title) .. "\".") or ("  Leads on: " .. short(toTitle) .. ".")), karma = KARMA[kind], fx = FX[kind], recap = e[2], added = true }
+	local c = { title = e[1], desc = e[2] .. (sib and ("  Same road as \"" .. (short(sib.title):gsub("[\"\u{201C}\u{201D}]", "")) .. "\".") or ("  Leads on: " .. short(toTitle) .. ".")), karma = KARMA[kind], fx = FX[kind], recap = e[2], added = true }
 	if sib then c.leadsTo, c.req, c.major, c.flag, c.lockFlag, c.gate = sib.leadsTo, sib.req, sib.major, sib.flag, sib.lockFlag, sib.gate end
 	return c
 end

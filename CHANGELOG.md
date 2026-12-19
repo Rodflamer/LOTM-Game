@@ -22,6 +22,20 @@ Rules:
 
 ---
 
+## v28 part 26: the story between the story (2026-12-19)
+- New module XianScene. **Instant actions now continue the scene.** Every instant action plays out with the people who are actually there: your worshippers in the catacombs, the traders in a market, the miners in Ironveil. It also gives you a thought or plan (buying the truth makes you plan to get more from one of your worshippers). That plan opens a follow-up action in the same chapter, and what you take from it is mentioned when you leave.
+- **Skipping things has consequences.** If you leave a chapter with instant actions undone, sometimes (about 1 road in 4, at most once per kind) what you walked past follows you into a 2-chapter detour before you go back to your road. There are four kinds:
+  - the person you didn't help
+  - a stranger who learned what you didn't
+  - a rival who took what you left
+  - a thing you didn't finish, which hunts you
+- **Every kill is a fight.** Eating, devouring or feeding on someone, and breaking necks or throats, now start a fight. Food such as soup, rice or a god's offering does not. Instant actions that kill also go through the fight. If you lose, nothing happens.
+- **Enemy strength comes from who they are.** Sovereigns, immortals, hierophants and patriarchs are 4 stages above you. Elders, masters and captains are 2 above. Clerks, servants and farmers are 2 below.
+- **Journeys are explained.** When the story moves you to a different place, a short passage says why you left (from what you chose), how the road went, and what you're carrying. Chapters that already describe the arrival don't get one.
+- Names for all 114 locations.
+- Grammar: a scan of 62,784 story strings fixed doubled quotes in the "Same road as" hints. No other real errors were found.
+- Synced to Studio (hash checked), saved. Untested in play.
+
 ## 2026-12-19 Peak Martial v28 part 25: tutorial vs cinematic mode, the voice's kills are real
 - Opening the tutorial while cinematic mode is on no longer traps the player: the tutorial closes the cinema screen and pauses cinematic mode until the tour ends (XianPanels cinePause).
 - THE OTHER VOICE's choice is now a real fight (story people one realm above you). Win and they die: a remembered NPC is marked dead; a story person (Dao Wei, Bao, Lin Yao, Riv, Shan, Bai Feng, Xian) goes into flags.voiceKilled, every road whose chapter needs them is closed ("X is dead. You killed them, and this road died with them."), and the chapter leaves by a road that does not need them. Lose and nothing happens. No NPC is truly essential: the fallback road keeps the story moving.

@@ -189,11 +189,30 @@ F.build = build
 
 -- ══════════════════════════════════════════════ 2. kill choices are fights
 local KILLW = { "^kill ", "^kill$", "^murder", "^slay", "^execute ", "^assassinate", "^cut down", "^cut (%a+) down", "^end (%a+) here", "^strike (%a+) down", "^finish (%a+) off" }
+-- v28 part 26: eating, devouring, feeding on or breaking someone is a kill too, so it is a fight (food is not)
+local KILLW2 = { "^devour ", "^feed on ", "^eat (%a+)", "neck", "throat", "^behead", "^strangle", "^tear (%a+) apart", "^gut ", "^butcher " }
+local FOOD = { "soup", "rice", "bread", "meal", "fruit", "herb", "pill", "last", "first", "together", "alone", "slowly", "well", "the fear", "your fill", "something", "dinner", "supper", "breakfast", "it", "what", "the offering", "the worship", "offering", "offerings", "god's" }
 local function isKill(c)
 	if type(c.npc) == "table" and c.npc.kill then return true end
 	local t = tostring(c.title or ""):lower()
 	for _, w in ipairs(KILLW) do if t:find(w) then return true end end
+	for _, w in ipairs(KILLW2) do
+		if t:find(w) then
+			local food = false; for _, f in ipairs(FOOD) do if t:find("%f[%a]" .. f .. "%f[%A]") then food = true end end
+			if not food then return true end
+		end
+	end
 	return false
+end
+F.isKill = isKill
+-- how strong the one you are about to fight is, from who they are (a clerk is not an elder)
+local STRONG = { { 4, { "sovereign", "immortal", "ancestor", "god", "demon king", "dragon", "emperor", "empress", "hierophant", "patriarch", "matriarch", "sect master", "sect leader" } },
+	{ 2, { "elder", "general", "abbot", "warden", "master", "captain", "champion", "guardian", "beast king", "witch" } },
+	{ -2, { "clerk", "servant", "farmer", "beggar", "child", "boy", "girl", "merchant", "trader", "acolyte", "villager", "scribe", "innkeeper", "cook", "refugee", "prisoner" } } }
+local function strength(text)
+	text = tostring(text or ""):lower()
+	for _, s in ipairs(STRONG) do for _, w in ipairs(s[2]) do if text:find("%f[%a]" .. w .. "%f[%A]") then return s[1] end end end
+	return nil
 end
 local NPCNAME = { pebble = "Pebble", huo = "Old Huo", lan = "Lan Qiu", zhou = "Zhou the Third", monk = "Brother Nothing", ash = "Ash-Mother" }
 function F.foe(G, step, c)          -- who you would be fighting, and how strong they are
@@ -201,7 +220,7 @@ function F.foe(G, step, c)          -- who you would be fighting, and how strong
 	local name = f.name or (type(c.npc) == "table" and NPCNAME[c.npc.id]) or step.npcName or step.arcTitle or "Your enemy"
 	local me = G.majorRealm or 0
 	local h = hash(tostring(step.id) .. tostring(c.title))
-	local r = math.max(0, me + (f.realm or ((h % 3) - 1)))
+	local r = math.max(0, me + (f.realm or strength(tostring(c.title) .. " " .. tostring(c.desc or "") .. " " .. tostring(f.name or "")) or ((h % 3) - 1)))          -- v28 part 26: some are far stronger than you
 	return { name = name, realm = r, stage = (h // 7) % 9 + 1 }
 end
 function F.realmName(r)

@@ -186,6 +186,8 @@ function X.instants(G, step)
 		local i = pool[(h + j) % #pool + 1]
 		if (h + j * 3) % 2 == 0 or #pool - j <= want then table.insert(out, i); want -= 1 end
 	end
+	do local sok, fus = pcall(function() return require(RS.XianScene).followups(G, step, X.prog(G, step.id).inst) end)          -- v28 part 26: what you did here opens what you do next here
+		if sok and type(fus) == "table" then for _, f in ipairs(fus) do table.insert(out, f) end end end
 	return out
 end
 -- echoes: up to two of your earlier deeds notice you in this chapter (each once per life)
@@ -339,6 +341,7 @@ local GREEN, RED, AMBER, GREY = Color3.fromRGB(110, 230, 150), Color3.fromRGB(23
 local function go(S, id, why)
 	local G = S.G
 	if running then running.stop = true; running = nil end
+	local fromId, asked, how = G.flags.storyStep, id, (id == "__return") and "return" or nil          -- v28 part 26: remembered for the journey passage
 	if id == "__return" then
 		local from = G.flags.storyStep
 		local wb; pcall(function() wb = require(RS.XianWeb).pop(G) end)          -- v28: a crossing brings you back to the arc you left
@@ -350,6 +353,12 @@ local function go(S, id, why)
 	do local cok, cid = pcall(function() return require(RS.XianCross).due(G, id) end); if cok and cid and S.STEPS[cid] then G.flags.arcReturn = id; id = cid end end          -- v19: a crossroads takes over the chapter it guards, once
 	do local mok, mid = pcall(function() return require(RS.XianMenace).due(G, id, S.STEPS[id]) end); if mok and mid and S.STEPS[mid] then G.flags.arcReturn = id; S.STEPS[mid].route(G); id = mid end end          -- v18: a menace at 10 takes over the next chapter
 	do local wok, wid = pcall(function() return require(RS.XianOrigins2).due(G, id, S.STEPS) end); if wok and wid and S.STEPS[wid] then G.flags.arcReturn = id; id = wid end end          -- v21: let enough things pass and Xian comes to ask why
+	do local sok, btxt = pcall(function()          -- v28 part 26: every journey is explained
+			local wasAsked = asked ~= "__return" and asked ~= id and not (S.STEPS[asked] and S.STEPS[asked].route)
+			return require(RS.XianScene).bridge(G, S.STEPS[fromId], S.STEPS[id], how or (wasAsked and "taken" or nil))
+		end)
+		G.flags.bridge = (sok and type(btxt) == "string") and { to = id, text = btxt } or nil
+	end
 	G.flags.storyStep = id
 	-- v26: the karma reset at the start of a life's opening chapter is gone. It often fired right after a breakthrough and wiped karma players had earned.
 	do local en = S.STEPS[id]; if en and en.ending then G.world = type(G.world) == "table" and G.world or {}; G.world.endings = G.world.endings or {}; if not G.world.endings[id] then G.world.endings[id] = os.time(); S.addLog("ENDING: " .. en.ending .. ". Every ending is a true one.") end end end          -- v20: endings are remembered
@@ -364,6 +373,8 @@ end
 -- texts may carry per-path / per-alignment endings: step.tail = { beast = "...", good = "...", evil = "..." }
 function X.text(G, st)
 	local t = st.logText or st.desc or ""
+	if st.skipDetour then local ok, r = pcall(function() return require(RS.XianScene).skipText(G, t) end); if ok and type(r) == "string" then t = r end end          -- v28 part 26
+	do local b = G.flags and G.flags.bridge; if type(b) == "table" and b.to == st.id and type(b.text) == "string" then t = b.text .. NL .. NL .. t end end          -- v28 part 26: why you are here
 	if t:find("{name}", 1, true) then local lp = game:GetService("Players").LocalPlayer; t = t:gsub("{name}", lp and lp.Name or "You") end
 	if st.tail then
 		local a = core().align(G.karma).rank
@@ -647,8 +658,15 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					if #fx > 0 then d = d .. NL .. table.concat(fx, "   ") end
 					if #shut > 0 then d = d .. NL .. "WARNING: closes the choice \"" .. table.concat(shut, "\", \"") .. "\"" end
 					if pc then d = d .. NL .. "Prepares the choice \"" .. pc .. "\": it opens even if you lack its needs." end
-					local function act()
+					local function act(won)
 						if i.mindQuiz then pcall(function() require(RS.XianMind).quiz(S) end); return end          -- v28: the questions open; the card stays until they are answered
+						if won ~= true then          -- v28 part 26: an instant that kills someone is a real fight
+							local kok, kills = pcall(function() return i.fight or require(RS.XianFate).isKill(i) end)
+							if kok and kills then
+								local fok, opened = pcall(function() return require(RS.XianFate).fight(S, step, { title = i.title, desc = i.text, fight = type(i.fight) == "table" and i.fight or {} }, function() act(true) end) end)
+								if fok and opened then return end
+							end
+						end
 						prog.inst[key] = true
 						if pc then prog.prep = prog.prep or {}; prog.prep[pc] = i.title end
 						if cost then G.spiritStones = math.max(0, (G.spiritStones or 0) - cost) end
@@ -657,7 +675,10 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 						remember(G, i.fx and i.fx.flag, i.title)
 						pcall(function() local wn = require(RS.XianMenace).after(G, i); if wn and #wn > 0 then S.addLog("Warning: your " .. table.concat(wn, " and ") .. " is close to breaking loose.") end end)
 						local res = X.apply(G, i.fx or {}, S)
-						S.addLog("Instant: " .. i.title); S.addLogEntry(i.title, (i.text or "") .. NL .. NL .. res, GD)
+						local aft; pcall(function() local Sc = require(RS.XianScene); aft = Sc.after(G, step, i); Sc.done(G, step, i) end)          -- v28 part 26: the scene goes on
+						local scene = (i.text or "") .. (aft and (NL .. NL .. aft) or "")
+						G._storyNote = { title = "YOU:  " .. i.title, text = scene, col = GD }
+						S.addLog("Instant: " .. i.title); S.addLogEntry(i.title, scene .. NL .. NL .. res, GD)
 						if i.leadsTo then go(S, i.leadsTo) else pcall(S.saveG); X.render(S) end
 					end
 					local card; card = S.mkAction(S.instCol, i.title, d, #shut > 0 and Color3.fromRGB(255, 130, 90) or IA, function()
@@ -830,6 +851,10 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					if c.web then pcall(function() require(RS.XianWeb).take(G, c) end) end          -- v28: the web
 					local to = c.leadsTo
 					if to and to ~= "__return" and not step.arcTitle and not c.ret and not step.crossroads then local arc = X.nextArc(G, to); if arc then to = arc end end
+					do local sk = {}          -- v28 part 26: what you walked past here may follow you
+						for _, i in ipairs(X.instants(G, step)) do if not prog.inst[i.id or i.title] and not i.mindQuiz and not i.echo and not i.fu then table.insert(sk, i) end end
+						if #sk > 0 then local dok, det = pcall(function() return require(RS.XianScene).skipDetour(G, step, sk, to) end); if dok and det and S.STEPS[det] then to = det end end
+					end
 					if to then go(S, to) else pcall(S.saveG); X.render(S) end
 				end
 				d.act = fn
@@ -892,6 +917,7 @@ function X.install(STEPS)
 	X.arcs.merged = true; X.STEPS = STEPS
 	for id, s in pairs(X.arcs.STEPS) do STEPS[id] = s end
 	local ok, e = pcall(function() require(RS:WaitForChild("XianBridges")).install(STEPS) end); if not ok then warn("XianBridges: " .. tostring(e)) end
+	do local sok, se = pcall(function() require(RS:WaitForChild("XianScene", 10)).install(STEPS) end); if not sok then warn("XianScene: " .. tostring(se)) end end          -- v28 part 26: detours
 	local ok2, e2 = pcall(function() require(RS:WaitForChild("XianExpand")).install(STEPS, X.arcs) end); if not ok2 then warn("XianExpand: " .. tostring(e2)) end
 	local ok3, e3 = pcall(function() require(RS:WaitForChild("XianMenace")).install(STEPS) end); if not ok3 then warn("XianMenace: " .. tostring(e3)) end          -- v18
 	local ok4, e4 = pcall(function() require(RS:WaitForChild("XianCross")).install(STEPS, X.arcs) end); if not ok4 then warn("XianCross: " .. tostring(e4)) end          -- v19: crossroads and fate roads
