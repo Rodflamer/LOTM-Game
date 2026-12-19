@@ -22,6 +22,13 @@ Rules:
 
 ---
 
+## 2026-12-18 Peak Martial v28 part 22: Xian's questions at the end of the White Room
+- The questions card now appears in the last White Room chapter (the one whose roads lead to enter_world: xr_ready_2, xr_path_2 and the like), not when you first meet Xian. Text: "Before you go," Xian says, "humour me."
+- Choosing to leave for the world without answering: Xian stops you once and opens the questions (flag xianAsked); the next press leaves as normal.
+- The Journey reminder only appears after you have left the White Room (visited enter_world).
+- Synced to Studio (hash checked) and saved; not playtested.
+
+
 ## 2026-12-18 Peak Martial v28 part 21: admin panel rework, Xian questions fix
 - Xian's twenty questions no longer show before the White Room: the Journey prompt only appears after a pm_pro_white* chapter was visited, never on real-world prologue chapters (XianMind.page).
 - Admin panel fits any screen (scales to 92% x 84% up to 460x680, scrolls inside, two-column buttons with scaled text, close X).

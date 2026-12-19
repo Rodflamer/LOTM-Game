@@ -163,12 +163,14 @@ end
 function X.instants(G, step)
 	local out = {}
 	for _, i in ipairs(step.instants or {}) do table.insert(out, i) end
-	if tostring(step.id):find("^pm_pro_white") then          -- v28: Xian's twenty questions, as the White Room's first instant action, until you have answered them
+	local leaving = false          -- v28 part 22: the questions come at the END of the White Room, in the chapter whose roads lead out into the world
+	if step.location == "void" then for _, c in ipairs(step.choices or {}) do if c.leadsTo == "enter_world" then leaving = true end end end
+	if leaving then          -- v28: Xian's twenty questions, as an instant action, until you have answered them
 		local okM, Mi = pcall(function() return require(RS.XianMind) end)
 		if okM and Mi and not Mi.type(G) then
 			local hard = G.flags and G.flags.hard
 			table.insert(out, 1, { id = "xian_questions", title = hard and "Answer what asks you" or "Answer Xian's questions",
-				text = hard and "Something in the white wants to know what you are. Twenty questions. It does not say why." or "Xian wants to know you before the road begins. Twenty questions, about two minutes. Your answers decide who you are.",
+				text = hard and "Before the white lets you go, something in it wants to know what you are. Twenty questions. It does not say why." or "\"Before you go,\" Xian says, \"humour me.\" Twenty questions, about two minutes, before you leave the White Room. Your answers decide who you are.",
 				need = 0, mindQuiz = true })
 		end
 	end
@@ -786,6 +788,10 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					if c.fight and won ~= true then          -- v27: a kill choice is a real fight; lose it and the choice stays unmade
 						local fok, opened = pcall(function() return require(RS.XianFate).fight(S, step, c, function() fn(true) end) end)
 						if fok and opened then return end
+					end
+					if c.leadsTo == "enter_world" and not G.flags.xianAsked then          -- v28 part 22: Xian stops you at the door once to ask his questions
+						local qok, Mi = pcall(function() return require(RS.XianMind) end)
+						if qok and Mi and not Mi.type(G) then G.flags.xianAsked = true; pcall(Mi.quiz, S); return end
 					end
 					pcall(function() require(RS.XianFate).afterChoice(G, step, c) end)
 					pcall(function() require(RS.XianMind).onChoice(G, c, step, S) end)          -- v28: Strain

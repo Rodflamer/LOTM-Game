@@ -285,9 +285,9 @@ end
 function M.page(S, step)
 	local G = S.G; local X = require(RS.XianStoryX)
 	if not M.type(G) then
-		local white = step.id and step.id:find("^pm_pro_white")
+		local white = step.location == "void"
 		local seen = false          -- v28 part 21: never before the White Room (the real-world prologue has no Xian yet)
-		for id in pairs((G.storyFlow and G.storyFlow.visited) or {}) do if tostring(id):find("^pm_pro_white") then seen = true; break end end
+		for id in pairs((G.storyFlow and G.storyFlow.visited) or {}) do if id == "enter_world" then seen = true; break end end          -- v28 part 22: only once you have left the White Room
 		if tostring(step.id or ""):find("^pm_") or tostring(step.id or "") == "pregame" or tostring(step.location or ""):find("real") then seen = false end
 		if not white and seen then X.slim(S.instCol, "\u{2753}  " .. (F(G).hard and "Something asks who you are. Answer it." or "Xian has questions for you. Answer them (2 minutes)."), C3(200, 220, 255), function() M.quiz(S) end) end          -- v28: in the White Room it is an instant action
 		return
