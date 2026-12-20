@@ -437,6 +437,22 @@ local function loopCard(S, step, lp)
 end
 
 local openConfirm          -- v26: only one confirmation at a time; a new one replaces the old
+-- part 36: speech written as 'Like this.' is shown as "Like this." (apostrophes and lower-case quotes are left alone)
+function X.speech(s)
+	if not s:find("'", 1, true) then return s end
+	local out, open, n = {}, false, #s
+	for i = 1, n do
+		local ch = s:sub(i, i)
+		if ch == "\n" and s:sub(i + 1, i + 1) == "\n" then open = false end
+		if ch == "'" then
+			local p, q = i > 1 and s:sub(i - 1, i - 1) or " ", i < n and s:sub(i + 1, i + 1) or " "
+			if not open and p:match("[%s%(%-\"]") and q:match("[^%s]") and (s:find("'", i + 1, true) or n + 1) < (s:find("\n\n", i, true) or n + 1) then ch = "\""; open = true
+			elseif open and (p:match("[,%.!%?%-]") or q:match("[%s%.,!%?;:%)%-]") and p:match("[^%s]")) and not (p:match("%a") and q == " ") then ch = "\""; open = false end
+		end
+		out[i] = ch
+	end
+	return table.concat(out)
+end
 local function confirm(S, par, title, body, col, yes, labels)
 	if openConfirm and openConfirm.Parent then openConfirm:Destroy() end
 	local f = box(S, par, col, 2, 0.7); f.LayoutOrder = -5
@@ -564,12 +580,13 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 	local body = X.text(G, step)
 	do local dok, nb = pcall(function() return require(RS.XianDepth).open(G, step, body) end); if dok and type(nb) == "string" then body = nb elseif not dok then warn("XianDepth: " .. tostring(nb)) end end          -- v28 phase C: the place, the people
 	if step.id == "xian_path_reveal" or step.id2 == "PATH_REVEAL" then body = S.getXianRevealText() end
+	if type(body) == "string" then body = X.speech(body) end          -- part 36: one quote style for speech
 	do local mok, ml = pcall(function() return require(RS.XianMenace).banner(G) end); if mok and type(ml) == "string" then txt(b, ml, 11, Color3.fromRGB(255, 120, 130), Enum.Font.GothamBold) end end
 	if not step.crossroads then pcall(function() require(RS.XianCinema).strip(S, step) end) end          -- v19: the chapter's picture and the cinema screen
 	X.slim(S.instCol, "\u{1F3AC}  Cinematic mode: " .. (G.flags.cineMode and "ON  (every chapter plays on the big screen, choices over the art)" or "OFF  (click to watch every chapter on the big screen)"), Color3.fromRGB(230, 190, 110), function()
 		G.flags.cineMode = not G.flags.cineMode or nil; X._cineSeen = nil; pcall(S.saveG); X.render(S)
 	end)          -- v28
-	if not (step.id or ""):find("^pm_") and step.id ~= "pregame" then          -- v28: Seek Battle, any time outside the prologue
+	if not (step.id or ""):find("^pm_") and step.id ~= "pregame" and G.path and (G.path ~= "none" or G.flags.noPath) and not tostring(step.location or ""):lower():find("void") and not tostring(step.location or ""):lower():find("real") then          -- v28: Seek Battle, any time outside the prologue (part 36: not before a path is chosen)
 		X.slim(S.instCol, "\u{2694}  Seek battle: find someone on the road who wants a fight (stones, mastery; once a minute)", Color3.fromRGB(235, 120, 110), function()
 			local ok, why = require(RS.XianBattle).seek(); if not ok and why then pcall(S.addLog, why) end
 		end)
@@ -599,7 +616,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 		end)
 	end
 	do local mok, me = pcall(function() require(RS.XianMind).page(S, step) end); if not mok then warn("XianMind page: " .. tostring(me)) end end          -- v28 phase B: who you are
-	if G._storyNote then local n = G._storyNote; G._storyNote = nil; local f = box(S, S.instCol, n.col or GREEN, 1.4, 0.8); txt(f, n.title or "", 12, n.col or GREEN, Enum.Font.GothamBold); txt(f, n.text or "", 13, Color3.fromRGB(225, 218, 238)) end
+	if G._storyNote then local n = G._storyNote; G._storyNote = nil; local f = box(S, S.instCol, n.col or GREEN, 1.4, 0.8); txt(f, X.speech(tostring(n.title or "")), 12, n.col or GREEN, Enum.Font.GothamBold); txt(f, X.speech(tostring(n.text or "")), 13, Color3.fromRGB(225, 218, 238)) end
 	if body ~= "" then          -- v18: long passages come in pages
 		local key = tostring(step.id) .. "|" .. #body
 		local pg = pages(body)
@@ -697,7 +714,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 		if u and G.gamepasses and G.gamepasses.secondThoughts and u.from ~= id and S.STEPS[u.from] then
 			local today = math.floor(os.time() / 86400)
 			if (G.flags.undoDay or -1) == today then X.slim(S.instCol, "Second Thoughts used today. Back tomorrow.", Color3.fromRGB(110, 130, 160))
-			else X.slim(S.instCol, "\u{21B6}  Second Thoughts: take back \"" .. tostring(u.title) .. "\"  (once a day)", Color3.fromRGB(150, 200, 255), function()
+			else X.slim(S.instCol, "Second Thoughts: take back \u{201C}" .. (tostring(u.title):gsub("^\u{201C}", ""):gsub("\u{201D}$", ""):gsub("^[\"']+", ""):gsub("[\"']+$", "")) .. "\u{201D}  (once a day)", Color3.fromRGB(150, 200, 255), function()
 				for k2 in pairs(G.flags) do G.flags[k2] = nil end; for k2, v2 in pairs(u.flags) do G.flags[k2] = v2 end; G.karma = u.karma; G.flags.undoDay = today; G.flags.storyStep = u.from
 				if G.storyFlow and G.storyFlow.choices then G.storyFlow.choices[u.from] = u.sf end
 				G._undo = nil; S.addLog("Second thoughts: you went back to choose again."); pcall(S.updateSidebar); pcall(S.saveG); X.render(S)
@@ -812,8 +829,12 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 			else
 				local fn
 				fn = function(won)
-					if won ~= "go" and won ~= true and not step.crossroads and #openInst > 0 then          -- v28: a reminder, never a block
+					if won ~= "go" and won ~= true and won ~= "path" and not step.crossroads and #openInst > 0 then          -- v28: a reminder, never a block
 						confirm(S, S.choiceCol, ("You still have %d thing%s you could do here"):format(#openInst, #openInst > 1 and "s" or ""), table.concat(openInst, ", ") .. NL .. "Once you choose, this chapter is over.", CA, function() fn("go") end, { "Choose anyway", "Do them first" })
+						return
+					end
+					if c.setPath and (G.path == nil or G.path == "none") and won ~= "path" and won ~= true then          -- part 36: the path is the biggest choice of a life; ask once
+						confirm(S, S.choiceCol, "This choice sets your path for this life", (c.setPath == "none" and "NO PATH: nothing given, everything earned." or ("PATH OF THE " .. c.setPath:upper() .. ".")) .. NL .. "It shapes your Qi, your story and who you meet. Only rebirth changes it.", CA, function() fn("path") end, { "Walk this path", "Think again" })
 						return
 					end
 					if c.fight and won ~= true then          -- v27: a kill choice is a real fight; lose it and the choice stays unmade
@@ -862,7 +883,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					if to then go(S, to) else pcall(S.saveG); X.render(S) end
 				end
 				d.act = fn
-				if par then S.mkChoice(par, (select(2, pcall(function() return require(RS.XianMind).voice(G, c, step) end)) or c.title), (d.prep and ("Prepared by: " .. d.prep .. NL) or "") .. (select(2, pcall(function() return require(RS.XianMind).cardLine(G, c) end)) or "") .. (preview(S, G, step, c, ch):gsub("^%s+", "")), c.karma or 0, fn, c.major) end          -- v26: the card no longer says how people react
+				if par then S.mkChoice(par, X.speech(tostring((select(2, pcall(function() return require(RS.XianMind).voice(G, c, step) end)) or c.title))), (d.prep and ("Prepared by: " .. d.prep .. NL) or "") .. (select(2, pcall(function() return require(RS.XianMind).cardLine(G, c) end)) or "") .. (preview(S, G, step, c, ch):gsub("^%s+", "")), c.karma or 0, fn, c.major) end          -- v26: the card no longer says how people react
 			end
 		end
 		if step.crossroads then          -- v19: a crossroads is played on the cinema screen, against the clock

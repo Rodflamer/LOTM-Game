@@ -327,7 +327,7 @@ function F.build(ctx, Shared)
 		b(mode == "road" and "My road" or "Every road", 104, C3(110, 130, 190), function() mode = mode == "road" and "all" or "road"; build() end)
 		if mode == "all" then b(allPaths and "All paths" or "My path", 84, C3(90, 84, 120), function() allPaths = not allPaths; build() end) end
 		b("JUMP TO MY CHAPTER", 160, GOLD, function() go(here(), true) end)
-		b("GO TO ARC (test)", 140, C3(190, 90, 80), function()          -- v26: a testing door for every player, behind a warning
+		if ctx.isAdmin or game:GetService("RunService"):IsStudio() then b("GO TO ARC (test)", 140, C3(190, 90, 80), function()          -- v26 testing door; part 36: admins and Studio only
 			if pop then pop:Destroy(); pop = nil end
 			local c = card(frame, C3(235, 95, 90), 12); pop = c
 			c.AnchorPoint = V2(1, 0); c.Position = U(1, -12, 0, 12); c.Size = U(0, 360, 0, 0); c.ZIndex = 40; c.Active = true
@@ -345,7 +345,7 @@ function F.build(ctx, Shared)
 				end, { Size = U(1, -6, 0, 32), ZIndex = 42 })
 			end
 			button(c, "Close", C3(70, 64, 90), function() if pop then pop:Destroy(); pop = nil end end, { Size = U(1, 0, 0, 30), ZIndex = 42 })
-		end)
+		end) end
 		b("-", 32, C3(90, 84, 120), function() zoom = math.max(0.35, zoom - 0.15); build() end); b("+", 32, C3(90, 84, 120), function() zoom = math.min(1.6, zoom + 0.15); build() end)
 		local function lit(nd) if map.S[nd.id] and map.S[nd.id].stub and not seen(nd.id) then return false end; if seen(nd.id) then return true end; for _, c in ipairs(nd.chain) do if seen(c) then return true end end return false end
 		local dim = function(col) return col:Lerp(BG, 0.62) end
@@ -434,7 +434,7 @@ function F.build(ctx, Shared)
 		view.InputEnded:Connect(function(i) if i.UserInputType == Enum.UserInputType.MouseButton1 then drag = nil end end)
 		-- floats over the map whenever your chapter is off screen
 		local fl = button(frame, "Jump to my chapter", GOLD, function() go(here(), true) end, { AnchorPoint = V2(0.5, 1), Position = U(0.5, 0, 1, -14), Size = U(0, 190, 0, 34), ZIndex = 30, Visible = false, TextSize = 13 })
-		local lg = text(frame, "There is no main road: each path wakes somewhere of its own. Gold stars are endings, all of them true. Red diamonds are crossroads.", 12, DIM, REG, { Position = U(0, 12, 0, 10), Size = U(0, 760, 0, 18), AutomaticSize = Enum.AutomaticSize.None, ZIndex = 30, BackgroundTransparency = 0, BorderSizePixel = 0, BackgroundColor3 = BG })
+		local lg = text(frame, "There is no main road: each path wakes somewhere of its own. Gold stars are endings, all of them true. Red diamonds are crossroads.", 12, DIM, REG, { Position = U(0, 12, 0, 10), Size = U(1, -24, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, TextWrapped = true, ZIndex = 30, BackgroundTransparency = 0, BorderSizePixel = 0, BackgroundColor3 = BG })
 		task.delay(6, function() if lg.Parent then lg:Destroy() end end)
 		task.spawn(function()
 			local at = here()

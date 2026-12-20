@@ -355,7 +355,7 @@ local function painted(s, id, tint, realm)
 	local dx = ((realm % 5) - 2) * 0.01
 	TS:Create(img, TweenInfo.new(20, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Position = U(0.5 + dx, 0, 0.49, 0), Size = U(1.15, 0, 1.15, 0) }):Play()
 	local wash = mk("Frame", s, { Size = U(1, 0, 1, 0), BackgroundColor3 = tint, BackgroundTransparency = 0.88, BorderSizePixel = 0, ZIndex = 32 })
-	local veil = mk("Frame", s, { Size = U(1, 0, 1, 0), BackgroundColor3 = C3(6, 5, 12), BackgroundTransparency = 0.18, BorderSizePixel = 0, ZIndex = 33 })
+	local veil = mk("Frame", s, { Size = U(1, 0, 1, 0), BackgroundColor3 = C3(6, 5, 12), BackgroundTransparency = 0.5, BorderSizePixel = 0, ZIndex = 33 })          -- part 36: was 0.18; the scene must read even at Stage I
 	mk("UIGradient", veil, { Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.9, 0), NumberSequenceKeypoint.new(1, 1) }) })
 	local edge = mk("Frame", s, { AnchorPoint = V2(0, 0.5), Size = U(1, 0, 0, 2), BackgroundColor3 = light(tint, 0.5), BorderSizePixel = 0, ZIndex = 34 })
 	mk("UIGradient", edge, { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0), NumberSequenceKeypoint.new(1, 1) }) })

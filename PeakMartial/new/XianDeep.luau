@@ -119,7 +119,7 @@ local function ch(t, d, k, to, o) local c = { title = t, desc = d, karma = k, le
 
 local function words(st)
 	local d = st.deep; local E = env(M.ARCS[d.k], d.a); local h = hash(st.id)
-	local T = d.a > 0 and M.TYPES[E.acts[d.a]] or nil
+	local T = d.a > 0 and (M.TYPES[E.acts[d.a]] or M.TYPES[E.acts[#E.acts]]) or nil          -- part 36: 3 five-act sagas carry orphan act 6-7 chapters; never crash on them
 	local out = {}
 	if d.s == -1 then table.insert(out, (d.a > 0 and E.entry2) or E.entry or ENTRY)
 	elseif d.s == 0 then table.insert(out, (hand(E, d.a) or {})[2] or T.o)

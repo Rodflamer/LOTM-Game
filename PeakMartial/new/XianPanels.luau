@@ -432,13 +432,13 @@ function P.qol()
 	-- goal tracker
 	local sg = mk("ScreenGui", Players.LocalPlayer.PlayerGui, { Name = "XianGoals", DisplayOrder = 8, ResetOnSpawn = false })
 	local g = round(mk("TextButton", sg, { AnchorPoint = V2(1, 1), Position = U(1, -12, 1, -12), Size = U(0, 250, 0, 46), BackgroundColor3 = C3(14, 10, 24), BackgroundTransparency = 0.12, AutoButtonColor = false, Text = "" }), 8); line(g, C3(120, 100, 60), 1.2)
-	local gt = text(g, "", 12, GOLD, BOLD, { Position = U(0, 10, 0, 5), Size = U(1, -20, 0, 16), AutomaticSize = Enum.AutomaticSize.None }); local gs = text(g, "", 11, DIM, REG, { Position = U(0, 10, 0, 22), Size = U(1, -20, 0, 18), AutomaticSize = Enum.AutomaticSize.None, TextTruncate = Enum.TextTruncate.AtEnd })
+	local gt = text(g, "", 12, GOLD, BOLD, { Position = U(0, 10, 0, 5), Size = U(1, -20, 0, 16), AutomaticSize = Enum.AutomaticSize.None, TextWrapped = false, TextScaled = true }); mk("UITextSizeConstraint", gt, { MaxTextSize = 12, MinTextSize = 8 }); local gs = text(g, "", 11, DIM, REG, { Position = U(0, 10, 0, 22), Size = U(1, -20, 0, 18), AutomaticSize = Enum.AutomaticSize.None, TextTruncate = Enum.TextTruncate.AtEnd })
 	local goTab
 	g.MouseButton1Click:Connect(function() if goTab then ctx.switchTab(goTab) end end)
 	local function goal()
 		if G.path == nil or G.path == "none" then return "Finish the prologue", "Story: day one of unemployment goes badly", "story" end
 		local pp = (G.reincarnations or 0) > 0 and 99 or (G.majorRealm or 0) * 10 + (G.minorRealm or 0)          -- v2: goals follow the tabs as they unlock
-		if pp < 2 then return "Cultivate to Stage III", math.floor((G.qi or 0) / Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0) * 100) .. "% to the next stage. Hold C", "cultivate" end
+		if pp < 2 then return "Cultivate to Stage " .. (pp < 1 and "II" or "III"), math.floor((G.qi or 0) / Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0) * 100) .. "% to the next stage. Hold C", "cultivate" end
 		if not G.weapon then return "Discover your weapon soul", "Fortune, then Weapon: the first roll is free", "gacha" end
 		if not G.bloodline then return "Awaken a bloodline", "Fortune, then Bloodline", "gacha" end
 		if (G.elementRerolls or 0) > 0 and #(G.elements or {}) == 0 then return "Roll your first element", "Fortune", "gacha" end
@@ -492,7 +492,7 @@ function P.tip(id)
 	local pg = Players.LocalPlayer.PlayerGui
 	local old = pg:FindFirstChild("XianTip"); if old then old:Destroy() end
 	local sg = mk("ScreenGui", pg, { Name = "XianTip", DisplayOrder = 75, IgnoreGuiInset = true, ResetOnSpawn = false })
-	local f = card(sg, GOLD, 14); f.AnchorPoint = V2(1, 0); f.Position = U(1, -18, 0, 112); f.Size = U(0, 380, 0, 0); f.BackgroundColor3 = C3(16, 12, 28)
+	local f = card(sg, GOLD, 14); f.AnchorPoint = V2(1, 1); f.Position = U(1, -18, 1, -56); f.Size = U(0, 380, 0, 0); f.BackgroundColor3 = C3(16, 12, 28)          -- part 36: bottom right, off the choices
 	text(f, "NEW  " .. t[1]:upper(), 13, GOLD, BOLD)
 	text(f, t[2], 13, INK)
 	if t[3] ~= "" then text(f, t[3], 12, DIM) end
@@ -500,7 +500,7 @@ function P.tip(id)
 	local function done(all) G.flags["tip_" .. id] = true; if all then G.flags.tipsOff = true end; pcall(ctx.saveG); sg:Destroy() end
 	button(r, "GOT IT", GOLD, function() done(false) end, { Size = U(0.5, -4, 1, 0) })
 	button(r, "No more tips", C3(110, 100, 130), function() done(true) end, { Size = U(0.5, -4, 1, 0), Position = U(0.5, 4, 0, 0), TextSize = 12 })
-	f.Position = U(1, 400, 0, 112); Tween:Create(f, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = U(1, -18, 0, 112) }):Play()
+	f.Position = U(1, 400, 1, -56); Tween:Create(f, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = U(1, -18, 1, -56) }):Play()
 end
 
 -- ═══════════════════════════════════════════════ tutorial: short, shows the tab it talks about, skippable
@@ -558,11 +558,11 @@ function P.tutorial(force)
 	local okN, N = pcall(require, game:GetService("ReplicatedStorage"):WaitForChild("XianNav", 5))
 	if not okN or type(N) ~= "table" or not N.gb or not N.sr then return P.tutorialCards(force) end
 	local vet = (G.reincarnations or 0) > 0 or (G.nirvanas or 0) > 0
-	local canSkip = force or vet
+	local canSkip = true          -- part 36: everyone can skip
 	-- steps: one per group (its button opens its first tab), then one per other tab in it
 	local steps = { { kind = "intro" } }
 	for gi, g in ipairs(N.GROUPS) do
-		for k, t in ipairs(g[3]) do if P.TOUR[t[1]] and ctx.tabPanels[t[1]] then
+		for k, t in ipairs(g[3]) do if P.TOUR[t[1]] and ctx.tabPanels[t[1]] and N.open(G, t[1]) then          -- part 36: only tabs that are open now; the rest get a tip when they open
 			table.insert(steps, { kind = k == 1 and "group" or "tab", gi = gi, id = t[1], label = k == 1 and g[1] or t[2], title = g[1] .. "   ›   " .. t[2], body = P.TOUR[t[1]], later = not N.open(G, t[1]) })
 		end end
 	end
@@ -598,7 +598,7 @@ function P.tutorial(force)
 	local function close()
 		hb:Disconnect(); G._tour = nil
 		G.flags.tutorialDone = true; G.flags.tutorial11 = true; G.flags.tourDone = true
-		for id in pairs(P.TOUR) do G.flags["tip_" .. id] = true end
+		for _, s2 in ipairs(steps) do if s2.id then G.flags["tip_" .. s2.id] = true end end          -- part 36: tabs that open later still get their tip
 		pcall(ctx.saveG); sg:Destroy(); pcall(ctx.switchTab, "story"); pcall(N.redraw)
 	end
 	local function findSub(label) for _, b in ipairs(N.sr:GetChildren()) do if b:IsA("TextButton") and b.Text == label then return b end end end
@@ -609,7 +609,7 @@ function P.tutorial(force)
 		for _, c in ipairs(r:GetChildren()) do if c:IsA("GuiObject") then c:Destroy() end end
 		local s = steps[k]
 		if s.kind == "intro" then
-			ttl.Text = vet and "How to play" or "A quick tour"; bd.Text = "Every tab, one line each. Click the button that glows. It takes about a minute."; hint.Text = ""
+			ttl.Text = vet and "How to play" or "A quick tour"; bd.Text = "Every open tab, one line each. Click the button that glows. New tabs explain themselves when they open."; hint.Text = ""
 			if canSkip then btn("SKIP", C3(110, 100, 130), close, 0.4, 0); btn("START", GOLD, function() step(2) end, 0.6, 0.4) else btn("START", GOLD, function() step(2) end, 1, 0) end
 			return
 		elseif s.kind == "outro" then

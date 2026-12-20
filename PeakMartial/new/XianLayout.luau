@@ -16,7 +16,7 @@ local function mk(cls, par, p) local i = Instance.new(cls); for k, v in pairs(p 
 -- widths of the three columns, as fractions of the row
 local function widths(split, loopsEmpty)
 	local rest = 1 - split
-	local wl = loopsEmpty and math.min(0.15, rest * 0.28) or rest / 2
+	local wl = loopsEmpty and 0 or rest / 2          -- part 36: no loops = no middle column
 	return split, wl, rest - wl
 end
 
@@ -24,7 +24,7 @@ local function place(S, G)
 	local u = ui(G)
 	local a, b, c = widths(u.split or DEF, S._loopsEmpty)
 	S.instCol.Position = U(GAP / 2, 0, 0, 0); S.instCol.Size = U(a - GAP, 0, 1, 0)
-	S.loopCol.Position = U(a + GAP / 2, 0, 0, 0); S.loopCol.Size = U(b - GAP, 0, 1, 0)
+	S.loopCol.Position = U(a + GAP / 2, 0, 0, 0); S.loopCol.Size = U(math.max(0, b - GAP), 0, 1, 0); S.loopCol.Visible = b > 0.01
 	S.choiceCol.Position = U(a + b + GAP / 2, 0, 0, 0); S.choiceCol.Size = U(c - GAP, 0, 1, 0)
 	local h = S.instCol.Parent and S.instCol.Parent:FindFirstChild("SplitHandle")
 	if h then h.Position = U(a, 0, 0, 0) end

@@ -217,8 +217,8 @@ function M.skipDetour(G, step, skipped, to)
 end
 -- {place}/{who}/{what} in a detour chapter are filled from what you walked past
 function M.skipText(G, t)
-	local s = G.flags and G.flags.skip
-	if type(t) ~= "string" or not s or not t:find("{", 1, true) then return t end
+	local s = G.flags and type(G.flags.skip) == "table" and G.flags.skip or {}          -- part 36: never show a raw {place}
+	if type(t) ~= "string" or not t:find("{", 1, true) then return t end
 	return (t:gsub("{place}", s.place or "that place"):gsub("{Who}", cap(s.who or "the people there")):gsub("{who}", s.who or "the people there"):gsub("{what}", (s.what or "it"):lower()))
 end
 local function c(title, desc, karma, leadsTo, extra) local x = { title = title, desc = desc, karma = karma, leadsTo = leadsTo }; for k, v in pairs(extra or {}) do x[k] = v end; return x end

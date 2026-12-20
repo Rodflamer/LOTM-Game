@@ -5,7 +5,8 @@ local B = {}
 local okPR, PR = pcall(function() return require(game:GetService("ReplicatedStorage"):WaitForChild("XianProse", 5)) end); if not okPR or type(PR) ~= "table" then PR = {} end          -- v28 part 14: novel-length telling
 
 local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + string.byte(s, i)) % 2147483647 end; return h end
-local function fill(t, from, to) return (t:gsub("{from}", (from:gsub("%%", "%%%%"))):gsub("{to}", (to:gsub("%%", "%%%%")))) end
+-- part 36: "Tomorrow, After: X" read badly, so the After: prefix is dropped
+local function fill(t, from, to) to = (tostring(to):gsub("^After:%s*", "")); from = (tostring(from):gsub("^After:%s*", "")) return (t:gsub("{from}", (from:gsub("%%", "%%%%"))):gsub("{to}", (to:gsub("%%", "%%%%")))) end
 
 -- stage 1: what the choice leads to at once. Each scene's three choices point at the second stage of a road: g, m or d.
 B.S1 = {

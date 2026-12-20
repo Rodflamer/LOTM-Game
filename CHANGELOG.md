@@ -22,6 +22,30 @@ Rules:
 
 ---
 
+## 2026-12-20  v28 part 37: playtest fixes and polish (place v769)
+
+Bugs
+- NEXT box said "Cultivate to Stage III" at Stage I; now names the real next stage (XianPanels).
+- Second Thoughts bar: removed the missing-glyph icon and the doubled quotes around the choice title (XianStoryX).
+- Story map hint no longer cut off at "Red diamonds are" (XianFlow).
+- GO TO ARC (test) only shows for admins and in Studio (XianFlow; XianGame3 sets ctx.isAdmin on AdminShow).
+- Seek battle / Where am I? hidden in the real-world and Void prologue (XianStoryX).
+- Hold C at a full bar: retested, breaks through while held (no change needed).
+- 102 orphan act 6-7 chapters in three five-act sagas (Red Ledger, Pig That Would Be a Dragon, Forty-Nine Days Underground) crashed when rendered; unreachable by play, now render safely (XianDeep).
+- Skip detours could show raw {place}/{who} when the skip memory was missing (e.g. after Second Thoughts); now fall back (XianScene).
+- Braid roads no longer read "Tomorrow, After: X" (XianBraid).
+
+Polish
+- Tips sit bottom right instead of over the choices (XianPanels).
+- Tour: Skip for everyone, and only tabs that are open now; later tabs get their own tip when they open (XianPanels).
+- No middle column when a chapter has no loop actions (XianLayout).
+- Speech shown in one style: 'Like this.' is drawn as "Like this." in chapter text, choice titles and You chose notes; apostrophes untouched (XianStoryX X.speech).
+- Picking a path asks for confirmation once (XianStoryX).
+- Cultivate painting veil lightened from 0.18 to 0.5 so the scene reads at Stage I (XianRealmArt).
+- NEXT goal title shrinks to fit instead of wrapping out of sight (XianPanels).
+
+Tested on PMTEST56 (reverted, real=1 pmt=0): prologue to path, cultivate and hold C, story map; lint of all 42,600 chapters (0 render errors, 0 placeholders, 0 broken links); 12,650 chapters rendered through the Journey screen with 0 errors.
+
 ## v28 part 36b (2026-12-20, place v761)
 - Wired 899 imported chapter paintings: new module ReplicatedStorage.XianArtCh (step id -> asset id), merged into Cin.ART.steps by XianCinema (existing art wins). 956 chapters now have a painting.
 - 20 of the 919 in the import folder never uploaded (the cxf/cxt seized and stolen variants, og_bt_hunt and its variants, crossroads_heir_revelation); re-import those.
