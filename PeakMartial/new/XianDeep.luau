@@ -105,6 +105,9 @@ local ENTRY2 = "Seasons pass. You tell yourself that {arc} is behind you now, a 
 local HAND = {}          -- v28 part 33: every second book written by hand (XianDeepB2), keyed by saga title
 pcall(function() HAND = require(RS:WaitForChild("XianDeepB2", 5)) or {} end)
 local function hand(E, a) local H = a >= 8 and rawget(E, "hand"); return H and H[a - 7] end
+local HAND3 = {}         -- v28 part 34: every Book Two beat written by hand (XianDeepB3)
+pcall(function() HAND3 = require(RS:WaitForChild("XianDeepB3", 5)) or {} end)
+local function beat(E, a, s) local Bt = a >= 8 and s >= 1 and s <= 5 and rawget(E, "beats"); local A = Bt and Bt[a - 7]; if A then return A[s * 2 - 1], A[s * 2] end end
 local function shortName(nm)
 	local s = tostring(nm):match("^(.-),") or tostring(nm)
 	local cut
@@ -120,7 +123,7 @@ local function words(st)
 	if d.s == -1 then table.insert(out, (d.a > 0 and E.entry2) or E.entry or ENTRY)
 	elseif d.s == 0 then table.insert(out, (hand(E, d.a) or {})[2] or T.o)
 	elseif d.s == 6 then table.insert(out, (hand(E, d.a) or {})[3] or T.x)
-	else table.insert(out, T.s[d.s]); table.insert(out, pick(SENSE[E.reg] or SENSE.road, h // 7)); table.insert(out, pick(STYLE[STYLES[d.b]].how[d.s], h)) end
+	else local _, bl = beat(E, d.a, d.s); table.insert(out, bl or T.s[d.s]); table.insert(out, pick(SENSE[E.reg] or SENSE.road, h // 7)); table.insert(out, pick(STYLE[STYLES[d.b]].how[d.s], h)) end
 	if d.s == 0 or d.s == 6 then table.insert(out, pick(SENSE[E.reg] or SENSE.road, h // 7)) end
 	return fill(table.concat(out, NL .. NL), E)
 end
@@ -218,7 +221,7 @@ local function mk(STEPS, E, k, a, s, b)
 	local V = env(E, a)
 	local H = a > 0 and hand(V, a)
 	local nm = T and fill(H and H[1] or T.name, V)
-	local title = s == -1 and (a > 0 and (E.arc .. ", Book Two") or "What Came After") or s == 0 and ("Act " .. ROMAN[a] .. ": " .. nm) or s == 6 and (nm .. ": What It Cost") or fill(T.t[s], V)
+	local title = s == -1 and (a > 0 and (E.arc .. ", Book Two") or "What Came After") or s == 0 and ("Act " .. ROMAN[a] .. ": " .. nm) or s == 6 and (nm .. ": What It Cost") or fill((beat(V, a, s)) or T.t[s], V)
 	local st = setmetatable({ id = id, title = title, branchName = title, road = s >= 1 and s <= 5 and fill(T.br[b], V) or nil, logTitle = title, location = E.loc, arcTitle = E.arc,
 		noInstants = true, noLoops = true, bespoke = true, tenDone = true, deep = { k = k, a = a, s = s, b = b } }, MT)          -- every chapter gets its own painting (by id), none shared
 	STEPS[id] = st
@@ -345,6 +348,7 @@ function M.install(STEPS)
 			B.minion = fill(B.minion:gsub(c2.foeS, B.foeS), B)
 			E.B = B
 			local hw = HAND[title]; if hw then B.hand = hw; B.entry2 = hw.e or ENTRY2; M.written = (M.written or 0) + 1 end
+			local hb = HAND3[title]; if hb then B.beats = hb; M.beatsWritten = (M.beatsWritten or 0) + 1 end
 			local h2 = hash(title .. "book2")
 			for p = 1, 5 do local pool = PH[5 + p]; E.acts[7 + p] = pool[(h2 // (p * 7 + 3)) % #pool + 1] end
 			made += mk(STEPS, E, k, 8, -1, 0)
@@ -379,7 +383,7 @@ function M.install(STEPS)
 			local x2 = cands[hash(k .. "y") % #cands + 1]; if x2 ~= xk then E.B.xk2 = x2 end
 		end
 	end
-	M.made = { chapters = made, sagas = sagas, stubs = M.stubs or 0, book2 = M.book2 or 0, written = M.written or 0 }
+	M.made = { chapters = made, sagas = sagas, stubs = M.stubs or 0, book2 = M.book2 or 0, written = M.written or 0, beats = M.beatsWritten or 0 }
 	return made
 end
 

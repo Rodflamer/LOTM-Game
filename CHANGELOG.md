@@ -22,6 +22,11 @@ Rules:
 
 ---
 
+## v28 part 34 (place v753, 2026-12-19)
+- Every Book Two beat is now hand-written: new `XianDeepB3` module gives all 98 stub sagas their own beat titles and lines for Acts VIII-XII (5 acts x 5 beats = 2,450 pieces), replacing the shared XianDeepT2 shape text. Branch labels and the place/style lines still come from the shapes.
+- `XianDeep`: `beat()` lookup feeds chapter titles (mk) and beat text (words); `M.made.beats` counts sagas with written beats (98).
+- Checks: headless 40,032 chapters, 0 dangling, 0 unfilled slots, 259 sagas walked with 0 stuck; chapter-test counts unchanged from before. Studio playtest on a test save: 14 of 14 sampled beat chapters (every act, beat and branch letter across 14 sagas) showed the hand-written text, 0 game errors.
+
 ## v28 part 33 (place v750, 2026-12-19): every second book written by hand, and the sagas on the Story map
 - **What:** the 98 second books (Act VIII-XII of every stub saga) now open, name and close each act in hand-written text of their own (new module XianDeepB2, keyed by saga title): its own Book Two opening, five act names, five openings and five closes per saga, 1,078 pieces of text, none shared. The 15 beat chapters inside each act still come from the act shapes, with the saga's names filled in.
 - **What:** the Story map now shows the sagas. Before, it only listed the 152 authored arcs, so none of the 259 sagas (35,000 chapters) appeared as a branch and every one folded into a single dot: that is why the map showed short 3-4 dot lanes. Each saga now hangs on the chapter whose choice opens it (XianDeep.flowArcs, XianFlow.arcs). Map count went from 1,136 to 42,602 chapters. The fold count is one pass and never builds a saga chapter's choices (view 0.08 s headless).
