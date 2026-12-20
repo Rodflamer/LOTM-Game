@@ -17,7 +17,7 @@ def rank(k):          # v28 part 29: everything before the game is installed fir
     if re.match(r'(pp|nm|rm|hv|tr)_', k): return (5, 0)          # recurring people, nemeses, romance, heavens, wounds: last
     return (4, 0)
 # v28 part 36: every painting must pass Roblox image moderation (reviewed 2026-12-19: 5 of 933 pulled)
-SAFE = 'ROBLOX-SAFE (strict): no blood, gore, wounds, corpses, skulls, hanged or hanging bodies, executions, torture, gambling (no dice, dice cups, coin piles or gaming tables), drugs, smoking, alcohol, nudity or sexual content. Show danger and cruelty only through shadow, mood, posture and faces.'
+SAFE = 'ROBLOX-SAFE (strict): no blood, gore, cigarettes, pipes being smoked, cards, coins on tables, fortune wheels, wounds, corpses, skulls, hanged or hanging bodies, executions, torture, gambling (no dice, dice cups, coin piles or gaming tables), drugs, smoking, alcohol, nudity or sexual content. Show danger and cruelty only through shadow, mood, posture and faces.'
 SAFER = {          # chapters whose first painting broke the rule: the scene to paint instead
     'demon_market_path': 'The Underground Market (in demon market). A cave market lit by red torches that give no heat; stalls covered with draped cloth, sealed jars and lidded crates; hooded sellers watch from the shadows as you walk down worn stone steps into it. Show the key action of this moment like a single comic-book panel, readable at a glance, without any text or speech bubbles.',
     'hz_architect_demon_human_end_pow': 'Order, at Any Price (in iron foundry city). Seen from behind, you sit at a desk in a high control room and sign an order by lamplight; through the great window, an iron foundry city at dawn, cranes and furnaces, ten thousand workers standing in perfect rows. Cold, perfect, oppressive. Show the key action of this moment like a single comic-book panel, readable at a glance, without any text or speech bubbles.',
@@ -25,6 +25,11 @@ SAFER = {          # chapters whose first painting broke the rule: the scene to 
     'hz_demon_weaver_rise': 'One Blood Rises (in gambling den town). In a crowded lantern-lit teahouse, you stand as one blood surges up: hundreds of glowing fate threads appear around every person in the room, tangled and bright, and you reach for them. Show the key action of this moment like a single comic-book panel, readable at a glance, without any text or speech bubbles.',
     'hz_demon_weaver_still': 'While You Lay Still (in gambling den town). You sit very still on a bench in a dim teahouse, hands in your lap; a frayed glowing thread trails from a weeping merchant walking out the door, and a woman in many-layered silk sits down across from you. Show the key action of this moment like a single comic-book panel, readable at a glance, without any text or speech bubbles.',
 }
+SCRUB = [          # v28 part 36: Roblox warned about smoking and gambling; scrub them out of the scene text itself
+    (r'smoking and playing dice', 'talking quietly'), (r'(gambling|gaming) (den|hall|house)', 'teahouse'), (r'gambling table|green table|gaming table', 'tea table'),
+    (r'\b(gambl\w*|dice cups?|dice|wagers?|betting|bets)\b', 'luck'), (r'full of smoke', 'full of lamplight'), (r'\b(smoking|tobacco|opium)\b', ''),
+    (r'\bGilded Den\b', 'Gilded Teahouse'),
+]
 jobs, skipped = {}, 0
 for k in sorted(c, key=lambda k: (rank(k), c[k].get("arc") or "", k)):
     if k in have or k == 'pm_pro_white_hard' or not re.fullmatch(r'[a-z0-9_]+', k): skipped += 1; continue
@@ -34,6 +39,7 @@ for k in sorted(c, key=lambda k: (rank(k), c[k].get("arc") or "", k)):
     scene = '%s%s. %s' % (t, (' (in ' + where + ')') if where else '', (v.get('txt') or '')[:380])
     scene += ' Show the key action of this moment like a single comic-book panel, readable at a glance, without any text or speech bubbles.'
     scene = SAFER.get(k, scene)
+    for a, b in SCRUB: scene = re.sub(a, b, scene, flags=re.I)
     scene += ' ' + SAFE
     jobs['out\\chapters\\%s.png' % k] = scene
 json.dump(jobs, open('jobs_v28e.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

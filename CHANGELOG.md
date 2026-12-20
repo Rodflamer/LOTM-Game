@@ -22,6 +22,11 @@ Rules:
 
 ---
 
+## v28 part 36 (2026-12-19, place v760)
+- Roblox warned about smoking and gambling images. Pulled 16 paintings in all: 5 earlier (hanging carcasses, hanged bodies, 3 gambling dens) and 11 now (ferry dice and smoking, 5 smoky tea-house scenes, 4 gambling-den chapters, the Rolls tab fortune wheel).
+- Unwired the 2 that were already uploaded: step `hz_demon_weaver_wake` and screen `tab_rolls` (the Rolls tab falls back to the bloodline art).
+- gen_v28e.py: a ROBLOX-SAFE rule on every prompt, SAFER scenes for the first 5, and a SCRUB list that takes smoking, dice and gambling out of the scene text itself. Removed chapters are remade on the next art pass.
+
 ## v28 part 35 (2026-12-19, place v758)
 - All 88 people-saga Book Two beats (XianDeepB3) rewritten with character: a habit in the first line, a want, a gesture, humour, a hidden wrong in Act X, a quiet resolution in Act XII.
 - 162 short beat lines (under 40 characters) expanded with sensory detail and voice.
