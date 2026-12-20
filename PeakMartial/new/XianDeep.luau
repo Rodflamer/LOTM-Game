@@ -107,6 +107,7 @@ pcall(function() HAND = require(RS:WaitForChild("XianDeepB2", 5)) or {} end)
 local function hand(E, a) local H = a >= 8 and rawget(E, "hand"); return H and H[a - 7] end
 local HAND3 = {}         -- v28 part 34: every Book Two beat written by hand (XianDeepB3)
 pcall(function() HAND3 = require(RS:WaitForChild("XianDeepB3", 5)) or {} end)
+pcall(function() for k, v in require(RS:WaitForChild("XianDeepB3b", 5)) do HAND3[k] = v end end) -- v28 part 35: second half (200k script cap)
 local function beat(E, a, s) local Bt = a >= 8 and s >= 1 and s <= 5 and rawget(E, "beats"); local A = Bt and Bt[a - 7]; if A then return A[s * 2 - 1], A[s * 2] end end
 local function shortName(nm)
 	local s = tostring(nm):match("^(.-),") or tostring(nm)

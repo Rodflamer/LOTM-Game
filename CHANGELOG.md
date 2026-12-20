@@ -22,6 +22,13 @@ Rules:
 
 ---
 
+## v28 part 35 (2026-12-19, place v758)
+- All 88 people-saga Book Two beats (XianDeepB3) rewritten with character: a habit in the first line, a want, a gesture, humour, a hidden wrong in Act X, a quiet resolution in Act XII.
+- 162 short beat lines (under 40 characters) expanded with sensory detail and voice.
+- Voice rules drawn from research on character writing in story-led games (companions who notice, banter, small kept promises): see Obsidian Peak Martial/Story.
+- Studio caps a script at 200,000 characters: Book Two beats split into XianDeepB3 (part 1) and the new XianDeepB3b (part 2), merged by XianDeep at load.
+- Checks: b3chk B2 98 / B3 98 / bad 0; t30 sagas 259, 40,032 chapters, dangling 0, unfilled 0, stuck 0; tc unchanged. Playtest on test key PMTEST54: 10 dp_ chapters from 8 sagas (both modules) showed the new beats with no unfilled slots; real key restored.
+
 ## v28 part 34 (place v753, 2026-12-19)
 - Every Book Two beat is now hand-written: new `XianDeepB3` module gives all 98 stub sagas their own beat titles and lines for Acts VIII-XII (5 acts x 5 beats = 2,450 pieces), replacing the shared XianDeepT2 shape text. Branch labels and the place/style lines still come from the shapes.
 - `XianDeep`: `beat()` lookup feeds chapter titles (mk) and beat text (words); `M.made.beats` counts sagas with written beats (98).
