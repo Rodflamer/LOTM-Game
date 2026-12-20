@@ -22,6 +22,11 @@ Rules:
 
 ---
 
+## v28 part 36b (2026-12-20, place v761)
+- Wired 899 imported chapter paintings: new module ReplicatedStorage.XianArtCh (step id -> asset id), merged into Cin.ART.steps by XianCinema (existing art wins). 956 chapters now have a painting.
+- 20 of the 919 in the import folder never uploaded (the cxf/cxt seized and stolen variants, og_bt_hunt and its variants, crossroads_heir_revelation); re-import those.
+- 15 risky images are still on the account but not wired; the owner should delete them in Creator Hub.
+
 ## v28 part 36 (2026-12-19, place v760)
 - Roblox warned about smoking and gambling images. Pulled 16 paintings in all: 5 earlier (hanging carcasses, hanged bodies, 3 gambling dens) and 11 now (ferry dice and smoking, 5 smoky tea-house scenes, 4 gambling-den chapters, the Rolls tab fortune wheel).
 - Unwired the 2 that were already uploaded: step `hz_demon_weaver_wake` and screen `tab_rolls` (the Rolls tab falls back to the bloodline art).
