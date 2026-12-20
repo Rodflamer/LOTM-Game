@@ -59,7 +59,7 @@ function F.graph(STEPS, VAR, ARCS)
 	for _, a in ipairs(list) do if STEPS[a.start] then
 		arcOf[a.start] = a
 		local req = a.req or {}
-		local at = req.flag and setter[req.flag]
+		local at = (a.at and STEPS[a.at] and a.at) or (req.flag and setter[req.flag])          -- v28 part 33: a saga hangs on the chapter that opens it
 		if at and STEPS[at].arcTitle and STEPS[at].arcTitle == a.title then at = nil end
 		if not at and (req.reinc or req.nirvana) then at = world end
 		if not at then
@@ -209,20 +209,31 @@ function F.view(STEPS, VAR, ARCS, o)
 	for id, s in pairs(STEPS) do
 		if (not s.arcTitle or lived[s.arcTitle]) and (o.all or not s.origin or (s.origin == o.kind and (not s.hy or s.hy == o.hy)) or seen(id)) then S[id] = s end          -- v20: other lives' beginnings show only under All paths
 	end
+	local cnt, flg = {}, {}          -- v28 part 33: one pass, and never build a saga chapter's choices just to fold it
+	for _, x in pairs(STEPS) do local t = x.arcTitle
+		if t then cnt[t] = (cnt[t] or 0) + 1
+			for _, c in ipairs(rawget(x, "choices") or {}) do if type(c) == "table" and c.flag then flg[t] = flg[t] or {}; table.insert(flg[t], { flag = c.flag }) end end
+		end
+	end
 	for _, a in ipairs(ARCS or {}) do
 		local s = STEPS[a.start]
 		if s and (lived[a.title] or fits(a)) then
 			table.insert(A, a)
 			if not lived[a.title] then
-				local n = 0; for _, x in pairs(STEPS) do if x.arcTitle == a.title then n += 1 end end
-				local flags = {}; for _, x in pairs(STEPS) do if x.arcTitle == a.title then for _, c in ipairs(x.choices or {}) do if c.flag then table.insert(flags, { flag = c.flag }) end end end end
-				S[a.start] = { id = a.start, title = a.title, branchName = a.title, location = s.location, arcTitle = a.title, choices = { { leadsTo = "__return", title = "back" } }, instants = flags, stub = true, folded = n }
+				S[a.start] = { id = a.start, title = a.title, branchName = a.title, location = s.location, arcTitle = a.title, choices = { { leadsTo = "__return", title = "back" } }, instants = flg[a.title] or {}, stub = true, folded = cnt[a.title] or 0 }
 			end
 		end
 	end
 	return S, A
 end
 -- ───────────────────────────── screen
+-- every arc the map knows: the authored arcs, then the sagas (XianDeep) each hung on the chapter that opens it
+function F.arcs(X)
+	local list = table.clone(X.arcs and X.arcs.list or {})
+	local ok, D = pcall(function() return require(RS:WaitForChild("XianDeep", 2)) end)
+	if ok and type(D) == "table" and D.flowArcs then for _, a in ipairs(D.flowArcs(X.STEPS)) do table.insert(list, a) end end
+	return list
+end
 function F.brief(s)          -- the first two sentences or so, never a wall
 	local t = s.logText
 	if type(t) ~= "string" then t = s.desc end
@@ -253,7 +264,7 @@ function F.build(ctx, Shared)
 			if k ~= key then
 				key = k
 				pcall(function() require(game:GetService("ReplicatedStorage").XianOrigins).apply(X.VARIANTS) end)          -- v20
-				local S, A = F.view(X.STEPS, X.VARIANTS, X.arcs and X.arcs.list, { mode = mode, all = allPaths, seen = vis, here = here(), kind = X.kind(G), hy = G.hybridPath, reinc = G.reincarnations, nirvana = G.nirvanas })
+				local S, A = F.view(X.STEPS, X.VARIANTS, F.arcs(X), { mode = mode, all = allPaths, seen = vis, here = here(), kind = X.kind(G), hy = G.hybridPath, reinc = G.reincarnations, nirvana = G.nirvanas })
 				map = F.layout(S, X.VARIANTS, A); map.S = S
 			end
 		end

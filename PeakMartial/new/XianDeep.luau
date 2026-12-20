@@ -102,10 +102,14 @@ end
 local function region(loc) local W; pcall(function() W = require(RS.XianWander) end); return W and W.region(loc) or "road" end
 local function env(E, a) return (a or 0) >= 8 and E.B or E end          -- the second book has its own foe, item and faction
 local ENTRY2 = "Seasons pass. You tell yourself that {arc} is behind you now, a story you survived, and for a while it is true.\n\nThen {who} finds you on the road out of {place}, and says the name you hoped never to hear again: {oldfoeS}. Not because {oldfoeS} is back. Because of who came after. {foe}, of {faction}, has taken up everything {oldfoeS} left unfinished, and wants {item}, the thing {olditem} was only ever a piece of.\n\n{allyN} is already packing when you get back to the inn. 'I knew it,' they say. 'Stories like ours don't end. They just take a breath.'"
+local HAND = {}          -- v28 part 33: every second book written by hand (XianDeepB2), keyed by saga title
+pcall(function() HAND = require(RS:WaitForChild("XianDeepB2", 5)) or {} end)
+local function hand(E, a) local H = a >= 8 and rawget(E, "hand"); return H and H[a - 7] end
 local function shortName(nm)
 	local s = tostring(nm):match("^(.-),") or tostring(nm)
-	for _, sep in ipairs({ " the ", " of ", " and " }) do local i = s:find(sep, 1, true); if i then s = s:sub(1, i - 1) end end
-	return s
+	local cut
+	for _, sep in ipairs({ " the ", " of ", " and " }) do local i = s:find(sep, 1, true); if i and (not cut or i < cut) then cut = i end end
+	return cut and s:sub(1, cut - 1) or s
 end
 local function ch(t, d, k, to, o) local c = { title = t, desc = d, karma = k, leadsTo = to }; for kk, v in pairs(o or {}) do c[kk] = v end; return c end
 
@@ -114,8 +118,8 @@ local function words(st)
 	local T = d.a > 0 and M.TYPES[E.acts[d.a]] or nil
 	local out = {}
 	if d.s == -1 then table.insert(out, (d.a > 0 and E.entry2) or E.entry or ENTRY)
-	elseif d.s == 0 then table.insert(out, T.o)
-	elseif d.s == 6 then table.insert(out, T.x)
+	elseif d.s == 0 then table.insert(out, (hand(E, d.a) or {})[2] or T.o)
+	elseif d.s == 6 then table.insert(out, (hand(E, d.a) or {})[3] or T.x)
 	else table.insert(out, T.s[d.s]); table.insert(out, pick(SENSE[E.reg] or SENSE.road, h // 7)); table.insert(out, pick(STYLE[STYLES[d.b]].how[d.s], h)) end
 	if d.s == 0 or d.s == 6 then table.insert(out, pick(SENSE[E.reg] or SENSE.road, h // 7)) end
 	return fill(table.concat(out, NL .. NL), E)
@@ -212,7 +216,9 @@ local function mk(STEPS, E, k, a, s, b)
 	local id = sid(k, a, s, b)
 	local T = a > 0 and M.TYPES[E.acts[a]] or nil
 	local V = env(E, a)
-	local title = s == -1 and (a > 0 and (E.arc .. ", Book Two") or "What Came After") or s == 0 and ("Act " .. ROMAN[a] .. ": " .. fill(T.name, V)) or s == 6 and (fill(T.name, V) .. ": What It Cost") or fill(T.t[s], V)
+	local H = a > 0 and hand(V, a)
+	local nm = T and fill(H and H[1] or T.name, V)
+	local title = s == -1 and (a > 0 and (E.arc .. ", Book Two") or "What Came After") or s == 0 and ("Act " .. ROMAN[a] .. ": " .. nm) or s == 6 and (nm .. ": What It Cost") or fill(T.t[s], V)
 	local st = setmetatable({ id = id, title = title, branchName = title, road = s >= 1 and s <= 5 and fill(T.br[b], V) or nil, logTitle = title, location = E.loc, arcTitle = E.arc,
 		noInstants = true, noLoops = true, bespoke = true, tenDone = true, deep = { k = k, a = a, s = s, b = b } }, MT)          -- every chapter gets its own painting (by id), none shared
 	STEPS[id] = st
@@ -338,6 +344,7 @@ function M.install(STEPS)
 			if B.foeS == E.foeS then B.foeS = c2.allyN; B.foe = "Heir " .. c2.allyN end
 			B.minion = fill(B.minion:gsub(c2.foeS, B.foeS), B)
 			E.B = B
+			local hw = HAND[title]; if hw then B.hand = hw; B.entry2 = hw.e or ENTRY2; M.written = (M.written or 0) + 1 end
 			local h2 = hash(title .. "book2")
 			for p = 1, 5 do local pool = PH[5 + p]; E.acts[7 + p] = pool[(h2 // (p * 7 + 3)) % #pool + 1] end
 			made += mk(STEPS, E, k, 8, -1, 0)
@@ -368,12 +375,32 @@ function M.install(STEPS)
 			for _, x in ipairs(M.LIST) do if x ~= k and M.ARCS[x].reg == E.reg then table.insert(cands, x) end end
 			if #cands < 2 then for _, x in ipairs(M.LIST) do if x ~= k then table.insert(cands, x) end end end
 			local xk = cands[hash(k .. "x") % #cands + 1]; local X = M.ARCS[xk]
-			E.B.xk = xk; E.B.xarc = X.arc; E.B.xallyN = X.allyN; E.B.xfoe = X.foe
+			E.B.xk = xk; E.B.xarc = (X.arc:gsub(":.*$", "")); E.B.xallyN = X.allyN; E.B.xfoe = X.foe
 			local x2 = cands[hash(k .. "y") % #cands + 1]; if x2 ~= xk then E.B.xk2 = x2 end
 		end
 	end
-	M.made = { chapters = made, sagas = sagas, stubs = M.stubs or 0, book2 = M.book2 or 0 }
+	M.made = { chapters = made, sagas = sagas, stubs = M.stubs or 0, book2 = M.book2 or 0, written = M.written or 0 }
 	return made
+end
+
+-- v28 part 33: the sagas as arcs for the Story map (XianFlow), each hung on the chapter whose choice opens it
+local FLOW
+function M.flowArcs(STEPS)
+	if FLOW then return FLOW end
+	local at = {}
+	for id, st in pairs(STEPS) do
+		if type(st) == "table" and not rawget(st, "deep") then
+			for _, c in ipairs(rawget(st, "choices") or {}) do
+				local to = type(c) == "table" and c.leadsTo
+				if type(to) == "string" and to:sub(1, 3) == "dp_" and not at[to] and M.ARCS[to:sub(4)] then at[to] = id end
+			end
+		end
+	end
+	FLOW = {}
+	for _, k in ipairs(M.LIST) do local E = M.ARCS[k]
+		table.insert(FLOW, { id = "dp_" .. k, start = "dp_" .. k, title = E.arc, who = "any", at = at["dp_" .. k], req = {}, deep = true })
+	end
+	return FLOW
 end
 
 -- ═════════════════════════════════════════ WHAT YOU DID STAYS WITH YOU
