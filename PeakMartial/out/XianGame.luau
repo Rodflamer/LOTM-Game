@@ -1960,7 +1960,7 @@ local function mkChoice(par,title,desc,karmaEffect,onClick,isMajor)
 	dl.TextColor3=Color3.fromRGB(205,190,218); dl.TextXAlignment=Enum.TextXAlignment.Left; dl.TextWrapped=true
 	dl.Size=UDim2.new(1,0,0,0); dl.AutomaticSize=Enum.AutomaticSize.Y; dl.Text=desc; dl.Parent=f
 	local kl=Instance.new("TextLabel"); kl.BackgroundTransparency=1; kl.TextSize=11; kl.Font=Enum.Font.GothamBold
-	kl.TextColor3=kc; kl.TextXAlignment=Enum.TextXAlignment.Left; kl.Size=UDim2.new(1,0,0,13); kl.Text=ks; kl.Parent=f
+	kl.TextColor3=kc; kl.TextXAlignment=Enum.TextXAlignment.Left; kl.Size=UDim2.new(1,0,0,13); kl.Text=ks; kl.Visible=karmaEffect~=0; kl.Parent=f
 	local hoverBg=isMajor and Color3.fromRGB(35,28,8) or CA:Lerp(Color3.new(0,0,0),0.58)
 	f.MouseEnter:Connect(function() tw(f,{BackgroundColor3=hoverBg},0.1) end)
 	f.MouseLeave:Connect(function() tw(f,{BackgroundColor3=bgCol},0.15) end)
@@ -1989,7 +1989,7 @@ local function addLogEntry(title,body,titleCol)
 	local sep=Instance.new("Frame"); sep.Size=UDim2.new(1,0,0,1); sep.BackgroundColor3=Color3.fromRGB(60,50,80); sep.BorderSizePixel=0; sep.LayoutOrder=1; sep.Parent=entryFrame
 	local numLbl=Instance.new("TextLabel"); numLbl.BackgroundTransparency=1; numLbl.TextSize=9; numLbl.Font=Enum.Font.GothamBold
 	numLbl.TextColor3=Color3.fromRGB(100,85,140); numLbl.TextXAlignment=Enum.TextXAlignment.Left
-	numLbl.Size=UDim2.new(1,0,0,13); numLbl.Text="#"..entryNum.."  (latest)"; numLbl.LayoutOrder=2; numLbl.Parent=entryFrame
+	numLbl.Size=UDim2.new(1,0,0,13); numLbl.Text=""; numLbl.Visible=false; numLbl.LayoutOrder=2; numLbl.Parent=entryFrame
 	local et=Instance.new("TextLabel"); et.BackgroundTransparency=1; et.TextSize=12; et.Font=Enum.Font.GothamBold; et.TextColor3=titleCol or Color3.fromRGB(255,205,100); et.TextXAlignment=Enum.TextXAlignment.Left; et.TextWrapped=true; et.Size=UDim2.new(1,0,0,0); et.AutomaticSize=Enum.AutomaticSize.Y; et.Text=title; et.LayoutOrder=3; et.Parent=entryFrame
 	local ed=Instance.new("TextLabel"); ed.BackgroundTransparency=1; ed.TextSize=11; ed.Font=Enum.Font.Gotham; ed.TextColor3=Color3.fromRGB(200,192,222); ed.TextXAlignment=Enum.TextXAlignment.Left; ed.TextWrapped=true; ed.Size=UDim2.new(1,0,0,0); ed.AutomaticSize=Enum.AutomaticSize.Y; ed.Text=(#tostring(body or "")>220 and tostring(body):sub(1,217).."..." or tostring(body or "")); ed.LayoutOrder=4; ed.Parent=entryFrame
 	do local fr={} for _,ch in ipairs(logF:GetChildren()) do if ch:IsA("Frame") then table.insert(fr,ch) end end; if #fr>40 then table.sort(fr,function(a,b) return a.LayoutOrder>b.LayoutOrder end); for i=1,#fr-40 do fr[i]:Destroy() end end end  -- v21: keep the last 40

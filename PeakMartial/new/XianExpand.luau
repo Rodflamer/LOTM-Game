@@ -47,7 +47,7 @@ choices = {
 	{ title = "Lean closer. The ink mountain is moving.", desc = "Very slightly. Like it's breathing.", karma = 2, leadsTo = "pm_pro_voice", flag = "pro_leaned" },
 	{ title = "Notice your headset light is on. It isn't plugged in.", desc = "You tell yourself it's a reflection. It isn't.", karma = 1, leadsTo = "pm_pro_voice", flag = "pro_headset" },
 } },
-pm_pro_voice = { title = "What Is Your Karmic Stance?", desc = "A voice. Not from the speakers. From the room.", location = "real_world",
+pm_pro_voice = { title = "A Voice in the Room", desc = "A voice. Not from the speakers. From the room.", location = "real_world",
 logText = [[The game pauses itself.
 
 Not a menu. The whole screen just stops, mid-swing, your farm boy frozen with his stick in the air. The fan goes silent. The fridge goes silent. The whole apartment holds its breath.
@@ -488,7 +488,8 @@ function E.install(STEPS, A)
 	local mx = STEPS.meet_xian
 	if mx then mx.logText = E.MEET; mx.bespoke = true; for _, c in ipairs(mx.choices or {}) do if c.leadsTo == "bloodline_reveal" then c.leadsTo = "pm_pro_stance" end end end
 	local br = STEPS.bloodline_reveal
-	if br and type(br.logText) == "string" then br.logText = br.logText:gsub("'Before you choose a path,' Xian says", "'Before you walk it,' Xian says") end
+	if br and type(br.logText) == "string" then br.logText = br.logText:gsub("'Before you choose a path,' Xian says", "'Before you walk it,' Xian says"):gsub("Most mortals do not know this%. Most never will%.", "It is asleep. Most mortals never wake theirs.") end
+	if br then for _, c in ipairs(br.choices or {}) do if c.flag == "asked_bloodline" then c.desc = "'Nothing, yet. It sleeps until you earn it. Cultivate, and one day it wakes. You will feel it when it does.'" end end end          -- part 38: a new save has no bloodline, so the text says it sleeps
 	local ok1, a, b = pcall(E.arcs, STEPS, A)
 	local ok2, n = pcall(E.choices, STEPS)
 	local ok3, d = pcall(E.branch, STEPS)

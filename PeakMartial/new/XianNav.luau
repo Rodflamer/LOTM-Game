@@ -51,9 +51,12 @@ function N.tick(G, gb, drawSub, ctx, Shared)
 	if G.path and G.path ~= "none" then
 		local changed = false
 		G.flags.tabOpen = G.flags.tabOpen or {}
+		local fresh = {}
 		for id in pairs(N.GATE) do
-			if not G.flags.tabOpen[id] and N.open(G, id) then G.flags.tabOpen[id] = true; changed = true; if primed then pcall(P.toast, "NEW   " .. (N.NEWS[id] or id), GOLD, 5) end end
+			if not G.flags.tabOpen[id] and N.open(G, id) then G.flags.tabOpen[id] = true; changed = true; if primed then table.insert(fresh, id) end end
 		end
+		if #fresh == 1 then pcall(P.toast, "NEW   " .. (N.NEWS[fresh[1]] or fresh[1]), GOLD, 5)          -- part 38: many new tabs at once make ONE toast, not a stack
+		elseif #fresh > 1 then local nm = {}; for _, id in ipairs(fresh) do table.insert(nm, (tostring(N.NEWS[id] or id):match("^[^:]+"))) end; local more = #nm - 3; if more > 0 then for _ = 1, more do table.remove(nm) end end; pcall(P.toast, "NEW TABS   " .. table.concat(nm, ", ") .. (more > 0 and (" and " .. more .. " more") or ""), GOLD, 6) end
 		if changed then pcall(drawSub) end
 	end
 	local maj, mn = G.majorRealm or 0, G.minorRealm or 0
@@ -224,7 +227,7 @@ function N.build(ctx, Shared)
 				local need = Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0); local a = Core.align(G.karma)
 				realm.Text = (ctx.MAJOR_REALMS[(G.majorRealm or 0) + 1] or { name = "?" }).name; stage.Text = (ctx.MINOR_STAGES[(G.minorRealm or 0) + 1] or "") .. ((G.minorRealm or 0) >= 9 and ("     tribulation %.0f%%"):format(Core.breakChance(G) * 100) or "")
 				local function set(k, v, f, col) L[k].v.Text = v; L[k].f.Size = U(math.clamp(f, 0, 1), 0, 1, 0); if col then L[k].f.BackgroundColor3 = col; L[k].v.TextColor3 = col end end
-				set("qi", Core.fmt(G.qi or 0) .. " / " .. Core.fmt(need), (G.qi or 0) / need); set("hp", Core.fmt(G.hp or 0) .. " / " .. Core.fmt(G.hpMax or 1), (G.hp or 0) / math.max(1, G.hpMax or 1)); set("ins", math.floor(G.insight or 0) .. " / " .. (G.insightMax or 50), (G.insight or 0) / math.max(1, G.insightMax or 50)); set("kar", a.name, math.abs(G.karma or 0) / 250, Color3.fromRGB(a.col[1], a.col[2], a.col[3]))
+				set("qi", Core.fmt(math.floor(G.qi or 0)) .. " / " .. Core.fmt(need), (G.qi or 0) / need); set("hp", Core.fmt(G.hp or 0) .. " / " .. Core.fmt(G.hpMax or 1), (G.hp or 0) / math.max(1, G.hpMax or 1)); set("ins", math.floor(G.insight or 0) .. " / " .. (G.insightMax or 50), (G.insight or 0) / math.max(1, G.insightMax or 50)); set("kar", a.name, math.abs(G.karma or 0) / 250, Color3.fromRGB(a.col[1], a.col[2], a.col[3]))
 				G.atk = Core.atk(G.majorRealm, G.minorRealm, G.talent, G.body and G.body.strength); rows["Spirit Stones"].Text = Core.fmt(G.spiritStones or 0); rows["Qi multiplier"].Text = "x" .. Core.fmt(G.qiMultiplier or 1); rows.Attack.Text = Core.fmt(G.atk or 0); rows.Path.Text = (G.hybridPath and Core.HYBRIDS[G.hybridPath] and Core.HYBRIDS[G.hybridPath].name) or (G.path or "none"):gsub("^%l", string.upper); rows.Sect.Text = G.sect and G.sect.name or "None"
 				for i, g in ipairs(N.GROUPS) do local any = false; for _, t in ipairs(g[3]) do local b = badge(t[1]); any = any or b; if dots[t[1]] and i == curG then dots[t[1]].Visible = b end end; gd[i].Visible = any end
 				local idx = (G.majorRealm or 0) * 15 + (G.minorRealm or 0)          -- nothing ever sent the realm to Ranks

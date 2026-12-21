@@ -645,7 +645,8 @@ local function installReveal(STEPS)
 			local ch = {}
 			for _, c in ipairs(node[3]) do
 				local to = c[4]
-				table.insert(ch, { title = c[1], desc = c[2], karma = c[3], leadsTo = ids[to] or to })
+				local dest = ids[to] or to
+				table.insert(ch, { title = c[1], desc = c[2], karma = c[3], leadsTo = dest, hidden = dest:find("^xr_") and true or nil, gate = dest:find("^xr_") and function(G) return not (G.storyFlow and G.storyFlow.visited and G.storyFlow.visited[dest]) end or nil })          -- part 38: a question Xian already answered is not offered again
 			end
 			local id = "xr_" .. r.key .. "_" .. n
 			STEPS[id] = { id = id, title = node[1], logTitle = node[1], logText = node[2], desc = "Xian, in the white.", location = loc, loops = {}, noLoops = true, noInstants = true, bespoke = true, choices = ch, nextStep = "enter_world" }

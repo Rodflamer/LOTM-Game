@@ -585,11 +585,11 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 	if not step.crossroads then pcall(function() require(RS.XianCinema).strip(S, step) end) end          -- v19: the chapter's picture and the cinema screen
 	X.slim(S.instCol, "\u{1F3AC}  Cinematic mode: " .. (G.flags.cineMode and "ON  (every chapter plays on the big screen, choices over the art)" or "OFF  (click to watch every chapter on the big screen)"), Color3.fromRGB(230, 190, 110), function()
 		G.flags.cineMode = not G.flags.cineMode or nil; X._cineSeen = nil; pcall(S.saveG); X.render(S)
-	end)          -- v28
+	end).LayoutOrder = 900          -- v28
 	if not (step.id or ""):find("^pm_") and step.id ~= "pregame" and G.path and (G.path ~= "none" or G.flags.noPath) and not tostring(step.location or ""):lower():find("void") and not tostring(step.location or ""):lower():find("real") then          -- v28: Seek Battle, any time outside the prologue (part 36: not before a path is chosen)
 		X.slim(S.instCol, "\u{2694}  Seek battle: find someone on the road who wants a fight (stones, mastery; once a minute)", Color3.fromRGB(235, 120, 110), function()
 			local ok, why = require(RS.XianBattle).seek(); if not ok and why then pcall(S.addLog, why) end
-		end)
+		end).LayoutOrder = 901
 		X.slim(S.instCol, "\u{1F9ED}  Where am I?  (this story, how you got here, the way back)", Color3.fromRGB(160, 205, 150), function()          -- v28
 			local old = S.instCol:FindFirstChild("WhereAmI"); if old then old:Destroy(); return end
 			local L = {}
@@ -612,8 +612,8 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 			f.Font = Enum.Font.Gotham; f.TextSize = 13; f.TextWrapped = true; f.TextXAlignment = Enum.TextXAlignment.Left; f.TextColor3 = Color3.fromRGB(215, 235, 210); f.Text = table.concat(L, "\n")
 			local pd = Instance.new("UIPadding"); pd.PaddingTop = UDim.new(0, 8); pd.PaddingBottom = UDim.new(0, 8); pd.PaddingLeft = UDim.new(0, 10); pd.PaddingRight = UDim.new(0, 10); pd.Parent = f
 			local cr = Instance.new("UICorner"); cr.CornerRadius = UDim.new(0, 8); cr.Parent = f
-			f.Parent = S.instCol
-		end)
+			f.LayoutOrder = 903; f.Parent = S.instCol
+		end).LayoutOrder = 902
 	end
 	do local mok, me = pcall(function() require(RS.XianMind).page(S, step) end); if not mok then warn("XianMind page: " .. tostring(me)) end end          -- v28 phase B: who you are
 	if G._storyNote then local n = G._storyNote; G._storyNote = nil; local f = box(S, S.instCol, n.col or GREEN, 1.4, 0.8); txt(f, X.speech(tostring(n.title or "")), 12, n.col or GREEN, Enum.Font.GothamBold); txt(f, X.speech(tostring(n.text or "")), 13, Color3.fromRGB(225, 218, 238)) end
@@ -671,7 +671,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 				if not iok then
 					local f = box(S, S.instCol, GREY, 1, 0.88); txt(f, i.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. iwhy, 11, AMBER)
 				else
-					table.insert(openInst, i.title)
+					if not i.mindQuiz then table.insert(openInst, i.title) end          -- part 38: the door asks the questions itself
 					local pc = X.preparing(step, i)
 					local d = (i.echo and (X.why(G, i.flag) .. "." .. NL) or "") .. (i.text or i.desc or "")
 					local fx = {}; for n, v in pairs(i.fx or {}) do if n == "karma" then table.insert(fx, (v > 0 and "+" or "") .. v .. " Karma") end end
@@ -711,14 +711,14 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 	end
 	-- the way forward
 	do local u = G._undo          -- v22: Second Thoughts (game pass): once a day, take back the last choice
-		if u and G.gamepasses and G.gamepasses.secondThoughts and u.from ~= id and S.STEPS[u.from] then
+		if u and not u.noUndo and G.gamepasses and G.gamepasses.secondThoughts and u.from ~= id and S.STEPS[u.from] then
 			local today = math.floor(os.time() / 86400)
 			if (G.flags.undoDay or -1) == today then X.slim(S.instCol, "Second Thoughts used today. Back tomorrow.", Color3.fromRGB(110, 130, 160))
-			else X.slim(S.instCol, "Second Thoughts: take back \u{201C}" .. (tostring(u.title):gsub("^\u{201C}", ""):gsub("\u{201D}$", ""):gsub("^[\"']+", ""):gsub("[\"']+$", "")) .. "\u{201D}  (once a day)", Color3.fromRGB(150, 200, 255), function()
+			else local sb = X.slim(S.instCol, "Second Thoughts: take back \u{201C}" .. (tostring(u.title):gsub("^\u{201C}", ""):gsub("\u{201D}$", ""):gsub("^[\"']+", ""):gsub("[\"']+$", "")) .. "\u{201D}  (once a day)", Color3.fromRGB(150, 200, 255), function()
 				for k2 in pairs(G.flags) do G.flags[k2] = nil end; for k2, v2 in pairs(u.flags) do G.flags[k2] = v2 end; G.karma = u.karma; G.flags.undoDay = today; G.flags.storyStep = u.from
 				if G.storyFlow and G.storyFlow.choices then G.storyFlow.choices[u.from] = u.sf end
 				G._undo = nil; S.addLog("Second thoughts: you went back to choose again."); pcall(S.updateSidebar); pcall(S.saveG); X.render(S)
-			end) end
+			end); sb.TextTruncate = Enum.TextTruncate.None; sb.TextWrapped = true; sb.AutomaticSize = Enum.AutomaticSize.Y end
 		end
 	end
 	local nxt = step.nextStep and S.STEPS[step.nextStep]
@@ -726,7 +726,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 	for _, c in ipairs(step.choices or {}) do if not c.side and not c.genEntry then owed += 1; if c.major then big = true end end end
 	if owed > 0 and not step.isVariantNode and not step.isHub then          -- v21
 		local w = step.wait
-		if not w and nxt and not big and not step.mustChoose then w = { title = "Let it pass", desc = "Choose none of these and walk on. Things will happen without you.", leadsTo = step.nextStep } end
+		if not w and nxt and not big and not step.mustChoose and not tostring(step.location or ""):lower():find("void") and not tostring(step.location or ""):lower():find("real") then w = { title = "Let it pass", desc = "Choose none of these and walk on. Things will happen without you.", leadsTo = step.nextStep } end
 		if w and S.STEPS[w.leadsTo or ""] then
 			local g = X.gateOf(G, step)
 			if done < g then S.mkLocked(S.instCol, IA, ("Doing nothing is a choice too. It opens after %d loop action%s reach their goal (%d / %d)."):format(g, g > 1 and "s" or "", done, g))
@@ -822,10 +822,10 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 		local function draw(d, par)
 			local c = d.c
 			if d.st == "shut" then
-				local f = box(S, par, RED, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Closed by: " .. d.shutBy, 11, RED)
+				local f = box(S, par, RED, 1, 0.88); txt(f, X.speech(tostring(c.title)), 13, GREY, Enum.Font.GothamBold); txt(f, "Closed by: " .. d.shutBy, 11, RED)
 			elseif d.st == "locked" then
-				if type(d.gw) == "string" then local f = box(S, par, RED, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, d.gw, 11, RED)
-				else local f = box(S, par, GREY, 1, 0.88); txt(f, c.title, 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. (d.cwhy or "something you have not become yet"), 11, AMBER) end
+				if type(d.gw) == "string" then local f = box(S, par, RED, 1, 0.88); txt(f, X.speech(tostring(c.title)), 13, GREY, Enum.Font.GothamBold); txt(f, d.gw, 11, RED)
+				else local f = box(S, par, GREY, 1, 0.88); txt(f, X.speech(tostring(c.title)), 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. (d.cwhy or "something you have not become yet"), 11, AMBER) end
 			else
 				local fn
 				fn = function(won)
@@ -843,11 +843,11 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					end
 					if c.leadsTo == "enter_world" and not G.flags.xianAsked then          -- v28 part 22: Xian stops you at the door once to ask his questions
 						local qok, Mi = pcall(function() return require(RS.XianMind) end)
-						if qok and Mi and not Mi.type(G) then G.flags.xianAsked = true; pcall(Mi.quiz, S); return end
+						if qok and Mi and not Mi.type(G) then G.flags.xianAsked = true; pcall(Mi.quiz, S, function() fn("go") end); return end
 					end
 					pcall(function() require(RS.XianFate).afterChoice(G, step, c) end)
 					pcall(function() require(RS.XianMind).onChoice(G, c, step, S) end)          -- v28: Strain
-					G._undo = { from = step.id, karma = G.karma, flags = table.clone(G.flags), sf = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[step.id], title = c.title }          -- v22: Second Thoughts
+					G._undo = { from = step.id, karma = G.karma, flags = table.clone(G.flags), sf = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[step.id], title = c.title, noUndo = (c.setPath or not tostring(c.title):find("%w") or tostring(step.location or ""):lower():find("void") or tostring(step.location or ""):lower():find("real")) and true or nil }          -- v22: Second Thoughts (part 38: never the path, a blank, or the prologue)
 					if c.lockFlag then G.flags[c.lockFlag] = true end
 					if c.cost then local cm = 1; pcall(function() cm = require(RS.XianMind).costMult(G, c) end); G.spiritStones = math.max(0, (G.spiritStones or 0) - math.floor(c.cost * cm)) end
 					if c.cross and c.leadsTo ~= "__return" then G.flags.arcReturn = nil end          -- v19: an extreme road does not come back
@@ -883,7 +883,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					if to then go(S, to) else pcall(S.saveG); X.render(S) end
 				end
 				d.act = fn
-				if par then S.mkChoice(par, X.speech(tostring((select(2, pcall(function() return require(RS.XianMind).voice(G, c, step) end)) or c.title))), (d.prep and ("Prepared by: " .. d.prep .. NL) or "") .. (select(2, pcall(function() return require(RS.XianMind).cardLine(G, c) end)) or "") .. (preview(S, G, step, c, ch):gsub("^%s+", "")), c.karma or 0, fn, c.major) end          -- v26: the card no longer says how people react
+				if par then S.mkChoice(par, X.speech(tostring((select(2, pcall(function() return require(RS.XianMind).voice(G, c, step) end)) or c.title))), (c.setPath and ((c.setPath == "none" and "Sets your path:  NO PATH" or ("Sets your path:  PATH OF THE " .. c.setPath:upper())) .. NL) or "") .. (d.prep and ("Prepared by: " .. d.prep .. NL) or "") .. (select(2, pcall(function() return require(RS.XianMind).cardLine(G, c) end)) or "") .. (preview(S, G, step, c, ch):gsub("^%s+", "")), c.karma or 0, fn, c.major) end          -- v26: the card no longer says how people react
 			end
 		end
 		if step.crossroads then          -- v19: a crossroads is played on the cinema screen, against the clock

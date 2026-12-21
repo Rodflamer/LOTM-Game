@@ -230,7 +230,7 @@ function T.sectBody(p, build)          -- v26: the sect lives inside the Quests 
 	do
 		local s, t = T.sectInfo()
 		if not s then
-			T.ownSects(p); title(p, "Sects", "You are a wanderer. Join a sect to receive its duties, missions and shop. Only its members may take its quests.")
+			if T.SECTS_OPEN then T.ownSects(p) end; title(p, "Sects", "You are a wanderer. Join a sect to receive its duties, missions and shop. Only its members may take its quests.")
 			local mine = G.path ~= "none" and G.path or nil
 			for pass = 1, 2 do
 				for _, x in ipairs(ctx.XianData.SECTS) do
@@ -764,7 +764,7 @@ function T.stats()
 		local c = card(p, nil, 14)
 		kv(c, "Realm", (ctx.MAJOR_REALMS[(G.majorRealm or 0) + 1] or { name = "?" }).name .. ", " .. (ctx.MINOR_STAGES[(G.minorRealm or 0) + 1] or "")); kv(c, "Path", (G.hybridPath and Core.HYBRIDS[G.hybridPath] and Core.HYBRIDS[G.hybridPath].name) or (G.path or "none"):gsub("^%l", string.upper)); kv(c, "Alignment", a.name .. ("  (%+d)"):format(a.rank), Color3.fromRGB(a.col[1], a.col[2], a.col[3]))
 		kv(c, "Talent", Core.fmt(G.talent or 1) .. " / 10K"); kv(c, "Vitality", Core.fmt(G.hp or 0) .. " / " .. Core.fmt(G.hpMax or 0)); local ok, atk = pcall(function() return require(RS.XianCombat).getPlayerAtk(G) end); kv(c, "Attack in battle", ok and Core.fmt(atk) or "?"); kv(c, "Realm breakthrough", ("%.0f%%"):format(Core.breakChance(G) * 100)); kv(c, "Luck", ("%+.0f%%"):format(Core.luck(G) * 100)); kv(c, "Lives / Nirvanas", ((G.reincarnations or 0) + 1) .. " / " .. (G.nirvanas or 0))
-		text(p, "Qi multiplier     x" .. Core.fmt(total), 18, C3(130, 235, 235), BOLD); text(p, "About " .. math.max(1, math.ceil(Core.clickTarget(G.majorRealm or 0) / total)) .. " presses per stage. Everything below multiplies.", 13, DIM)
+		text(p, "Qi multiplier     x" .. Core.fmt(total), 18, C3(130, 235, 235), BOLD); text(p, "About " .. math.max(1, math.ceil(Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0) / Core.gain(G, total))) .. " presses per stage. Everything below multiplies.", 13, DIM)
 		do          -- v28: the breakdown in groups (what you were born with, what you trained, what you lived, where you belong, boosts)
 			local f = P.artBonus("qi", 1); if f > 1 then table.insert(L, { name = "Artifacts", mult = f }) end
 			local GROUPS = {

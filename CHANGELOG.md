@@ -22,6 +22,35 @@ Rules:
 
 ---
 
+## 2026-12-20  v28 part 38: second playtest fixes (place v774)
+
+Bugs
+- The Edge of the White: "Choose anyway" opened Xian's questions instead of making the choice. The questions no longer count as an undone instant, and after "Go on" the door choice carries on into the world (XianStoryX, `XianMind.quiz(S, onDone)`).
+- Second Thoughts no longer offers to take back the path choice, a blank "..." choice, or anything in the prologue (real world / Void). Its line wraps instead of being cut off (XianStoryX, `G._undo.noUndo`).
+- Two chapters were titled "What Is Your Karmic Stance?"; the real-world one is now "A Voice in the Room" (XianExpand).
+- Bloodline: Xian now says your lineage is asleep (a new save has none), and "What does my bloodline mean?" gets an answer about it (XianExpand).
+- Sidebar Qi showed "21.0 / 56"; now whole numbers (XianNav).
+- Event log no longer shows a "#N (latest)" counter that jumped by several per chapter (XianGame).
+- Locked choices now use the same double-quote speech style as open ones (XianStoryX).
+- Self "About N presses per stage" now uses the real gain (XianTabs).
+- Out-of-date tips: Journey no longer promises a middle LOOPS column; the Quests tip says the red dot is on that tab (XianPanels).
+
+Polish
+- Choice cards no longer say "Neutral"; a path choice shows "Sets your path: PATH OF THE ..." (XianGame mkChoice, XianStoryX).
+- Cinematic mode, Seek battle, Where am I and the Strain line moved below the story's own actions, so "Open your eyes" is on screen (XianStoryX, XianMind).
+- "Do nothing: Let it pass" is not offered in the Void or the real world (XianStoryX).
+- Many new tabs at once make one toast ("NEW TABS  A, B, C and N more") instead of a stack (XianNav).
+- Xian's questions have "Skip: let Xian guess the rest"; the result says "Choices that feel X calm you / Y strain you" (XianMind).
+- A question Xian already answered ("what if I walk every path?") is not offered again (XianFate reveal chapters).
+- Story map names a saga's beginning only once you reach it (no endgame labels on day one) (XianFlow).
+- The "Player sects: under construction" card is hidden while sects are closed (XianTabs).
+- **Karma bands:** Neutral is now -4..+4 (was exactly 0); Lawful +5..+9, Wayward -9..-5 (XianCore.ALIGN). Alignment gates shift slightly.
+
+Check: fresh save on test key PMTEST58 from the title screen through the prologue, the path confirm, the quiz (Skip, Go on), Enter the World, Story map, Quests and Self. 0 game errors. Real save key restored (real=1, pmt=0).
+Not tested: Second Thoughts with the pass, the Strain line's new place, a stage breakthrough.
+
+---
+
 ## 2026-12-20  v28 part 37: playtest fixes and polish (place v769)
 
 Bugs

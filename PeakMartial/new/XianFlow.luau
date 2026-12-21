@@ -381,7 +381,8 @@ function F.build(ctx, Shared)
 				bb.Size = U(0, d * 1.4, 0, d * 1.4); bb.BackgroundColor3 = known and GOLD or C3(70, 58, 30); bb.Text = "★"; bb.TextScaled = true; bb.Font = BOLD; bb.TextColor3 = known and C3(90, 60, 10) or GOLD
 				if zoom >= 0.5 then table.insert(g, text(sheet, "ENDING: " .. sx.ending, 10, GOLD, BOLD, { Position = U(0, Z(nd.x) - 110, 0, Z(y) + d), Size = U(0, 220, 0, 14), AutomaticSize = Enum.AutomaticSize.None, TextWrapped = false, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 9 })) end
 			end
-			if sx.sagaStart and zoom >= 0.4 then table.insert(g, text(sheet, (sx.origin == "none" and "ROOTLESS" or sx.origin:upper()) .. " BEGINS   |   " .. sx.saga:upper(), 11, GOLD, BOLD, { Position = U(0, Z(nd.x) - 20, 0, Z(y) - 34), Size = U(0, 300, 0, 14), AutomaticSize = Enum.AutomaticSize.None, TextWrapped = false, ZIndex = 9 })) end
+			if sx.sagaStart and zoom >= 0.4 and (known or me) then          -- part 38: a beginning is named once you reach it (no endgame spoilers on day one)
+				 table.insert(g, text(sheet, (sx.origin == "none" and "ROOTLESS" or sx.origin:upper()) .. " BEGINS   |   " .. sx.saga:upper(), 11, GOLD, BOLD, { Position = U(0, Z(nd.x) - 20, 0, Z(y) - 34), Size = U(0, 300, 0, 14), AutomaticSize = Enum.AutomaticSize.None, TextWrapped = false, ZIndex = 9 })) end
 			table.insert(g, bb); bb.MouseButton1Click:Connect(function() if sel == nd.id then close() else pick(nd.id, nd) end end)
 			if me then
 				local ring = round(mk("Frame", sheet, { AnchorPoint = V2(0.5, 0.5), Position = bb.Position, Size = U(0, d * 1.2, 0, d * 1.2), BackgroundTransparency = 1, ZIndex = 5 }), 60); local st = line(ring, GOLD, 2); table.insert(g, ring)

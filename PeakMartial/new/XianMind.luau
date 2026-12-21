@@ -397,7 +397,7 @@ function M.page(S, step)
 	local s = M.strain(G)
 	local col = s >= 75 and RED or s >= 50 and C3(240, 180, 110) or C3(170, 200, 230)
 	local stt = M.STATES[M.state(G) or ""]
-	X.slim(S.instCol, ("\u{1F9E0}  %s   |   Strain %d%%"):format(M.TYPES[M.type(G)].name, s) .. (stt and ("   |   " .. stt.name) or ""), stt and stt.col or col)
+	X.slim(S.instCol, ("\u{1F9E0}  %s   |   Strain %d%%"):format(M.TYPES[M.type(G)].name, s) .. (stt and ("   |   " .. stt.name) or ""), stt and stt.col or col).LayoutOrder = 899
 	if M.state(G) == "unhinged" and s < 75 then X.slim(S.instCol, "A thought that isn't yours:  \"" .. M.TYPES[M.type(G)].intr .. "\"", RED) end
 	if s >= 75 then X.slim(S.instCol, "A thought that isn't yours:  \"" .. M.TYPES[M.type(G)].intr .. "\"", RED) end
 end
@@ -414,7 +414,7 @@ function M.score(answers)
 	local list = table.clone(M.ORDER); table.sort(list, function(a, b) return sc[a] > sc[b] end)
 	return list[1], list[2], sc
 end
-function M.quiz(S)
+function M.quiz(S, onDone)          -- part 38: onDone runs after "Go on" (the door choice carries on by itself)
 	local G = S.G
 	if M.type(G) then return end
 	local hard = F(G).hard
@@ -446,15 +446,16 @@ function M.quiz(S)
 		local id, second = M.score(answers)
 		local f = F(G); f.mindType = id; f.mindSecond = second; f.mindStrain = 10
 		pcall(S.saveG)
+		do local sk = box:FindFirstChild("QuizSkip"); if sk then sk:Destroy() end end
 		for _, ch in ipairs(list:GetChildren()) do if ch:IsA("GuiObject") then ch:Destroy() end end
 		local T = M.TYPES[id]
 		who.Text = hard and "THE WORLD HAS MEASURED YOU" or "XIAN NODS"
 		q.Text = (hard and "\"" or "\"Ah. ") .. T.name:gsub("^The ", "") .. ".\" " .. (hard and "" or "Xian smiles as if that settles a bet.")
 		local b = mk("TextLabel", list, { Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Font = Enum.Font.Garamond, TextSize = 22, TextWrapped = true, TextColor3 = fg,
-			Text = T.name .. "\n\n" .. T.blurb .. "\n\nSteadied by " .. table.concat((function() local o = {}; for _, x in ipairs(T.calm) do table.insert(o, M.TONE_NAME[x]) end; return o end)(), ", ") .. ". Strained by " .. table.concat((function() local o = {}; for _, x in ipairs(T.harm) do table.insert(o, M.TONE_NAME[x]) end; return o end)(), ", ") .. ".\nThere is a little of " .. M.TYPES[second].name:gsub("^The ", "the ") .. " in you too." })
+			Text = T.name .. "\n\n" .. T.blurb .. "\n\nChoices that feel " .. table.concat((function() local o = {}; for _, x in ipairs(T.calm) do table.insert(o, M.TONE_NAME[x]) end; return o end)(), ", ") .. " calm you. Choices that feel " .. table.concat((function() local o = {}; for _, x in ipairs(T.harm) do table.insert(o, M.TONE_NAME[x]) end; return o end)(), ", ") .. " strain you.\nThere is a little of " .. M.TYPES[second].name:gsub("^The ", "the ") .. " in you too." })
 		local go = mk("TextButton", list, { Size = U(1, 0, 0, 44), BackgroundColor3 = hard and C3(60, 30, 34) or C3(60, 52, 82), Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = C3(250, 245, 255), Text = "Go on" }); corner(go, 10)
-		foot.Text = "Your personality is on the Cultivator tab. Choices that strain it build up; at 100% something gives."
-		go.MouseButton1Click:Connect(function() tw(bg, 0.5, { BackgroundTransparency = 1 }); task.delay(0.5, function() gui:Destroy() end); pcall(function() require(RS.XianStoryX).render(S) end) end)
+		foot.Text = "Your personality is on the Self tab. Choices that strain it build up; at 100% something gives."
+		go.MouseButton1Click:Connect(function() tw(bg, 0.5, { BackgroundTransparency = 1 }); task.delay(0.5, function() gui:Destroy() end); if onDone then pcall(onDone) else pcall(function() require(RS.XianStoryX).render(S) end) end end)
 	end
 	nextQ = function()
 		n += 1
@@ -474,6 +475,12 @@ function M.quiz(S)
 	q.Text = INTRO[1]; foot.Text = ""
 	local s = mk("TextButton", list, { Size = U(1, 0, 0, 44), BackgroundColor3 = hard and C3(60, 30, 34) or C3(60, 52, 82), Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = C3(250, 245, 255), Text = "Ask" }); corner(s, 10)
 	s.MouseButton1Click:Connect(function() nextQ() end)
+	local skip = mk("TextButton", box, { Name = "QuizSkip", LayoutOrder = 5, Size = U(0, 260, 0, 30), BackgroundTransparency = 1, Font = Enum.Font.Gotham, TextSize = 13, TextColor3 = sub, Text = "Skip: let " .. (hard and "it" or "Xian") .. " guess the rest" })          -- part 38
+	skip.MouseButton1Click:Connect(function()
+		skip:Destroy()
+		for k = math.max(n, 1), N do local Q = M.Q[pool[k]]; if Q and #Q >= 2 then table.insert(answers, Q[math.random(2, #Q)][2]) end end
+		n = N; finish()
+	end)
 	return gui
 end
 
