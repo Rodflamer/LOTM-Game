@@ -498,5 +498,7 @@ function E.install(STEPS, A)
 	E.stats.side = ok4 and sd or tostring(sd)
 	local ok5, gd = pcall(function() return require(RS:WaitForChild("XianGen")).install(STEPS) end)          -- v4: the unwritten road (procedural side scenes)
 	E.stats.gen = ok5 and gd or tostring(gd)
+	local ok6, rl = pcall(function() return require(RS:WaitForChild("XianRealms")).install(STEPS) end)          -- part 42: realm-gated choices on the main road
+	E.stats.realms = ok6 and rl or tostring(rl)
 end
 return E

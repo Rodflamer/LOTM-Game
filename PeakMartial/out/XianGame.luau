@@ -1676,6 +1676,7 @@ local function doBreakthrough()
 		local groupTag = rg and ("  ["..rg.label.."]") or ""
 		addLog("★ Major Breakthrough → "..(mr and mr.name or "Immortal")..groupTag)
 		chapterLabel.Text = (mr and mr.name or "Immortal")..groupTag
+		pcall(function() require(game.ReplicatedStorage.XianRealms).onBreak(G, X11.SX) end)          -- part 42: the Ladder of Heaven
 		if (G.taintBreakthroughs or 0) > 0 then
 			G.taintBreakthroughs = G.taintBreakthroughs - 1
 			recalcMult()

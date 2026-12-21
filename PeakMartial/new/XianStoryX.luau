@@ -618,6 +618,15 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 			local cr = Instance.new("UICorner"); cr.CornerRadius = UDim.new(0, 8); cr.Parent = f
 			f.LayoutOrder = 903; f.Parent = S.instCol
 		end).LayoutOrder = 902
+		X.slim(S.instCol, "\u{2728}  The Ladder of Heaven  (what your realm is, the next rung, your elements, your Ledger)", Color3.fromRGB(150, 185, 255), function()          -- part 42
+			local old = S.instCol:FindFirstChild("Ladder"); if old then old:Destroy(); return end
+			local lok, lt = pcall(function() return require(RS.XianRealms).text(G, S) end)
+			local f = Instance.new("TextLabel"); f.Name = "Ladder"; f.Size = UDim2.new(1, 0, 0, 0); f.AutomaticSize = Enum.AutomaticSize.Y; f.BackgroundColor3 = Color3.fromRGB(20, 24, 38); f.BorderSizePixel = 0
+			f.Font = Enum.Font.Gotham; f.TextSize = 13; f.TextWrapped = true; f.TextXAlignment = Enum.TextXAlignment.Left; f.TextColor3 = Color3.fromRGB(215, 225, 250); f.Text = lok and lt or ("The ladder is hidden: " .. tostring(lt))
+			local pd = Instance.new("UIPadding"); pd.PaddingTop = UDim.new(0, 8); pd.PaddingBottom = UDim.new(0, 8); pd.PaddingLeft = UDim.new(0, 10); pd.PaddingRight = UDim.new(0, 10); pd.Parent = f
+			local cr = Instance.new("UICorner"); cr.CornerRadius = UDim.new(0, 8); cr.Parent = f
+			f.LayoutOrder = 905; f.Parent = S.instCol
+		end).LayoutOrder = 904
 	end
 	do local mok, me = pcall(function() require(RS.XianMind).page(S, step) end); if not mok then warn("XianMind page: " .. tostring(me)) end end          -- v28 phase B: who you are
 	if G._storyNote then local n = G._storyNote; G._storyNote = nil; local f = box(S, S.instCol, n.col or GREEN, 1.4, 0.8); txt(f, X.speech(tostring(n.title or "")), 12, n.col or GREEN, Enum.Font.GothamBold); txt(f, X.speech(tostring(n.text or "")), 13, Color3.fromRGB(225, 218, 238)) end

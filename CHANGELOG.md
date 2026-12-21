@@ -22,6 +22,28 @@ Rules:
 
 ---
 
+## 2026-12-21  v28 part 42: the Ladder of Heaven (place v798)
+
+New lore for all 31 realms, inspired by star-refining and sin systems in other cultivation stories but written fresh. New module **XianRealms**.
+
+### Polish
+- Every realm now says how you reach it in the story, what it means, your lifespan and how the world treats you (XianRealms.LADDER).
+- Stars: the 10 minor stages of the star realms are the 7 Northern Dipper stars, their 2 attendants and the Pole Star. Foundation collapses them into one star, Meridian Opened maps the 28 Mansions, Qi Sea is a rite to the Four Symbols, Golden Core burns the map into one sun. Later realms make you a star.
+- Elements past the five: Turned Elements (lightning, ice, wind, magma), Moon and Sun, Light and Shade, Fold (space), Weight, Tide (time), Thread (fate), Will, Origin, Nothing. Each unlocks at a realm.
+- The Ledger of Heaven: Luck and Sin, read aloud as tribulation. Uses karma.
+- 23 realm-gated choices added to main-road chapters (Stonegate to the Horizon, realms 1 to 16). They use the existing req.realm gate (XianRealms.install, called from XianExpand.install).
+- Every major breakthrough adds a realm entry to the log (XianGame doBreakthrough calls XianRealms.onBreak).
+- "The Ladder of Heaven" button beside "Where am I?" on the story page (XianStoryX).
+
+### Checked
+- Play on a test key: all 23 choices install once each, and the gate locks a realm-4 choice for a realm-1 player. No console errors.
+- The module in Studio matches the repo copy byte for byte.
+
+### Watch out
+- **New save flags: rl_<step id> for each realm choice taken, rl_seen_<realm> per realm reached, rl_ledger_seen, rl_sin_bearer, rl_luck_thief, rl_summon_thread.**
+- The Ladder button was not seen on screen: the cinematic story view does not show the "Where am I?" row it sits in.
+- Realm 17+ has lore on breakthrough and in the ladder, but no gated choices yet.
+
 ## 2026-12-21  v28 part 41: the three loose ends, and 875 new paintings (place v794)
 
 ### Bugs
