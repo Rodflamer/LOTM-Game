@@ -22,11 +22,16 @@ Rules:
 
 ---
 
-## v28 part 39 (2026-12-20, place v778)
+## 2026-12-20  v28 part 39: playtest of part 38 + new-player run (place v778)
 
-- Playtested the 3 part-38 features on a test save: Second Thoughts (with the pass, plus the once-a-day lock), the Strain line above the tool buttons, and a Stage X tribulation into Awakened Body with the inner-demon scene. All work.
-- Played a fresh save from the prologue through the White Room, the quick tour, Xian's questions and the first world chapter. No errors in the console; hold C cultivates from any tab.
-- Prologue death beat (Exit, Stage Left): the lone choice "..." now reads "Let go." so new players know it is a button.
+Checked (test save, real save untouched)
+- Second Thoughts with the pass: takes back the choice (chapter, choices and karma restored), then shows "used today. Back tomorrow."
+- Strain line sits above the Cinematic / Seek battle / Where am I? buttons.
+- Stage X tribulation: prompt with chance and failure cost, success into Awakened Body (vitality and attack up), then the inner-demon scene with three answers.
+- Fresh save: prologue, White Room, quick tour (5 steps), Xian's questions with skip, first world chapter. No console errors. Hold C cultivates from the Story tab.
+
+Polish
+- Exit, Stage Left: the lone choice "..." now reads "Let go." so it reads as a button (XianExpand).
 
 ---
 
