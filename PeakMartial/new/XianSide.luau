@@ -514,9 +514,9 @@ function S.ten(STEPS)
 				local j = 0
 				while vis < 10 and j < #FILL do
 					local f = FILL[(h + j * 7) % #FILL + 1]; j += 1
-					if not titles[f[1]] then
+					local to = live[(j - 1) % #live + 1]
+					if not titles[f[1]] and not (sibOf[to] and (sibOf[to].major or sibOf[to].lockFlag)) then          -- part 40: a side errand never stands in for a life-changing choice
 						titles[f[1]] = true
-						local to = live[(j - 1) % #live + 1]
 						local T = STEPS[to]
 						local sib = sibOf[to]
 						local fx = table.clone(f[4]); if f[5] then fx.flag = f[5] end

@@ -308,6 +308,8 @@ function X.nextArc(G, targetId)
 	local A = X.arcs; if not A then return nil end
 	if G.path == nil or G.path == "none" then return nil end          -- never inside the prologue
 	local tg = X.STEPS and X.STEPS[targetId]; if tg and (tg.location == "void" or tg.location == "real_world") then return nil end
+	local cur = X.STEPS and X.STEPS[G.flags.storyStep]          -- part 40: never cut into the middle of a conversation
+	if tg and cur and tg.npc and tg.npc == cur.npc and (tg.act == nil or tg.act == cur.act) then return nil end
 	G.arcSeen = G.arcSeen or {}
 	G.arcClock = (G.arcClock or 0) + 1
 	if G.arcClock < 2 then return nil end                       -- at least two decisions between arcs
@@ -813,6 +815,11 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 			local open = {}; for _, d in ipairs(cards) do if d.st == "open" and not free(d) and not head[d] then table.insert(open, d) end end
 			local function openIn() local n = 0; for d in pairs(head) do if d.st == "open" and not free(d) then n += 1 end end; return n end
 			local function want() return count() < 4 or openIn() < 2 end          -- four on show, and never fewer than two you can take now
+			do local auth, rest2 = {}, {}          -- part 40: the chapter's own written choices come before the road's filler
+				for _, d in ipairs(open) do if d.c.filler or d.c.added then table.insert(rest2, d) else table.insert(auth, d) end end
+				for _, d in ipairs(auth) do if count() < 6 then head[d] = true else table.insert(rest2, d) end end
+				open = rest2
+			end
 			table.sort(open, function(a, b2) return (a.c.karma or 0) > (b2.c.karma or 0) end)
 			if want() and open[1] then head[open[1]] = true end                 -- the kindest
 			if want() and open[#open] then head[open[#open]] = true end         -- the cruellest

@@ -22,6 +22,25 @@ Rules:
 
 ---
 
+## 2026-12-21  v28 part 40: playtest deep into the story, acts 16 to 30 (place v782)
+
+Bugs
+- A chapter's own written choices were folded under "Other paths" while road filler ("Gamble everything first", "Gather herbs before you go") took the top slots. Written choices now always show first, up to six, and filler fills what is left (XianStoryX)
+- Filler side actions copied the MAJOR mark and road locks of the choice they stood beside, so "Let the stray dog follow you" showed as a MAJOR CHOICE that closes 7 roads at The Approach To The Throne. Filler is no longer added next to major or road-locking choices (XianSide)
+- A personal arc could cut into the middle of a conversation (Act 30: you ask Xian "Could I have ever said no?" and wake up in a rebirth arc instead of hearing the answer). Arcs now wait until the conversation with that person ends (XianStoryX)
+
+Polish
+- A rebirth "wake" chapter no longer opens with a walk through the scenery ("a woodcutter nods at you"), which did not fit waking in a new body (XianDepth)
+- The scenery lines at the top of a chapter never repeat the line from the chapter before (the woodcutter line came up twice in a row) (XianDepth)
+
+Checked (test save, real save untouched)
+- Act 16 Xian's confession, Act 20 Archivist, Act 25 Shan and the Vigil hub, the Throne approach, Act 30 What Xian Carried with the Second First Day arc: choices, arcs and the way back all work. Console: no errors.
+
+Watch out
+- **Save data: new small flag `G.flags.depthLast` (the last chapter's scenery lines, one step back only, so it never grows).**
+
+---
+
 ## 2026-12-20  v28 part 39: playtest of part 38 + new-player run (place v778)
 
 Checked (test save, real save untouched)

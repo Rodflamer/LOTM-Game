@@ -264,16 +264,35 @@ function D.open(G, step, body)
 	local id = tostring(step.id or step.title or "")
 	local parts = {}
 	-- the place: only on chapters that do not already set their own scene at length
-	if #body < 700 or step.arcTitle then
+	if (#body < 700 or step.arcTitle) and not id:match("_wake$") and not step.noPlace then          -- part 40: a waking (a new life) is not a walk somewhere
 		local X = require(RS:WaitForChild("XianStoryX"))
 		local kind = X.place(step.location)
 		local p = P[kind] or P.wild
 		local t = tone(G)
 		local sky = not (kind == "cave" or kind == "archive" or kind == "throne")          -- no weather indoors
-		if t == "hard" then
-			table.insert(parts, pick(p.see, id, "s") .. (sky and (" " .. pick(SKY.hard, id, "w")) or ""))
+		G.flags = G.flags or {}
+		local last = type(G.flags.depthLast) == "table" and G.flags.depthLast or {}
+		local used = {}
+		local function pk(tb, salt)          -- part 40: never the same line as the chapter before
+			local i = hash(id .. salt) % #tb + 1
+			if #tb > 1 and last[salt] == tb[i] then i = i % #tb + 1 end
+			used[salt] = tb[i]; return tb[i]
+		end
+		if last.id ~= id then
+			if t == "hard" then
+				table.insert(parts, pk(p.see, "s") .. (sky and (" " .. pk(SKY.hard, "w")) or ""))
+			else
+				table.insert(parts, pk(p.see, "s") .. " " .. pk(p.sense, "n") .. (sky and (" " .. pk(SKY[t], "w")) or "") .. " " .. pk(p.who, "p"))
+			end
+			used.id = id; used.prev = { s = last.s, n = last.n, w = last.w, p = last.p }; G.flags.depthLast = used          -- one step back only, so the save never grows
 		else
-			table.insert(parts, pick(p.see, id, "s") .. " " .. pick(p.sense, id, "n") .. (sky and (" " .. pick(SKY[t], id, "w")) or "") .. " " .. pick(p.who, id, "p"))
+			local pv = type(last.prev) == "table" and last.prev or {}; last = pv          -- the same chapter redrawn: same words
+			used = {}
+			if t == "hard" then
+				table.insert(parts, pk(p.see, "s") .. (sky and (" " .. pk(SKY.hard, "w")) or ""))
+			else
+				table.insert(parts, pk(p.see, "s") .. " " .. pk(p.sense, "n") .. (sky and (" " .. pk(SKY[t], "w")) or "") .. " " .. pk(p.who, "p"))
+			end
 		end
 	end
 	-- a named person, the first chapter of their story or a cameo
