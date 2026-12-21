@@ -76,7 +76,7 @@ The last thing you see is the screen. The game has unpaused. Your farm boy has t
 
 Then nothing.]],
 choices = {
-	{ title = "...", desc = "There is nothing. Then, slowly, there is white.", karma = 0, leadsTo = "pm_pro_white", flag = "pro_died" },
+	{ title = "Let go.", desc = "There is nothing. Then, slowly, there is white.", karma = 0, leadsTo = "pm_pro_white", flag = "pro_died" },
 } },
 pm_pro_white = { title = "The White Room", desc = "You wake up. That is the first surprise.", location = "void",
 logText = [[You wake up, which is the first surprise.
@@ -127,7 +127,7 @@ You hear it before you feel it. Then you don't feel anything.
 
 The last thing you see, upside down, is the white figure kneeling beside you. It looks sorry.]],
 choices = {
-	{ title = "...", desc = "There is nothing. Then, slowly, there is white.", karma = 0, leadsTo = "pm_pro_white_door", flag = "pro_died" },
+	{ title = "Let go.", desc = "There is nothing. Then, slowly, there is white.", karma = 0, leadsTo = "pm_pro_white_door", flag = "pro_died" },
 } },
 pm_pro_white_door = { title = "The White Room", desc = "You wake up. That is the first surprise.", location = "void",
 logText = [[You wake up, which is the first surprise.
@@ -160,7 +160,7 @@ You spin round. The bath mat does not spin with you. It goes one way and your fe
 
 The last thing you see is the white thing in the tub, leaning down. It looks sorry.]],
 choices = {
-	{ title = "...", desc = "There is nothing. Then, slowly, there is white.", karma = 0, leadsTo = "pm_pro_white_tub", flag = "pro_died" },
+	{ title = "Let go.", desc = "There is nothing. Then, slowly, there is white.", karma = 0, leadsTo = "pm_pro_white_tub", flag = "pro_died" },
 } },
 pm_pro_white_tub = { title = "The White Room", desc = "You wake up. That is the first surprise.", location = "void",
 logText = [[You wake up, which is the first surprise.

@@ -22,6 +22,14 @@ Rules:
 
 ---
 
+## v28 part 39 (2026-12-20, place v778)
+
+- Playtested the 3 part-38 features on a test save: Second Thoughts (with the pass, plus the once-a-day lock), the Strain line above the tool buttons, and a Stage X tribulation into Awakened Body with the inner-demon scene. All work.
+- Played a fresh save from the prologue through the White Room, the quick tour, Xian's questions and the first world chapter. No errors in the console; hold C cultivates from any tab.
+- Prologue death beat (Exit, Stage Left): the lone choice "..." now reads "Let go." so new players know it is a button.
+
+---
+
 ## 2026-12-20  v28 part 38: second playtest fixes (place v774)
 
 Bugs
