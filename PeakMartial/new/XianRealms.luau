@@ -282,4 +282,37 @@ function R.install(STEPS)
 	return n
 end
 
+-- part 43: realms 17-30. Every saga climax (XianDeep, beat 4 on any road) gets ONE of these, picked by the chapter's id.
+-- It shows once you are within 3 realms of it and opens at its realm. {foeS} {foe} {item} {faction} {allyN} come from the saga's cast.
+R.POWER[17] = "the star you nearly became"; R.POWER[18] = "your star-body"; R.POWER[19] = "your thousand pieces"; R.POWER[20] = "the worlds inside you"
+R.POWER[21] = "time's lost hold on you"; R.POWER[22] = "Nothing, the last element"; R.POWER[23] = "having no fixed shape"; R.POWER[24] = "standing above Heaven"
+R.POWER[25] = "the root where every Dao is one"; R.POWER[26] = "the un-chosen"; R.POWER[27] = "the dark between the stars"; R.POWER[28] = "having come first"
+R.POWER[29] = "the pause before the first word"; R.POWER[30] = "being the question creation answers"
+R.DEEP = {
+	[17] = { "Let {foeS} see the star you nearly became", "You let the nebula show through your skin for one breath. {foeS}'s people drop their weapons without deciding to. {foeS} does not; but their hands shake, and the fight that follows is short and quiet.", 0, { insight = 6 } },
+	[18] = { "Shine until {item} remembers whose light it is", "You stop holding your light in. {item} was made from starlight long ago, and starlight knows a star. It goes dark in {foeS}'s grip and warm in yours.", 2, { story = 0.01, insight = 4 } },
+	[19] = { "Send one of your thousand pieces to stand with {allyN}", "A quiet stranger who looks a little like you walks out of the crowd and stands at {allyN}'s shoulder. Neither of them says anything. Nothing that {faction} sends gets past the two of them.", 4, { harmony = 3 } },
+	[20] = { "Take {faction}'s whole hall into yourself, and set it down far away", "You fold the hall, its walls, its guards and its quarrel into the worlds you carry, carefully, like a jar with a moth in it. Then you set it down a thousand miles off, unharmed and very confused.", 2, { insight = 6 } },
+	[21] = { "Sit down and wait {foeS} out", "You sit. Time has no hold on you, and it shows. A season passes around you in an afternoon. {foeS} grows tired, then old in the eyes, then simply stops wanting this. You are exactly as you were.", 3, { insight = 5 } },
+	[22] = { "Be everywhere {foeS} tries to run", "Every road {foeS} takes has you on it, a little. Every door. Every hiding place. In the end they walk back and kneel, because there is no direction left that is not you.", 0, { insight = 6 } },
+	[23] = { "Become the rumour that {foeS} has already lost", "You stop being a person for an hour and become a story told in every inn: {foeS} has fallen. By dusk even {foeS}'s own people believe it, and so, very slowly, does {foeS}.", -2, { insight = 7 } },
+	[24] = { "Tear one page out of {foeS}'s Ledger", "You stand above Heaven, so you can reach its books. You find the page where {foeS} first chose this road, and you take it out. Heaven does not object. It is a little afraid of you now.", -4, { insight = 8, flag = "rl_page_torn" } },
+	[25] = { "Unmake the law {item} was made from", "{item} works because one law of the world allows it. You follow that law back to the root, where it is still part of everything else, and gently unbraid it. {item} is suddenly only a pretty thing.", 3, { story = 0.02 } },
+	[26] = { "Choose the version of today where nobody died", "There are many ways this day could have gone. You hold all of them, the un-chosen ones too, and you pick the one where everyone walks home. Only you remember the others.", 6, { harmony = 4 } },
+	[27] = { "Ask the dark between the stars to take {item} away", "The void answers you. A cold, patient dark opens beside {item} and takes it somewhere ships do not go. {foeS} stares at the empty place for a long time.", 1, { insight = 6 } },
+	[28] = { "Remind the world that you came first", "You do not raise your voice. You only stop pretending to be younger than everything. The ground, the air and {foeS}'s own Qi turn toward you the way flowers turn toward a sun.", 0, { story = 0.02 } },
+	[29] = { "Step back to before {foeS} chose this road", "You walk back to the morning {foeS} first decided to be cruel, and stand beside them on it. You do not stop them. You only ask why. They answer, for the first time in their life.", 8, { harmony = 5, flag = "rl_before_asked" } },
+	[30] = { "Ask the story to end the way you want it to", "There is nothing left above you, so you ask. The story listens. It is kinder than you expected it to be, and it asks you something back.", 5, { story = 0.03 } },
+}
+
+function R.deepChoice(E, h, nxt, sid)
+	local r = 17 + (h or 0) % 14
+	local d = R.DEEP[r]; if not d then return nil end
+	local function fill(t) return (t:gsub("{(%a+)}", function(k) local v = E and E[k]; return v ~= nil and tostring(v) or "someone" end)) end
+	local fx = {}; for k, v in pairs(d[4]) do fx[k] = v end
+	return { title = fill(d[1]), desc = "Uses " .. R.POWER[r] .. ". Only a " .. R.NAMES[r + 1] .. " cultivator could do this.", recap = fill(d[2]), leadsTo = nxt, karma = d[3], fx = fx,
+		flag = "rl_deep_" .. r, req = { realm = r }, realmLore = true, hidden = true, gate = function(G) return (G.majorRealm or 0) >= r - 3 end,
+		tag = d[3] >= 5 and "mercy" or (d[3] <= -5 and "ruthless" or nil) }
+end
+
 return R

@@ -22,6 +22,18 @@ Rules:
 
 ---
 
+## 2026-12-21  v28 part 43: high-realm choices for realms 17 to 30 (place v799)
+
+### Polish
+- Every saga climax chapter (6,225 of them) gets one choice for a realm from 17 to 30, picked by chapter, with 14 new scenes. Examples: wait the enemy out because time has no hold on you, tear a page out of their Ledger, pick the version of today where nobody died (XianRealms.DEEP, XianRealms.deepChoice, called from XianDeep).
+- A choice stays hidden until you are within 3 realms of it, then shows locked until you reach it. It is filled in with the saga's own enemy, treasure, sect and ally.
+
+### Checked
+- Play on a test key, sampling 400 climax chapters: each has exactly one, spread evenly over realms 17 to 30. Each leads to a real next chapter. The gate locks realm 20 for a realm-19 player. No errors.
+
+### Watch out
+- **New save flags: rl_deep_17 to rl_deep_30, rl_page_torn, rl_before_asked.**
+
 ## 2026-12-21  v28 part 42: the Ladder of Heaven (place v798)
 
 New lore for all 31 realms, inspired by star-refining and sin systems in other cultivation stories but written fresh. New module **XianRealms**.

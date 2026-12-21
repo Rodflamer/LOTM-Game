@@ -205,6 +205,7 @@ local function choices(st)
 		add(ch(fill(g.t, { who = E.foeS }), g.d, g.k, nxt, { tag = g.tag, fx = g.fx, pers = g.key, gate = So.groupGate(g), hidden = true, flag = g.flag and (g.flag .. "_dp" .. k .. a) or nil }))
 	elseif s == 4 then
 		add(ch("Cut " .. E.foeS .. " down", "Not the end of them. But they will carry what you give them today.", -3, nxt, { fight = { name = E.foe }, flag = "dp_" .. k .. "_hurt", tag = "courage" }))
+		do local okR, rc = pcall(function() return require(RS.XianRealms).deepChoice(E, h, nxt, sid(k, a, s, b)) end); if okR and rc then add(rc) end end          -- part 43: a choice for realms 17-30
 		if So and So.eatGate then add(ch("Eat one of " .. E.minion, "They caught one. Nobody is watching. You are so hungry.", -15, nxt, { fight = { name = "A captive from " .. E.faction }, gate = So.eatGate, pers = "eat", hidden = true, tag = "hunger", flag = "lx_ate_dp" .. k .. a })) end
 	end
 	return L
