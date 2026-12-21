@@ -996,6 +996,8 @@ function X.install(STEPS)
 	local ok7, e7 = pcall(function() require(RS:WaitForChild("XianMix")).install(STEPS) end); if not ok7 then warn("XianMix: " .. tostring(e7)) end          -- v23: good, neutral and dark choices in every chapter
 	local ok6, e6 = pcall(function() require(RS:WaitForChild("XianPower")).install(STEPS) end); if not ok6 then warn("XianPower: " .. tostring(e6)) end          -- v22: cultivation shapes the story
 	local ok8, e8 = pcall(function() return require(RS:WaitForChild("XianFate")).install(STEPS, X.arcs) end); if not ok8 then warn("XianFate: " .. tostring(e8)) end          -- v27: HARD, kills as fights, sects, bodies, the web
+	do local bok, be = pcall(function() return require(RS:WaitForChild("XianBodies", 10)).install(STEPS, X.arcs) end); if not bok then warn("XianBodies: " .. tostring(be)) end end          -- part 44: 24 bodies, 72 trials, the world-child's move
+	do local rok, re = pcall(function() return require(RS.XianRealms).installGeneral(STEPS) end); if not rok then warn("XianRealms.general: " .. tostring(re)) end end          -- part 44: realm choices on the main road
 	local ok9, e9 = pcall(function() return require(RS:WaitForChild("XianWeb")).install(STEPS, X.arcs) end); if not ok9 then warn("XianWeb: " .. tostring(e9)) end          -- v28: every arc crosses two others
 	local ok10, e10 = pcall(function() return require(RS.XianWeb).widen(STEPS) end); if not ok10 then warn("XianWeb.widen: " .. tostring(e10)) end          -- v28: three ways on, everywhere
 	for _, m in ipairs(RS:GetChildren()) do          -- v28 part 15: the story beats rewritten at novel length (XianBeats1, 2, ...: chapter id -> text)

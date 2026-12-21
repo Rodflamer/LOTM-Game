@@ -22,6 +22,30 @@ Rules:
 
 ---
 
+## 2026-12-21  v28 part 44: 25 story constitutions, the world-child's move, realm choices on the main road (place v804)
+
+### Bugs
+- Moveset picker: a move kept its blue border after you took it off, so you could not tell what was equipped. Equipped moves now say EQUIPPED (XianBattle.movesetPicker).
+
+### Polish
+- 25 new constitutions, three of them poison, each with three ways in (75 arcs): usually two finds you put in your body (a lightning dragon's bone, a serpent king's pearl) and one insight that opens after enough chapters of that element. Same trial rules as before: death chance by rarity, prepare first, harder in hard mode, a bad ending you can come back from (new XianBodies).
+- Every new constitution teaches one move you can equip (XianBodies.moves, XianBattle.pool).
+- The world-child: merge with her at Nascent Soul and you get "Two Suns Rise". In hard mode it takes one realm more and gives "The Ended World Remembers". Merge too early and she sleeps, then wakes when you reach the realm (XianBodies.installWorldChild).
+- Realm choices outside the sagas: 92 on main chapters, 174 more on main chapters that only show in hard mode, and 151 in other hand-written arcs (XianRealms.installGeneral).
+- The Ladder of Heaven shows your comprehension of each element (XianRealms.text).
+
+### Checked
+- In Play on a test key: all 75 arcs lead somewhere real; death odds are 12.6% for a Legendary body at realm 5, 8.8% prepared, 16.4% in hard mode; world-child tested at 4 realm and mode cases. No console errors.
+- By hand on the real screen: took the lightning-dragon bone, prepared, won the body, equipped the hard world-child move and won a fight with it.
+- NOT checked: the death ending on screen, the other 24 bodies by hand, the balance of the new moves over a long game, phones.
+
+### Watch out
+- **New save flags: con_<new body id>, bx_<id>_<n>_prep, bx_<id>_<n>_died, bx_last (a number), wc_noted, wc_world_move, wc_world_move_hard, wc_world_small, rl_gen_<realm>, rl_hard_<realm>. Moveset ids can now start with body: or wc:. No old value changed.**
+- A player who merged with the world-child before this update does not get the move, because it is given in the merge chapter.
+- At least 25 chapters pass between two constitution arcs (XianBodies.B.GAP). Comprehension uses the measured share of chapters per element (B.SHARE); measure again if the story grows a lot.
+- XianStoryX in Studio has about 16 lines for the new ink story screen (X.inkHook, S._ink) that are not in this repo. They are not from this entry. Whoever made them: please push them.
+- The new arcs have no paintings of their own yet; they use the place art.
+
 ## 2026-12-21  v28 part 43: high-realm choices for realms 17 to 30 (place v799)
 
 ### Polish

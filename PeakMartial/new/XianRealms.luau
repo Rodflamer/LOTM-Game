@@ -193,6 +193,12 @@ function R.text(G, S)
 	end
 	if G.flags and G.flags.rl_sin_bearer then table.insert(L, "You carry someone else's Sin. It shows up in your storms.") end
 	if G.flags and G.flags.rl_luck_thief then table.insert(L, "You have stolen Luck once. Heaven noticed.") end
+	pcall(function()
+		local Bo = require(game:GetService("ReplicatedStorage").XianBodies)
+		table.insert(L, "")
+		table.insert(L, "COMPREHENSION (chapters of each element you have lived through):  " .. Bo.cmpText(G))
+		table.insert(L, "Live through enough of one element and a body of that element may open in you.")
+	end)
 	return table.concat(L, "\n")
 end
 
@@ -313,6 +319,107 @@ function R.deepChoice(E, h, nxt, sid)
 	return { title = fill(d[1]), desc = "Uses " .. R.POWER[r] .. ". Only a " .. R.NAMES[r + 1] .. " cultivator could do this.", recap = fill(d[2]), leadsTo = nxt, karma = d[3], fx = fx,
 		flag = "rl_deep_" .. r, req = { realm = r }, realmLore = true, hidden = true, gate = function(G) return (G.majorRealm or 0) >= r - 3 end,
 		tag = d[3] >= 5 and "mercy" or (d[3] <= -5 and "ruthless" or nil) }
+end
+
+-- part 44: realm choices on the main road and in the hand-written arcs, not only in the sagas. One in three chapters gets one,
+-- a little above the realm the story expects there (XianPower tiers, or the act). Same card rules: shown, locked until you get there.
+R.GEN = {
+	[1] = { "Feel which way the Qi in the air is leaning", "Your awakened body tastes it before anyone speaks: the room is leaning one way. You lean with it, and things go a little easier." },
+	[2] = { "Let them see a few of your stars", "You let the lamps along your meridians show for a breath. People who were about to argue decide not to." },
+	[3] = { "Stand on your foundation and do not move", "Your foundation star holds you like a nail holds a board. Whatever pushes, you stay where you are, and in the end it is the push that gives." },
+	[4] = { "Read the place by the star-map in your body", "The Twenty-Eight Mansions in you line up with something old in this place, and for a moment you know where everything is." },
+	[5] = { "Settle it with the Turned Elements", "A little ice, a little wind, a little lightning, used carefully. It is over sooner than anyone expected, and quieter." },
+	[6] = { "Let your Golden Core's pressure out, slowly", "Like heat from a stove. Nobody is hurt. Everybody sits down." },
+	[7] = { "Send your Nascent Soul ahead to look", "Your moon-soul steps out and walks ahead of you. When it comes back, you already know how this goes." },
+	[8] = { "Read the Ledger behind everyone's faces", "With a refined spirit you see faint red and gold over every head here: who is in debt, who is owed. You speak to the debts, not the faces." },
+	[9] = { "Speak in the lightning you survived", "You let one thread of tribulation lightning out. Everyone present suddenly remembers they are mortal." },
+	[10] = { "Fold the distance and be there already", "You fold the space between here and there like cloth, and step across. Problems are much smaller when you arrive before them." },
+	[11] = { "Let your weight settle on the room", "You let your True Immortal weight out. Spells sag. Blades droop. The argument stops being an argument." },
+	[12] = { "Slow the moment and look at it", "You stand in the instant before it happens and look at it from every side. Then you let time go on, and you know exactly what to do." },
+	[13] = { "Pull the thread that ties this knot", "You can see the cords of cause and effect. One of them holds the whole thing up. You pull it, gently." },
+	[14] = { "Let your Will decide it", "You stop deciding and let your Will do it. The fire, the water and the people near you lean toward what you meant." },
+	[15] = { "Make what you need out of Origin", "Nothing here will do, so you make something that will, out of the stuff before elements. It looks as if it was always there." },
+	[16] = { "Open your domain over this place", "For a while, here, your rules are the rules. You make them kind ones." },
+	[17] = { "Show them the star you nearly became", "A breath of nebula through your skin, and everyone present finds a reason to be polite." },
+	[18] = { "Shine", "You stop holding your light in. Nothing here was made to stand in a star's light." },
+	[19] = { "Send one of your thousand pieces", "A quiet stranger who looks a little like you deals with it, and walks off before anyone can thank them." },
+	[20] = { "Fold the trouble into one of your worlds", "You take the whole problem into a world you carry, and set it down where it can't hurt anyone." },
+	[21] = { "Wait", "Time has no hold on you. You wait. Everyone else runs out of reasons." },
+	[22] = { "Be everywhere at once, a little", "There is nowhere here you are not. It is very hard to do anything wrong in front of that." },
+	[23] = { "Become the answer they were looking for", "You stop being a person for a moment and become exactly what this moment needed." },
+	[24] = { "Look down from above Heaven", "From up there it is very small, and easy to fix." },
+	[25] = { "Unmake the law that made this", "You follow the rule behind it back to where every rule is one, and you untie it." },
+	[26] = { "Pick the version where it went well", "You hold every way this could go, and you choose the good one." },
+	[27] = { "Ask the dark between stars to help", "The void answers you. The trouble goes somewhere ships do not go." },
+	[28] = { "Remind it that you came first", "Everything here turns toward you, the way flowers turn to the sun." },
+	[29] = { "Step back to before it began", "You stand at the moment it started and ask why. It answers." },
+	[30] = { "Ask the story", "You ask, and the story listens." },
+}
+-- hard mode only: Heaven hates you, so the same strength is used differently. These never show in a normal life.
+R.GENH = {
+	[1] = { "Taste the malice in the air before it lands", "This world's Qi hates you, and that makes it easy to read. You step aside from something nobody else saw coming." },
+	[2] = { "Put your stars out, one by one", "Heaven looks for you by your light. You let your meridians go dark, and for a while it looks somewhere else." },
+	[3] = { "Build on the hatred", "They have thrown stones at you all your life. You stand on the pile. It is a very good foundation." },
+	[4] = { "Find the star that does not hate you", "Twenty-seven Mansions turn their faces away. One does not. You walk by that one." },
+	[5] = { "Turn their curse into weather", "They curse you, and you turn the curse over in your hands until it is only cold wind. Then you give it back as snow." },
+	[6] = { "Let them see what they made", "You show them your Golden Core, scarred all over and still turning. Nobody finishes their sentence." },
+	[7] = { "Leave your body standing there and walk", "They surround your body, very pleased. Your soul is already outside, reading their orders." },
+	[8] = { "Read what Heaven wrote about you", "You find your own line in the Ledger. It has been altered. You remember the handwriting, and you go on." },
+	[9] = { "Thank Heaven for the lightning", "It struck you more than anyone. You kept every bolt. You show them two." },
+	[10] = { "Fold the ambush in half", "There was a trap at each end of the road. You fold the road, and they spring on each other." },
+	[11] = { "Be heavier than their hatred", "You set your weight down. Their hatred is still there. It just cannot lift anything any more." },
+	[12] = { "Stop the moment before the knife", "You stand in the stopped instant and look at the knife, and at the frightened hand that holds it. Then you move the knife." },
+	[13] = { "Cut the thread that makes them hate you", "One of the cords between you was never theirs. Someone tied it. You cut it, and they blink like people waking up." },
+	[14] = { "Refuse, with your whole Will", "Heaven says no. You say no back, and for one breath the world is not sure which of you to obey." },
+	[15] = { "Make something this world cannot refuse", "You make a small warm light out of Origin and leave it here. The world tries to hate it, and cannot work out how." },
+	[16] = { "Open a domain where nobody is hated", "Inside your domain Heaven has no vote. It is very quiet. Someone starts to cry, and is not sure why." },
+	[17] = { "Burn where Heaven can see", "You let the newborn star show through your skin and look straight up. After a moment, the clouds look away." },
+}
+local ACTR = { [4] = 1, [5] = 2, [6] = 2, [7] = 3, [8] = 3, [9] = 3, [10] = 4, [11] = 4, [12] = 4, [13] = 5, [14] = 5, [15] = 5, [16] = 5, [17] = 6, [18] = 6, [19] = 7, [20] = 7, [21] = 8, [22] = 8, [23] = 9, [24] = 9, [25] = 10, [26] = 10, [27] = 11, [28] = 11, [29] = 12, [30] = 12, [31] = 13, [32] = 13, [33] = 14 }
+local function hsh(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i)) % 2147483647 end return h end
+local BADLOC = { void = true, real_world = true, white_room = true, within = true }
+function R.installGeneral(STEPS)
+	if not STEPS then return 0 end
+	local P; pcall(function() P = require(game:GetService("ReplicatedStorage").XianPower) end)
+	local n = 0
+	for id, s in pairs(STEPS) do
+		if type(id) == "string" and type(s) == "table" and not rawget(s, "deep") and (hsh(id) % 3 == 0 or id:match("^a%d%d_")) then
+			local ch = rawget(s, "choices")
+			if type(ch) == "table" and not s.ending and not s.badEnding and not s.crossroads and not s.route and not s.hard and not BADLOC[s.location or ""]
+				and not id:match("^hard_") and not id:match("^pm_") and not id:match("^bx_") and not id:match("^cx_") and not id:match("^fx_") then
+				local have, cnt, best, plain = false, {}, nil, 0
+				for _, c in ipairs(ch) do
+					if c.realmLore then have = true end
+					if type(c.leadsTo) == "string" and not c.req and not c.fight and not c.setPath and not c.filler and not c.added and not c.op and not c.gate and not c.side then
+						plain += 1; cnt[c.leadsTo] = (cnt[c.leadsTo] or 0) + 1
+						if not best or cnt[c.leadsTo] > cnt[best] then best = c.leadsTo end
+					end
+				end
+				local act = tonumber(id:match("^a(%d%d)_"))
+				local base = act and ACTR[act] or (P and P.expected and P.expected(s)) or nil
+				if not have and plain >= 2 and best and base and (best == "__return" or STEPS[best]) then
+					local r = math.clamp(base + 1 + hsh(id .. "r") % 3, 1, 30)
+					local g = R.GEN[r]
+					local gh = act and R.GENH[r]          -- every one of these main chapters has a hard-mode answer; one in two has a normal one
+					if gh then
+						local why = "Cultivation: reach " .. (R.NAMES[r + 1] or "a higher realm") .. "."
+						table.insert(ch, 1, { title = gh[1], desc = "Uses " .. (R.POWER[r] or "your cultivation") .. ". Only someone Heaven has failed to kill could do this.", recap = gh[2],
+							leadsTo = best, karma = 1, fx = { insight = 3 + math.floor(r / 3) }, flag = "rl_hard_" .. r, realmLore = true, realmHard = true, hidden = true,
+							gate = function(G) return G.flags ~= nil and G.flags.hard == true and (G.majorRealm or 0) >= r end,
+							gateWhy = function(G) return G.flags ~= nil and G.flags.hard == true and why or nil end })
+						n += 1
+					end
+					if g and (not act or hsh(id .. "n") % 2 == 0) then
+						table.insert(ch, 1, { title = g[1], desc = "Uses " .. (R.POWER[r] or "your cultivation") .. ". Only a " .. (R.NAMES[r + 1] or "stronger") .. " cultivator could do this.", recap = g[2],
+							leadsTo = best, karma = 1, fx = { insight = 2 + math.floor(r / 3) }, flag = "rl_gen_" .. r, req = { realm = r }, realmLore = true, realmGen = true })
+						n += 1
+					end
+				end
+			end
+		end
+	end
+	R.general = n
+	return n
 end
 
 return R

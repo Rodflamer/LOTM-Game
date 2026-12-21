@@ -125,6 +125,11 @@ function B.pool(G, els)
 	table.sort(all, function(a, b) local x, y = B.RARITY[a.rarity or ""] or 0, B.RARITY[b.rarity or ""] or 0; if x ~= y then return x > y end return tostring(a.name) < tostring(b.name) end)
 	for _, e in ipairs(all) do local key = tostring(e.id or e.name); if not seen[key] then seen[key] = true; for _, m in ipairs(B.elemMoves(e)) do table.insert(list, m) end end end
 	for _, m in ipairs(B.weaponMoves(G)) do table.insert(list, m) end
+	pcall(function()          -- part 44: moves from your constitutions and the world-child
+		for _, x in ipairs(require(game:GetService("ReplicatedStorage").XianBodies).moves(G)) do
+			table.insert(list, { id = x.id, name = x.name, cost = x.cost, m = x.m * B.rmult(x.rarity), n = x.n or 1, fx = x.fx, desc = x.desc, src = x.src })
+		end
+	end)
 	return list
 end
 function B.pct(m)
@@ -286,14 +291,20 @@ function B.picker(parent, K, G, els, onDone, z)
 	local lastSrc
 	for _, m in ipairs(pool) do
 		if m.src ~= lastSrc then lastSrc = m.src; text(pk, m.src == "Basic" and "BASICS" or ("FROM " .. m.src:upper()), 11, C3(150, 142, 170), Enum.Font.GothamBold, { ZIndex = z + 1 }) end
-		local b; b = button(pk, "", chosen[m.id] and ON or OFF, function()
+		local b, mark; b = button(pk, "", chosen[m.id] and ON or OFF, function()
 			if chosen[m.id] then chosen[m.id] = nil; table.remove(order, table.find(order, m.id))
 			elseif count() < B.SLOTS then chosen[m.id] = true; table.insert(order, m.id) end
-			b.BackgroundColor3 = chosen[m.id] and ON or OFF; upd()
+			mark(); upd()
 		end, { Size = U(1, 0, 0, 40), ZIndex = z + 1 })
 		b.Name = "PMT_M_" .. m.id
 		local pc = B.pct(m)
 		text(b, ("%s   %s   %s"):format(m.name, m.cost > 0 and (m.cost .. " Focus") or "free", pc), 13, C3(232, 226, 242), Enum.Font.GothamBold, { Position = U(0, 10, 0, 3), Size = U(1, -20, 0, 16), AutomaticSize = Enum.AutomaticSize.None, TextWrapped = false, ZIndex = z + 2 })
+		local eq = text(b, "", 11, C3(110, 230, 150), Enum.Font.GothamBold, { Position = U(1, -100, 0, 4), Size = U(0, 90, 0, 16), AutomaticSize = Enum.AutomaticSize.None, TextWrapped = false, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = z + 3 })
+		mark = function()          -- part 44: the skin keeps the border it was born with, so say it in words and repaint the border too
+			b.BackgroundColor3 = chosen[m.id] and ON or OFF; eq.Text = chosen[m.id] and "EQUIPPED" or ""
+			local st = b:FindFirstChildOfClass("UIStroke"); if st then st.Color = chosen[m.id] and C3(110, 150, 230) or C3(70, 70, 76) end
+		end
+		task.defer(mark)
 		text(b, m.desc or "", 11, C3(200, 198, 214), Enum.Font.Gotham, { Position = U(0, 10, 0, 21), Size = U(1, -20, 0, 16), AutomaticSize = Enum.AutomaticSize.None, TextWrapped = false, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = z + 2 })
 	end
 	local done = button(pk, "Save moveset", C3(110, 230, 150), function()
