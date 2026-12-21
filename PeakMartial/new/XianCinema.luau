@@ -26,7 +26,7 @@ Cin.TITLE = "rbxassetid://129463779815136"          -- the title-screen painting
 local U, V2, C3 = UDim2.new, Vector2.new, Color3.fromRGB
 local GOLD, INK, DIM, RED = C3(255, 210, 120), C3(240, 234, 250), C3(170, 160, 190), C3(235, 80, 80)
 -- placeholder palettes per place kind: sky, ground
-local PAL = { town = { C3(70, 52, 40), C3(20, 14, 12) }, temple = { C3(84, 70, 110), C3(18, 16, 30) }, wild = { C3(40, 78, 60), C3(10, 20, 16) }, ruin = { C3(70, 64, 58), C3(16, 14, 14) },
+local PAL = { between = { C3(92, 92, 100), C3(30, 30, 34) }, town = { C3(70, 52, 40), C3(20, 14, 12) }, temple = { C3(84, 70, 110), C3(18, 16, 30) }, wild = { C3(40, 78, 60), C3(10, 20, 16) }, ruin = { C3(70, 64, 58), C3(16, 14, 14) },
 	war = { C3(110, 40, 30), C3(22, 8, 6) }, throne = { C3(90, 60, 130), C3(14, 8, 24) }, archive = { C3(60, 74, 110), C3(10, 14, 26) }, road = { C3(96, 76, 52), C3(22, 16, 10) }, cave = { C3(36, 40, 60), C3(6, 6, 12) } }
 
 local function mk(cls, par, p) local i = Instance.new(cls); for k, v in pairs(p or {}) do i[k] = v end; i.Parent = par; return i end
@@ -67,6 +67,7 @@ local FX = {          -- place kind -> { mote colour, rise (+ up / - down), coun
 	war = { C3(255, 130, 60), 1.4, 16, nil }, throne = { C3(210, 160, 255), 0.8, 10, C3(70, 50, 100) },
 	archive = { C3(240, 225, 190), 0.25, 12, nil }, road = { C3(255, 220, 150), 0.5, 8, C3(110, 96, 80) },
 	cave = { C3(150, 190, 255), -1.2, 8, C3(40, 50, 80) },
+	between = { C3(215, 215, 225), 0.15, 9, C3(110, 110, 120) },          -- part 41
 }
 local function hashOf(s) local h = 0; for i = 1, #tostring(s) do h = (h * 31 + string.byte(tostring(s), i)) % 1000003 end; return h end
 local function drift(img, seed, slow)          -- a slow pan and push, forever, different per picture

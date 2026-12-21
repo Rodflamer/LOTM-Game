@@ -13,7 +13,7 @@ S.a16_entry = {
   branchDesc="The rebuilt world hums with nine threads — and one harmonic leans south, as if something far away has begun to answer.",
   desc="Xian feels the new weave tug toward the southern kingdoms.",
   logTitle="The Ninth Harmonic Leans",
-  logText="The world you helped reweave is quiet now, the way a wound is quiet once it has closed. Nine threads instead of eight, and the north sleeps under them like a child under a heavier blanket. You had let yourself believe the work was finished."..NL..NL.."It is not. Standing on the terraced hill above the temple, you feel it before Xian speaks — a faint, directional pull in the new weave, a lean, the way a plucked string leans toward the one beside it that shares its note. South. Always south, past the edge of every map you have walked."..NL..NL.."\"You feel that,\" Xian says. It is not a question. The guide who pulled you out of your old, ordinary life looks south too, and for the first time since you have known them, Xian looks like someone who has remembered an old debt. \"Something down there is humming back. I did not think it still could.\"",
+  logText="The world you helped reweave is quiet now, the way a wound is quiet once it has closed. Nine threads instead of eight, and the north sleeps under them like a child under a heavier blanket. You had let yourself believe the work was finished."..NL..NL.."It is not. Standing on the terraced hill above the temple, you feel it before Xian speaks — a faint, directional pull in the new weave, a lean, the way a plucked string leans toward the one beside it that shares its note. South. Always south, past the edge of every map you have walked."..NL..NL.."\"You feel that,\" Xian says. It is not a question. The guide who pulled you out of your old, ordinary life looks south too, and for the first time since you have known it, Xian looks like someone who has remembered an old debt. \"Something down there is humming back. I did not think it still could.\"",
   location="lanqiao_river_town",
   nextStep="a16_hub",
 }
@@ -39,8 +39,8 @@ S.a16_hub = {
      onTick=function(g, cap, qmult) g.spiritStones = (g.spiritStones or 0) + 3 end},
   },
   choices={
-    {title="Find Xian at the bridge-rail", desc="Ask the guide what they were never shown", leadsTo="a16_xian_talk", flag="a16_went_to_xian",
-     recap="You pressed Xian at the bridge about the works they had hidden from you."},
+    {title="Find Xian at the bridge-rail", desc="Ask the guide what it was never shown", leadsTo="a16_xian_talk", flag="a16_went_to_xian",
+     recap="You pressed Xian at the bridge about the works it had hidden from you."},
     {title="Climb to the temple and find Shan", desc="The records — do they leave, or stay sealed?", leadsTo="a16_shan_records", flag="a16_went_to_shan",
      recap="You climbed to the temple to face the question of the records with Shan."},
     {title="Walk down to the Ninefold Ferry docks", desc="See what hulls run south, and who runs them", leadsTo="a16_docks", flag="a16_went_to_docks",
@@ -112,7 +112,7 @@ S.a16_xian_intent = {
   id="a16_xian_intent", act=16, seq=3, lane=2,
   title="Mercy, Control, or a Test",
   branchName="The Architects' Question",
-  branchDesc="Xian offers the three readings of the Architects that the whole arc will turn on — and admits they do not know which is true.",
+  branchDesc="Xian offers the three readings of the Architects that the whole arc will turn on — and admits it does not know which is true.",
   desc="Xian names the three possible intents behind the Archives, and chooses none.",
   logTitle="Three Readings of the Dead",
   logText="\"I have had eleven lifetimes to wonder,\" Xian says, \"and I have three answers, and I believe a different one on different mornings.\""..NL..NL.."\"Mercy: the Archives are a gift, a record left so that whoever inherited the ruin could learn to mend it — as you did. Control: they are not a gift but a leash, formations that keep reality docile, and the lean you feel is the leash pulling its slack out of the south. Or a test: the Architects could not decide whether the world deserved to continue, so they left the question to whoever came after, and the Archives are the examination room.\""..NL..NL.."Xian shrugs, and the gesture is very old. \"Mercy, control, or a test. I have stopped pretending I know. But you will go south and you will open a door, and on the other side of that door the question stops being abstract. Be ready for it to cost you an opinion you were fond of.\"",

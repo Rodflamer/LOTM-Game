@@ -126,6 +126,7 @@ A.STEPS = {
 	nn_wake = 121817392416896, pregame = 117926369195345, pm_pro_doorway = 120837428267883, pm_pro_fall = 86044773365200,
 	pm_pro_rid_angry = 126082290475930, pm_pro_stance = 120397714800737, pm_pro_unplug = 81439979720357, pm_pro_white = 78246882941545,
 	pm_pro_white_hard = 140631812096141,
+	hard_rain = 140139413469498,          -- v28 part 41: hard mode's first own painting
 }
 -- v28 part 12: the paintings the retry run finished (weapons, clans, spirit woods, tab backdrops, and story scenes by chapter id)
 local MORE = {

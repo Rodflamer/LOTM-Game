@@ -22,6 +22,26 @@ Rules:
 
 ---
 
+## 2026-12-21  v28 part 41: the three loose ends, and 875 new paintings (place v794)
+
+### Bugs
+- A finished loop no longer redraws the choice column while the player is reaching for a choice. The redraw waits until the pointer stops moving over the choices or leaves them (8 s cap), so a click mid-redraw can't miss any more (XianStoryX `renderSoon`).
+- Xian is "it" all the way through the rebirth arc. Acts 26-30 had slipped into "they" (XianStory116, 120, 129, 130). The ending's "smaller than they have ever been" in XianStory133 stays on purpose: that is where Xian becomes a person.
+
+### Polish
+- **The gray place is its own kind of place.** Act 30 (threshold, the memory of the summoning, the echo sanctum, the seam of reality) now gets gray-place loops ("Sit in the gray and listen", "Say your own name", ...), its own scenery lines with no sky, and its own colours, instead of forest herbs and herds (XianStoryX `L.between`, XianDepth `P.between`, XianCinema PAL/FX).
+- Place words match longest first, so "archivists_threshold" is an archive, not the gray place (XianStoryX PLACE sort).
+- **872 more chapter paintings** (Book Two quests, the bx/dx/ex/gx/hx/nx/og/sq/yx chains), so XianArtCh now holds 1,771. Realms 18 and 21 are repainted, because the first ones were moderated (XianRealmArt). Hard mode has its first own painting, `hard_rain` (XianArt).
+- Two images were held back after the contact-sheet review: `sq_pupil_o1` (a sword over a body on the ground, which could read as an execution) and `hard_price_1` (coins on a board, which could read as gambling).
+
+### Checked
+- In Play on PMTEST62: the redraw happens at once with the pointer resting on the choices, and waits with it moving (loop done 6.8 s, redraw 9.9 s); a30_entry shows the gray loops and scenery; 0 errors.
+- In Play on PMTEST63: yx_mirror_lake puts its new painting id on the story picture; 0 errors. The real key was restored (lines 280 and 410 only).
+
+### Watch out
+- **The pictures were NOT seen loading.** During this test Studio failed to fetch any image, old or new (AssetFetchStatus.Failure on all), so the check stops at "the right id is on the picture". Look at a few new chapters in the next playtest.
+- **Some steps get different generic loops now** (the gray-place remap and the longest-first sort). Saved progress on an old generic loop title for those steps won't carry over. No new save fields.
+
 ## 2026-12-21  v28 part 40: playtest deep into the story, acts 16 to 30 (place v782)
 
 Bugs

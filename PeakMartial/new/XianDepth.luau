@@ -34,6 +34,12 @@ local P = {
 		who = { "Novices sweep leaves that will fall again tomorrow. They sweep anyway.", "A monk with a shaved head and a soldier's scars feeds the temple cats.",
 			"Pilgrims kneel in a row, each asking for something different from the same statue." },
 	},
+	between = {          -- part 41: the gray place between worlds
+		see = { "Gray in every direction, flat as paper, with no horizon to rest your eyes on.", "The ground is the colour of ash and gives slightly under your feet, like a held breath.",
+			"Far off, shapes stand in the gray: a doorway, a tree, a house you lived in once. They are never closer when you look again.", "There is light, but nothing casts a shadow. Not even you." },
+		sense = { "No smell at all, which is worse than any smell.", "Sound goes a short way and then stops, as if it has been caught.", "The Qi here does not move. It waits, the way water waits in a bowl." },
+		who = { "No one. Then, at the edge of hearing, Xian humming something you almost know.", "Just you, and the feeling that the gray is listening.", "Footprints lead away from you. They are yours, and you have not made them yet." },
+	},
 	wild = {
 		see = { "Pines grip the cliff with roots like fingers, and below them the valley is full of mist up to the brim.",
 			"The trail is a pale thread through bamboo so tall the light comes down green.",
@@ -269,7 +275,7 @@ function D.open(G, step, body)
 		local kind = X.place(step.location)
 		local p = P[kind] or P.wild
 		local t = tone(G)
-		local sky = not (kind == "cave" or kind == "archive" or kind == "throne")          -- no weather indoors
+		local sky = not (kind == "cave" or kind == "archive" or kind == "throne" or kind == "between")          -- no weather indoors
 		G.flags = G.flags or {}
 		local last = type(G.flags.depthLast) == "table" and G.flags.depthLast or {}
 		local used = {}

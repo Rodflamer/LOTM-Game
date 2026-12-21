@@ -32,12 +32,14 @@ local L = {
 	throne = { { "Withstand the pressure", "The air here has weight.", "hp", 6 }, { "Circulate against the seal", "Push. Rest. Push.", "qi", 7 }, { "Read the warden's marks", "Each scratch is a year.", "insight", 6 }, { "Temper your weapon in seal-light", "It sings, very quietly.", "mastery", 6 }, { "Whisper to the prisoner", "It knows your name already.", "karma-", 4 }, { "Mend the broken wards", "Yours will not be the last hands.", "karma+", 4 } },
 	archive = { { "Walk the index", "Nine thousand drawers. One is warm.", "insight", 6 }, { "Transcribe a dying scroll", "It ends when you lift the brush.", "karma+", 4 }, { "Meditate on a single character", "Today: 'return'.", "qi", 6 }, { "Trade copies to collectors", "Knowledge wants to be paid for.", "stones", 5 }, { "Burn what frightens you", "The ash has an opinion.", "karma-", 3 } },
 	road = { { "March until the stars turn", "Distance is a kind of training.", "body", 5 }, { "Guard the caravan", "Wolves first. Then men.", "stones", 5 }, { "Share the fire with strangers", "Stories weigh nothing.", "karma+", 4 }, { "Rob the rich wagons", "Rich is a matter of opinion.", "karma-", 4 }, { "Circulate on the move", "One breath, eight steps.", "qi", 6 } },
+	between = { { "Sit in the gray and listen", "No wind, no birds. Under the quiet, something like a heartbeat.", "qi", 6 }, { "Walk until the ground remembers", "Each step, the gray decides a little more what it is.", "insight", 5 }, { "Say your own name", "Here it slips away if you stop saying it.", "hp", 5 }, { "Trace the threads at the edge", "Fine lines run out of the gray to every life you have touched.", "mastery", 5 }, { "Let the old memories pass", "They drift in like fog. You watch them go and do not follow.", "karma+", 4 } },          -- part 41: the gray place between worlds
 	cave = { { "Breathe the deep Qi", "Cold, thick, very old.", "qi", 7 }, { "Mine the spirit vein", "It pulses when you hit it.", "stones", 6 }, { "Go without light", "Your skin learns to see.", "insight", 5 }, { "Fight what crawls", "Something always crawls.", "mastery", 6 }, { "Endure the cold springs", "Count to a thousand. Again.", "hp", 5 } },
 }
 local PLACE = {}
-for kind, words in pairs({ town = "town inn market shop outpost village city docks ferry", temple = "temple peak shrine monast", wild = "outskirts valley wild forest territor", ruin = "ruin abandoned cursed formation waystone", war = "war battle", throne = "throne", archive = "archive library", road = "road caravan pilgrim", cave = "cave shaft ravine abyss" }) do
+for kind, words in pairs({ town = "town inn market shop outpost village city docks ferry waystation wayhouse camp lanqiao court_ mortal_world", temple = "temple peak shrine monast bell_ cairn", wild = "outskirts valley wild forest territor basin", ruin = "ruin abandoned cursed formation waystone", war = "war battle siege border", throne = "throne", archive = "archive archivist library reliquary vault observatory kept_voices", road = "road caravan pilgrim dune desert", cave = "cave shaft ravine abyss", between = "_between summoning seam_of veil_of unspent echo_sanctum stilled_hours world_spanning" }) do          -- part 41: between = the gray place
 	for w in words:gmatch("%S+") do table.insert(PLACE, { w, kind }) end
 end
+table.sort(PLACE, function(a, b) if #a[1] ~= #b[1] then return #a[1] > #b[1] end return a[1] < b[1] end)          -- part 41: longest word first, so the match never depends on table order
 function X.place(loc)
 	loc = tostring(loc or ""):lower()
 	for _, p in ipairs(PLACE) do if loc:find(p[1], 1, true) then return p[2] end end
@@ -426,7 +428,7 @@ local function loopCard(S, step, lp)
 				p.loops[lp.key] = before + 1
 				X.tick(G, lp, S)
 				pcall(S.updateArt); pcall(S.updateSidebar)
-				if before + 1 == lp.goal then S.addLog("Done: " .. lp.title); pcall(function() require(RS.XianPanels).count("loop") end); local dil = G.gamepasses and G.gamepasses.diligentHands; me.keep = not dil; X.render(S, (not dil) and me or nil); break end          -- v22: Diligent Hands moves on by itself       -- opens whatever this unlocks
+				if before + 1 == lp.goal then S.addLog("Done: " .. lp.title); pcall(function() require(RS.XianPanels).count("loop") end); local dil = G.gamepasses and G.gamepasses.diligentHands; me.keep = not dil; X.renderSoon(S, step.id, not dil); break end          -- v22: Diligent Hands moves on by itself       -- opens whatever this unlocks
 				show(true)
 				if (G.qi or 0) >= core().qiNeed(G.majorRealm or 0, G.minorRealm or 0) and (G.majorRealm or 0) < 30 then task.spawn(S.doBreakthrough) end
 			end
@@ -937,6 +939,32 @@ function X.render(S, keepLoop)
 	if not ok then warn("XianLayout: " .. tostring(e)) end
 end
 function X.busy() return running ~= nil end
+-- part 41: a finished loop redraws the columns only when the player is not reaching for a choice (a click mid-redraw used to miss)
+local lastPress, lastMove = 0, 0
+do local UIS = game:GetService("UserInputService")
+	UIS.InputBegan:Connect(function(io) if io.UserInputType == Enum.UserInputType.MouseButton1 or io.UserInputType == Enum.UserInputType.Touch then lastPress = os.clock() end end)
+	UIS.InputChanged:Connect(function(io) if io.UserInputType == Enum.UserInputType.MouseMovement or io.UserInputType == Enum.UserInputType.Touch then lastMove = os.clock() end end)
+end
+function X.renderSoon(S, stepId, keepRunning)
+	local UIS, GS = game:GetService("UserInputService"), game:GetService("GuiService")
+	task.spawn(function()
+		local t0 = os.clock()
+		while os.clock() - t0 < 8 do
+			if (S.G.flags or {}).storyStep ~= stepId then return end          -- the player already moved on: that drew the page
+			local over = false
+			local col = S.choiceCol
+			if col and col.Parent then
+				local m = UIS:GetMouseLocation() - GS:GetGuiInset()
+				local a, s = col.AbsolutePosition, col.AbsoluteSize
+				over = m.X >= a.X and m.X <= a.X + s.X and m.Y >= a.Y and m.Y <= a.Y + s.Y and os.clock() - lastMove < 1          -- reaching, not resting
+			end
+			if not over and os.clock() - lastPress > 0.35 and not UIS:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then break end
+			task.wait(0.1)
+		end
+		if (S.G.flags or {}).storyStep ~= stepId then return end
+		X.render(S, keepRunning and running or nil)          -- keep whichever loop is running now, even one started while waiting
+	end)
+end
 function X.install(STEPS)
 	X.arcs = require(RS:WaitForChild("XianArcs"))
 	for _, m in ipairs(RS:GetChildren()) do
