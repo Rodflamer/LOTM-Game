@@ -16,7 +16,7 @@ foreach ($set in @(@('jobs_hard.json', $hard), @('jobs_v28e.json', $regular))) {
     $tries = 0
     while ($true) {
       $before = Get-Date
-      $out = codex exec --skip-git-repo-check -c 'approval_policy="never"' "Generate exactly one image with your image generation tool, then stop. Do not read or write any files. SCENE: $($p.Value) $style" 2>&1 | Out-String
+      $out = codex exec --skip-git-repo-check -c 'approval_policy="never"' "Generate exactly one image with your image generation tool, then stop. Do not read or write any files. SCENE: $($p.Value -replace '["\u201C\u201D]', "'") $style" 2>&1 | Out-String
       $img = Get-ChildItem "$env:USERPROFILE\.codex\generated_images" -Recurse -File | Where-Object LastWriteTime -gt $before | Sort-Object LastWriteTime | Select-Object -Last 1
       if ($img) { Copy-Item $img.FullName $f -Force; "$f OK $(Get-Date -Format 'MM-dd HH:mm')"; break }
       if ($out -match 'usage limit') { "usage limit, waiting 15 min $(Get-Date -Format 'MM-dd HH:mm')"; Start-Sleep -Seconds 900; continue }

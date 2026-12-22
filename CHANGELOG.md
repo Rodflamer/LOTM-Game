@@ -27,6 +27,7 @@ Rules:
 ### Bugs
 - At the end of Act 20 and in one Act 28 chapter, a realm choice took the road without marking it as taken. It marks it now (XianStoryX.shareLocks).
 - Main story Acts 17 to 33 were never in the painting queue, because the queue was built from a chapter list without them. They are included from now on (art/dump_chapters.luau).
+- 609 chapters could never be painted: a double quote in the scene text broke the paint command, and the job was marked as failed (art/gen_art.ps1).
 - The play-through bot had stopped running after earlier changes; it runs again (test/bot.luau).
 
 ### Polish
