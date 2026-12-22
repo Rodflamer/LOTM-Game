@@ -104,7 +104,7 @@ function M.heal(G, kind) local f = F(G); if type(f.trauma) == "table" then f.tra
 -- X.allowed: a wound can make a minor choice impossible
 function M.locked(G, c, step)
 	local t = F(G).trauma
-	if type(t) ~= "table" or not next(t) or c.major or c.pers or type(step) ~= "table" or #(step.choices or {}) < 3 or step.life then return nil end
+	if type(t) ~= "table" or not next(t) or c.major or c.pers or type(step) ~= "table" or #(step.choices or {}) < 3 or step.life or (rawget(step, "deep") and c.leadsTo == "__return") then return nil end          -- part 51: a wound never shuts the way out of a saga
 	local s = " " .. tostring(c.title or ""):lower() .. " "
 	for k in pairs(t) do
 		local T = M.TRAUMA[k]

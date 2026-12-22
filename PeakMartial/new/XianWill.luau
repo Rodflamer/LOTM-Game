@@ -154,12 +154,16 @@ end
 -- ═════════════════════════════════════ the Will choice every chapter has
 local T = {
 	hold = {
-		{ "Hold on to what you want", "You didn't push. You only refused to let go, and walked on with it still in your hand." },
-		{ "Plant your feet, and do it your way", "Nobody else would have noticed. But the ground under you felt a little firmer afterwards." },
-		{ "Want it, quietly, with everything you have", "Nothing broke. Something listened." },
-		{ "Do it because you chose to, not because it came next", "It was the same road. It was yours this time." },
-		{ "Refuse to be carried along", "You walked it, step by step, on purpose." },
-		{ "Decide first, and be afraid afterwards", "You were afraid afterwards. You had already decided." },
+		{ "Hold on to what you want", "You didn't push. You only refused to let go, and walked on with it still in your hand.", "It pulled. You held. After a while it stopped pulling.", "Your grip was the only part of you that wasn't tired." },
+		{ "Plant your feet, and do it your way", "Nobody else would have noticed. But the ground under you felt a little firmer afterwards.", "There was an easier way to stand. You didn't use it.", "The moment leaned on you. You leaned back." },
+		{ "Want it, quietly, with everything you have", "Nothing broke. Something listened.", "You said nothing out loud. The air moved anyway.", "It was only a thought. It had weight, and it landed." },
+		{ "Do it because you chose to, not because it came next", "It was the same road. It was yours this time.", "Your feet would have gone there anyway. You made sure you went with them.", "Somebody else might call it luck, or fate. You were there. You know what it was." },
+		{ "Refuse to be carried along", "You walked it, step by step, on purpose.", "The current was strong. You put a foot down, and then the other one.", "Everything around you hurried. You didn't." },
+		{ "Decide first, and be afraid afterwards", "You were afraid afterwards. You had already decided.", "The fear came late, out of breath, and found the thing done.", "Your hands shook the whole time. They did what you told them." },
+		{ "Mean it", "People do things all day without meaning them. You felt the difference in your teeth.", "You did a small thing with all of yourself. It didn't feel small.", "Half of it would have been enough. You gave it the other half too." },
+		{ "Do not look away", "You looked until you had seen all of it. Then you moved.", "It would have been easier with your eyes shut. That was the reason not to.", "It looked back. You were still there when it stopped." },
+		{ "Keep one thing in your mind until it's done", "Thoughts came and went like birds. That one stayed on its branch.", "You held on to it the way you would hold a lamp in wind.", "When it was over you found you had been holding your breath, too." },
+		{ "Take the weight, and don't put it down", "It was heavy. It was heavy the whole way.", "You waited for it to get lighter. It didn't. You got used to it.", "Nobody saw you carry it. Your shoulders remember." },
 	},
 	skip = {
 		{ "Force it to be over", "You had seen where this was going, and you would not sit through it. You put your Will against the days ahead, and they folded." },
@@ -207,7 +211,7 @@ function W.ahead(G, from, n)
 end
 local function mk(kind, h, to, extra)
 	local set = T[kind]; local t = set[h % #set + 1]
-	local c = { title = "WILL: " .. t[1], desc = "", recap = t[2], rulesDesc = true, will = true, wlKind = kind, leadsTo = to, karma = 0, tag = "dominion" }
+	local c = { title = "WILL: " .. t[1], desc = "", recap = t[2 + (h // #set) % (#t - 1)], rulesDesc = true, will = true, wlKind = kind, leadsTo = to, karma = 0, tag = "dominion" }
 	for k, v in pairs(extra or {}) do c[k] = v end
 	return c
 end

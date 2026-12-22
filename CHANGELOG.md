@@ -22,6 +22,34 @@ Rules:
 
 ---
 
+## 2026-12-21  v28 part 51: playtest, repeated lines, sagas, places outside the world (place v835)
+
+### Bugs
+- A saga you had finished or walked away from could start again. It is not offered twice now (XianStoryX).
+- Side stories and events no longer cut in between two beats of a saga's act (XianStoryX.midAct).
+- A wound no longer locks the only way out of a saga (XianSoul).
+- Wolf chapters offered things only a person can do. They have their own extra choices now (XianSide, XianMix).
+- The Threshold, the Archives and the other places outside the world offered wells to dig and a child by a gate, and you walked there "through the trees". They have their own extra choices and arrival lines now (XianSide, XianScene, XianStoryX.APART).
+- The path choice at the start was read out as if it were story (XianExpand). "Do nothing:" had a missing space (XianStoryX).
+
+### Polish
+- Far fewer repeated sentences: more scenery lines, a longer memory of what you have read, three recaps for each Will choice, ten look-lines per region in the sagas (XianDepth, XianProse, XianWill, XianDeep, XianScene).
+- Unwritten Road: each scene counts as its own chapter for the scenery line (XianDepth).
+- The Journey tip and the Story tutorial describe the current screen (XianPanels).
+
+### Checked
+- On the real story screen with a random bot, on a test save: about 470 chapters across a Demon, a Human and a late-game run (Acts 17, 20, 23, 27, 30, 32). No errors, no dead ends.
+- Looked at the hub menu, Cultivator, Story map, Chronicle, Quests, Realms, Body and Inventory.
+- story_check passes. Will test at stages 1, 4 and 9: 0 errors. Bot: 300 lives, none stuck in a main chapter.
+- Not checked: a real phone, a full wolf life from the start, the repeated scenery on the Unwritten Road and the saga restart after their fixes on screen.
+
+### Watch out
+- **Save data: new flag `G.flags.depthSeen` (last 40 scenery lines read), and `G.flags.depthLast` is now a table {id, loc, text}.** Old saves load as before.
+- The new ink UI modules were being put in at the same time (from ServerStorage.PM_stage), and are part of v835. `PM_stage` still holds an older XianStoryX and an XianInkStory with test lines marked `--TESTHOOK`; `PM_backup_inkui_v3.XianInkStory` has them too. **Copy both scripts from the live ones before deploying from that folder again**, or the fixes above are undone.
+- The ink modules, and the ink parts of XianStoryX, XianPanels and XianMind, are still only in the place.
+
+---
+
 ## 2026-12-21  v28 part 50: late story files in the repo, wider offline checks (place v827)
 
 ### Bugs

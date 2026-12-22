@@ -13,7 +13,16 @@ local function F(G) G.flags = G.flags or {}; return G.flags end
 local function pick(t, h) return t[h % #t + 1] end
 local function soul() local ok, S = pcall(function() return require(RS.XianSoul) end); return ok and S or nil end
 local function fill(t, d) return (t:gsub("{(%a+)}", function(k) local v = d[k]; return v ~= nil and tostring(v) or "{" .. k .. "}" end)) end
-local function nice(s) s = tostring(s or "the road"):gsub("_", " "); return s end
+local function fillS(t, d)          -- part 51: the same, with a capital where a sentence starts
+	local function cap(pre, k) local v = d[k]; if v == nil then return nil end; v = tostring(v); return pre .. v:sub(1, 1):upper() .. v:sub(2) end
+	t = t:gsub("^(){(%a+)}", function(_, k) return cap("", k) end):gsub("(\n){(%a+)}", cap):gsub("([%.%?!] ){(%a+)}", cap)
+	return fill(t, d)
+end
+local function nice(s)          -- part 51: "the caravan road", not "caravan road"
+	if s == nil or s == "" then return "the road" end
+	local ok, n = pcall(function() return require(RS.XianScene).placeName(s) end)
+	return ok and type(n) == "string" and n or "the " .. tostring(s):gsub("_", " ")
+end
 
 -- ═════════════════════════════════════════ WHO A SAGA IS ABOUT (cast once per arc, from its title)
 local SUR = { "Li", "Wang", "Zhao", "Chen", "Lin", "Xu", "Su", "Han", "Gu", "Mo", "Yan", "Qin", "Shen", "Lu", "Feng", "Ye", "Tang", "Jiang", "Wei", "Huang", "Pei", "Ning", "Cao", "Ou" }
@@ -42,41 +51,49 @@ end
 
 -- ═════════════════════════════════════════ THE LOOK OF A PLACE (one line per chapter, by region)
 local SENSE = {
-	peak = { "Up here the wind tastes of iron and snow, and every breath costs something.", "Clouds move below you like a slow grey sea.", "Prayer flags crack in the wind, faded past any colour.", "The stone stairs are worn into bowls by a thousand years of feet.", "A crane lands on a pine branch and watches you with one red eye." },
-	water = { "The river talks to itself all night, and none of it is kind.", "Mist lies on the water so thick the boats seem to float on nothing.", "Wet rope, fish scales, lantern oil: the docks smell like money and drowning.", "Somewhere a ferryman is singing, badly, to keep the ghosts away.", "The water is clear enough to see the bones on the bottom." },
-	deep = { "The dark down here has weight. It sits on your shoulders like a hand.", "Water drips somewhere, slow as a clock.", "Old chisel marks cover the walls. Someone dug this place by hand, for years.", "Your torch makes the shadows dance, and some of them dance wrong.", "The air is warm and wet and smells of stone that has never seen the sun." },
-	war = { "Smoke from a hundred cooking fires hangs over the camp like a lid.", "Every face here is tired in the same way.", "A war drum beats somewhere, too slowly, like a heart about to stop.", "Broken spears are stacked by the gate for firewood.", "Crows sit on the palisade and wait. They are always right in the end." },
-	ruin = { "Vines have pulled down half the walls. The other half are only waiting.", "Carved faces look out from the stone, their eyes worn smooth.", "Dust lies over everything like snow that never melts.", "The silence here is old. It does not like being broken.", "A formation line still glows faintly in the floor, after a thousand years." },
-	wild = { "The forest is loud with insects and louder with things that eat insects.", "Sunlight comes down through the leaves in long green blades.", "Spirit herbs grow in the shade here. So do the snakes that guard them.", "The grass is taller than you, and it moves when there is no wind.", "A waterfall roars somewhere close, and the air is full of cold spray." },
-	town = { "Lanterns, hawkers, frying oil, a hundred arguments at once: the town never sleeps.", "Washing hangs between the upper windows like flags of a poor country.", "A bell sells something nobody wants. A child sells something nobody should.", "The gutters run with rain and rumour.", "Every inn here has a back door, and every back door has a man watching it." },
-	road = { "The road unrolls ahead, grey and patient.", "Milestones lean at angles, half their names worn away.", "A merchant caravan passes, bells ringing, guards counting you with their eyes.", "Dust, sky, and the long ache of walking.", "A shrine by the road has fresh incense. Someone passed here not long ago." },
+	peak = { "Up here the wind tastes of iron and snow, and every breath costs something.", "Clouds move below you like a slow grey sea.", "Prayer flags crack in the wind, faded past any colour.", "The stone stairs are worn into bowls by a thousand years of feet.", "A crane lands on a pine branch and watches you with one red eye.",
+		"Your breath freezes on your collar and stays there.", "Bells, from a temple you cannot see, on a peak you had not noticed.", "The sun is warm on one side of your face. The other side has gone numb.", "Far down, a village the size of a coin puts up one thread of smoke.", "Stones fall somewhere, for a long time." },
+	water = { "The river talks to itself all night, and none of it is kind.", "Mist lies on the water so thick the boats seem to float on nothing.", "Wet rope, fish scales, lantern oil: the docks smell like money and drowning.", "Somewhere a ferryman is singing, badly, to keep the ghosts away.", "The water is clear enough to see the bones on the bottom.",
+		"Herons stand in the shallows like people waiting for bad news.", "Nets hang drying on every wall, and everything drips.", "The current is faster than it looks. Everyone here tells you so.", "A lantern goes by on the water with nobody holding it.", "Rain on the river: a thousand small mouths opening and closing." },
+	deep = { "The dark down here has weight. It sits on your shoulders like a hand.", "Water drips somewhere, slow as a clock.", "Old chisel marks cover the walls. Someone dug this place by hand, for years.", "Your torch makes the shadows dance, and some of them dance wrong.", "The air is warm and wet and smells of stone that has never seen the sun.",
+		"Something pale and blind moves out of the way of your light.", "You can hear your own blood. After a while you can hear other things.", "The ceiling comes down until you have to walk bent, like someone asking a favour.", "A draught touches your neck. It comes from below.", "Someone has left a row of small shoes along the wall. You don't ask." },
+	war = { "Smoke from a hundred cooking fires hangs over the camp like a lid.", "Every face here is tired in the same way.", "A war drum beats somewhere, too slowly, like a heart about to stop.", "Broken spears are stacked by the gate for firewood.", "Crows sit on the palisade and wait. They are always right in the end.",
+		"Men sharpen things that are already sharp.", "The mud has boots in it, and not all of them are empty.", "Somebody is writing letters for the ones who can't. The line is long.", "At night the enemy's fires look exactly like yours.", "A cook sings while he works, and nobody tells him to stop." },
+	ruin = { "Vines have pulled down half the walls. The other half are only waiting.", "Carved faces look out from the stone, their eyes worn smooth.", "Dust lies over everything like snow that never melts.", "The silence here is old. It does not like being broken.", "A formation line still glows faintly in the floor, after a thousand years.",
+		"A stair goes up four steps and ends in the sky.", "Somebody swept here, not long ago. There is no sign of who.", "Your footsteps come back to you from the wrong direction.", "A tree has grown up through the altar and is doing better than the god did.", "Broken jars, broken roof, one unbroken cup." },
+	wild = { "The forest is loud with insects and louder with things that eat insects.", "Sunlight comes down through the leaves in long green blades.", "Spirit herbs grow in the shade here. So do the snakes that guard them.", "The grass is taller than you, and it moves when there is no wind.", "A waterfall roars somewhere close, and the air is full of cold spray.",
+		"Something has rubbed the bark off the trees, higher than you can reach.", "The birds stop. Then, one by one, they decide you are nobody.", "It smells of rain, mushrooms and old leaves.", "Moonlight gets through in coins, and you walk across them.", "A deer path runs beside you for a while, then thinks better of it." },
+	town = { "Lanterns, hawkers, frying oil, a hundred arguments at once: the town never sleeps.", "Washing hangs between the upper windows like flags of a poor country.", "A bell sells something nobody wants. A child sells something nobody should.", "The gutters run with rain and rumour.", "Every inn here has a back door, and every back door has a man watching it.",
+		"Steam rolls out of a dumpling shop and follows you down the street.", "Two old men have been playing the same board since morning. Both are losing.", "The night watch goes by, knocking wood on wood. All is well, he says. He doesn't sound sure.", "Roof tiles, wet and black, step down towards the river.", "Somebody is practising the flute behind a wall, and has been getting the same note wrong for an hour." },
+	road = { "The road unrolls ahead, grey and patient.", "Milestones lean at angles, half their names worn away.", "A merchant caravan passes, bells ringing, guards counting you with their eyes.", "Dust, sky, and the long ache of walking.", "A shrine by the road has fresh incense. Someone passed here not long ago.",
+		"A cart has lost its wheel, and its owner has lost his temper.", "The fields on both sides are bare and combed, waiting.", "A crow walks ahead of you for a whole li, as if it were showing the way.", "Rain comes, thinks about it, and goes somewhere else.", "An inn sign creaks. The inn behind it burned down years ago." },
 }
 
 -- ═════════════════════════════════════════ HOW YOU GO ABOUT IT (three ways down every road)
 -- go = the way forward, alt = the same way with a harder or softer heart. One entry per stage (1 to 5).
 local STYLE = {
 	bold = { k = 0, fx = { mastery = 1 }, tag = "courage",
-		how = { { "You walk straight in. If anyone wants to stop you, they will have to do it to your face.", "You don't hide. Hiding is for people with something to lose, and you have decided you don't." },
-			{ "You meet it head on, the way water meets a rock: again and again until one of you breaks.", "You plant your feet. Whatever this is, it is going to go through you or not at all." },
-			{ "It is not what you thought. You stand there and make yourself look at it anyway.", "The truth hits like a fist. You let it, and stay standing." },
-			{ "Everything is on fire, and you walk into the middle of it because someone has to.", "There is no clever way out of this. There is only through." },
-			{ "You finish it the way you started it: in the open, with everyone watching.", "When it is over, your hands are steady. You are a little surprised by that." } },
+		how = { { "You walk straight in. If anyone wants to stop you, they will have to do it to your face.", "You don't hide. Hiding is for people with something to lose, and you have decided you don't.", "You give your real name at the first door. It opens faster than you expected." },
+			{ "You meet it head on, the way water meets a rock: again and again until one of you breaks.", "You plant your feet. Whatever this is, it is going to go through you or not at all.", "You hit it until something gives. For a while you aren't sure it won't be you." },
+			{ "It is not what you thought. You stand there and make yourself look at it anyway.", "The truth hits like a fist. You let it, and stay standing.", "You say it out loud, in front of everyone, because nobody else is going to." },
+			{ "Everything is on fire, and you walk into the middle of it because someone has to.", "There is no clever way out of this. There is only through.", "People are running. You go the other way, against all of them." },
+			{ "You finish it the way you started it: in the open, with everyone watching.", "When it is over, your hands are steady. You are a little surprised by that.", "You stay where everyone can see you until it is done. Then you sit down." } },
 		go = { { "Walk straight in", "No tricks. Let them see you coming." }, { "Break through", "The obstacle is only as strong as you let it be." }, { "Face what you've learned", "Ugly truths don't get prettier for waiting." }, { "Stand your ground", "Someone has to be the wall." }, { "End it openly", "Win where everyone can see it." } },
 		alt = { { "Kick the door in", "Loud, rude, effective." }, { "Make an example of someone", "Fear travels faster than you do." }, { "Demand answers with a blade", "Politeness has had its chance." }, { "Charge, alone", "You don't wait for anyone." }, { "Leave nothing standing", "Finish it so it stays finished." } } },
 	sly = { k = -2, fx = { insight = 1 }, tag = "guile",
-		how = { { "You go in sideways: a borrowed coat, a false name, a smile you don't mean.", "You listen first. People tell you everything if you let them think you're stupid." },
-			{ "You find the crack in it and slide a knife in, gently.", "You don't fight the obstacle. You make it somebody else's problem." },
-			{ "You knew something was wrong. You just didn't know it was this wrong.", "Your lie and their lie meet in the middle and recognise each other." },
-			{ "You keep three plans in your head and two of them are already burning.", "The trap is closing. The only question is whose trap it is." },
-			{ "When it ends, it ends quietly, the way the best knives do.", "Nobody will ever know exactly what you did here. That is the point." } },
+		how = { { "You go in sideways: a borrowed coat, a false name, a smile you don't mean.", "You listen first. People tell you everything if you let them think you're stupid.", "By the time anyone wonders who let you in, you have been there for two days." },
+			{ "You find the crack in it and slide a knife in, gently.", "You don't fight the obstacle. You make it somebody else's problem.", "You watch it for a day and a night. It has a habit. Everything has a habit." },
+			{ "You knew something was wrong. You just didn't know it was this wrong.", "Your lie and their lie meet in the middle and recognise each other.", "You keep your face still. Later you will let yourself think about it." },
+			{ "You keep three plans in your head and two of them are already burning.", "The trap is closing. The only question is whose trap it is.", "Everyone looks at the fire. That was what the fire was for." },
+			{ "When it ends, it ends quietly, the way the best knives do.", "Nobody will ever know exactly what you did here. That is the point.", "You are already gone when they start counting what is missing." } },
 		go = { { "Go in disguised", "A different name, a different walk." }, { "Find the weak point", "Everything has one. Everyone too." }, { "Use what you've learned", "A secret is a key. Find the lock." }, { "Spring your own trap first", "Be the one holding the rope." }, { "End it in the dark", "No witnesses, no songs." } },
 		alt = { { "Bribe your way in", "Every door has a price." }, { "Set them against each other", "Let your enemies do the work." }, { "Sell the secret to the highest bidder", "Information is the only coin that grows." }, { "Sacrifice a pawn", "Someone has to be caught. Make sure it isn't you." }, { "Frame someone else for it", "The story they tell afterwards will be your story." } } },
 	kind = { k = 3, fx = { harmony = 1 }, tag = "mercy",
-		how = { { "You talk to the people nobody bothers to talk to: the cook, the gatekeeper, the widow at the well.", "You offer help first and ask questions later. It opens more doors than threats do." },
-			{ "You get people out of the way before anything else. It costs you time. You pay it.", "Every person you help becomes a pair of eyes that is on your side." },
-			{ "The truth is sad more than it is wicked. You hold on to that.", "You learn why they did it. It doesn't make it right. It makes it human." },
-			{ "You keep everyone together while the world comes apart around you.", "You choose the people over the prize, and hope you won't regret it." },
-			{ "You end it with as few graves as you can manage.", "When it is over, the people you saved come out one by one to see the sky." } },
+		how = { { "You talk to the people nobody bothers to talk to: the cook, the gatekeeper, the widow at the well.", "You offer help first and ask questions later. It opens more doors than threats do.", "You carry water for an old man all morning. In the afternoon he tells you what he saw." },
+			{ "You get people out of the way before anything else. It costs you time. You pay it.", "Every person you help becomes a pair of eyes that is on your side.", "You go back twice for people who were too frightened to move. The second time is worse." },
+			{ "The truth is sad more than it is wicked. You hold on to that.", "You learn why they did it. It doesn't make it right. It makes it human.", "Somebody has to sit with the ones this was done to. You sit with them." },
+			{ "You keep everyone together while the world comes apart around you.", "You choose the people over the prize, and hope you won't regret it.", "You hold the door. One by one they go past you, and you count them." },
+			{ "You end it with as few graves as you can manage.", "When it is over, the people you saved come out one by one to see the sky.", "Someone puts a bowl of rice in your hands. You hadn't noticed you were shaking." } },
 		go = { { "Ask the ones nobody asks", "Servants see everything." }, { "Get the innocent clear first", "The fight can wait. They can't." }, { "Try to understand them", "Every enemy was somebody's child." }, { "Protect the others", "Your back is their shield now." }, { "End it with mercy", "Fewer graves. Always fewer graves." } },
 		alt = { { "Pay for everyone's dinner", "Kindness is cheap. Gratitude isn't." }, { "Take a blow meant for someone else", "It hurts. It also matters." }, { "Forgive what you just learned", "Carrying it would only slow you down." }, { "Stay behind so others can run", "Someone has to be last out." }, { "Offer your enemy a way out", "Even now. Especially now." } } },
 }
@@ -124,9 +141,12 @@ local function words(st)
 	if d.s == -1 then table.insert(out, (d.a > 0 and E.entry2) or E.entry or ENTRY)
 	elseif d.s == 0 then table.insert(out, (hand(E, d.a) or {})[2] or T.o)
 	elseif d.s == 6 then table.insert(out, (hand(E, d.a) or {})[3] or T.x)
-	else local _, bl = beat(E, d.a, d.s); table.insert(out, bl or T.s[d.s]); table.insert(out, pick(SENSE[E.reg] or SENSE.road, h // 7)); table.insert(out, pick(STYLE[STYLES[d.b]].how[d.s], h)) end
-	if d.s == 0 or d.s == 6 then table.insert(out, pick(SENSE[E.reg] or SENSE.road, h // 7)) end
-	return fill(table.concat(out, NL .. NL), E)
+	else local _, bl = beat(E, d.a, d.s); table.insert(out, bl or T.s[d.s]) end
+	-- part 51: the place is looked at when an act opens and once in its middle, and every line is used before one comes back
+	local look = SENSE[E.reg] or SENSE.road; local h0 = hash(tostring(d.k)); local a = math.max(d.a, 1)
+	if d.s == 0 or d.s == 3 then table.insert(out, look[(h0 + a * 2 + (d.s == 3 and 1 or 0)) % #look + 1]) end
+	if d.s >= 1 and d.s <= 5 then local how = STYLE[STYLES[d.b]].how[d.s]; table.insert(out, how[(h0 + a) % #how + 1]) end
+	return fillS(table.concat(out, NL .. NL), E)
 end
 
 local function choices(st)
@@ -196,7 +216,7 @@ local function choices(st)
 	if s == 4 then alt.flag = "dpq_tr_" .. T.tr .. "_" .. k .. a; alt.desc ..= " It will cost you something that doesn't heal." end
 	add(ch(sty.go[s][1], sty.go[s][2], sty.k, nxt, { tag = sty.tag, fx = sty.fx }))
 	add(alt)
-	add(ch("Try another way: " .. fill(T.br[other], E):lower(), "Change your approach before it's too late.", 0, s < 5 and sid(k, a, s + 1, other) or nxt))
+	add(ch("Try another way: " .. fill(T.br[other], E):lower(), ({ "You stop, think it over, and start again from the other side.", "The first way was the obvious one. You leave it, and try this.", "It isn't too late to do this differently. Not yet.", "You change your mind halfway through a step.", "Something about it feels wrong. You go round.", "Everyone expects you to go on as you began. So you don't." })[(hash(k) + a * 5 + s) % 6 + 1], 0, s < 5 and sid(k, a, s + 1, other) or nxt))
 	if s == 2 then
 		local foeName = T.key == "master" and E.who:gsub("^%l", string.upper) or E.minion:gsub("^%l", string.upper)
 		add(ch("Fight " .. foeName, "Nobody tells you how strong they are. You'll find out.", -1, nxt, { fight = { name = foeName }, flag = "dp_" .. k .. "_fought" .. a }))
@@ -223,7 +243,7 @@ local function mk(STEPS, E, k, a, s, b)
 	local V = env(E, a)
 	local H = a > 0 and hand(V, a)
 	local nm = T and fill(H and H[1] or T.name, V)
-	local title = s == -1 and (a > 0 and (E.arc .. ", Book Two") or "What Came After") or s == 0 and ("Act " .. ROMAN[a] .. ": " .. nm) or s == 6 and (nm .. ": What It Cost") or fill((beat(V, a, s)) or T.t[s], V)
+	local title = s == -1 and (a > 0 and (E.arc .. ", Book Two") or "What Came After") or s == 0 and ("Act " .. ROMAN[a] .. ": " .. nm) or s == 6 and (nm .. ": What It Cost") or fillS((beat(V, a, s)) or T.t[s], V)
 	local st = setmetatable({ id = id, title = title, branchName = title, road = s >= 1 and s <= 5 and fill(T.br[b], V) or nil, logTitle = title, location = E.loc, arcTitle = E.arc,
 		noInstants = true, noLoops = true, bespoke = true, tenDone = true, deep = { k = k, a = a, s = s, b = b } }, MT)          -- every chapter gets its own painting (by id), none shared
 	STEPS[id] = st
@@ -439,7 +459,7 @@ function M.text(G, st, t)
 	local mem = {}
 	if d.s == 0 and d.a >= 2 then
 		if f["dp_" .. k .. "_hurt"] then table.insert(mem, E.foeS .. " still carries the wound you gave them. They have not forgiven it, and they have not forgotten your face.") end
-		if f["dp_" .. k .. "_ally"] then table.insert(mem, E.allyN .. " is still beside you, as they have been since the inn on the road out of " .. E.place .. ".") end
+		if f["dp_" .. k .. "_ally"] then table.insert(mem, E.allyN .. ({ " is still beside you, as they have been since the inn on the road out of " .. E.place .. ".", " walks half a step behind you now, where a friend walks, or a bodyguard.", " has stopped asking whether you are sure.", " has mended your coat without being asked, badly.", " knows your bad side by now, and stays on it." })[(d.a - 2) % 5 + 1]) end
 		for ai = 1, d.a - 1 do if f["lx_ate_dp" .. k .. ai] then table.insert(mem, "People have started whispering about what you ate. They step aside when you pass, and do not look at your mouth."); break end end
 		for ai = 1, d.a - 1 do if f["dp_" .. k .. "_fought" .. ai] then table.insert(mem, "Word of the fight has spread. Some people want to test you now. Some just want to stay out of your way."); break end end
 	end

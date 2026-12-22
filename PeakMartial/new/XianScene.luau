@@ -262,6 +262,7 @@ end
 
 -- ───────────────────────────── 3. every journey is explained
 local TRAVEL = {
+	apart = { "There is no road to {to}. You stop walking, at some point, and you are there.", "You do not travel to {to} so much as run out of other places.", "The distance folds, politely, and {to} is in front of you.", "One step is on the ground. The next one isn't, quite. This is {to}." },
 	town = { "The road fills up as you go: carts, then houses, then noise, until {to} closes around you.", "You smell {to} before you see it: smoke, cooking and too many people." },
 	temple = { "The last part of the way is steps, cut into the mountain by people who wanted the climb to hurt.", "Bells reach you long before {to} does." },
 	wild = { "The road gives up somewhere along the way, and after that it is just you and the trees.", "You leave the paths behind. Out here the only signs are tracks." },
@@ -293,7 +294,7 @@ function M.bridge(G, fromStep, st, how, near)
 	local ch = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[fromStep.id]
 	if near then          -- two rooms of the same place: no travelling
 	elseif how == "return" then
-		table.insert(parts, "With that behind you, you turn back to the road you had meant to take before the detour.")
+		table.insert(parts, pick({ "With that behind you, you turn back to the road you had meant to take.", "You pick up your own road where you left it.", "The detour is over. Your own road is still where you left it, looking a little put out.", "Then back, the long way, to the thing you were doing before all this.", "Nobody sees you off. You go back to your own business." }, h // 3))          -- part 51: not the same sentence every time
 	elseif how == "taken" then
 		table.insert(parts, "You never reach where you were going. On the way, the world has other plans, and they find you first.")
 	elseif ch and type(ch.recap) == "string" and ch.recap:find("^You ") and #ch.recap < 220 then
@@ -303,11 +304,12 @@ function M.bridge(G, fromStep, st, how, near)
 	elseif not told then
 		table.insert(parts, "There is nothing left for you in " .. from .. ", so you go.")
 	end
-	if not told then table.insert(parts, (pick(TRAVEL[M.kind(b)] or TRAVEL.road, h):gsub("{to}", to))) end
+	local named = false
+	if not told then local far = false; pcall(function() far = M.kind(b) == "wild" and require(game:GetService("ReplicatedStorage").XianStoryX).APART[b] == true end); local tl = pick(far and TRAVEL.apart or TRAVEL[M.kind(b)] or TRAVEL.road, h); named = tl:find("{to}", 1, true) ~= nil; table.insert(parts, (tl:gsub("{to}", function() return to end))) end
 	local carry = G.flags and G.flags.sceneCarry
 	if carry and carry.from == fromStep.id and type(carry.text) == "string" then table.insert(parts, carry.text) end
 	if #parts == 0 then return nil end
-	if not told then table.insert(parts, (M.kind(b) == "road" and "Then you are on " or "Then you are in ") .. to .. ".") end
+	if not told and not named then table.insert(parts, (M.kind(b) == "road" and "Then you are on " or "Then you are in ") .. to .. ".") end
 	return table.concat(parts, " ")
 end
 

@@ -17,9 +17,13 @@ local P = {
 			"The main street is packed earth, rutted by carts, with stalls leaning on each other like tired men.",
 			"A gate tower with a crooked sign watches the road; under it, a guard eats noodles and watches nothing.",
 			"Washing hangs between the upper windows, and somewhere above, a bird in a cage is singing to the sky it can't have.",
-			"The teahouse has three floors and the third leans a little, as if listening to the second." },
+			"The teahouse has three floors and the third leans a little, as if listening to the second.",
+			"Shutters come down one after another along the street, like a row of eyes closing.",
+			"A well stands in the middle of the square, its rope worn thin, its stone lip shiny from elbows.",
+			"Laundry steam, lantern smoke and breath all go up together and make one low cloud over the roofs." },
 		sense = { "It smells of frying dough, wet ash and horses.", "A bell sells something two streets away; a child laughs and is hushed.",
-			"Charcoal smoke, ginger, and under it the river, which smells of everyone's business.", "Abacus beads clatter from a doorway like small rain." },
+			"Charcoal smoke, ginger, and under it the river, which smells of everyone's business.", "Abacus beads clatter from a doorway like small rain.",
+			"Someone is chopping cabbage, fast and even, behind a wall.", "Hot chestnuts, wet dog, cheap ink." },
 		who = { "Porters, sect boys in borrowed silk, an old woman counting eggs. Nobody looks at you for long, and everybody looks once.",
 			"A cultivator walks through and the crowd opens for him without being asked.", "Children follow a juggler. Their mothers follow the children.",
 			"Merchants, beggars, a matchmaker with a red umbrella, and a dog that thinks it owns the street." },
@@ -44,11 +48,20 @@ local P = {
 		see = { "Pines grip the cliff with roots like fingers, and below them the valley is full of mist up to the brim.",
 			"The trail is a pale thread through bamboo so tall the light comes down green.",
 			"A waterfall falls a long way and arrives as rain.", "Grey peaks stand in rows, each fainter than the last, like old men waiting to be painted.",
-			"The grass on the ridge is silver on one side and green on the other, and the wind keeps turning it over." },
+			"The grass on the ridge is silver on one side and green on the other, and the wind keeps turning it over.",
+			"A stream comes down over black stones, cold enough to make your teeth ache just looking at it.",
+			"Old cedars stand so close together that it is evening underneath them at noon.",
+			"A burnt tree stands alone on the slope, split by some old lightning, with one green branch.",
+			"The path goes up in steps that nobody cut, root by root and stone by stone.",
+			"Below you the cloud lies flat as a lake, with two or three peaks standing in it like islands.",
+			"Boulders the size of houses sit about the hillside as if someone had meant to come back for them." },
 		sense = { "Resin, wet stone and the cold metal smell of coming snow.", "A crane calls once and the whole valley listens.",
-			"The Qi here is thick enough to taste: green, like crushed leaves.", "Insects, water, and very far off, something large breathing." },
+			"The Qi here is thick enough to taste: green, like crushed leaves.", "Insects, water, and very far off, something large breathing.",
+			"Moss, leaf rot, and a sweetness you can't place.", "A branch cracks. Then nothing, for much too long.", "Your ears ache a little from the height.",
+			"The wind goes through the trees in one long breath, and stops." },
 		who = { "No one, and then a woodcutter, who nods at you as if he has been expecting you for years.", "Spirit beasts watch from the trees and decide you are not worth it.",
-			"A hermit's smoke rises from somewhere you can't see.", "Just you, and the feeling of being looked at by the mountain." },
+			"A hermit's smoke rises from somewhere you can't see.", "Just you, and the feeling of being looked at by the mountain.",
+			"Deer lift their heads, consider you, and go back to eating.", "Old snares hang by the path, and none of them have caught anything in years.", "Three stones have been piled at the turning, by someone who wanted to be followed." },
 	},
 	ruin = {
 		see = { "Broken columns lie in the grass like the bones of something that fell from a great height.",
@@ -84,7 +97,8 @@ local P = {
 	},
 	road = {
 		see = { "The road runs straight to the horizon and then, out of politeness, a little further.", "A milestone with the distance rubbed off by a thousand thumbs.",
-			"An inn at a crossroads, its sign creaking: one side says WELCOME, the other says NOTHING.", "Willows along a canal, and a barge going nowhere quickly." },
+			"An inn at a crossroads, its sign creaking: one side says WELCOME, the other says NOTHING.", "Willows along a canal, and a barge going nowhere quickly.",
+			"Fields on both sides, flooded and still, with the whole sky lying in them.", "A stone bridge with one lion missing, and the other looking for it.", "Wheel ruts, deep as your shin, from a hundred years of people in a hurry." },
 		sense = { "Dust, dung and dry grass.", "Cart wheels, a mule's complaint, a song about a girl from somewhere else.", "The wind brings rain from the next province before it brings the clouds." },
 		who = { "Travellers, all going somewhere they think is better.", "A tax collector and his two large friends.", "A pilgrim walking barefoot as penance, and enjoying it more than he should." },
 	},
@@ -97,9 +111,9 @@ local P = {
 }
 -- weather and light: by alignment, with a cold set for HARD
 local SKY = {
-	kind = { "Morning comes up gold and clean.", "The light is soft today, as if the world has decided to be patient with you.", "Spring rain, warm, the kind that makes things grow." },
-	none = { "Mist hangs in the low places and will not lift.", "The sky is the colour of a sword that has not been cleaned.", "Wind, from no particular direction." },
-	cruel = { "The sun sets red and stays red too long.", "It is dusk, and the shadows are longer than the things that cast them.", "The air is heavy, like the moment before a storm that does not come." },
+	kind = { "Late sun lies along everything, yellow as butter.", "A thin moon has come up early and stays to watch.", "The rain has just stopped, and everything drips and shines.", "Morning comes up gold and clean.", "The light is soft today, as if the world has decided to be patient with you.", "Spring rain, warm, the kind that makes things grow." },
+	none = { "High cloud, white light, no shadows to speak of.", "It rained in the night. It might again.", "The day has got stuck somewhere in the middle of the afternoon.", "Mist hangs in the low places and will not lift.", "The sky is the colour of a sword that has not been cleaned.", "Wind, from no particular direction." },
+	cruel = { "No birds. You notice it all at once.", "The clouds are low and yellow, like an old bruise.", "The light goes early here, as if it would rather not see.", "The sun sets red and stays red too long.", "It is dusk, and the shadows are longer than the things that cast them.", "The air is heavy, like the moment before a storm that does not come." },
 	hard = { "Grey sky. Cold rain. Nobody is outside who has a choice.", "Frost on everything. Your breath hangs in front of you like a debt.", "It is cold, and the cold is not personal, which is worse." },
 }
 
@@ -264,13 +278,36 @@ function D.afterword(G, step)
 	if #lines == 0 then return nil end
 	return "AFTERWARDS\n\n" .. table.concat(lines, "\n\n")
 end
+-- part 51: a line of scenery does not come back until about forty others have been read
+local function fresh(G, tb, salt, force)
+	local r = type(G.flags.depthSeen) == "string" and G.flags.depthSeen or "|"
+	local start, line, far = hash(salt), nil, math.huge
+	for i = 0, #tb - 1 do
+		local l = tb[(start + i) % #tb + 1]
+		local at = r:find("|" .. hash(l) % 99991 .. "|", 1, true)
+		if not at then line = l; break elseif force and at < far then line, far = l, at end          -- all of them read: the one read longest ago
+	end
+	if not line then return nil end
+	local keep = {}; for k in r:gmatch("[^|]+") do if k ~= tostring(hash(line) % 99991) then table.insert(keep, k) end end
+	table.insert(keep, tostring(hash(line) % 99991)); while #keep > 40 do table.remove(keep, 1) end
+	G.flags.depthSeen = "|" .. table.concat(keep, "|") .. "|"
+	return line
+end
 function D.open(G, step, body)
 	if type(body) ~= "string" or not step or offWorld(step) then return body end
+	local road = G.flags and G.flags.bridge          -- part 51: first the journey, then the place it brings you to
+	if type(road) == "table" and road.to == step.id and type(road.text) == "string" and road.text ~= "" and body:sub(1, #road.text) == road.text then
+		return road.text .. "\n\n" .. D.openPlace(G, step, (body:sub(#road.text + 1):gsub("^%s+", "")))
+	end
+	return D.openPlace(G, step, body)
+end
+function D.openPlace(G, step, body)
 	do local ok, w = pcall(function() return require(RS:WaitForChild("XianProse")).wrap(G, step, body) end); if ok and type(w) == "string" then body = w end end          -- v28 part 14: short beats told like a novel
 	local id = tostring(step.id or step.title or "")
+	if id == "gen_scene" then id = "gen_scene" .. hash(tostring(step.title) .. tostring(step.logText or ""):sub(-90)) end          -- part 51: every unwritten scene is its own chapter
 	local parts = {}
 	-- the place: only on chapters that do not already set their own scene at length
-	if (#body < 700 or step.arcTitle) and not id:match("_wake$") and not step.noPlace then          -- part 40: a waking (a new life) is not a walk somewhere
+	if (#body < 700 or step.arcTitle) and not id:match("_wake$") and id ~= "enter_world" and not step.noPlace and not rawget(step, "deep") then          -- a saga describes its own places          -- part 40: a waking (a new life) is not a walk somewhere
 		local X = require(RS:WaitForChild("XianStoryX"))
 		local kind = X.place(step.location)
 		local p = P[kind] or P.wild
@@ -278,28 +315,25 @@ function D.open(G, step, body)
 		local sky = not (kind == "cave" or kind == "archive" or kind == "throne" or kind == "between")          -- no weather indoors
 		G.flags = G.flags or {}
 		local last = type(G.flags.depthLast) == "table" and G.flags.depthLast or {}
-		local used = {}
-		local function pk(tb, salt)          -- part 40: never the same line as the chapter before
-			local i = hash(id .. salt) % #tb + 1
-			if #tb > 1 and last[salt] == tb[i] then i = i % #tb + 1 end
-			used[salt] = tb[i]; return tb[i]
-		end
-		if last.id ~= id then
-			if t == "hard" then
-				table.insert(parts, pk(p.see, "s") .. (sky and (" " .. pk(SKY.hard, "w")) or ""))
-			else
-				table.insert(parts, pk(p.see, "s") .. " " .. pk(p.sense, "n") .. (sky and (" " .. pk(SKY[t], "w")) or "") .. " " .. pk(p.who, "p"))
+		if last.id ~= id or type(last.text) ~= "string" then          -- part 51: arriving is described; staying gets one new line now and then
+			local w = {}
+			local function add(tb, salt, force) local l = fresh(G, tb, id .. salt, force); if l then table.insert(w, l) end return l end
+			local h = hash(id)
+			if last.loc ~= tostring(step.location or "") then
+				add(p.see, "s", true)
+				if t == "hard" then if sky then add(SKY.hard, "w", true) end
+				else
+					add(p.sense, "n")
+					if sky and h % 2 == 0 then add(SKY[t], "w") end
+					if h % 3 ~= 0 then add(p.who, "p") end
+				end
+			elseif h % 5 < 2 then
+				local tries = sky and { p.sense, SKY[t], p.who, p.see } or { p.sense, p.who, p.see }
+				for i = 0, #tries - 1 do if add(tries[(h // 5 + i) % #tries + 1], "stay") then break end end
 			end
-			used.id = id; used.prev = { s = last.s, n = last.n, w = last.w, p = last.p }; G.flags.depthLast = used          -- one step back only, so the save never grows
-		else
-			local pv = type(last.prev) == "table" and last.prev or {}; last = pv          -- the same chapter redrawn: same words
-			used = {}
-			if t == "hard" then
-				table.insert(parts, pk(p.see, "s") .. (sky and (" " .. pk(SKY.hard, "w")) or ""))
-			else
-				table.insert(parts, pk(p.see, "s") .. " " .. pk(p.sense, "n") .. (sky and (" " .. pk(SKY[t], "w")) or "") .. " " .. pk(p.who, "p"))
-			end
+			last = { id = id, loc = tostring(step.location or ""), text = table.concat(w, " ") }; G.flags.depthLast = last          -- the same chapter redrawn: same words
 		end
+		if last.text ~= "" then table.insert(parts, last.text) end
 	end
 	-- a named person, the first chapter of their story or a cameo
 	local at = step.arcTitle and step.arcTitle:gsub(", Elsewhere$", "")

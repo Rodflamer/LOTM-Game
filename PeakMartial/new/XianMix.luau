@@ -74,6 +74,12 @@ dark = {
 	{ "Feed on their fear until it fills you", "It's warm, and it's yours." },
 },
 }
+-- part 51: the same three moods for a life on four legs
+M.WILD = {
+	good = { { "Share the kill with the ones who ate last", "They eat fast, watching you, waiting for the trick. There isn't one." }, { "Stand between them and the weak one", "You are not big enough for this. You stand there anyway." }, { "Lie down beside the frightened one", "You say nothing. Wolves don't. The shaking stops after a while." }, { "Go back for the one who fell behind", "The snow has almost covered the tracks. Almost." } },
+	neutral = { { "Lie low and watch", "Chin on paws, ears up. Things show themselves if you let them." }, { "Put your nose down and read the ground", "Who came, how many, how scared. It is all written there." }, { "Circle once before you go in", "Downwind, slow. Old habit, good habit." }, { "Do what the pack does", "It has kept wolves alive for a long time." } },
+	dark = { { "Go for the throat first", "It is over before the others have finished growling." }, { "Take it from a weaker mouth", "One snarl. It lets go." }, { "Show them all your teeth until they lie down", "One by one, they do." }, { "Drive the old one out", "He looks back once from the trees." } },
+}
 M.KARMA = { good = { 3, 6 }, neutral = { 0, 0 }, dark = { -6, -3 } }
 local function tone(k) k = k or 0; return k > 0 and "good" or k < 0 and "dark" or "neutral" end
 local function skip(s, id)
@@ -83,7 +89,8 @@ end
 local function owedOf(s) local t = {}; for _, c in ipairs(s.choices or {}) do if not c.side and not c.genEntry and c.leadsTo and c.leadsTo ~= "__return" and not c.setPath then table.insert(t, c) end end; return t end
 
 local function make(s, kind, sib, used, salt)
-	local pool = M.POOL[kind]; local start = hash(s.id .. kind .. salt) % #pool
+	local wolf = tostring(s.id):find("^bt_") or tostring(s.id):find("^og_bt_")
+	local pool = (wolf and M.WILD or M.POOL)[kind]; local start = hash(s.id .. kind .. salt) % #pool
 	local e
 	for i = 0, #pool - 1 do local x = pool[(start + i) % #pool + 1]; if not used[x[1]] then e = x; break end end
 	if not e then return nil end

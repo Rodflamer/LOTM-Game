@@ -315,6 +315,7 @@ function X.nextArc(G, targetId)
 	if tg and cur and tg.npc and tg.npc == cur.npc and (tg.act == nil or tg.act == cur.act) then return nil end
 	if tostring(targetId):find("^a3[23]_") then return nil end          -- part 49: nothing cuts into the last two acts
 	G.arcSeen = G.arcSeen or {}
+	if X.midAct(targetId) then return nil end
 	G.arcClock = (G.arcClock or 0) + 1
 	if G.arcClock < 2 then return nil end                       -- at least two decisions between arcs
 	local k, best = X.kind(G), nil
@@ -330,6 +331,8 @@ end
 -- ───────────────────────────── drawing
 -- S = helpers from XianGame: G,C,instCol,loopCol,choiceCol,STEPS,VARIANTS,mkInfo,mkAction,mkChoice,mkLocked,clearCol,updateBadge,
 --     addLog,addLogEntry,saveG,recalcMult,recalcHp,updateArt,updateSidebar,doBreakthrough,getXianRevealText,corner,stroke,lbl,tw,MAJOR_REALMS
+-- part 51: the five beats of a saga's act, and what it cost, are read in one go
+function X.midAct(id) return tostring(id):match("^dp_%w+_%d+[abcx]%d?$") ~= nil end
 local running
 local function txt(par, s, size, col, font)
 	local t = Instance.new("TextLabel"); t.BackgroundTransparency = 1; t.Size = UDim2.new(1, 0, 0, 0); t.AutomaticSize = Enum.AutomaticSize.Y; t.TextWrapped = true
@@ -348,6 +351,7 @@ local GREEN, RED, AMBER, GREY = Color3.fromRGB(110, 230, 150), Color3.fromRGB(23
 local function go(S, id, why)
 	local G = S.G
 	if running then running.stop = true; running = nil end
+	do local sk = tostring(id):match("^dp_(%w+)$"); if sk and why ~= "test" and (G.flags["dp_" .. sk .. "_left"] or G.flags["dp_" .. sk .. "_done"]) then id = "__return" end end          -- part 51: a saga you finished or walked away from is not offered again
 	local fromId, asked, how = G.flags.storyStep, id, (id == "__return") and "return" or nil          -- v28 part 26: remembered for the journey passage
 	if id == "__return" then
 		local from = G.flags.storyStep
@@ -358,7 +362,7 @@ local function go(S, id, why)
 	do local r = S.STEPS[id]; if r and r.route then local ok, to = pcall(r.route, G); if ok and to and S.STEPS[to] then id = to end end end          -- v12: a person's story picks the chapter that fits where you are with them
 	if not S.STEPS[id] then S.addLog("The road there is not written yet."); return end
 	do local cok, cid = pcall(function() return require(RS.XianCross).due(G, id) end); if cok and cid and S.STEPS[cid] then G.flags.arcReturn = id; id = cid end end          -- v19: a crossroads takes over the chapter it guards, once
-	local calm = asked == "__return" and tostring(fromId):match("^wl_") ~= nil          -- v28 part 46: out of a Will chapter you come back to your own road, and nothing else jumps in
+	local calm = asked == "__return" and tostring(fromId):match("^wl_") ~= nil or asked ~= "__return" and X.midAct(id)          -- part 51: nothing cuts in between two beats of a saga's act; v28 part 46: out of a Will chapter you come back to your own road, and nothing else jumps in
 	if not calm then local mok, mid = pcall(function() return require(RS.XianMenace).due(G, id, S.STEPS[id]) end); if mok and mid and S.STEPS[mid] then G.flags.arcReturn = id; S.STEPS[mid].route(G); id = mid end end          -- v18: a menace at 10 takes over the next chapter
 	if not calm then local wok, wid = pcall(function() return require(RS.XianOrigins2).due(G, id, S.STEPS) end); if wok and wid and S.STEPS[wid] then G.flags.arcReturn = id; id = wid end end          -- v21: let enough things pass and Xian comes to ask why
 	if not calm then local aok, aid = pcall(function() return require(RS.XianArrivals).due(G, id, S.STEPS) end); if aok and aid and S.STEPS[aid] then G.flags.arcReturn = id; id = aid end end          -- v28 part 27: you ARRIVE at great places, and old faces come back
@@ -748,7 +752,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 		if w and S.STEPS[w.leadsTo or ""] then
 			local g = X.gateOf(G, step)
 			if done < g then S.mkLocked(S.instCol, IA, ("Doing nothing is a choice too. It opens after %d loop action%s reach their goal (%d / %d)."):format(g, g > 1 and "s" or "", done, g))
-			else S.mkAction(S.instCol, "Do nothing:  " .. w.title, (w.desc or "") .. NL .. "Not choosing is a choice. It will be remembered.", Color3.fromRGB(150, 160, 190), function() X.pass(S, step, w) end) end
+			else S.mkAction(S.instCol, "Do nothing: " .. w.title, (w.desc or "") .. NL .. "Not choosing is a choice. It will be remembered.", Color3.fromRGB(150, 160, 190), function() X.pass(S, step, w) end) end
 		else
 			S.mkLocked(S.instCol, Color3.fromRGB(90, 84, 110), "Continue   (a choice must be made here)")
 		end
@@ -992,7 +996,7 @@ function X.plainDesc(d)
 end
 -- part 49: sealed places. Doors into other storylines (a stranger, a child by the gate) wait under "More paths" here instead of standing in front
 X.APART = {}
-for w in ("threshold_between memory_of_the_summoning last_reliquary seam_of_reality throne_of_the_architects third_archive_interior hall_of_unspent_futures hall_of_kept_voices second_archive_interior wardens_memory_deeps vigil_of_stilled_hours sealed_throne_interior sealed_throne_antechamber horizon_of_further_archives echo_sanctum shifting_third_archive first_archive forbidden_sutra_vault convergence_of_archivists"):gmatch("%S+") do X.APART[w] = true end
+for w in ("archivists_threshold threshold_between memory_of_the_summoning last_reliquary seam_of_reality throne_of_the_architects third_archive_interior hall_of_unspent_futures hall_of_kept_voices second_archive_interior wardens_memory_deeps vigil_of_stilled_hours sealed_throne_interior sealed_throne_antechamber horizon_of_further_archives echo_sanctum shifting_third_archive first_archive forbidden_sutra_vault convergence_of_archivists"):gmatch("%S+") do X.APART[w] = true end
 -- part 49: at a decision that closes roads, every choice that takes one of those roads closes the others too (realm, personality and other added choices used to skip the locks)
 local function extra(c) return c.leadsTo and (c.mixed or c.added or c.filler or c.pers or c.realmGen or c.realmHard) and true or false end
 function X.shareLocks(STEPS)

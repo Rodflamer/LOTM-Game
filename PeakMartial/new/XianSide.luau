@@ -374,6 +374,38 @@ local FILL = {
 	{ "Sleep a full day first", "You needed it more than you knew.", 0, { hp = 1, qi = 0.02 } },
 	{ "Buy a round for everyone", "Strangers become drinking friends, briefly.", 3, { stones = -0.2, insight = 2 } },
 }
+-- part 51: a wolf has no coin, no robe and no letters to write
+local BFILL = {
+	{ "Bring the first bite to the oldest wolf", "She takes it without looking at you. That is a kind of thanks.", 5, { insight = 1 } },
+	{ "Sleep in the sun first", "The rock is warm. The world can wait for one afternoon.", 0, { hp = 1, qi = 0.02 } },
+	{ "Follow a strange scent, just to know", "It ends at cold water. Something bigger than you drank here.", 0, { insight = 2 } },
+	{ "Take the best piece before anyone wakes", "They will smell it on you. Let them.", -5, { hp = 1, qi = 0.04 } },
+	{ "Let the hare go", "You weren't that hungry. It will never understand why it is alive.", 5, { insight = 1 } },
+	{ "Run until your legs give out", "You lie in the snow with your tongue out, and feel wonderful.", 0, { body = 1 } },
+	{ "Sing at the moon, or where it should be", "Far away, someone answers. You don't know the voice.", 2, { insight = 2 } },
+	{ "Pick a fight with a badger", "You lose. You learn.", -1, { mastery = 4 } },
+	{ "Dig up what the others buried", "Bones, a boot, half a deer. Now it is yours.", -4, { hp = 1 } },
+	{ "Lick the small one's wounds clean", "It takes all night. By morning the small one can stand.", 6, { insight = 1 } },
+	{ "Watch the humans from the trees", "They carry fire about as if it were tame.", 0, { insight = 3 } },
+	{ "Scare the crows off a dead thing, and eat", "They call you names from the branches until dusk.", -3, { qi = 0.05 } },
+	{ "Stand guard over the den until dawn", "Nothing comes. That was the point of you.", 4, { body = 1 } },
+	{ "Breathe the cold Qi off the river", "It goes in like a knife and settles like snow.", 0, { qi = 0.06 } },
+	{ "Break the hunters' snares, every one", "Your mouth bleeds a little. Something will live because of it.", 6, { insight = 1 } },
+	{ "Leave the slow ones behind", "The pack moves faster. Nobody howls that night.", -6, { mastery = 2 } },
+}
+-- part 51: and in the places outside the world there is nobody to dig a well for
+local AFILL = {
+	{ "Sit down and breathe until you are sure you still do", "In. Out. It is a small thing to be proud of.", 0, { hp = 1, qi = 0.02 } },
+	{ "Say your own name out loud", "It sounds thin here. It is still yours.", 1, { insight = 2 } },
+	{ "Think of one person who would miss you", "You find one. It helps more than it should.", 4, { insight = 1 } },
+	{ "Put your hand on the wall and listen", "Something on the other side is doing the same.", 0, { insight = 2 } },
+	{ "Take a small piece of this place with you", "Nobody stops you. That is what bothers you, later.", -4, { qi = 0.06 } },
+	{ "Count your steps, forwards and back", "They don't match. You count again.", 0, { insight = 1, qi = 0.02 } },
+	{ "Lie to the silence", "You tell it you are not afraid. It lets you finish.", -2, { insight = 1 } },
+	{ "Tidy up after whoever was here last", "A cup, a cushion, a line of dust. It takes a minute.", 3, { insight = 1 } },
+	{ "Run through your forms, slowly, once", "The air is not used to being moved.", 0, { mastery = 2 } },
+	{ "Drink in the Qi, though it isn't offered", "It is very old. It goes down like cold iron.", -3, { qi = 0.08 } },
+}
 -- the road brings your marks back
 local ECHO = {
 	{ "npc_pebble_dead", "town road", "An Empty Place at the Gate", "A child begs at this gate. Not the one you remember. That one you will never see again.", { insight = 2 } },
@@ -499,6 +531,7 @@ function S.ten(STEPS)
 				local h = hash(id)
 				local ret = nil; for _, t in ipairs(live) do if t ~= "__return" then ret = t break end end
 				local main = not s.arcTitle and not s.side and ret
+				local far = false; pcall(function() far = require(game:GetService("ReplicatedStorage").XianStoryX).APART[s.location or ""] == true end); if far then main = nil end          -- part 51: no child by the gate where there is no gate
 				local titles = {}; for _, c in ipairs(ch) do titles[c.title] = true end
 				if main and #ch < 10 then          -- a person who can change your road
 					local pool = KIND[placeOf(s.location)] or KIND.road
@@ -512,8 +545,9 @@ function S.ten(STEPS)
 				local vis = 0; for _, c in ipairs(ch) do if not c.hidden then vis += 1 end end
 				vis += (main and 1 or 0) + ((main and h % 3 ~= 1) and 1 or 0)
 				local j = 0
-				while vis < 10 and j < #FILL do
-					local f = FILL[(h + j * 7) % #FILL + 1]; j += 1
+				local FP = (id:find("^bt_") or id:find("^og_bt_")) and BFILL or far and AFILL or FILL
+				while vis < 10 and j < #FP do
+					local f = FP[(h + j * 7) % #FP + 1]; j += 1
 					local to = live[(j - 1) % #live + 1]
 					if not titles[f[1]] and not (sibOf[to] and (sibOf[to].major or sibOf[to].lockFlag)) then          -- part 40: a side errand never stands in for a life-changing choice
 						titles[f[1]] = true

@@ -28,7 +28,7 @@ choices = {
 	{ title = "Install it. You've earned one good day.", desc = "Nobody else is going to give you one.", karma = 0, leadsTo = "pm_pro_boot", flag = "pro_earned" },
 	{ title = "Eat the last cup noodle first. Priorities.", desc = "You'll need your strength. For sitting.", karma = 1, leadsTo = "pm_pro_boot", flag = "pro_noodle" },
 	{ title = "Text your mom that you're 'between opportunities'.", desc = "She replies with a thumbs up and a praying-hands emoji. Somehow that's worse.", karma = 3, leadsTo = "pm_pro_boot", flag = "pro_mom" },
-	{ title = "Try to refund it. Be responsible.", desc = "Forty minutes of hold music. Then a tired voice says, 'Just this once.'", karma = 2, leadsTo = "pm_pro_refund", flag = "pro_refund" },
+	{ title = "Try to refund it. Be responsible.", desc = "There has to be a number to call. There is always a number to call.", karma = 2, leadsTo = "pm_pro_refund", flag = "pro_refund" },
 } },
 pm_pro_boot = { title = "Every Cultivator Begins as Nothing", desc = "The game starts. Six hours disappear.", location = "real_world",
 logText = [[The install takes four minutes. The fan in your second-hand PC screams like it's being asked to lift a car.
@@ -485,7 +485,7 @@ function E.install(STEPS, A)
 	local st = STEPS.pm_pro_stance; st.choices = {}
 	for _, p in ipairs(E.STANCE) do
 		local pid = p[1]
-		table.insert(st.choices, { title = p[2], desc = "PATH OF THE " .. pid:upper() .. ".  " .. tostring(blurb[pid] or ""), karma = p[3], leadsTo = "bloodline_reveal", flag = "stance_" .. pid, setPath = pid, hidden = true,
+		table.insert(st.choices, { title = p[2], desc = "PATH OF THE " .. pid:upper() .. ".  " .. tostring(blurb[pid] or ""), karma = p[3], leadsTo = "bloodline_reveal", flag = "stance_" .. pid, setPath = pid, hidden = true, rulesDesc = true,
 			recap = "You answered Xian's question. Your stance: the " .. pid .. ".", gate = function(G) return G.path == nil or G.path == "none" or G.path == pid end })
 	end
 	local mx = STEPS.meet_xian
