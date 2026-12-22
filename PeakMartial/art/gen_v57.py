@@ -69,5 +69,22 @@ FALL = {
 for k, t in FALL.items(): jobs['out\\drop\\%s.png' % k] = t + ' ' + DROP
 for k, v in c.items():
     if re.match(r'op_land_', k): jobs['out\\drop\\%s.png' % k] = 'The last second of the fall and the landing. %s: %s ' % (v.get('t') or k, (v.get('txt') or '')[:380]) + DROP
+# part 58: the Lantern Market (XianMarket). tab_market is the page's backdrop; the rest are one painting per stall and game.
+MARKET = ('STYLE (strict): painted wuxia/xianxia scenery in ink wash with soft colour, 16:9 landscape, dark as a game screen: deep indigo and near-black, jade-green lantern light as the brightest thing, strong vignette, thin mist. Keep the left third calm and dark (menu text sits there). '
+          'A cheerful night fair of skill and wit. NO coins, money, chips, betting, dice cups, cards or gambling of any kind; no smoking, pipes, alcohol, nudity or gore. No text, letters, numbers, logos, watermarks or UI, and nothing from an existing game, film, anime or book.')
+STALL = {
+ 'tab_market': 'A hidden night market in a ravine: crooked stalls on wooden platforms one above the other, hundreds of jade-green paper lanterns, red talisman strips hanging on cords, robed shoppers of every size, a small roofed bridge crossing over.',
+ 'market_stall': 'A merchant stall seen close: shelves of herb bundles, jade slips, sealed clay jars and small wooden boxes under two green lanterns; a round, smiling merchant weighs a root on a hand scale.',
+ 'market_fence': 'The dark end of the market where one lantern has gone out: a thin figure in a hooded cloak holds the cloak open to show rows of dried herbs pinned inside it.',
+ 'market_bowls': 'A quick old woman with rolled sleeves slides three blue porcelain bowls across a wooden table so fast they leave streaks; a green jade bead glows for an instant under one; children lean in.',
+ 'market_rocks': 'An old craftsman with a clean cloth tied over his eyes rests one hand on a row of rough grey boulders and listens; one boulder is split in half and brilliant green jade light spills out.',
+ 'market_chess': 'A retired general in a plain grey robe sits upright at a stone xiangqi board under a pine and a lantern, the round wooden pieces blank and smooth; behind him the mist takes the shape of two faint armies.',
+ 'market_bones': 'Three large carved beast-bone cubes with swirling cloud patterns hang spinning in the air over a bronze array disc; in the disc a great half-closed eye of red light is falling asleep.',
+ 'market_cauldron': 'A masked alchemist in a dark robe turns the valve of a bronze cauldron as tall as a house; red, green and gold steam roars from three spouts; the lid is lifting on a blaze of light.',
+ 'market_egg': 'A huge pearl-coloured egg on a stone altar, warm light turning inside it and the curled shadow of a small beast; two open hands pour a ribbon of soft Qi into it.',
+ 'market_relic': 'A broker with a finger to their lips holds a tiny soul-lamp over a table of rusted things; under the light, the rust on a broken fan burns away and gold shows beneath.',
+ 'market_cages': 'Two nervous assistants carry a big cage covered in purple cloth between them, leaning as far away from it as they can; two glowing round eyes peep from under the hem.',
+}
+for k, t in STALL.items(): jobs['out\\market\\%s.png' % k] = t + ' ' + MARKET
 json.dump(jobs, open('jobs_v57.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print(len(jobs), 'part 57 jobs')

@@ -12,7 +12,7 @@ N.GROUPS = {
 	{ "Cultivate", C3(150, 120, 255), { { "cultivate", "Cultivate" }, { "realms", "Realms" }, { "body", "Body" }, { "abode", "Abode" }, { "forest", "Forest" }, { "alchemy", "Alchemy" }, { "incomeugrade", "Meridians" } } },
 	{ "Story", C3(255, 190, 90), { { "story", "Journey" }, { "chronicle", "Chronicle" }, { "storyflow", "Story map" }, { "library", "Secrets" } } },
 	{ "Quests", C3(110, 220, 150), { { "quest", "Quests" }, { "sect", "Sect" }, { "wounds", "Old wounds" }, { "jobs", "Work" } } },
-	{ "Fortune", C3(255, 130, 150), { { "gacha", "Rolls" }, { "artifact", "Arsenal" } } },
+	{ "Fortune", C3(255, 130, 150), { { "gacha", "Rolls" }, { "market", "Merchant" }, { "artifact", "Arsenal" } } },
 	{ "Rebirth", C3(200, 120, 255), { { "reincarnation", "Rebirth" }, { "reinctree", "Path tree" }, { "hybrid", "Hybrid" } } },
 	{ "Self", C3(110, 200, 230), { { "stats", "Cultivator" }, { "inventory", "Inventory" }, { "leaderboard", "Ranks" }, { "store", "Store" }, { "updates", "Updates" } } },          -- part 57: Meridians, Sect and Updates are back in the menu; the ink menu had no way to any of them
 }

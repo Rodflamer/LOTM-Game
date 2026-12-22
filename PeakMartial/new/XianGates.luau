@@ -35,8 +35,7 @@ M.WHY = { [16] = "the thread in the south goes straight through anything lighter
 	[22] = "the high pass has to be climbed carrying the wounded", [24] = "the desert drinks the Qi out of anyone who hasn't enough", [26] = "the monastery's stair is as long as you are short",
 	[28] = "the Third Archive moves away from anything it can move", [30] = "the gray between the worlds has no floor for the weak", [32] = "the last chamber answers you with your own heartbeat, and it is loud" }
 local function dist(G, n)
-	local r, s = G.majorRealm or 0, G.minorRealm or 0
-	local k = (n - r) * 10 - s; return k .. (k == 1 and " stage" or " stages") .. " away"
+	local k = n - (G.majorRealm or 0); return k .. (k == 1 and " realm" or " realms") .. " away"          -- major realms only: a count of stages read as noise
 end
 function M.ahead(G, step)
 	local a = step and tonumber(step.act); if not a and step and type(step.gateAct) ~= "number" and G.flags then a = tonumber(tostring(G.flags.mainAt):match("^a(%d+)_")) end
@@ -45,7 +44,7 @@ function M.ahead(G, step)
 		local n = M.need(G, g)
 		if n and not (G.storyFlow and G.storyFlow.visited and G.storyFlow.visited["a" .. g .. "_entry"]) then
 			if (G.majorRealm or 0) >= n then return nil end
-			return ("THE ROAD AHEAD.  Act %d can't be started before %s: %s. You are %s, stage %d (%s)."):format(g, M.NAMES[n] or ("realm " .. (n + 1)), M.WHY[g] or "it asks for strength", M.NAMES[G.majorRealm or 0] or "beyond names", (G.minorRealm or 0) + 1, dist(G, n))
+			return ("THE ROAD AHEAD.  Act %d can't be started before %s: %s. You are %s (%s)."):format(g, M.NAMES[n] or ("realm " .. (n + 1)), M.WHY[g] or "it asks for strength", M.NAMES[G.majorRealm or 0] or "beyond names", dist(G, n))
 		end
 	end
 end

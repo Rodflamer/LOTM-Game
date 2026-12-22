@@ -22,6 +22,36 @@ Rules:
 
 ---
 
+## 2026-12-22  v28 part 58: the Lantern Market (place v881)
+
+### Added
+- **The Lantern Market**, a Merchant page beside Rolls, also reached from a gold word on the Rolls page (new modules XianMarket and XianMarketRules, XianNav, XianGame3).
+- The stall sells named goods at fixed prices, for Spirit Stones or for market jade won at the games. The Fence buys spare herbs at seven tenths of their worth.
+- Eight games: Three Bowls, the Blind Jade-Cutter, Daoist Chess (full xiangqi), Spirit Bones, Sealed Cauldrons, the Egg Altar, the Soul-Lamp and the Tasters.
+- Body stats widen the margin in every game: slower bowls, a wider cut, more whispered hints, a wider safe warmth.
+- Daoist Chess has four tables. A win pays x1, x2 (with a better grade), x4 and x8, and 1, 2, 3 or 5 market jade.
+- Eleven market paintings are queued for when Codex is back (art/gen_v57.py, art/gen_art.ps1).
+
+### Bugs
+- "Foundation (30 stages away)" now counts whole realms: "2 realms away" (XianGates).
+- "1 milestones reached" reads properly (XianGame3).
+
+### Polish
+- Phone: the market's left column no longer runs under the list, the game table is taller, the chess board's lines are thicker, and no rule text is cut off (XianMarket).
+- What's new has an entry for this part (XianUpdates).
+
+### Checked
+- Every table opened and looked at; buying, selling, a loss, chess moves and a whisper with real mouse input; a win in all eight by an auto-player with an untrained body.
+- The hardest chess opponent thinks without a stutter (worst frame 21 ms). Simulated iPhone 7. No errors in the log.
+- market (each chess table beats the one below it), gate_check, story_check and v15.
+
+### Watch out
+- **New save fields under `flags` for the market (daily stock, daily prizes, market jade). Old saves need no change.**
+- **No bets, on purpose.** Roblox bans staking in-game items of value on chance, simulated gambling included. Playing is free, a loss costs nothing and skill decides. Keep it that way when adding games.
+- Three full prizes a day for each game; after that a win pays little.
+
+---
+
 ## 2026-12-22  v28 part 57: the fall, a harder hard mode, the missing tabs (place v875)
 
 ### Added

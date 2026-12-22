@@ -6,7 +6,7 @@ Push-Location ..; lune run art/dump_chapters.luau | Out-Null; Pop-Location
 python gen_v57.py; python gen_hard.py; python gen_v28e.py
 $regular = (Get-Content .\gen_ui.ps1 -TotalCount 2)[1] -replace '^\$style = ''', '' -replace '''$', ''
 $hard = (Get-Content .\style_hard.txt -Raw).Trim()
-New-Item -ItemType Directory -Force out\chapters, out\hard, out\home, out\modern, out\drop | Out-Null
+New-Item -ItemType Directory -Force out\chapters, out\hard, out\home, out\modern, out\drop, out\market | Out-Null
 foreach ($set in @(@('jobs_v57.json', ''), @('jobs_hard.json', $hard), @('jobs_v28e.json', $regular))) {
   $style = $set[1]
   $jobs = Get-Content $set[0] -Raw -Encoding UTF8 | ConvertFrom-Json

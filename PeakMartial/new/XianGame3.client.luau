@@ -20,6 +20,7 @@ do local ok, e = pcall(function() require(RS:WaitForChild("XianChronicle")).buil
 do local ok, e = pcall(function() require(RS:WaitForChild("XianWounds")).build(ctx, Shared) end); if not ok then warn("XianGame3 wounds: " .. tostring(e)) end end          -- part 54
 pcall(function() game:GetService("GuiService").TouchControlsEnabled = false end)          -- part 56: nobody walks here; on a phone the stick lay over Continue
 pcall(function() require(RS:WaitForChild("XianNow")).start() end)          -- part 57
+do local ok, e = pcall(function() require(RS:WaitForChild("XianMarket")).start(ctx) end); if not ok then warn("XianGame3 market: " .. tostring(e)) end end          -- part 58
 do local ok, e = pcall(function() require(RS:WaitForChild("XianMusic")).start(ctx, Shared) end); if not ok then warn("XianGame3 music: " .. tostring(e)) end end          -- part 54
 for n, f in pairs({ tabs = function() T.build(ctx, Shared); Home.build(ctx, Shared); Forest.build(ctx, Shared) end, flow = function() Flow.build(ctx, Shared) end, nav = function() Nav.build(ctx, Shared) end }) do if n ~= "nav" then local ok, e = pcall(f); if not ok then warn("XianGame3 " .. n .. ": " .. tostring(e)) end end end
 do local ok, e = pcall(Nav.build, ctx, Shared); if not ok then warn("XianGame3 nav: " .. tostring(e)) end end
@@ -47,7 +48,7 @@ do
 		while true do
 			Mi.arcs(SX.arcs and SX.arcs.list)
 			local new = Mi.check(G)
-			if #new > 3 or first then if #new > 0 then P.toast(#new .. " milestones reached. Claim them under Quests", GREEN, 5) end else for _, m in ipairs(new) do P.toast("Milestone: " .. m.name, GREEN, 4) end end
+			if #new > 3 or first then if #new > 0 then P.toast(#new .. (#new == 1 and " milestone reached. Claim it under Quests" or " milestones reached. Claim them under Quests"), GREEN, 5) end else for _, m in ipairs(new) do P.toast("Milestone: " .. m.name, GREEN, 4) end end
 			first = false
 			if #new > 0 then pcall(ctx.saveG) end
 			pcall(function() require(RS.XianFate).sectTick(G, ctx) end)          -- v27: sects throw out (or hunt) those who drift too far
