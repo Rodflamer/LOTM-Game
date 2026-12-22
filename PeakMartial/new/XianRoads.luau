@@ -71,7 +71,23 @@ R.TEXT = {
 }
 -- the last pages of the story: only their own way on, nothing borrowed beside it
 R.LAST = { "a33_end_tend", "a33_end_ascend", "a33_end_layd", "a33_end_seek", "a33_exit" }
+-- part 53: "Back to the hub" and "Excursion:" were notes to ourselves, and the story reads a choice's line out loud
+local TIDY = { { "^Back to the hub, ", "Back to the others, " }, { "^Back to the hub", "Back to the others" }, { "^Return to the hub", "Return to the others" }, { "back to the hub", "back to the others" }, { "return to the hub", "return to the others" }, { "returned to the hub", "returned to the others" }, { "returned, hands raw, to the hub", "returned, hands raw, to the others" },
+	{ "Enter the hub directly", "Go straight in" }, { "Enter the hub", "Go in" }, { "Go to the hub", "Go and find the others" }, { "^leave the hub; go", "Enough waiting. Go" }, { "^Leave the hub; commit to a course", "Enough talk. Commit to a course" }, { "^leave the hub and force the question", "Leave the others, and force the question" },
+	{ "^A quiet excursion: ", "" }, { "^Excursion: ", "" }, { "the player's own heart", "your own heart" }, { "south into Act 17", "south" }, { "Return to the hub", "Return to the others" } }
+function R.tidy(t)
+	if type(t) ~= "string" then return t end
+	local was = t
+	for _, p in ipairs(TIDY) do t = t:gsub(p[1], p[2]) end
+	if t ~= was then t = t:gsub("^%l", string.upper) end
+	return t
+end
 function R.install(STEPS)
+	for id, s in pairs(STEPS) do if type(s) == "table" and s.act then
+		if type(s.logText) == "string" then s.logText = s.logText:gsub("%s*%(This is a hub%.[^%)]*%)", "") end
+		s.desc = R.tidy(s.desc)
+		for _, c in ipairs(s.choices or {}) do c.title = R.tidy(c.title); c.desc = R.tidy(c.desc); c.recap = R.tidy(c.recap) end
+	end end
 	for id, t in pairs(R.TEXT) do local s = STEPS[id]; if s and (s.logText or "") == "" then s.logText = t end end
 	for _, id in ipairs(R.LAST) do local s = STEPS[id]; if s then s.onlyWritten, s.bespoke, s.tenDone, s.noInstants = true, true, true, true end end
 end

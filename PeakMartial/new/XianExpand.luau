@@ -422,6 +422,7 @@ local function skipSafe(STEPS, N)          -- may a detour walk past N without l
 	local to = only(t); if not STEPS[to] or STEPS[to].badEnding then return nil end
 	return to
 end
+local TAILS = { "This way gets there too, in its own time.", "It is the longer way round. You find you don't mind.", "You will get there. The road has only bent a little.", "This path joins it again further on, or so the signpost says.", "Nobody is waiting there yet. You can afford the hour." }          -- part 53
 local function scene(STEPS, did, s, sc, to, toTitle, skipTo)
 	local ch = {}
 	local K, F = { 4, 0, -4 }, { { insight = 2 }, { qi = 0.08 }, { stones = 0.5 } }
@@ -433,7 +434,7 @@ local function scene(STEPS, did, s, sc, to, toTitle, skipTo)
 		local c = ch[3]; c.leadsTo = skipTo; c.desc = c.desc .. "  You cut past \"" .. tostring(toTitle) .. "\" entirely."
 	end
 	STEPS[did] = { id = did, title = sc[1], branchName = "Detour: " .. sc[1], arcTitle = s.arcTitle, location = s.location, desc = "A side road off " .. tostring(s.title or "the road") .. ".",
-		logTitle = sc[1], logText = ((PR.DETOUR and PR.DETOUR[sc[1]]) or sc[2]) .. "\n\nThe road you left leads on to " .. (tostring(toTitle) == "What Came After" and "whatever comes next" or (tostring(toTitle):gsub("^After:%s*", ""))) .. ". This way gets there too, in its own time.",
+		logTitle = sc[1], logText = ((PR.DETOUR and PR.DETOUR[sc[1]]) or sc[2]) .. "\n\nThe road you left leads on to " .. (tostring(toTitle) == "What Came After" and "whatever comes next" or (tostring(toTitle):gsub("^After:%s*", ""))) .. ". " .. TAILS[(function() local h = 7; for i = 1, #did do h = (h * 31 + did:byte(i)) % 1000003 end; return h end)() % #TAILS + 1],
 		loops = {}, noLoops = true, noInstants = true, bespoke = true, detour = true, choices = ch }
 end
 function E.branch(STEPS)

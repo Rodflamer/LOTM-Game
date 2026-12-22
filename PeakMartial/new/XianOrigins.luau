@@ -21,9 +21,44 @@ local AFTER = { id = "og_after", title = "The Same Dream", branchName = "The Sam
 	choices = { c("Go and find the stone", "You have followed worse things than a dream.", "crossroads", 2, "og_after_went"),
 		c("Ask Xian what is singing", "'A door,' Xian says, after a while. 'Or whatever a door has instead of a heart.' It won't say more, so you go and look for yourself.", "crossroads", 0, "og_after_asked"),
 		c("Say your goodbyes first, then go", "It takes nine days. It should have taken longer.", "crossroads", 4, "og_after_goodbye") },
-	route = function(G) local v = G.storyFlow and G.storyFlow.visited or {}; if v.epilogue or v.world_after then return "ongoing_world" end
+	route = function(G) local v = G.storyFlow and G.storyFlow.visited or {}; if v.a33_exit then O.LIFE.route(G); return "pm_after" end; if v.epilogue or v.world_after then return "ongoing_world" end
 		if not v.crossroads then return nil end
 		local ok, X = pcall(function() return require(game:GetService("ReplicatedStorage").XianStoryX) end); return ok and X.mainNext and X.mainNext(G, X.STEPS) or "ongoing_cultivation" end }
+
+-- part 53: life after the last act. It used to be ongoing_cultivation again, which sent you back to find an Archive you had already found.
+local LAST = {
+	a33_end_tend = "The first soul of the morning is a baker. She wants to know if she is dead, and if she isn't, who is minding the ovens. You sit down on the step beside her and tell her what you know. It takes about as long as a pot of tea.\n\nShan has given you half of the ledger and all of the hill. 'My knees,' he says, though you have seen him run up it. Bai Feng sleeps until noon now. The first time she did it, the whole river-stair went about on tiptoe.\n\nNobody has asked you to save anything since spring. You keep looking up when a door opens, all the same. It is usually somebody with bread.",
+	a33_end_ascend = "There is no morning where you are, so you made one. It took a few tries. The first was too bright, and the second had two suns.\n\nThe work is enormous and it is never late. You mend a law the way other people mend a net. But every so often, between one thing and the next, you lean down to a green river no wider than a thread, and look for a roof you know. There is a lamp in the high window. Somebody lights it every night. They can't know if you see it.\n\nYou see it. Today, for no reason that an Architect could defend, you go down.",
+	a33_end_layd = "You are bad at it. Nobody tells you that about peace. You wake before dawn with your hand already closing on a sword that is hanging in someone else's hall, and there is nothing outside but a duck.\n\nXian is worse. Xian has discovered plums. They have opinions about plums now, and about hats, and last week they lost their temper with a gate, and stood there afterwards looking at their own hands, delighted.\n\nSome of the souls were lost, and you know how many. You don't put the number down. But you carry it on ordinary roads, at an ordinary pace, and some days a whole hour goes by.",
+	a33_end_seek = "There is another door behind the door. There was always going to be. The fourth one had a joke carved over it, in a script nobody has written for a hundred thousand years, and you laughed so hard that you had to sit down.\n\nYou have stopped counting Archives. You count camps instead: the one in the hollow of a dead star, the one where it rained upwards, the one where you were sick and something with too many arms brought you soup.\n\nAnd now and then a road bends all the way round and lets you out somewhere with grass, and dogs, and people who want to know if you've come far. 'A bit,' you say.",
+}
+local DAYS = {
+	"It rains. You had plans, and the rain hasn't heard of them. By noon you are mending a stranger's roof, because you were the one standing nearest to the ladder.",
+	"A girl of about ten challenges you to a duel over a matter of honour. You lose. She is very gracious about it, and shows you what you did wrong.",
+	"Somebody is telling your story in the inn. They have made you taller. You stay to the end, to find out what you did.",
+	"A letter comes from Wei Lan: eleven pages, and nine of them footnotes. The last line says that the plum tree has flowered, and that this is not relevant to anything.",
+	"You wake early and practise the very first form you ever learned. It takes the whole morning to do it once. You had been doing the third breath wrong for years.",
+	"An old enemy sits down across from you, orders for both of you, and talks about their garden. Neither of you mentions it. When they go, they have paid.",
+	"Nothing happens. You notice it around sunset, the way you notice that a noise has stopped. You sit very still, so as not to frighten it.",
+	"A young cultivator asks you what the secret is. You think about it honestly. 'Eat breakfast,' you say. They write it down, and you can see that they don't believe you.",
+	"There is trouble two valleys over. You can tell by the birds. You have your boots on before you have decided anything, and you find that you are smiling.",
+}
+local function afterText(G)
+	local v, n = G.storyFlow and G.storyFlow.visited or {}, G.flags.afterN or 1
+	if n > 1 then return DAYS[(n - 2) % #DAYS + 1] end
+	for id, t in pairs(LAST) do if v[id] then return t end end
+	return LAST.a33_end_layd
+end
+local LIFE = { id = "pm_after", title = "The Day After the Last Page", branchName = "The Day After the Last Page", logTitle = "The Day After the Last Page", location = "lanqiao_rebuilt_threshold", desc = "The machines are quiet. The kettle is on.",
+	logText = LAST.a33_end_layd, bespoke = true, tenDone = true, onlyWritten = true, noInstants = true, loopCount = 1, gateLoops = 0,
+	choices = { c("Go and see who needs you today", "Somebody will. Somebody always does.", "pm_after", 2, "pm_after_out"),
+		c("Practise until the light goes", "No enemy, no gate, no reason. It has never felt so much like yours.", "pm_after", 0, "pm_after_still"),
+		c("Follow the first road that has no name", "You have been to the end of the map. It turns out that the map was small.", "gen_scene", 0, "pm_after_road"),
+		c("Stay in, and let the world manage", "It does. You are almost offended.", "pm_after", 1, "pm_after_in") } }
+LIFE.choices[1].fx = { harmony = 2 }; LIFE.choices[2].fx = { mastery = 2 }; LIFE.choices[3].ret = "pm_after"; LIFE.choices[4].fx = { hp = 20 }
+LIFE.regen = function(G) LIFE.logText = afterText(G) end
+LIFE.route = function(G) G.flags.afterN = (G.flags.afterN or 0) + 1; LIFE.logText = afterText(G); return nil end
+O.LIFE = LIFE
 
 O.SAGAS = {
 	demon = { name = "The Red Lantern", first = "dm_wake" },
@@ -329,7 +364,8 @@ end
 function O.install(STEPS)
 	local n, e = 1, 0
 	STEPS.og_after = AFTER
-	if STEPS.ongoing_cultivation then STEPS.ongoing_cultivation.route = function(G) local v = G.storyFlow and G.storyFlow.visited or {}; if not v.crossroads and not v.ninth_thread_activation and not v.epilogue then return "og_after" end; return nil end end
+	if STEPS.ongoing_cultivation then LIFE.loops = STEPS.ongoing_cultivation.loops; STEPS.pm_after = LIFE end
+	if STEPS.ongoing_cultivation then STEPS.ongoing_cultivation.route = function(G) local v = G.storyFlow and G.storyFlow.visited or {}; if v.a33_exit then LIFE.route(G); return "pm_after" end; if not v.crossroads and not v.ninth_thread_activation and not v.epilogue then return "og_after" end; return nil end end
 	for path, list in pairs(O.CH) do
 		local saga = O.SAGAS[path].name
 		for _, r in ipairs(list) do

@@ -455,7 +455,7 @@ local function recent(G, line)          -- no line repeats inside the last 8 cha
 	local key = tostring(hash(line) % 99991)
 	if r:find("|" .. key .. "|", 1, true) then return true end
 	local parts = {}; for k in r:gmatch("[^|]+") do table.insert(parts, k) end
-	table.insert(parts, key); while #parts > 40 do table.remove(parts, 1) end          -- part 51: 8 came round far too soon; when a set runs out the chapter simply goes without
+	table.insert(parts, key); while #parts > 110 do table.remove(parts, 1) end          -- part 51: 8 came round far too soon; when a set runs out the chapter simply goes without
 	G.flags.proseRecent = "|" .. table.concat(parts, "|") .. "|"
 	return false
 end

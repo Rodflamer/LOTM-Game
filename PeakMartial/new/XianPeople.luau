@@ -175,6 +175,23 @@ local ROLE = {
 	patron = { "Take their commission", "Work for someone powerful. It pays.", { stones = 8 } },
 }
 
+-- part 53: seventy people used to meet you in the same words
+local function words(kind, k, nm, look)
+	local W = {
+		trade = { false,
+			"The same bend in the road, the same " .. nm .. ": " .. look .. ". You nod to each other the way people do who have met often enough to nod and not often enough to talk.",
+			nm .. " is here before you, which is becoming a habit: " .. look .. ". 'You again,' they say. It isn't a complaint. It isn't quite a welcome.",
+			"You hear " .. nm .. " before you see them, arguing over a price. Then there they are: " .. look .. ". They break off when they notice you, and lose the argument, and don't seem to care.",
+			"There is only one dry place to sit, and " .. nm .. " is sitting in it: " .. look .. ". After a moment they move over." },
+		endf = { false,
+			"It is raining, there is one roof, and " .. nm .. " is already under it. Of course they are. You both start to laugh at the same time.\n\n'I counted,' they say, when you can both breathe again. 'I've met you more often than I've met my own brother.' They look at the rain. 'So what do we call this?'",
+			"This time it is not chance. " .. nm .. " has been waiting at the crossroads for two days, with a pot of tea that has gone cold and been warmed up again more often than is good for tea.\n\n'I kept running into you,' they say. 'Then for a month I didn't. I found I minded.' They pour you a cup. It is terrible." },
+		arcf = { false,
+			"The door comes open, and it is not another enemy. It is " .. nm .. ": " .. look .. ", out of breath and very pleased with themselves.\n\n'I asked where the trouble was,' they say, 'and then I asked where you were, and it was the same street.'" },
+	}
+	local l = W[kind]; local h = 5381; for i = 1, #k do h = (h * 33 + k:byte(i)) % 2147483647 end
+	return l[h % #l + 1] or nil
+end
 local function build()
 	for _, p in ipairs(M.PEOPLE) do
 		local k, nm, role, loc, look = p[1], p[2], p[3], p[5], p[6]
@@ -200,12 +217,12 @@ local function build()
 			ch("Make peace, whatever it costs", "Some enemies cost more to keep than to buy off.", 3, { flag = "pq_n_" .. k, fx = { stones = -8 } }),
 			ch("Go around", "Not today.", 0, { flag = "pq_n2_" .. k, fx = { hp = -5 } }) },
 			loc, arc)
-		node(base .. "_trade", nm, "You run into " .. nm .. " again: " .. look .. ". No friendship, no feud. Just business, and the faint sense that they are paying more attention to you than they let on.", {
+		node(base .. "_trade", nm, words("trade", k, nm, look) or "You run into " .. nm .. " again: " .. look .. ". No friendship, no feud. Just business, and the faint sense that they are paying more attention to you than they let on.", {
 			ch(R[1], R[2], 0, { flag = "pq_n2_" .. k, fx = R[3] }),
 			ch("Buy them a drink and actually talk", "You might like them.", 2, { flag = "pq_f_" .. k }),
 			ch("Walk on", "Not everyone needs to be in your story.", 0, { flag = "pq_n2_" .. k }) },
 			loc, arc)
-		node(base .. "_arcf", nm .. " Turns Up", "In the middle of all this, the last person you expected: " .. nm .. ", " .. look .. ". They take one look at the trouble you're in and roll up their sleeves.\n\n'Can't leave you alone for five minutes,' they say.", {
+		node(base .. "_arcf", nm .. " Turns Up", words("arcf", k, nm, look) or "In the middle of all this, the last person you expected: " .. nm .. ", " .. look .. ". They take one look at the trouble you're in and roll up their sleeves.\n\n'Can't leave you alone for five minutes,' they say.", {
 			ch("Fight side by side", "Two is better than one.", 2, { flag = "pq_n2_" .. k, fx = { mastery = 2, hp = 10 } }),
 			ch("Send them somewhere safe", "This is your fight. Not theirs.", 4, { flag = "pq_deep_" .. k }),
 			ch("Use them as bait", "They'd understand. Probably.", -8, { flag = "pq_e_" .. k, fx = { insight = 2 }, tag = "ruthless" }) },
@@ -215,7 +232,7 @@ local function build()
 			ch("Tell their new allies what they did to the last people they worked for", "Turn the knife.", 0, { flag = "pq_n2_" .. k, tag = "guile", fx = { insight = 2 } }),
 			ch("Offer them a better deal", "Everyone has a price.", 2, { flag = "pq_n_" .. k, fx = { stones = -10 } }) },
 			loc, arc)
-		node(base .. "_endf", "What " .. nm .. " Means to You", "You have run into " .. nm .. " so many times now that it has stopped feeling like chance. Tonight, over a fire, they say it out loud. 'Fate keeps throwing us together. Maybe we should stop arguing with it.'", {
+		node(base .. "_endf", "What " .. nm .. " Means to You", words("endf", k, nm, look) or "You have run into " .. nm .. " so many times now that it has stopped feeling like chance. Tonight, over a fire, they say it out loud. 'Fate keeps throwing us together. Maybe we should stop arguing with it.'", {
 			ch("Swear an oath of sworn kin", "Blood or not, family is who keeps showing up.", 8, { flag = "pq_sworn_" .. k, fx = { harmony = 6, insight = 2 }, major = true, recap = "You swore sworn-kin oaths with " .. nm .. "." }),
 			ch("Part as good friends", "Some people are best met by chance.", 3, { flag = "pq_n2_" .. k, fx = p.gift }),
 			ch("Kill them for what they carry", "They trust you completely. That makes it easy.", -18, { flag = "pq_kill_" .. k, fight = { name = nm, realm = p.strong }, gate = darkGate, tag = "ruthless", major = true }) },

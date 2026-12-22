@@ -35,3 +35,12 @@ local dead, n = {}, 0
 for id, s in STEPS do if type(s) == "table" and not s.arcTitle and not s.detour and not s.arrival and #(s.choices or {}) > 0 and id ~= "gen_scene" then
 	n += 1; local g = { flags = { mainAt = id }, storyFlow = { visited = { [id] = true }, choices = {} } }; if not X.mainNext(g, STEPS) then table.insert(dead, id) end end end
 print("main chapters", n, "with no way on of their own:", #dead, table.concat(dead, " "):sub(1, 900)); print("PASS")
+-- part 53: detours are not the main road; a chapter seen again is short
+local d for id, s in STEPS do if type(s) == "table" and s.detour and not s.arcTitle and not s.braid then d = s break end end
+local g = { flags = { arcReturn = "seventh_cultivator", mainAt = "council_assembly_2" }, storyFlow = { visited = {}, choices = {} } }; X.setRet(g, d, "x"); assert(X.popRet(g) == "x" and X.popRet(g) == "seventh_cultivator", "detour lost the main road"); assert(X.mainNext(g, STEPS) == "seventh_cultivator")
+local hub = STEPS.a17_hub.logText; local sh = X.short(hub, "a17_hub", 3); assert(#sh < #hub and #sh > 60, sh); print("SHORT HUB", sh); print("PASS 2")
+for _, id in { "a16_baifeng_water", "ongoing_cultivation", "bt_war", "a33_hub", "crossroads" } do local t = STEPS[id].logText or STEPS[id].desc; local s = X.short(t, id, 1); assert(#s < 760 and #s > 20, id .. " " .. #s); print(id, #t, #s, (s:gsub("\n+", " / "):sub(1, 330))) end
+do local longest, at = 0, nil; for id, s in STEPS do if type(s) == "table" and type(s.logText or s.desc) == "string" then local ok, r = pcall(X.short, s.logText or s.desc, id, 2); assert(ok, tostring(id) .. " " .. tostring(r)); if #r > longest then longest, at = #r, id end end end; print("PASS 3 longest", longest, at) end
+do local g = { karma = 0, flags = {}, storyFlow = { visited = { a33_end_seek = true, a33_exit = true }, choices = {} } }
+	assert(STEPS.ongoing_cultivation.route(g) == "pm_after", "after the last act"); assert(STEPS.pm_after.logText:find("another door", 1, true)); STEPS.pm_after.route(g); assert(STEPS.pm_after.logText:find("^It rains")); assert(STEPS.og_after.route(g) == "pm_after")
+	assert(STEPS.ongoing_cultivation.route({ flags = {}, storyFlow = { visited = { crossroads = true } } }) == nil); for _, c in STEPS.pm_after.choices do print("  after:", c.title, c.leadsTo) end; print("PASS 4") end

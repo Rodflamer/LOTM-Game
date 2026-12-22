@@ -481,7 +481,7 @@ function M.text(G, st, t)
 		for _, k in ipairs(P) do table.insert(names, M.LOVE[k][1]) end
 		local lov = #names > 1 and (table.concat(names, ", ", 1, #names - 1) .. " and " .. names[#names]) or (names[1] or "the people you love")
 		local sc = f.scorned and M.LOVE[f.scorned] and M.LOVE[f.scorned][1] or "One of them"
-		local why = (tostring(st.id):match("^tr_") and f.trWhy) or f.nemWhy or f.trWhy or "that day"
+		local why = (tostring(st.id):match("^tr_") and f.trWhy) or f.nemWhy or f.trWhy or "that day"; why = tostring(why):gsub("[%.%s]+$", "")
 		t = t:gsub("{lovers}", function() return lov end):gsub("{scorned}", function() return sc end):gsub("{why}", function() return why end):gsub("{nth}", function() return f.nemNth or "next" end)
 	end
 	if f.skipLead and st.cast then t = f.skipLead .. NL .. NL .. t; f.skipLead = nil end

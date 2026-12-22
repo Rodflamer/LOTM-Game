@@ -22,6 +22,35 @@ Rules:
 
 ---
 
+## 2026-12-22  v28 part 53: played to the last page (place v845)
+
+### Bugs
+- **An open question could vanish.** When a training loop finished, the page redrew and wiped "You still have 2 things you could do here", so you had to choose again. The redraw now waits until you answer (XianStoryX: X.asking, X.renderSoon).
+- **The story went round in a circle after its last act.** After Act 33 "The Road Continues" sent you to look for the Second Archive again, back in Act 16. There is a new chapter, "The Day After the Last Page": an opening for each of the four last endings, then nine small days, side stories and the Unwritten Road (XianOrigins).
+- A detour counted as the main road, so a side trip inside it could lose your place (XianStoryX.isMain).
+- Sixty-odd notes to ourselves were read out as story: "Back to the hub", "Excursion: ...", "(This is a hub. Visit the excursions ...)", "the player's own heart", "Act 17" (XianRoads.tidy).
+- Old Wound chapters had two full stops: "a roof until you were dead.. It is" (XianSoul).
+
+### Polish
+- A chapter you come back to within 15 chapters opens with one short line and its last paragraph, not the whole text again (XianStoryX.short).
+- Righteous and Unhinged have 16 lines each, up from 6, and every one is heard before any comes back (XianMind).
+- People of the Road: five ways to run into someone, three ways for them to say what you mean to them, two ways to turn up in trouble. All seventy used the same words (XianPeople).
+- Four openings for "Ask them what is really wrong" sagas, five endings for detours, five more lines for a road that takes you elsewhere, longer memory for scenery lines (XianDeep, XianExpand, XianScene, XianProse).
+
+### Checked
+- By a test bot on the real story screen: one Human life from its trial to the last page ("Tend the World"), 445 chapters through Acts 16 to 33 except 31, with no errors.
+- All 110 endings and all 3,317 written chapters opened one by one: no errors. Not included: the generated saga chapters (dp_) and padding variants, which only have the offline tests.
+- Demon, Beast, Architect and Weaver played from their first chapter to one ending each. Rootless and Hybrid were played from their first chapter past the Crossroads. For all six, and for The Watcher and the "seek" ending, the road after an ending was followed: all lead on.
+- The question box held 8 of 8 times with a wait of 5 seconds.
+- story_check (now also looks for our own notes in choices), return_check, Will test at stages 1, 4 and 9, and 190 bot lives pass.
+
+### Watch out
+- **Save data: new flags `G.flags.lastIds`, `G.flags.again`, `G.flags.stateSaid`, `G.flags.afterN`; `proseRecent` now holds 110 entries, up from 40.** Old saves load as before.
+- "The Day After the Last Page" uses its town's picture until it gets one of its own.
+- Test saves: the test key and bot now leave the shared place right after Play starts.
+
+---
+
 ## 2026-12-22  v28 part 52: a wolf life, and side trips that lost the main story (place v840)
 
 ### Bugs

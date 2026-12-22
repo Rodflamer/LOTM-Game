@@ -285,7 +285,7 @@ local CHOSE = { "What you chose in {from} decides where you go next, and it is n
 	"There is no undoing it, so you go, and leave {from} to get used to it.", "What happened in {from} goes with you, a few steps behind.", "You leave {from} the way you leave most places now: quickly, and by the back." }
 local NOTHING = { "There is nothing left for you in {from}, so you go.", "You have seen what {from} had to show you.", "Nothing keeps you in {from}, and nothing tries to.", "You leave {from} on a day like any other." }
 local AFTERIT = { "After that, there is no reason to stay in {from}.", "After that, {from} feels smaller, and you leave it.", "After that, you do not stay in {from} for long." }
-local TAKEN = { "You never reach where you were going. On the way, the world has other plans, and they find you first.", "You set out for one place and arrive in the middle of something else.", "You had a plan for today. The road had another." }
+local TAKEN = { "You never reach where you were going. On the way, the world has other plans, and they find you first.", "You set out for one place and arrive in the middle of something else.", "You had a plan for today. The road had another.", "Half a day out, something else finds you.", "You mean to go straight there. You don't.", "It should have been a quiet walk.", "The road forks where there was no fork yesterday, and your feet choose before you do." }
 local function turn(G, list, h, from)
 	local f = G and G.flags; if type(f) ~= "table" then return (pick(list, h):gsub("{from}", function() return from or "" end)) end
 	f.bridgeSeen = type(f.bridgeSeen) == "table" and f.bridgeSeen or {}

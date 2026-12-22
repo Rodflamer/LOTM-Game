@@ -349,7 +349,7 @@ end
 local GREEN, RED, AMBER, GREY = Color3.fromRGB(110, 230, 150), Color3.fromRGB(235, 95, 90), Color3.fromRGB(255, 190, 90), Color3.fromRGB(120, 112, 140)
 
 -- part 52: a side trip inside a side story used to overwrite the way back out of the first one, and the main story was lost
-local function isMain(st) return type(st) == "table" and not st.arcTitle and not st.arrival and not st.returning and st.id ~= "gen_scene" end
+local function isMain(st) return type(st) == "table" and not st.arcTitle and not st.arrival and not st.returning and not st.detour and not st.braid and not st.life and not st.badEnding and not st.skipDetour and not st.crossroads and st.id ~= "gen_scene" and not tostring(st.id):find("^hb_") end          -- part 53: a detour is not the main road
 function X.setRet(G, step, id)
 	local f = G.flags
 	if isMain(step) then f.retStack = nil
@@ -410,6 +410,12 @@ local function go(S, id, why)
 	do local en = S.STEPS[id]; if en and en.ending then G.world = type(G.world) == "table" and G.world or {}; G.world.endings = G.world.endings or {}; if not G.world.endings[id] then G.world.endings[id] = os.time(); S.addLog("ENDING: " .. en.ending .. ". Every ending is a true one.") end end end          -- v20: endings are remembered
 	local st = S.STEPS[id]
 	G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.visited = G.storyFlow.visited or {}; G.storyFlow.visited[id] = true
+	do          -- part 53: a chapter you read a moment ago is not read out in full again when you come back to it
+		local l = type(G.flags.lastIds) == "string" and string.split(G.flags.lastIds, "|") or {}
+		G.flags.again = (id ~= "gen_scene" and not st.ending and (not st.npc or st.act) and table.find(l, id)) and id or nil
+		table.insert(l, id); while #l > 15 do table.remove(l, 1) end
+		G.flags.lastIds = table.concat(l, "|")
+	end
 	if isMain(st) then G.flags.mainAt = id; G.flags.retStack = nil end          -- part 52
 	if st.location then G.flags.storyLocation = st.location end
 	S.addLogEntry(st.logTitle or st.title or "", X.text(G, st))
@@ -418,8 +424,25 @@ local function go(S, id, why)
 	pcall(S.saveG); X.render(S)
 end
 -- texts may carry per-path / per-alignment endings: step.tail = { beast = "...", good = "...", evil = "..." }
+local AGAIN = { "You are back. Nothing here has moved without you.", "You know this place by now, and it knows you.", "Back again. The question has waited for you.", "Everything is where you left it, and so is the choice.", "You have been here before. Not long ago.", "They look up when you come back in, and then they go on waiting.",
+	"You pick up the thread exactly where you put it down.", "Nobody asks where you went.", "The same place, a little later in the day.", "You come back to it with fresh eyes. It hasn't got any simpler." }
+function X.short(t, id, n)
+	if #t < 420 then return t end
+	local ps = {}; for p in (t .. NL):gmatch("([^\n]+)\n") do if p:find("%S") then table.insert(ps, p) end end
+	local out, len = {}, 0
+	local lp = ps[#ps]          -- a long last paragraph keeps only its last sentences
+	if lp and (#lp > 420 or #ps == 1) then
+		local ss, keep = {}, ""; for s in lp:gmatch("[^%.!%?]+[%.!%?]+[\"']?%s*") do table.insert(ss, s) end
+		for i = #ss, 2, -1 do if #keep > 100 or #keep + #ss[i] > 320 then break end; keep = ss[i] .. keep end
+		if select(2, keep:gsub('"', "")) % 2 == 1 then keep = "" end
+		ps[#ps] = keep:gsub("^%s+", ""):gsub("%s+$", ""); if #ps == 1 then table.insert(ps, 1, "") end; if ps[#ps] == "" then table.remove(ps) end
+	end
+	for i = #ps, 2, -1 do if len >= 140 or (len > 0 and len + #ps[i] > 420) then break end; table.insert(out, 1, ps[i]); len += #ps[i] end
+	return AGAIN[(hash(id) + n) % #AGAIN + 1] .. (#out > 0 and NL .. NL .. table.concat(out, NL .. NL) or "")
+end
 function X.text(G, st)
 	local t = st.logText or st.desc or ""
+	if G.flags and G.flags.again == st.id and type(t) == "string" then t = X.short(t, st.id, #tostring(G.flags.lastIds)) end          -- part 53
 	if st.skipDetour then local ok, r = pcall(function() return require(RS.XianScene).skipText(G, t) end); if ok and type(r) == "string" then t = r end end          -- v28 part 26
 	do local ok, r = pcall(function() return require(RS.XianSoul).text(G, st, t) end); if ok and type(r) == "string" then t = r end end          -- v28 part 29
 	do local b = G.flags and G.flags.bridge; if type(b) == "table" and b.to == st.id and type(b.text) == "string" then t = b.text .. NL .. NL .. t end end          -- v28 part 26: why you are here
@@ -498,6 +521,8 @@ function X.speech(s)
 	return table.concat(out)
 end
 local function confirm(S, par, title, body, col, yes, labels)
+	X._ask = os.clock()          -- part 53: a finished loop must not wipe an open question (see X.asking)
+	do local y = yes; yes = function(...) X._ask = nil; return y(...) end end
 	if openConfirm and openConfirm.Parent then openConfirm:Destroy() end
 	local f = box(S, par, col, 2, 0.7); f.LayoutOrder = -5
 	openConfirm = f
@@ -992,9 +1017,10 @@ function X.render(S, keepLoop)
 	local ok, e = pcall(function() require(RS:WaitForChild("XianLayout")).apply(S, S.G, { loopsEmpty = S._loopsEmptyNow }) end)
 	if not ok then warn("XianLayout: " .. tostring(e)) end
 end
-function X.busy() return running ~= nil end
+function X.busy() return running ~= nil or X.asking() end
 -- part 41: a finished loop redraws the columns only when the player is not reaching for a choice (a click mid-redraw used to miss)
 local lastPress, lastMove = 0, 0
+function X.asking() return X._ask ~= nil and lastPress <= X._ask and os.clock() - X._ask < 60 end          -- part 53: any press after it opened answers it or leaves it
 do local UIS = game:GetService("UserInputService")
 	UIS.InputBegan:Connect(function(io) if io.UserInputType == Enum.UserInputType.MouseButton1 or io.UserInputType == Enum.UserInputType.Touch then lastPress = os.clock() end end)
 	UIS.InputChanged:Connect(function(io) if io.UserInputType == Enum.UserInputType.MouseMovement or io.UserInputType == Enum.UserInputType.Touch then lastMove = os.clock() end end)
@@ -1003,7 +1029,7 @@ function X.renderSoon(S, stepId, keepRunning)
 	local UIS, GS = game:GetService("UserInputService"), game:GetService("GuiService")
 	task.spawn(function()
 		local t0 = os.clock()
-		while os.clock() - t0 < 8 do
+		while os.clock() - t0 < 8 or X.asking() do
 			if (S.G.flags or {}).storyStep ~= stepId then return end          -- the player already moved on: that drew the page
 			local over = false
 			local col = S.choiceCol
@@ -1012,7 +1038,7 @@ function X.renderSoon(S, stepId, keepRunning)
 				local a, s = col.AbsolutePosition, col.AbsoluteSize
 				over = m.X >= a.X and m.X <= a.X + s.X and m.Y >= a.Y and m.Y <= a.Y + s.Y and os.clock() - lastMove < 1          -- reaching, not resting
 			end
-			if not over and os.clock() - lastPress > 0.35 and not UIS:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then break end
+			if not over and not X.asking() and os.clock() - lastPress > 0.35 and not UIS:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then break end
 			task.wait(0.1)
 		end
 		if (S.G.flags or {}).storyStep ~= stepId then return end

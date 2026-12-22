@@ -45,6 +45,8 @@ for id, s in STEPS do
 		local t = type(s.logText) == "string" and s.logText or type(s.desc) == "string" and s.desc or ""
 		if t == "" and id ~= "xian_path_reveal" and not s.route and not s.text then bad("no story text", id) end
 		for _, p in { "Hub:", "Leads on:", "Dialogue:", "Excursion:", "TODO" } do if t:find(p, 1, true) then bad("writer's note in the story", id .. ": " .. t:sub(1, 80)) end end
+		if s.act then for _, c in s.choices or {} do for _, k in { "title", "desc", "recap" } do local x = type(c[k]) == "string" and c[k]:lower() or ""; if x:find("the hub", 1, true) or x:find("excursion", 1, true) or x:find("the player", 1, true) then bad("writer's note in a choice", id .. ": " .. c[k]:sub(1, 80)) end end end end
+		if t:find("This is a hub", 1, true) then bad("writer's note in the story", id .. ": " .. t:sub(1, 80)) end
 	end
 end
 for id in STEPS do local a = type(id) == "string" and tonumber(id:match("^a(%d+)_") or ""); if a and a >= 16 and a <= 33 and not into[id] then bad("late chapter nothing leads to", id) end end

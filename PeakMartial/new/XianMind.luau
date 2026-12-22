@@ -178,13 +178,20 @@ M.STATES = {
 		lock = "You are Righteous now. You will not act with %s.",
 		lines = { "A mother pulls her child out of your way, then sees your face and lets go of his arm.", "Someone here was waiting for a person like you. They say so, out loud, and are not embarrassed.",
 			"You notice the one person in this place who is being treated unfairly. You always notice now.", "The guards straighten when you pass. Not out of fear. Out of something worse: hope.",
-			"An old monk bows to you and you have no idea why. Then you remember a choice you made months ago, very far from here.", "You feel the weight of being good. It is heavier than you thought, and you carry it anyway." } },
+			"An old monk bows to you and you have no idea why. Then you remember a choice you made months ago, very far from here.", "You feel the weight of being good. It is heavier than you thought, and you carry it anyway.",
+			"A pickpocket puts your purse back. He does it badly, and you both pretend not to notice.", "Somebody has saved you a place by the fire. You didn't ask them to.", "An argument stops when you come near. Both sides look at you, and you realise they are waiting for you to be fair.",
+			"A child asks if you are the one from the story. You ask which story. She tells you, and most of it is kinder than you were.", "Someone presses a rice ball into your hand and won't take a coin for it.", "Two enemies are sharing this road today because each of them heard you were on it.",
+			"You could have looked the other way just now. It did not even occur to you until afterwards.", "Somebody lies to you, and then, a few steps later, turns round and comes back to tell you the truth.", "A stray dog has been following you since morning. It seems to think that's settled.",
+			"An old woman asks you to hold her basket while she ties her shoe. She walks off without counting what is in it." } },
 	unhinged = { name = "UNHINGED", col = C3(235, 70, 90), calm = { "cruel", "reckless" }, harm = { "cautious", "humble" },
 		blurb = "Too much blood, too many lies, too many nights with the voices. Something in you has come loose, and it likes it out here. Caution and humility now cost you dearly; cruelty feels like breathing.",
 		lock = "Something loose in you laughs at the idea of %s.",
 		lines = { "You laugh at something nobody else heard. The innkeeper decides not to charge you.", "The trees here are whispering. You answer them. They stop.",
 			"You catch your reflection in a puddle smiling, a second before you do.", "A dog looks at you and walks backwards out of the street.",
-			"Someone says your name and you can't remember, for a moment, whether it is yours.", "You count the people here and decide, quite calmly, the order you would kill them in. Then you smile and say good morning." } },
+			"Someone says your name and you can't remember, for a moment, whether it is yours.", "You count the people here and decide, quite calmly, the order you would kill them in. Then you smile and say good morning.",
+			"Your shadow is a step late this morning. You wait for it, politely.", "There is a joke in the way the door hangs. You are the only one who gets it.", "You have been humming for some time. You don't know the song. The birds do.",
+			"Somebody asks if you are all right, and you give the question real thought.", "You wake with mud on your boots and a flower in your hand, and decide it was probably a good night.", "The quiet here has an edge to it. You run your thumb along it to see if it's sharp.",
+			"A stranger holds your eye too long, and then crosses the road, and then crosses it again.", "You wash your hands twice. They were clean the first time.", "The voices disagree about this place. You let them take a vote.", "You notice how thin everything is. One good push would do it." } },
 }
 function M.state(G) local s = F(G).mindState; return s and M.STATES[s] and s or nil end
 function M.scores(G) local f = F(G); return math.clamp(f.mLight or 0, 0, 120), math.clamp(f.mMad or 0, 0, 120) end
@@ -242,8 +249,15 @@ end
 function M.stateLine(G, seed)
 	local st = M.STATES[M.state(G) or ""]; if not st then return nil end
 	local h = 5381; for i = 1, #seed do h = (h * 33 + seed:byte(i)) % 2147483647 end
-	if h % 3 ~= 0 then return nil end
-	return st.lines[(h // 3) % #st.lines + 1]
+	if h % 4 ~= 0 or F(G).again == seed then return nil end          -- not again in a chapter you only came back to
+	-- part 53: every line is heard before one comes back
+	local f = F(G); if type(f.stateSaid) == "table" and f.stateSaid.id == seed then return f.stateSaid.line end
+	local s = type(f.stateSaid) == "table" and f.stateSaid.seen or {}
+	local best, at0; for i = 0, #st.lines - 1 do local n = (h // 4 + i) % #st.lines + 1; local at = table.find(s, n) or 0; if not best or at < at0 then best, at0 = n, at end; if at == 0 then break end end
+	if at0 > 0 then table.remove(s, at0) end
+	table.insert(s, best); while #s > #st.lines do table.remove(s, 1) end
+	f.stateSaid = { id = seed, line = st.lines[best], seen = s }
+	return st.lines[best]
 end
 
 -- ─────────────────────────────────────────────── hooks the story calls
