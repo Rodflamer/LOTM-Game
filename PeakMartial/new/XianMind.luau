@@ -274,7 +274,7 @@ local VOICE = {
 	martyr = { q = { any = { "Putting yourself first in line: ", "Ready to pay for it: " } }, a = { any = { ", and take the cost yourself", ", whatever it costs you" } } },
 	miser = { q = { any = { "Weighing the price: ", "Tightly: " } }, a = { any = { ", cheaply", ", counting every stone" } } },
 	romantic = { q = { any = { "Warmly: ", "With feeling: " } }, a = { any = { ", with your whole heart", ", because it is beautiful" } } },
-	scholar = { q = { any = { "Curiously: ", "Precisely: " } }, a = { any = { ", taking careful notes", ", to see what happens" } } },
+	scholar = { q = { any = { "Curiously: ", "Precisely: " } }, a = { any = { ", taking careful notes", ", missing nothing" } } },
 	paranoid = { q = { any = { "Watching their hands: ", "Suspiciously: " } }, a = { any = { ", back to the wall", ", trusting nobody" } } },
 	proud = { q = { any = { "Head high: ", "As an equal, at least: " } }, a = { any = { ", without bowing", ", so they remember your name" } } },
 	hollow = { q = { any = { "Tonelessly: ", "Without much feeling: " } }, a = { any = { ", because it needs doing", ", feeling very little" } } },
@@ -301,6 +301,8 @@ function M.voice(G, c, step)
 	end
 	if t:find("[%?\"]") or #t > 70 then return t end
 	if id == "gentle" and not st then local l = t:lower(); for _, w in ipairs({ "fight", "storm", "shatter", "burn", "strength", "demand", "kill", "destroy", "gentl", "kind", "quiet", "silen", "nothing", "blow", "force" }) do if l:find(w, 1, true) then return t end end end          -- v28 part 48: deeds no gentle word fits
+	if c.major then return t end          -- part 49: a decision that shapes the story is said plainly
+	if id == "scholar" and not st then local l = " " .. t:lower(); local fit = false; for _, w in ipairs({ " read", " study", " ask", " look", " watch", " listen", " hear", " search", " examine", " question", " visit", " walk", " follow", " map", " trace", " learn" }) do if l:find(w, 1, true) then fit = true break end end if not fit then return t end end          -- only deeds you could take notes on
 	local a = pool.a[((h // 13) % #pool.a) + 1]
 	return (t:gsub("[%.!]+$", "")) .. a
 end

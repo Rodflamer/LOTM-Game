@@ -22,6 +22,37 @@ Rules:
 
 ---
 
+## 2026-12-21  v28 part 49: late story playtest, Acts 16 to 33 (place v826)
+
+### Bugs
+- At the story's big decisions, 26 added choices (realm, personality, "Take notes", "Overwhelming strength") led down one of the roads without closing the others, so a later visit could still take a second ending. Added fillers are gone from those decisions, and written ones now close the other roads too (XianStoryX.shareLocks, XianPower).
+- Side stories could cut in between the last decision and the ending. Nothing cuts in after a major choice, or into Acts 32 and 33 (XianStoryX.nextArc).
+- Three late chapters showed the writer's raw "Hub: ..." note instead of story text. They have real text now (XianRoads).
+- 60 main story chapters only offered generic filler choices. Each now has three of its own (XianRoads, new; XianExpand).
+- Story text repeated menu notes ("Leads on: ...", "Dialogue: ...") and sometimes told what you did twice (XianStoryX.plainDesc, XianScene.bridge).
+- About 38 late places had no proper name in the travel lines (XianScene).
+- Riv was "he" in seven late acts and "she" everywhere else; now always "she". Act 24 switched to "I" and "we"; now "you" (XianStory117 to XianStory134).
+- A quoted word inside a choice could get mismatched quote marks (XianStoryX.speech).
+
+### Polish
+- The endings show only their own choice plus the Will choice (XianRoads, XianStoryX).
+- In sealed places, doors into other storylines wait under "More paths" (XianStoryX.APART).
+- Moving between two rooms of the same sealed place is no longer told as a journey (XianScene).
+- Major decisions keep their plain wording, without a personality ending (XianMind.voice).
+
+### Checked
+- In Studio on a test save: 327 late chapters opened on the real story screen. All showed, each with an open choice, with no raw notes and no errors.
+- Clicked from the last decision through each of the four endings and back to free play. This was before the last edit to the decision locks; after it, every chapter was opened again but the endings were not clicked through again.
+- All 43,339 chapters loaded in the game: no choice leads to a missing chapter. 26 decisions close roads; no added choice skips the locks.
+- Not tested: a real phone.
+
+### Watch out
+- Save data unchanged. A save that already took two roads at one decision keeps both.
+- XianRoads is a new module in ReplicatedStorage.
+- XianStory117 to XianStory133 (main story Acts 17 to 33) exist only in the place, not in this repo, so the Riv and Act 24 fixes are only in place v826.
+- The headless tests never loaded main story Acts 16 to 33. Earlier "all chapters" results (parts 46 to 48) left them out.
+
+---
 ## 2026-12-21  v28 part 48: phone layout, timed crossroads (place v820)
 
 ### Bugs

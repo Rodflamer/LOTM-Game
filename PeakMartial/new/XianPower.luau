@@ -63,6 +63,7 @@ function P.extra(G, step)
 	if cache[step.id] then return cache[step.id] end
 	local owed, strong, kind = owedOf(step), nil, nil
 	for _, c in ipairs(owed) do
+		if c.major or c.lockFlag or c.gate then continue end          -- part 49: a shortcut never makes a story-shaping decision for you (it skipped the locks)
 		if c.power or P.strong(c.title) then if not strong or (c.karma or 0) < (strong.karma or 0) then strong = c end end
 		if (c.karma or 0) > 0 and (not kind or c.karma > kind.karma) then kind = c end
 	end

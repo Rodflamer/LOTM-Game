@@ -313,6 +313,7 @@ function X.nextArc(G, targetId)
 	local tg = X.STEPS and X.STEPS[targetId]; if tg and (tg.location == "void" or tg.location == "real_world") then return nil end
 	local cur = X.STEPS and X.STEPS[G.flags.storyStep]          -- part 40: never cut into the middle of a conversation
 	if tg and cur and tg.npc and tg.npc == cur.npc and (tg.act == nil or tg.act == cur.act) then return nil end
+	if tostring(targetId):find("^a3[23]_") then return nil end          -- part 49: nothing cuts into the last two acts
 	G.arcSeen = G.arcSeen or {}
 	G.arcClock = (G.arcClock or 0) + 1
 	if G.arcClock < 2 then return nil end                       -- at least two decisions between arcs
@@ -365,7 +366,8 @@ local function go(S, id, why)
 	if not calm then local vok, vid = pcall(function() return require(RS.XianWill).due(G, id, S.STEPS) end); if vok and vid and S.STEPS[vid] then G.flags.arcReturn = id; id = vid; pcall(S.STEPS[vid].route, G) end end          -- v28 part 29: wandering, nemeses, love, wounds, the heavens
 	do local sok, btxt = pcall(function()          -- v28 part 26: every journey is explained
 			local wasAsked = asked ~= "__return" and asked ~= id and not (S.STEPS[asked] and S.STEPS[asked].route)
-			return require(RS.XianScene).bridge(G, S.STEPS[fromId], S.STEPS[id], how or (wasAsked and "taken" or nil))
+			local fs, ts = S.STEPS[fromId], S.STEPS[id]; local near = not how and not wasAsked and fs and ts and fs.act and fs.act == ts.act and X.APART[fs.location or ""] and X.APART[ts.location or ""]          -- part 49: next door, not a journey
+			return require(RS.XianScene).bridge(G, fs, ts, how or (wasAsked and "taken" or nil), near)
 		end)
 		G.flags.bridge = (sok and type(btxt) == "string") and { to = id, text = btxt } or nil
 	end
@@ -447,14 +449,14 @@ local openConfirm          -- v26: only one confirmation at a time; a new one re
 -- part 36: speech written as 'Like this.' is shown as "Like this." (apostrophes and lower-case quotes are left alone)
 function X.speech(s)
 	if not s:find("'", 1, true) then return s end
-	local out, open, n = {}, false, #s
+	local out, open, n, at = {}, false, #s, 0
 	for i = 1, n do
 		local ch = s:sub(i, i)
 		if ch == "\n" and s:sub(i + 1, i + 1) == "\n" then open = false end
 		if ch == "'" then
 			local p, q = i > 1 and s:sub(i - 1, i - 1) or " ", i < n and s:sub(i + 1, i + 1) or " "
-			if not open and p:match("[%s%(%-\"]") and q:match("[^%s]") and (s:find("'", i + 1, true) or n + 1) < (s:find("\n\n", i, true) or n + 1) then ch = "\""; open = true
-			elseif open and (p:match("[,%.!%?%-]") or q:match("[%s%.,!%?;:%)%-]") and p:match("[^%s]")) and not (p:match("%a") and q == " ") then ch = "\""; open = false end
+			if not open and p:match("[%s%(%-\"]") and q:match("[^%s]") and (s:find("'", i + 1, true) or n + 1) < (s:find("\n\n", i, true) or n + 1) then ch = "\""; open = true; at = i
+			elseif open and (p:match("[,%.!%?%-]") or q:match("[%s%.,!%?;:%)%-]") and p:match("[^%s]")) and not (p:match("%a") and q == " " and s:sub(at + 1, i):find("%s")) then ch = "\""; open = false end
 		end
 		out[i] = ch
 	end
@@ -825,7 +827,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 		local head = {}
 		local function free(d) return (d.c.leadsTo == "__return" and d.c.side) or d.c.genEntry or d.c.will end          -- the unwritten road's way back and its side door never count
 		local function count() local n = 0; for d in pairs(head) do if not free(d) then n += 1 end end; return n end
-		for _, d in ipairs(cards) do if d.c == fb or d.c.major or d.c.web or d.c.otherVoice or free(d) then head[d] = true end end          -- v28 part 24: the other voice is never folded away
+		for _, d in ipairs(cards) do if d.c == fb or d.c.major or (d.c.web and not X.APART[step.location or ""]) or d.c.otherVoice or free(d) then head[d] = true end end          -- v28 part 24: the other voice is never folded away
 		local nonfree = 0; for _, d in ipairs(cards) do if not free(d) then nonfree += 1 end end
 		if nonfree <= 5 then for _, d in ipairs(cards) do head[d] = true end
 		else
@@ -897,11 +899,11 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					G.storyFlow.choices[step.id] = { title = c.title, leadsTo = c.leadsTo, karma = c.karma or 0, npc = step.npc, recap = c.recap or c.desc or "", branchName = step.branchName or step.title, lockedOut = out }
 					if (c.karma or 0) ~= 0 then G.karma = math.clamp((G.karma or 0) + c.karma, -250, 250) end
 					local res = c.fx and X.apply(G, c.fx, S) or ""
-					if (c.desc or "") ~= "" or (c.recap or "") ~= "" then G._storyNote = { title = "YOU CHOSE:  " .. c.title, text = ((c.realmLore or c.rulesDesc) and (c.recap or "") ~= "") and c.recap or (c.desc or "") .. (((c.recap or "") ~= "" and c.recap ~= c.desc) and (NL .. NL .. c.recap) or ""), col = Color3.fromRGB(205, 145, 255) } end          -- v26: what happens is told in the story, not on the card
+					if (c.desc or "") ~= "" or (c.recap or "") ~= "" then local cd = X.plainDesc(c.desc); G._storyNote = { title = "YOU CHOSE:  " .. c.title, text = ((c.realmLore or c.rulesDesc) and (c.recap or "") ~= "") and c.recap or (step.act and (c.recap or "") ~= "") and c.recap or cd .. (((c.recap or "") ~= "" and c.recap ~= cd) and (NL .. NL .. c.recap) or ""), col = Color3.fromRGB(205, 145, 255) } end          -- v26: what happens is told in the story, not on the card
 					S.addLog("Choice: " .. c.title); S.addLogEntry("You chose:", c.title .. NL .. NL .. (c.recap or "") .. (res ~= "" and NL .. res or "") .. NL .. "Karma " .. math.floor(G.karma or 0) .. "  (" .. core().align(G.karma).name .. ")")
 					if c.web then pcall(function() require(RS.XianWeb).take(G, c) end) end          -- v28: the web
 					local to = c.leadsTo
-					if to and to ~= "__return" and not step.arcTitle and not c.ret and not step.crossroads then local arc = X.nextArc(G, to); if arc then to = arc end end
+					if to and to ~= "__return" and not step.arcTitle and not c.ret and not c.major and not step.crossroads then local arc = X.nextArc(G, to); if arc then to = arc end end
 					do local sk = {}          -- v28 part 26: what you walked past here may follow you
 						for _, i in ipairs(X.instants(G, step)) do if not prog.inst[i.id or i.title] and not i.mindQuiz and not i.echo and not i.fu then table.insert(sk, i) end end
 						if #sk > 0 then local dok, det = pcall(function() return require(RS.XianScene).skipDetour(G, step, sk, to) end); if dok and det and S.STEPS[det] then to = det end end
@@ -982,6 +984,38 @@ function X.renderSoon(S, stepId, keepRunning)
 		X.render(S, keepRunning and running or nil)          -- keep whichever loop is running now, even one started while waiting
 	end)
 end
+-- part 49: a choice's description without the signposts the padders add ("Leads on: ..."), for the story text
+function X.plainDesc(d)
+	d = tostring(d or "")
+	for _, p in ipairs({ "  Leads on: .*$", "  Then on to: .*$", "  Same road as \"[^\"]*\"%.", "  Turns off onto a side road%.", "  You cut past \"[^\"]*\" entirely%.", "  You turn back to the main road%." }) do d = d:gsub(p, "") end
+	return d
+end
+-- part 49: sealed places. Doors into other storylines (a stranger, a child by the gate) wait under "More paths" here instead of standing in front
+X.APART = {}
+for w in ("threshold_between memory_of_the_summoning last_reliquary seam_of_reality throne_of_the_architects third_archive_interior hall_of_unspent_futures hall_of_kept_voices second_archive_interior wardens_memory_deeps vigil_of_stilled_hours sealed_throne_interior sealed_throne_antechamber horizon_of_further_archives echo_sanctum shifting_third_archive first_archive forbidden_sutra_vault convergence_of_archivists"):gmatch("%S+") do X.APART[w] = true end
+-- part 49: at a decision that closes roads, every choice that takes one of those roads closes the others too (realm, personality and other added choices used to skip the locks)
+local function extra(c) return c.leadsTo and (c.mixed or c.added or c.filler or c.pers or c.realmGen or c.realmHard) and true or false end
+function X.shareLocks(STEPS)
+	local n = 0
+	for _, s in pairs(STEPS) do
+		if type(s) == "table" and type(s.choices) == "table" then
+			local road, k = {}, 0
+			for _, c in ipairs(s.choices) do if c.major and c.lockFlag and c.leadsTo and not extra(c) and not road[c.leadsTo] then road[c.leadsTo] = c; k += 1 end end
+			if k >= 2 then for i = #s.choices, 1, -1 do local c = s.choices[i]; if extra(c) and road[c.leadsTo] then table.remove(s.choices, i) end end end          -- "Take notes" must never decide the story
+			if k >= 2 then for _, c in ipairs(s.choices) do
+				local o = c.leadsTo and road[c.leadsTo]
+				if o and c ~= o and not c.lockFlag then
+					c.lockFlag, c.locksOut, c.major = o.lockFlag, o.locksOut, true
+					if not c.flag then c.flag = o.flag elseif o.flag and c.flag ~= o.flag then c.fx = table.clone(c.fx or {}); if not c.fx.flag then c.fx.flag = o.flag end end
+					local mine, theirs = c.gate, o.gate
+					if theirs then c.gate = mine and function(G) return mine(G) and theirs(G) end or theirs end
+					n += 1
+				end
+			end end
+		end
+	end
+	return n
+end
 function X.install(STEPS)
 	X.arcs = require(RS:WaitForChild("XianArcs"))
 	for _, m in ipairs(RS:GetChildren()) do
@@ -993,6 +1027,7 @@ function X.install(STEPS)
 	end
 	X.arcs.merged = true; X.STEPS = STEPS
 	for id, s in pairs(X.arcs.STEPS) do STEPS[id] = s end
+	do local rok, re = pcall(function() require(RS:WaitForChild("XianRoads", 10)).install(STEPS) end); if not rok then warn("XianRoads: " .. tostring(re)) end end          -- part 49: written choices and hub text
 	local ok, e = pcall(function() require(RS:WaitForChild("XianBridges")).install(STEPS) end); if not ok then warn("XianBridges: " .. tostring(e)) end
 	do local sok, se = pcall(function() require(RS:WaitForChild("XianScene", 10)).install(STEPS) end); if not sok then warn("XianScene: " .. tostring(se)) end end          -- v28 part 26: detours
 	do local aok, ae = pcall(function() require(RS:WaitForChild("XianArrivals", 10)).install(STEPS) end); if not aok then warn("XianArrivals: " .. tostring(ae)) end end          -- v28 part 27: arrivals
@@ -1008,6 +1043,7 @@ function X.install(STEPS)
 	do local rok, re = pcall(function() return require(RS.XianRealms).installGeneral(STEPS) end); if not rok then warn("XianRealms.general: " .. tostring(re)) end end          -- part 44: realm choices on the main road
 	local ok9, e9 = pcall(function() return require(RS:WaitForChild("XianWeb")).install(STEPS, X.arcs) end); if not ok9 then warn("XianWeb: " .. tostring(e9)) end          -- v28: every arc crosses two others
 	local ok10, e10 = pcall(function() return require(RS.XianWeb).widen(STEPS) end); if not ok10 then warn("XianWeb.widen: " .. tostring(e10)) end          -- v28: three ways on, everywhere
+	pcall(X.shareLocks, STEPS)
 	for _, m in ipairs(RS:GetChildren()) do          -- v28 part 15: the story beats rewritten at novel length (XianBeats1, 2, ...: chapter id -> text)
 		if m:IsA("ModuleScript") and m.Name:match("^XianBeats%d+$") then
 			local okB, B = pcall(require, m)

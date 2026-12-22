@@ -36,6 +36,15 @@ local NAMES = {
 	stonegate_market = "the Stonegate market", stonegate_outpost = "the Stonegate outpost", stonegate_supply_shop = "the Stonegate supply shop", stonegate_town = "Stonegate", tavern = "the tavern",
 	temple = "the temple", temple_peak = "the temple on the peak", threshold_between = "the Threshold", town = "the town", town_market = "the market", trade_road = "the trade road",
 	trap_palace_throne = "the Trap Palace", unwritten_road = "the Unwritten Road", valley = "the valley", village = "the village", void = "the White Room", warren_cave = "the warrens",
+	archive_outer_seals = "the outer seals of the Archive", archivists_threshold = "the Archivist's Threshold", bell_terraces = "the Bell Terraces", black_water_basin = "the Black Water Basin", coldhearth_waystation = "Coldhearth Waystation",
+	contested_border_marches = "the border marches", convergence_of_archivists = "the Convergence of Archivists", convergent_war_camp = "the Convergent Camp", court_of_brass_meridians = "the Court of Brass Meridians", desert_observatory = "the desert observatory",
+	echo_sanctum = "the Echo Sanctum", forbidden_sutra_vault = "the forbidden sutra vault", hall_of_kept_voices = "the Hall of Kept Voices", hall_of_unspent_futures = "the Hall of Unspent Futures", heshan_gate_city = "Heshan Gate",
+	horizon_of_further_archives = "the horizon of further archives", hybrid_relic_shrine = "the hybrid relic shrine", ironwood_siege_lines = "the Ironwood siege lines", lanqiao_rebuilt_threshold = "the Rebuilt Threshold at Lanqiao", lanqiao_river_town = "Lanqiao",
+	last_reliquary = "the Last Reliquary", memorial_cairns = "the memorial cairns", memory_of_the_summoning = "the memory of the summoning", monastery_of_nine_names = "the Monastery of Nine Names", mortal_war_camp = "the mortal war camp",
+	pilgrim_encampment = "the pilgrim camp", reliquary_terraces = "the Reliquary Terraces", sandbound_relic_vault = "the sandbound relic vault", seam_of_reality = "the seam of reality", sealed_throne_antechamber = "the antechamber of the Sealed Throne",
+	second_archive_interior = "the Second Archive", shifting_dune_sea = "the shifting dunes", shifting_third_archive = "the edge of the Third Archive", shurens_waystone = "Shuren's Waystone", stilt_salvage_camp = "Mire's Rest", sunken_architect_city = "the sunken city",
+	third_archive_interior = "the Third Archive", throne_of_the_architects = "the Throne of the Architects", unfixed_expedition_camp = "the moving camp", veil_of_unseeing = "the Veil of Unseeing", vigil_of_stilled_hours = "the Vigil of Stilled Hours",
+	wardens_memory_deeps = "the deeps of the Warden's memory", wayhouse_splintered_paths = "the Wayhouse of Splintered Paths", world_spanning_constructs = "the waking world",
 	waystation_inn = "the waystation inn", white_room = "the White Room", wild_forest = "the wild forest", within = "somewhere inside yourself",
 }
 function M.placeName(loc) loc = tostring(loc or ""); return NAMES[loc] or ("the " .. loc:gsub("_", " ")) end
@@ -272,22 +281,23 @@ local function explained(st)
 end
 local function area(loc) return tostring(loc or ""):match("^([^_]+)") end
 -- called from go(): fromStep is where you were, st is where the story takes you; detour/returning explain themselves
-function M.bridge(G, fromStep, st, how)
+function M.bridge(G, fromStep, st, how, near)
 	if type(st) ~= "table" or type(fromStep) ~= "table" then return nil end
 	local a, b = fromStep.location, st.location
 	if not a or not b or a == b or b == "void" or a == "void" or a == "real_world" or b == "real_world" or b == "within" or st.skipDetour then return nil end
 	if M.placeName(a) == M.placeName(b) or area(a) == area(b) then return nil end          -- the same place, or another corner of it
-	local told = explained(st)
+	local told = near or explained(st)
 	local h = hash(tostring(fromStep.id) .. ">" .. tostring(st.id))
 	local from, to = M.placeName(a), M.placeName(b)
 	local parts = {}
 	local ch = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[fromStep.id]
-	if how == "return" then
+	if near then          -- two rooms of the same place: no travelling
+	elseif how == "return" then
 		table.insert(parts, "With that behind you, you turn back to the road you had meant to take before the detour.")
 	elseif how == "taken" then
 		table.insert(parts, "You never reach where you were going. On the way, the world has other plans, and they find you first.")
 	elseif ch and type(ch.recap) == "string" and ch.recap:find("^You ") and #ch.recap < 220 then
-		table.insert(parts, ch.recap:gsub("%s+$", "") .. (ch.recap:find("[%.!%?\"']$") and "" or ".") .. " After that, there is no reason to stay in " .. from .. ".")
+		table.insert(parts, "After that, there is no reason to stay in " .. from .. ".")          -- part 49: what you did is already told above this line
 	elseif ch then
 		table.insert(parts, "What you chose in " .. from .. " decides where you go next, and it is not here.")
 	elseif not told then

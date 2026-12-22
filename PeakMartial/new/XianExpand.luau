@@ -127,7 +127,7 @@ You hear it before you feel it. Then you don't feel anything.
 
 The last thing you see, upside down, is the white figure kneeling beside you. It looks sorry.]],
 choices = {
-	{ title = "Let go.", desc = "There is nothing. Then, slowly, there is white.", karma = 0, leadsTo = "pm_pro_white_door", flag = "pro_died" },
+	{ title = "...", desc = "There is nothing. Then, slowly, there is white.", karma = 0, leadsTo = "pm_pro_white_door", flag = "pro_died" },
 } },
 pm_pro_white_door = { title = "The White Room", desc = "You wake up. That is the first surprise.", location = "void",
 logText = [[You wake up, which is the first surprise.
@@ -160,7 +160,7 @@ You spin round. The bath mat does not spin with you. It goes one way and your fe
 
 The last thing you see is the white thing in the tub, leaning down. It looks sorry.]],
 choices = {
-	{ title = "Let go.", desc = "There is nothing. Then, slowly, there is white.", karma = 0, leadsTo = "pm_pro_white_tub", flag = "pro_died" },
+	{ title = "...", desc = "There is nothing. Then, slowly, there is white.", karma = 0, leadsTo = "pm_pro_white_tub", flag = "pro_died" },
 } },
 pm_pro_white_tub = { title = "The White Room", desc = "You wake up. That is the first surprise.", location = "void",
 logText = [[You wake up, which is the first surprise.
@@ -347,6 +347,7 @@ local function make(s, kind, sib, toTitle)
 	if sib then c.leadsTo, c.req, c.major, c.flag, c.lockFlag, c.gate = sib.leadsTo, sib.req, sib.major, sib.flag, sib.lockFlag, sib.gate end
 	return c
 end
+local function roads() local ok, r = pcall(function() return require(game:GetService("ReplicatedStorage"):WaitForChild("XianRoads", 10)) end); return ok and r or { C = {} } end
 function E.choices(STEPS)
 	local n = 0
 	for id, s in pairs(STEPS) do
@@ -355,7 +356,9 @@ function E.choices(STEPS)
 			if #ch == 0 and s.nextStep and STEPS[s.nextStep] then
 				local to, g = s.nextStep, gateLoops(s)
 				s.choices = {}
-				for _, k in ipairs({ "good", "neutral", "dark" }) do local c = make(s, k, nil, STEPS[to].title or to); c.leadsTo = to; c.req = g > 0 and { loops = g } or nil; table.insert(s.choices, c) end
+				local own = roads().C[id]          -- part 49: this chapter's own three choices
+				if own then s.ownRoads = true end
+				for i, k in ipairs({ "good", "neutral", "dark" }) do local c = own and { title = own[i][1], desc = own[i][2], recap = own[i][2], karma = KARMA[k], fx = FX[k] } or make(s, k, nil, STEPS[to].title or to); c.leadsTo = to; c.req = g > 0 and { loops = g } or nil; table.insert(s.choices, c) end
 				s.nextStep = nil; n += 3
 			elseif #ch >= 1 and #ch <= 2 then
 				local live = {}
@@ -439,7 +442,7 @@ function E.branch(STEPS)
 	table.sort(ids)
 	for _, id in ipairs(ids) do
 		local s = STEPS[id]
-		if stepOk(s, id) and #(s.choices or {}) >= 2 then
+		if stepOk(s, id) and not s.ownRoads and #(s.choices or {}) >= 2 then
 			local t, k = targets(s)
 			if k == 1 then
 				local N = only(t)
