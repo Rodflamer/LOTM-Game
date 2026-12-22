@@ -21,7 +21,7 @@ The bank app says 41.17. Rent is due in nine days.
 
 So, naturally, you spent 39.99 of it on a game.
 
-It's called Peak Martial. You saw one clip of it at two in the morning three weeks ago and you haven't stopped thinking about it since. It's an investment, you tell the cactus. In your mental health.
+It's called Path of Xian. You saw one clip of it at two in the morning three weeks ago and you haven't stopped thinking about it since. It's an investment, you tell the cactus. In your mental health.
 
 The cactus says nothing. It's that kind of cactus.]],
 choices = {
@@ -270,7 +270,8 @@ function E.arcs(STEPS, A)
 			end
 			local fid, made = a.id .. "_fallout", false
 			for _, e in ipairs(ends) do
-				if e.d <= 1 then
+				if e.c.quiet then nBad += 1          -- part 55: walking past a memory is not a bad ending (the number still counts, saves know the others by it)
+				elseif e.d <= 1 then
 					nBad += 1
 					local b = (E.BAD[a.id] or {})[e.c.title] or badGeneric(a, e.c)
 					local bid = a.id .. "_bad" .. nBad
@@ -455,11 +456,11 @@ function E.branch(STEPS)
 					if not turn then for i = #s.choices, 1, -1 do local c = s.choices[i]; if c.leadsTo == N and not c.setPath and not c.major then turn = c break end end end
 					if turn then
 						local did = id .. "_way"
-						local sc = E.DETOUR[h % #E.DETOUR + 1]
+						local sc = E.DETOUR[made % #E.DETOUR + 1]          -- part 55: in turn, not by chance; two neighbours had the same two detours
 						local toTitle = NS.branchName or NS.title or N
 						if h % 4 == 0 then          -- a two-scene detour
 							local d2 = id .. "_way2"
-							local sc2 = E.DETOUR[(h + 5) % #E.DETOUR + 1]
+							local sc2 = E.DETOUR[(made + 5) % #E.DETOUR + 1]
 							if not STEPS[d2] then scene(STEPS, d2, s, sc2, N, toTitle, skipSafe(STEPS, NS)) end
 							if not STEPS[did] then scene(STEPS, did, s, sc, d2, sc2[1], nil); STEPS[did].choices[3].leadsTo = N; STEPS[did].choices[3].desc ..= "  You turn back to the main road." end
 						elseif not STEPS[did] then

@@ -597,7 +597,7 @@ function Gen.install(STEPS)
 						c.genEntry = true; c.ret = id; c.leadsTo = SID; c.gen = { op = "enter" }; c.side = true          -- a detour: you come back to this chapter, so it can never skip a gate
 						c.req, c.gate, c.gateWhy, c.flag, c.lockFlag, c.fx, c.major, c.npc, c.hidden, c.karma = nil, nil, nil, nil, nil, nil, nil, nil, nil, 0          -- always open, changes nothing in the main story
 						c.title = ENTRY[hash(id .. "e") % #ENTRY + 1]
-						c.desc = "An unwritten road: people, trouble and luck, built from what you have done. You can come back here any time."; c.recap = c.desc
+						c.desc = "An unwritten road: people, trouble and luck, built from what you have done. You can come back here any time."; c.recap = "You left the road at the place where nobody had written down what came next."; c.rulesDesc = true
 						doors += 1; break
 					end
 				end

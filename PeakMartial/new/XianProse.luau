@@ -473,6 +473,7 @@ function P.plain(STEPS)
 end
 function P.truth(G, t)
 	if type(t) ~= "string" then return t end
+	t = t:gsub("%*(%a[^%*\n]-)%*", "%1")          -- part 55: *stress* was shown with its stars
 	-- the story screen takes "Words:" at the start of a paragraph for somebody speaking. Unless what follows is speech, a hard space after the colon tells it otherwise
 	t = ("\n" .. t):gsub("(\n%u[%w' %-]-:)%s+([^%s'\"\226])", "%1\u{A0}%2"):sub(2)
 	local r = G.majorRealm or 0

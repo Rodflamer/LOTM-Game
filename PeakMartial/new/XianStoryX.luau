@@ -331,11 +331,11 @@ function X.isSpent(G, step, c)
 end
 function X.nextArc(G, targetId)
 	local A = X.arcs; if not A then return nil end
-	if G.path == nil or G.path == "none" then return nil end          -- never inside the prologue
+	if (G.path == nil or G.path == "none") and not (G.storyFlow and G.storyFlow.visited and G.storyFlow.visited.crossroads) then return nil end          -- never inside the prologue. part 55: a life with no path is a life too; it never got a single saga
 	local tg = X.STEPS and X.STEPS[targetId]; if tg and (tg.location == "void" or tg.location == "real_world") then return nil end
 	local cur = X.STEPS and X.STEPS[G.flags.storyStep]          -- part 40: never cut into the middle of a conversation
 	if tg and cur and tg.npc and tg.npc == cur.npc and (tg.act == nil or tg.act == cur.act) then return nil end
-	if tostring(targetId):find("^a3[23]_") then return nil end          -- part 49: nothing cuts into the last two acts
+	if tostring(targetId):find("^a3[23]_") or targetId == "pm_after_go" then return nil end          -- part 49: nothing cuts into the last two acts
 	G.arcSeen = G.arcSeen or {}
 	if X.midAct(targetId) then return nil end
 	G.arcClock = (G.arcClock or 0) + 1
@@ -1141,7 +1141,7 @@ end
 -- part 49: a choice's description without the signposts the padders add ("Leads on: ..."), for the story text
 function X.plainDesc(d)
 	d = tostring(d or "")
-	for _, p in ipairs({ "  Leads on: .*$", "  Then on to: .*$", "  Same road as \"[^\"]*\"%.", "  Turns off onto a side road%.", "  You cut past \"[^\"]*\" entirely%.", "  You turn back to the main road%.", "  Risky: about %d+%%%.", "  Costs [^ ]+ stones%.", "%s+Skips .- and rejoins at .*$" }) do d = d:gsub(p, "") end
+	for _, p in ipairs({ "  A person who can change your road%.", "  A strange road, several chapters long%.", "  Leads on: .*$", "  Then on to: .*$", "  Same road as \"[^\"]*\"%.", "  Turns off onto a side road%.", "  You cut past \"[^\"]*\" entirely%.", "  You turn back to the main road%.", "  Risky: about %d+%%%.", "  Costs [^ ]+ stones%.", "%s+Skips .- and rejoins at .*$" }) do d = d:gsub(p, "") end
 	return d
 end
 -- part 49: sealed places. Doors into other storylines (a stranger, a child by the gate) wait under "More paths" here instead of standing in front

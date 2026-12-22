@@ -27,7 +27,7 @@ local function arc(a)
 		if n.route then s.route = n.route end
 		if n[1] == "start" then
 			s.logText = "You hear the name in passing, and for a moment you think of going to find them. Then you remember. That story ended."
-			s.choices = { { title = "Walk on", desc = "Some roads are closed for good.", karma = 0, leadsTo = "__return" } }
+			s.choices = { { title = "Walk on", desc = "Some roads are closed for good.", karma = 0, leadsTo = "__return", quiet = true } }
 		end
 		if n.dies then local who, key = n.dies[1], n.dies[2]; s.route = function(G) died(G, who, key); return nil end end
 		if n.on then local on = n.on; s.route = function(G) on(G); return nil end end

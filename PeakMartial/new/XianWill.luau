@@ -195,7 +195,7 @@ local T = {
 }
 local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i)) % 2147483647 end; return h end
 local function gateOk(G, c) if not c.gate then return true end; local ok, r = pcall(c.gate, G); return ok and r == true end
-local function plain(c) return c.leadsTo and c.leadsTo ~= "__return" and not c.side and not c.genEntry and not c.web and not c.setPath and not c.cross and not c.ret and not c.pers and not c.will end
+local function plain(c) return c.leadsTo and c.leadsTo ~= "__return" and not c.side and not c.genEntry and not c.web and not c.setPath and not c.cross and not c.ret and not c.pers and not c.will and not (type(c.npc) == "table" and c.npc.kill) end
 local function badStop(s) return s.ending or s.badEnding or s.crossroads or s.isHub or s.isVariantNode or s.arcTitle or s.qte or s.mustChoose or s.location == "void" or s.location == "white_room" or s.location == "real_world" or s.location == "within" end
 local function roads(G, step)
 	local r = {}
@@ -238,7 +238,7 @@ end
 W.TRAIN = require(RS:WaitForChild("XianWillT", 10))          -- part 54
 function W.trainAt(G, step)
 	local f = F(G); local N = tonumber(f.lifeN) or 0
-	if N < 4 or N - (tonumber(f.wlTrainAt) or -99) < W.TRAIN.EVERY then return nil end
+	if N < 4 or N - (tonumber(f.wlTrainAt) or -99) < W.TRAIN.EVERY or N - (tonumber(f.wlSideAt) or -99) < W.TRAIN.EVERY then return nil end
 	local ok, kind = pcall(function() return require(RS.XianScene).kind(step.location) end)
 	if not ok or not W.TRAIN.K[kind] or f["wltr_" .. kind] or not (W.STEPS and W.STEPS["wl_train_" .. kind .. "_1"]) then return nil end
 	return kind
@@ -287,7 +287,7 @@ function W.choices(G, step)
 				if g and g <= W.REACH[st] and (not gap or g > gap) then best, gap = c, g end
 			end
 			if best then
-				main = mk("force", h, best.leadsTo, { karma = best.karma, flag = best.flag, lockFlag = best.lockFlag, fx = best.fx, tag = best.tag, fight = best.fight })
+				main = mk("force", h, best.leadsTo, { karma = best.karma, flag = best.flag, lockFlag = best.lockFlag, fx = best.fx, tag = best.tag, fight = best.fight, npc = best.npc })
 				main.desc = "This road is shut to you. Open it anyway."
 				main.title = "WILL: Force it.  " .. tostring(best.title)
 				main.recap = ((best.recap or best.desc or "") ~= "" and ((best.recap or best.desc) .. NL .. NL) or "") .. main.recap
@@ -309,13 +309,13 @@ function W.choices(G, step)
 		end
 		if not main and st >= 2 and #r > 1 then          -- 4. the road that leads somewhere else
 			local a = r[1]
-			for i = #r, 2, -1 do if r[i].leadsTo ~= a.leadsTo and not r[i].major and not r[i].lockFlag and not r[i].fight then main = mk("turn", h // 7, r[i].leadsTo, { flag = r[i].flag }); break end end
+			for i = #r, 2, -1 do if r[i].leadsTo ~= a.leadsTo and not r[i].major and not r[i].lockFlag and not r[i].fight then main = mk("turn", h // 7, r[i].leadsTo, { flag = r[i].flag, npc = r[i].npc }); break end end
 		end
 		if not main then
 			local pick; for _, c in ipairs(r) do if not c.major and not c.lockFlag and not c.fight then pick = c; break end end
 			pick = pick or r[1]
-			if not pick then for _, c in ipairs(step.choices) do if c.leadsTo == "__return" and gateOk(G, c) then pick = c; break end end end
-			if pick then main = mk("hold", h, pick.leadsTo, { flag = pick.flag, lockFlag = pick.lockFlag, fx = pick.fx, karma = pick.karma, ret = pick.ret, fight = pick.fight }) end
+			if not pick then for _, c in ipairs(step.choices) do if c.leadsTo == "__return" and gateOk(G, c) and not (type(c.npc) == "table" and c.npc.kill) then pick = c; break end end end
+			if pick then main = mk("hold", h, pick.leadsTo, { flag = pick.flag, lockFlag = pick.lockFlag, fx = pick.fx, karma = pick.karma, ret = pick.ret, fight = pick.fight, npc = pick.npc }) end          -- part 55: npc, or a person's story never moved on and they introduced themselves again
 		end
 	end
 	if main then
@@ -327,11 +327,12 @@ function W.choices(G, step)
 		local kind = W.trainAt(G, step)
 		if kind then table.insert(out, { title = "WILL: " .. W.TRAIN.K[kind][2], desc = "Train your Will here. You can stop whenever you like, and you come back to this chapter.", recap = "You decided to find out how much of you there was.", rulesDesc = true, will = true, wlKind = "line", leadsTo = "wl_train_" .. kind .. "_1", ret = step.id, karma = 0 }) end
 	end
-	if not away and not quiet and not step.ending and not step.crossroads and not step.isHub then
+	local N = tonumber(f.lifeN) or 0
+	if not away and not quiet and not step.ending and not step.crossroads and not step.isHub and N - math.max(tonumber(f.wlTrainAt) or -99, tonumber(f.wlSideAt) or -99) >= W.TRAIN.EVERY then          -- part 55: one Will scene, then the story goes on
 		if W.ready(G) and W.STEPS["wl_grow_" .. (st + 1)] then
 			table.insert(out, { title = "WILL: Let your Will grow", desc = "", recap = "You stopped walking, and turned round to face it.", rulesDesc = true, will = true, wlKind = "line", leadsTo = "wl_grow_" .. (st + 1), ret = step.id, karma = 0 })
 		end
-		if W.canTakeWorld(G) and W.STEPS.wl_world_1 then
+		if W.canTakeWorld(G) and W.STEPS.wl_world_1 and N - (tonumber(f.wlWorldAt) or -99) >= 40 then
 			table.insert(out, { title = "WILL: Take the power of the world, ready or not", desc = "", recap = "You put your hand flat on the ground, and reached down.", rulesDesc = true, will = true, wlKind = "line", leadsTo = "wl_world_1", ret = step.id, karma = 0 })
 		end
 	end
@@ -444,7 +445,7 @@ function W.install(STEPS)
 			{ title = e[3], desc = "", recap = e[4], rulesDesc = true, leadsTo = "__return", evolve = k, wlSide = "b", karma = 2, wlFree = true },
 			{ title = e[5], desc = "", recap = e[6], rulesDesc = true, leadsTo = "__return", evolve = k, wlSide = "d", karma = -2, wlFree = true },
 			{ title = "Not yet", desc = "", recap = "It will keep.", rulesDesc = true, leadsTo = "__return", side = true, karma = 0, wlFree = true },
-		}, { wlEvolve = k }); n += 1
+		}, { wlEvolve = k, route = function(G) local f = F(G); f.wlSideAt = tonumber(f.lifeN) or 0; return nil end }); n += 1
 	end
 	for i, c in ipairs(B.WORLD) do
 		local ch
@@ -454,7 +455,7 @@ function W.install(STEPS)
 		else ch = {
 			{ title = "WILL: Hold her, and the whole world with her", desc = "", recap = "You have no realm for this. You have it anyway. She sleeps in the sky you made, and when you move, the hills feel it." .. NL .. NL .. "The power of the world is yours: a new move is in your moveset.", rulesDesc = true, will = true, wlKind = "world", wlWorld = true, flag = "wl_took_world", leadsTo = "__return", karma = 0 },
 			{ title = "Put her back, gently", desc = "", recap = "You laid her down where you found her. \"You could have,\" she said, half asleep. You know.", rulesDesc = true, leadsTo = "__return", karma = 12, wlSide = "b", wlFree = true } } end
-		step(STEPS, "wl_world_" .. i, c[1], i == 3 and "within" or "abyss_mouth_cave", c[2], "The Power of the World", ch, { wlWorld = i }); n += 1
+		step(STEPS, "wl_world_" .. i, c[1], i == 3 and "within" or "abyss_mouth_cave", c[2], "The Power of the World", ch, { wlWorld = i, route = function(G) local f = F(G); f.wlSideAt = tonumber(f.lifeN) or 0; f.wlWorldAt = f.wlSideAt; return nil end }); n += 1
 	end
 	W.count = n
 	return n

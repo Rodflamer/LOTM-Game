@@ -4,7 +4,7 @@
 local P = {}
 P.LIST = {
 	{ id = 1746843229, key = "autoCultivate", kind = "qol", name = "Auto Cultivate", desc = "Cultivates for you, even while you are in other tabs.", col = { 255, 200, 50 } },
-	{ id = 0, key = "autoBreak", kind = "qol", name = "Auto Breakthrough", desc = "Faces every breakthrough for you as soon as you are ready. Same chance as doing it by hand.", col = { 190, 170, 255 } },          -- part 54: paste the pass id here once it exists on Roblox; 0 shows "Soon"
+	{ id = 2129549184, key = "autoBreak", kind = "qol", name = "Auto Breakthrough", desc = "Faces every breakthrough for you as soon as you are ready. Same chance as doing it by hand.", col = { 190, 170, 255 } },
 	{ id = 2129930470, key = "secondThoughts", kind = "qol", name = "Second Thoughts", desc = "Once a day, undo your last story choice and choose again.", col = { 150, 200, 255 } },
 	{ id = 2129326476, key = "diligentHands", kind = "qol", name = "Diligent Hands", desc = "Loop actions start by themselves, and the next one begins when one is done.", col = { 80, 210, 145 } },
 	{ id = 1761394484, key = "chosenTalent", kind = "retired", name = "Chosen Talent", desc = "Doubles what your talent does." },

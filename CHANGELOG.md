@@ -22,6 +22,36 @@ Rules:
 
 ---
 
+## 2026-12-22  v28 part 55: no path left out, days after the last page, pass on sale (place v861)
+
+### Bugs
+- **Lives with no path never got a single saga.** The "not in the prologue" check shut them out for the whole game (XianStoryX.nextArc).
+- After the last page the same day came round forever. The quiet days now last 18, then "Go and see who needs you today" gives you sagas you have not lived yet, until there are none (XianOrigins).
+- Walking past the memory of a dead person counted as leaving too early and gave a bad ending (XianArcs7, XianArcs8, XianExpand).
+- A person could introduce themselves twice, because Will choices did not move their story on; Will choices could also be a killing choice (XianWill).
+- Up to three Will scenes at one chapter. Now one, then none for 6 chapters; "Take the power of the world" at most once in 40 (XianWill).
+- Menu text ("A person who can change your road.") and `*stress*` stars leaked into the story (XianStoryX.plainDesc, XianGen, XianProse.truth).
+- Broken English in the personality quiz result (XianMind.feels).
+
+### Polish
+- **The Auto Breakthrough pass is on sale**: id 2129549184, base price 200 Robux (XianPasses).
+- The same person says something different on the 2nd and 3rd meeting, and neutral people stop after 4 trades (XianPeople).
+- At most one choice per chapter gets a personality remark (XianMind.voice).
+- Detours are dealt in turn, so neighbouring chapters no longer share the same two (XianExpand).
+
+### Checked
+- By a test bot on the real story screen: a human life from birth to the Ascension ending, about 720 chapters, fights won for it; a pathless life from birth past the last page, about 720 chapters, no fights won for it; then 693 more chapters after the ending. No errors.
+- Store shows the pass as owned for the place owner.
+- story_check, return_check, will_test (1, 4, 9), life, battle, v15, speed, music_check and bot (11 lives) pass.
+- Not checked: how the music sounds, phones, a second player, a real purchase of the pass.
+
+### Watch out
+- **New save fields: `flags.wlSideAt`, `flags.wlWorldAt`, `flags.pp[k].v`.** Old saves need no change.
+- **The pass can be bought before this version is published, but only works once it is.**
+- The whole story can be finished at the Mortal realm, without cultivating. Realms only open extra choices; no act asks for one. Left as it is: a design decision.
+
+---
+
 ## 2026-12-22  v28 part 54: no loops, slower road, old wounds, music for every scene (place v856)
 
 ### Bugs

@@ -299,7 +299,25 @@ local STATEV = {
 	righteous = { q = { "With quiet certainty: ", "As a righteous cultivator: " }, a = { ", as a righteous cultivator would", ", with a clear conscience" } },
 	unhinged = { q = { "Laughing a little too long: ", "With a crooked smile: ", "Eyes far too bright: " }, a = { ", laughing", ", and enjoy it a little too much" } },
 }
+function M.feels(id)          -- part 55: "Company, kindness and curiosity calm you. Cruelty and solitude strain you."
+	local T = M.TYPES[id]
+	local function say1(l, one, many)
+		local o = {}; for _, x in ipairs(l) do table.insert(o, M.TONE_NAME[x] or x) end
+		if #o == 0 then return "" end
+		local s = #o == 1 and o[1] or table.concat(o, ", ", 1, #o - 1) .. " and " .. o[#o]
+		return s:sub(1, 1):upper() .. s:sub(2) .. " " .. (#o == 1 and one or many) .. " you."
+	end
+	return say1(T.calm, "calms", "calm") .. " " .. say1(T.harm, "strains", "strain")
+end
 function M.voice(G, c, step)
+	local t = M.voice1(G, c, step)
+	if t == c.title or type(step) ~= "table" then return t end
+	if step.life then return c.title end
+	if step._voiced and step._voiced ~= c.title then return c.title end          -- part 55: one choice in a chapter speaks in your voice, not all of them
+	step._voiced = c.title
+	return t
+end
+function M.voice1(G, c, step)
 	local t = c.title
 	if type(t) ~= "string" or #t < 6 or c.genEntry or c.will or c.wlFree or c.leadsTo == "__return" or t:find("^%.%.%.") or t:find("^Let it pass") or t:find("^Go back") then return t end
 	local id, st = M.type(G), M.state(G)
@@ -518,11 +536,11 @@ function M.quizInk(S, onDone)
 		for _, x in ipairs(T.calm) do table.insert(calm, M.TONE_NAME[x]) end
 		for _, x in ipairs(T.harm) do table.insert(harm, M.TONE_NAME[x]) end
 		local short = T.name:gsub("^The ", "")
-		say(hard and (short .. ".") or ("Ah. " .. short .. ". That settles a bet."), WHO, function()
+		say(hard and (short .. ".") or ("Ah. The " .. short .. ". That settles a bet."), WHO, function()
 			V.clear(left)
 			local name = Ink.text({ text = T.name, size = 44, order = 1, parent = left })
 			local b1 = V.para({ text = T.blurb, width = 620, size = 21, color = IC.white, order = 2, parent = left })
-			local b2 = V.para({ text = "Choices that feel " .. table.concat(calm, ", ") .. " calm you. Choices that feel " .. table.concat(harm, ", ") .. " strain you, and strain adds up. There is a little of " .. M.TYPES[second].name:gsub("^The ", "the ") .. " in you too.", width = 620, size = 19, color = IC.grey, order = 3, parent = left })
+			local b2 = V.para({ text = M.feels(id) .. " Strain adds up. There is a little of " .. M.TYPES[second].name:gsub("^The ", "the ") .. " in you too.", width = 620, size = 19, color = IC.grey, order = 3, parent = left })
 			mk("UIPadding", b1, { PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 10) })
 			mk("UIPadding", b2, { PaddingBottom = UDim.new(0, 10) })
 			local go = V.bullet({ text = "Go on", size = 22, width = 300, order = 4, parent = left, onClick = function()
@@ -603,7 +621,7 @@ function M.quizClassic(S, onDone)          -- part 38: onDone runs after "Go on"
 		who.Text = hard and "THE WORLD HAS MEASURED YOU" or "XIAN NODS"
 		q.Text = (hard and "\"" or "\"Ah. ") .. T.name:gsub("^The ", "") .. ".\" " .. (hard and "" or "Xian smiles as if that settles a bet.")
 		local b = mk("TextLabel", list, { Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Font = Enum.Font.Garamond, TextSize = 22, TextWrapped = true, TextColor3 = fg,
-			Text = T.name .. "\n\n" .. T.blurb .. "\n\nChoices that feel " .. table.concat((function() local o = {}; for _, x in ipairs(T.calm) do table.insert(o, M.TONE_NAME[x]) end; return o end)(), ", ") .. " calm you. Choices that feel " .. table.concat((function() local o = {}; for _, x in ipairs(T.harm) do table.insert(o, M.TONE_NAME[x]) end; return o end)(), ", ") .. " strain you.\nThere is a little of " .. M.TYPES[second].name:gsub("^The ", "the ") .. " in you too." })
+			Text = T.name .. "\n\n" .. T.blurb .. "\n\n" .. M.feels(id) .. "\nThere is a little of " .. M.TYPES[second].name:gsub("^The ", "the ") .. " in you too." })
 		local go = mk("TextButton", list, { Size = U(1, 0, 0, 44), BackgroundColor3 = hard and C3(60, 30, 34) or C3(60, 52, 82), Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = C3(250, 245, 255), Text = "Go on" }); corner(go, 10)
 		foot.Text = "Your personality is on the Self tab. Choices that strain it build up; at 100% something gives."
 		go.MouseButton1Click:Connect(function() tw(bg, 0.5, { BackgroundTransparency = 1 }); task.delay(0.5, function() gui:Destroy() end); if onDone then pcall(onDone) else pcall(function() require(RS.XianStoryX).render(S) end) end end)

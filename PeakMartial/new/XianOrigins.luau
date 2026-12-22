@@ -41,11 +41,21 @@ local DAYS = {
 	"An old enemy sits down across from you, orders for both of you, and talks about their garden. Neither of you mentions it. When they go, they have paid.",
 	"Nothing happens. You notice it around sunset, the way you notice that a noise has stopped. You sit very still, so as not to frighten it.",
 	"A young cultivator asks you what the secret is. You think about it honestly. 'Eat breakfast,' you say. They write it down, and you can see that they don't believe you.",
+	"You try to teach a class. Eleven children, one duck. By the end of the morning the duck has the best stance, and nobody can agree on who should tell the others.",
+	"You go down to the river to think, and find that you have nothing to think about. You skip stones instead. Your record is nine. The river doesn't comment.",
+	"The baker has named a bun after you. It is dense, slightly burnt, and sells out by noon. You decide not to ask.",
+	"You find your old clothes at the bottom of a chest, the ones you were wearing on the day you came here. They would fit a child. You fold them again, more carefully than you unfolded them.",
+	"A storm comes over the hill in the evening, a real one, with nobody behind it. You sit in the doorway and watch it being only weather.",
+	"Someone has left flowers at a grave you thought only you knew. You never find out who. You go twice as often after that, in case you meet.",
+	"You lose a whole day to a game of stones with an old man who cheats. He is so good at it that you ask him to show you. He says he has no idea what you mean, and takes three more of your stones.",
+	"You dream of an office: grey light, a humming box, a chair with one short leg. Somebody there is about to be told something. You try to say that it will be all right, and wake up with the words still in your mouth.",
+	"The new gate guard doesn't know you. He asks for your name, your business, and two coppers. You pay. It is the best conversation you have all week.",
 	"There is trouble two valleys over. You can tell by the birds. You have your boots on before you have decided anything, and you find that you are smiling.",
 }
 local function afterText(G)
 	local v, n = G.storyFlow and G.storyFlow.visited or {}, G.flags.afterN or 1
-	if n > 1 then return DAYS[(n - 2) % #DAYS + 1] end
+	if n > #DAYS + 1 then return "It is an ordinary morning, and you know how it goes by now: the kettle, the bell, the river minding its own business. None of it needs you. All of it is glad you're here.\n\nThe days you will remember have been written down. The roads have not." end
+	if n > 1 then return DAYS[n - 1] end
 	for id, t in pairs(LAST) do if v[id] then return t end end
 	return LAST.a33_end_layd
 end
@@ -56,6 +66,25 @@ local LIFE = { id = "pm_after", title = "The Day After the Last Page", branchNam
 		c("Follow the first road that has no name", "You have been to the end of the map. It turns out that the map was small.", "gen_scene", 0, "pm_after_road"),
 		c("Stay in, and let the world manage", "It does. You are almost offended.", "pm_after", 1, "pm_after_in") } }
 LIFE.choices[1].fx = { harmony = 2 }; LIFE.choices[2].fx = { mastery = 2 }; LIFE.choices[3].ret = "pm_after"; LIFE.choices[4].fx = { hp = 20 }
+LIFE.choices[1].leadsTo = "pm_after_go"
+-- part 55: whoever needs you today. When the quiet days are over it is a saga you have not lived yet, one after another, until there are none
+local GO = { id = "pm_after_go", title = "The Day After the Last Page", branchName = "Whoever Needs You Today", logTitle = "The Day After the Last Page", location = "lanqiao_rebuilt_threshold", desc = "Somebody will.", logText = "Somebody is at the gate, out of breath. You are already looking for your boots.",
+	bespoke = true, tenDone = true, onlyWritten = true, noInstants = true, noLoops = true, life = true, choices = { c("Go on", "", "pm_after", 0) } }
+GO.route = function(G)
+	if (G.flags.afterN or 1) > #DAYS then
+		local X = require(game:GetService("ReplicatedStorage"):WaitForChild("XianStoryX"))
+		G.arcClock = 99; G.flags.cutN = 9
+		local id = X.nextArc(G, "pm_after")
+		if id then
+			local r = X.STEPS and X.STEPS[id]          -- the saga picks its own opening chapter; without this it only said the person was dead
+			if r and r.route then local ok, to = pcall(r.route, G); if ok and to and X.STEPS[to] then id = to end end
+			G.flags.cutN = 0; return id
+		end
+	end
+	LIFE.route(G); return "pm_after"
+end
+O.GO = GO
+for _, i in ipairs({ 2, 4 }) do LIFE.choices[i].gate = function(G) return (G.flags.afterN or 1) <= #DAYS + 1 end; LIFE.choices[i].gateWhy = function() return "You have had that day. Try a road nobody has written down." end end          -- part 55: no day comes round twice
 LIFE.regen = function(G) LIFE.logText = afterText(G) end
 LIFE.route = function(G) G.flags.afterN = (G.flags.afterN or 0) + 1; LIFE.logText = afterText(G); return nil end
 O.LIFE = LIFE
@@ -364,7 +393,7 @@ end
 function O.install(STEPS)
 	local n, e = 1, 0
 	STEPS.og_after = AFTER
-	if STEPS.ongoing_cultivation then LIFE.loops = STEPS.ongoing_cultivation.loops; STEPS.pm_after = LIFE end
+	if STEPS.ongoing_cultivation then LIFE.loops = STEPS.ongoing_cultivation.loops; STEPS.pm_after = LIFE; STEPS.pm_after_go = GO end
 	if STEPS.ongoing_cultivation then STEPS.ongoing_cultivation.route = function(G) local v = G.storyFlow and G.storyFlow.visited or {}; if v.a33_exit then LIFE.route(G); return "pm_after" end; if not v.crossroads and not v.ninth_thread_activation and not v.epilogue then return "og_after" end; return nil end end
 	for path, list in pairs(O.CH) do
 		local saga = O.SAGAS[path].name

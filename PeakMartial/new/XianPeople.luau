@@ -190,7 +190,30 @@ local function words(kind, k, nm, look)
 			"The door comes open, and it is not another enemy. It is " .. nm .. ": " .. look .. ", out of breath and very pleased with themselves.\n\n'I asked where the trouble was,' they say, 'and then I asked where you were, and it was the same street.'" },
 	}
 	local l = W[kind]; local h = 5381; for i = 1, #k do h = (h * 33 + k:byte(i)) % 2147483647 end
-	return l[h % #l + 1] or nil
+	return l[h % #l + 1] or nil, l, h
+end
+-- part 55: and the second and third time you meet the same person, it is a different day
+local function again(id, k, nm, look, n)
+	local st = M.STEPS[id]; if not st or n < 1 then return end
+	st.text0 = st.text0 or st.logText
+	if n == 1 then st.logText = st.text0; return end
+	local l, h
+	if id:find("_trade$") then
+		local _, w, x = words("trade", k, nm, look); l, h = table.clone(w), x
+		l[1] = "You run into " .. nm .. " again: " .. look .. ". No friendship, no feud. Just business, and the faint sense that they are paying more attention to you than they let on."
+	elseif id:find("_ally$") then
+		h = #k; l = {
+			nm .. " falls into step beside you as if you had only stopped to tie a boot.\n\n'You look terrible,' they say, happily. 'Tell me everything.' It takes you most of a mile, and they interrupt twice, both times to take your side.",
+			"There is a mark scratched on the milestone, a small rude drawing that only one person would leave for you. Half a day later you find the fire, and " .. nm .. " beside it, with two bowls out.\n\n'You're late,' they say. You had not agreed a day.",
+			"You are the one who finds " .. nm .. " this time. They are sitting on a wall with their boots off, and for a moment, before they notice you, they look tired to the bone. Then they see you, and it goes away.\n\n'Sit,' they say. 'Nobody has asked me for anything in an hour. Don't spoil it.'",
+			"'I was going the other way,' says " .. nm .. ", turning round. 'It wasn't important.' They walk with you until the light goes, and only then ask how bad it is." }
+	elseif id:find("_foe$") then
+		h = #k; l = {
+			"You know the back of that head. " .. nm .. " turns round before you can decide whether to be seen.\n\n'I had almost stopped looking,' they say, and it isn't true, and you both know it.",
+			"The road narrows between two rocks, and " .. nm .. " is sitting on one of them, eating a pear.\n\n'Last time I was angry,' they say. They throw the core away and wipe their hands. 'I've had time to think since. This is much worse for you.'",
+			"Somebody has paid the ferryman to be elsewhere. " .. nm .. " steps out of his hut.\n\n'You could have gone round by the bridge,' they say. 'I had a bad feeling you might. I'm glad.'" }
+	else return end
+	st.logText = l[(h + n - 1) % #l + 1]
 end
 local function build()
 	for _, p in ipairs(M.PEOPLE) do
@@ -316,6 +339,9 @@ function M.pick(G, st, STEPS, inArc, N, h)
 	elseif inArc then id = (s.rel == "enemy") and base .. "_arce" or (s.rel == "friend") and base .. "_arcf" or nil
 	else id = (s.rel == "enemy") and base .. "_foe" or (s.rel == "friend") and base .. "_ally" or base .. "_trade" end
 	if not id then s.n -= 1; return nil end
+	local kind = id:match("_(%a+)$"); s.v = type(s.v) == "table" and s.v or {}; s.v[kind] = (tonumber(s.v[kind]) or 0) + 1
+	again(id, k, p[2], p[6], s.v[kind])
+	if kind == "endf" or (kind == "trade" and s.v[kind] >= 4) then s.done = true end          -- what they mean to you is only said once
 	return STEPS[id] and id or nil
 end
 
