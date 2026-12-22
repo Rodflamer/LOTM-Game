@@ -30,7 +30,7 @@ local function sim(name, setup)
 	local none, kinds, n, errs, big, why = 0, {}, 0, 0, 0, {}
 	for id, s in STEPS do
 		seenN += 1
-		if type(id) == "string" and #(s.choices or {}) > 0 and seenN % 25 == 0 then
+		if type(id) == "string" and #(s.choices or {}) > 0 and seenN % (tonumber(require("@lune/process").args[2]) or 1) == 0 then
 			local G = { majorRealm = 0, minorRealm = 0, karma = 0, path = "human", storyFlow = { visited = {}, choices = {} }, world = { people = {}, facts = {}, seed = 7 }, flags = { storyStep = id } }
 			setup(G)
 			if s.arcTitle then G.flags.arcReturn = "a1_first" end
@@ -39,7 +39,7 @@ local function sim(name, setup)
 			if not ok then errs += 1; if errs < 4 then print(id, r) end
 			else
 				local any = false; for _, c in s.choices do if c.will then any = true end end
-				if #r == 0 and not any then none += 1; if #why < 6 then table.insert(why, id) end end
+				if #r == 0 and not any then none += 1; if #why < 60 then table.insert(why, id) end end
 				for _, c in r do kinds[c.wlKind] = (kinds[c.wlKind] or 0) + 1; if c.leadsTo ~= "__return" and not STEPS[c.leadsTo] then print("BAD", id, c.leadsTo) end end
 			end
 		end

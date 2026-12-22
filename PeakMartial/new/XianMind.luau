@@ -290,6 +290,7 @@ function M.voice(G, c, step)
 	if type(t) ~= "string" or #t < 6 or c.genEntry or c.will or c.wlFree or c.leadsTo == "__return" or t:find("^%.%.%.") or t:find("^Let it pass") or t:find("^Go back") then return t end
 	local id, st = M.type(G), M.state(G)
 	if not id and not st then return t end
+	if not st and id and (M.weigh(G, c) > 0 or (id == "gentle" and (c.karma or 0) < 0)) then return t end          -- v28 part 47: no "careful not to hurt anyone" on a cruel choice
 	local h = 5381; for i = 1, #t do h = (h * 33 + t:byte(i)) % 2147483647 end
 	local pool
 	if st and h % 2 == 0 then pool = STATEV[st] elseif id then local v = VOICE[id]; pool = v and { q = v.q.any, a = v.a.any } end

@@ -238,7 +238,24 @@ function W.choices(G, step)
 	if step.ending or step.crossroads or step.isHub or step.isVariantNode or quiet or step.mustChoose then
 		local r = roads(G, step)[1]
 		if not r then for _, c in ipairs(step.choices) do if c.leadsTo and gateOk(G, c) and not c.genEntry and not c.cross then r = c; break end end end          -- at a crossroads: hold still, never an extreme road
-		if r then main = mk("hold", h, r.leadsTo, { ret = r.ret, cross = r.cross, flag = (step.crossroads or step.ending) and r.flag or nil, major = false }) end
+		if step.crossroads then          -- a crossroads: force the road that is shut to you, or go all the way down an open one
+			local X = require(RS.XianStoryX)
+			local shut, open
+			for _, c in ipairs(step.choices) do
+				if c.leadsTo and c.leadsTo ~= "__return" and not c.genEntry and gateOk(G, c) then
+					if X.allowed(G, c, step) == true and not mind().locks(G, c, step) then open = open or c
+					elseif st >= 2 and not shut and math.max(0, (tonumber(c.power) or 0) - (G.majorRealm or 0)) <= W.REACH[st] then shut = c end
+				end
+			end
+			local c = shut or open
+			if c then
+				main = mk(shut and "force" or "hold", h, c.leadsTo, { karma = c.karma, flag = c.flag, cross = c.cross, major = c.major, tag = c.tag })
+				main.title = (shut and "WILL: Force it.  " or "WILL: With everything you have.  ") .. tostring(c.title)
+				main.recap = ((c.recap or c.desc or "") ~= "" and ((c.recap or c.desc) .. NL .. NL) or "") .. main.recap
+				r = nil
+			end
+		end
+		if r and not main then main = mk("hold", h, r.leadsTo, { ret = r.ret, cross = r.cross, flag = (step.crossroads or step.ending) and r.flag or nil, major = false }) end
 	else
 		-- 1. a road that is shut to you
 		if st >= 2 then

@@ -22,6 +22,21 @@ Rules:
 
 ---
 
+## 2026-12-21  v28 part 47: Will playtest, two fixes (place v815)
+
+### Bugs
+- Crossroads had no Will choice. Now Will forces the road that is shut to you there (a righteous player can seize the Throne), or commits to an open one if none is shut (XianWill.choices).
+- A gentle character's wording was added to cruel choices ("Make an example of the weakest one, careful not to hurt anyone"). It is now left off choices that go against who you are (XianMind.voice).
+
+### Checked
+- Headless: all 42,726 chapters with choices at Will stages 1, 4 and 9, 0 errors. At most 13 have no Will choice: the 9 growth chapters, the title step, choosing your path, choosing one partner, and one realm gate at stage 1 (test/will_test.luau now checks every chapter; add a number to sample).
+- Played in hard mode in Studio on a test save: forcing a shut road, ending a side story, being pulled into a storyline, forcing the Throne at a crossroads, and the forced merge, which gives the hard mode move.
+- All 140 storyline chapters and endings opened in the running game: title, choices, a Will choice and a way out on every one. 144 other chapters measured: no list outgrows the screen. No errors or warnings.
+- Not tested: a real phone or the device emulator. The ink screen scales one 1280x720 layout, so it should look the same in landscape, but choices will be small to tap.
+
+### Watch out
+- Save data unchanged.
+
 ## 2026-12-21  v28 part 46: Will, 20 Will storylines, folded choices (place v812)
 
 ### New
