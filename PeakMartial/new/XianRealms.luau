@@ -385,7 +385,7 @@ function R.installGeneral(STEPS)
 	for id, s in pairs(STEPS) do
 		if type(id) == "string" and type(s) == "table" and not rawget(s, "deep") and (hsh(id) % 3 == 0 or id:match("^a%d%d_")) then
 			local ch = rawget(s, "choices")
-			if type(ch) == "table" and not s.ending and not s.badEnding and not s.crossroads and not s.route and not s.hard and not BADLOC[s.location or ""]
+			if type(ch) == "table" and not s.ending and not s.badEnding and not s.crossroads and not s.isHub and not id:match("_hub$") and not s.route and not s.hard and not BADLOC[s.location or ""]
 				and not id:match("^hard_") and not id:match("^pm_") and not id:match("^bx_") and not id:match("^cx_") and not id:match("^fx_") then
 				local have, cnt, best, plain = false, {}, nil, 0
 				for _, c in ipairs(ch) do

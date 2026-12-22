@@ -22,6 +22,27 @@ Rules:
 
 ---
 
+## 2026-12-21  v28 part 45: playtest of part 44, six fixes (place v808)
+
+### Bugs
+- The same personality choice ("Eat the townsfolk") could appear twice in one chapter: 136 extra copies in 118 chapters, now 0 (XianSoul.inject).
+- After a constitution trial or a realm choice, the rules note ("It can kill you", "Uses Will...") was read out as story before the real line. Now only the real line plays (XianStoryX choice note, XianBodies rulesDesc).
+- The death chance vanished from a trial if you left the game and came back. It now shows every time (XianBodies.arcFor).
+
+### Polish
+- The eight big world-child scenes show only their written choices, without generic filler (XianBodies.installWorldChild, onlyWritten in XianSoul, XianMix, XianWeb).
+- No "Buy the truth" or other side actions in the middle of a constitution trial (XianBodies.arcFor).
+- Realm choices no longer go on hub chapters (XianRealms.installGeneral), so there are fewer than the 417 listed in part 44.
+
+### Checked
+- By hand in hard mode on a test key: died in the Myriad Poison trial and woke on the road; tried again, prepared (44% down to 31%) and won the body; merged with the world-child and got the hard move; took a hard-only realm choice on a main chapter. No errors or warnings in the last run.
+- NOT checked: the relic and fight versions of these fixes on screen, normal mode, phones.
+
+### Watch out
+- Save data unchanged.
+- The ink story screen lists every choice at once (13 on one main chapter). The old screen folded them to about 4 to 6. Not changed here, because the ink screen is someone else's work in progress.
+- A chapter with onlyWritten = true gets no filler from XianSoul, XianMix or XianWeb. The story installers seem to run more than once, so mark a chapter instead of only removing choices.
+
 ## 2026-12-21  v28 part 44: 25 story constitutions, the world-child's move, realm choices on the main road (place v804)
 
 ### Bugs

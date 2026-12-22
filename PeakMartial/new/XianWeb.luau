@@ -151,7 +151,7 @@ local APPROACH = {
 	{ "pray", "Say a word for the dead of this place, then go", "Nobody hears it but you. That is enough.", { karma = 2 }, "kind" },
 }
 local function skipStep(id, s)
-	if s.ending or s.crossroads or s.isHub or not s.choices then return true end
+	if s.ending or s.crossroads or s.isHub or s.onlyWritten or not s.choices then return true end
 	if tostring(id):find("^pm_") or id == "pregame" then return true end
 	local loc = tostring(s.location or ""):lower()
 	return loc:find("real", 1, true) or loc:find("void", 1, true) or loc:find("white", 1, true)

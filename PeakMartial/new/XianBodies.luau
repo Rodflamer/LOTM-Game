@@ -384,6 +384,19 @@ local function arcFor(STEPS_, A, c, si, src)
 	end
 	Fa.build(STEPS_, A, { id = aid, title = "The Way of the " .. name, loc = B.LOC[c.el] or "outskirts", prio = kind == "relic" and 1 or 3, test = test, nodes = nodes })
 	for _, k in ipairs({ "_later", "_dead" }) do local s = STEPS_[aid .. k]; if s then for _, chx in ipairs(s.choices) do chx.reopen = aid end end end
+	local SAY = { ["_roll"] = kind == "relic" and "You put it in your body, and hold on." or "You stop holding the door shut, and let it in.",
+		["_2"] = "You take it. It is heavier than it looks.", ["_3"] = "You wait a whole season, and make yourself ready.", ["_later"] = "You leave it for another day." }
+	for _, k in ipairs({ "_1", "_2", "_3" }) do
+		local s = STEPS_[aid .. k]
+		if s then
+			s.noInstants, s.noLoops, s.loops, s.loopCount = true, true, {}, nil          -- nobody haggles in the middle of a trial
+			for _, chx in ipairs(s.choices) do
+				local to = tostring(chx.leadsTo):sub(#aid + 1)
+				if chx.fight then chx.recap = "You take it from them. None of them follows you." elseif SAY[to] then chx.recap = SAY[to] end; chx.rulesDesc = true          -- what happened, not the warning again
+				if to == "_roll" then chx.gate = function(G) chx.title = ("%s  (death chance %d%%)"):format(fuseT, pct(G)); return true end end          -- the odds show even if you left and came back
+			end
+		end
+	end
 	B.stats.arcs = (B.stats.arcs or 0) + 1
 end
 
@@ -412,6 +425,15 @@ function B.installWorldChild(STEPS_)
 	local m = STEPS_ and STEPS_.sp_wc_merge
 	if not m or m._wcHooked then return end
 	m._wcHooked = true
+	for _, k in ipairs({ "memory", "purpose", "merge", "bloom", "daughter", "ruin", "devour", "dead" }) do          -- part 45: the big scenes keep only their written choices
+		local s = STEPS_["sp_wc_" .. k]
+		if s then
+			local keep = {}
+			for _, c in ipairs(s.choices or {}) do if not (c.added or c.filler or c.mixed or c.pers) then table.insert(keep, c) end end
+			if #keep > 0 then s.choices = keep end
+			s.onlyWritten, s.bespoke, s.tenDone, s.noInstants, s.noLoops, s.loops, s.loopCount = true, true, true, true, true, {}, nil
+		end
+	end
 	local old = m.route          -- XianArcs8 folds the node's on() into route
 	m.route = function(G)
 		local r = old and old(G) or nil

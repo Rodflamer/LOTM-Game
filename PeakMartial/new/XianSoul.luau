@@ -55,21 +55,22 @@ local function inject(STEPS)
 	local Sc; pcall(function() Sc = require(RS.XianScene) end)
 	local n, e = 0, 0
 	for id, st in pairs(STEPS) do
-		if type(id) == "string" and type(st) == "table" and type(st.choices) == "table" and #st.choices >= 2 and not st.ending and not st.isHub and not st.crossroads and not st.isVariantNode and not st.life
+		if type(id) == "string" and type(st) == "table" and type(st.choices) == "table" and #st.choices >= 2 and not st.ending and not st.isHub and not st.crossroads and not st.isVariantNode and not st.life and not st.onlyWritten
 			and not id:match("^hard_") and not st.hard and st.location and st.location ~= "void" and st.location ~= "real_world" and st.location ~= "white_room" and st.location ~= "within" then
 			local c1 = st.choices[1]
 			local to = type(c1) == "table" and type(c1.leadsTo) == "string" and c1.leadsTo
 			local who; pcall(function() who = Sc and Sc.who(st) end)
 			if to and type(who) == "string" and who ~= "" then
 				local h = hash(id)
-				if h % 3 == 0 then
+				local has = {}; for _, x in ipairs(st.choices) do if x.pers then has[x.pers] = true end end          -- part 45: never the same offer twice in one chapter
+				if h % 3 == 0 and not has[M.GROUPS[(h // 3) % #M.GROUPS + 1].key] then
 					local g = M.GROUPS[(h // 3) % #M.GROUPS + 1]
 					local c = ch(fill(g.t, { who = who }), g.d, g.k, to, { tag = g.tag, fx = g.fx, gate = groupGate(g), pers = g.key })
 					if g.fight then c.fight = {} end
 					if g.flag then c.flag = g.flag .. "_" .. id end
 					table.insert(st.choices, c); n += 1
 				end
-				if h % 4 == 1 and not who:find("^your worshippers") then
+				if h % 4 == 1 and not has.eat and not who:find("^your worshippers") then
 					table.insert(st.choices, ch("Eat " .. who, "You are hungry, and they are right there. Nobody else here would ever think of it. That is what makes it so easy.", -15,
 						to, { tag = "hunger", fight = {}, gate = eatGate, pers = "eat", flag = "lx_ate_" .. id, recap = "You ate " .. who .. "." })); e += 1
 				end

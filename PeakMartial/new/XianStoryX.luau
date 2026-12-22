@@ -889,7 +889,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					G.storyFlow.choices[step.id] = { title = c.title, leadsTo = c.leadsTo, karma = c.karma or 0, npc = step.npc, recap = c.recap or c.desc or "", branchName = step.branchName or step.title, lockedOut = out }
 					if (c.karma or 0) ~= 0 then G.karma = math.clamp((G.karma or 0) + c.karma, -250, 250) end
 					local res = c.fx and X.apply(G, c.fx, S) or ""
-					if (c.desc or "") ~= "" or (c.recap or "") ~= "" then G._storyNote = { title = "YOU CHOSE:  " .. c.title, text = (c.desc or "") .. (((c.recap or "") ~= "" and c.recap ~= c.desc) and (NL .. NL .. c.recap) or ""), col = Color3.fromRGB(205, 145, 255) } end          -- v26: what happens is told in the story, not on the card
+					if (c.desc or "") ~= "" or (c.recap or "") ~= "" then G._storyNote = { title = "YOU CHOSE:  " .. c.title, text = ((c.realmLore or c.rulesDesc) and (c.recap or "") ~= "") and c.recap or (c.desc or "") .. (((c.recap or "") ~= "" and c.recap ~= c.desc) and (NL .. NL .. c.recap) or ""), col = Color3.fromRGB(205, 145, 255) } end          -- v26: what happens is told in the story, not on the card
 					S.addLog("Choice: " .. c.title); S.addLogEntry("You chose:", c.title .. NL .. NL .. (c.recap or "") .. (res ~= "" and NL .. res or "") .. NL .. "Karma " .. math.floor(G.karma or 0) .. "  (" .. core().align(G.karma).name .. ")")
 					if c.web then pcall(function() require(RS.XianWeb).take(G, c) end) end          -- v28: the web
 					local to = c.leadsTo
@@ -996,7 +996,7 @@ function X.install(STEPS)
 	local ok7, e7 = pcall(function() require(RS:WaitForChild("XianMix")).install(STEPS) end); if not ok7 then warn("XianMix: " .. tostring(e7)) end          -- v23: good, neutral and dark choices in every chapter
 	local ok6, e6 = pcall(function() require(RS:WaitForChild("XianPower")).install(STEPS) end); if not ok6 then warn("XianPower: " .. tostring(e6)) end          -- v22: cultivation shapes the story
 	local ok8, e8 = pcall(function() return require(RS:WaitForChild("XianFate")).install(STEPS, X.arcs) end); if not ok8 then warn("XianFate: " .. tostring(e8)) end          -- v27: HARD, kills as fights, sects, bodies, the web
-	do local bok, be = pcall(function() return require(RS:WaitForChild("XianBodies", 10)).install(STEPS, X.arcs) end); if not bok then warn("XianBodies: " .. tostring(be)) end end          -- part 44: 24 bodies, 72 trials, the world-child's move
+	do local bok, be = pcall(function() return require(RS:WaitForChild("XianBodies", 10)).install(STEPS, X.arcs) end); if not bok then warn("XianBodies: " .. tostring(be)) end end          -- part 44: 25 bodies, 75 arcs, the world-child's move
 	do local rok, re = pcall(function() return require(RS.XianRealms).installGeneral(STEPS) end); if not rok then warn("XianRealms.general: " .. tostring(re)) end end          -- part 44: realm choices on the main road
 	local ok9, e9 = pcall(function() return require(RS:WaitForChild("XianWeb")).install(STEPS, X.arcs) end); if not ok9 then warn("XianWeb: " .. tostring(e9)) end          -- v28: every arc crosses two others
 	local ok10, e10 = pcall(function() return require(RS.XianWeb).widen(STEPS) end); if not ok10 then warn("XianWeb.widen: " .. tostring(e10)) end          -- v28: three ways on, everywhere

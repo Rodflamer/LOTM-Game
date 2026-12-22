@@ -77,7 +77,7 @@ dark = {
 M.KARMA = { good = { 3, 6 }, neutral = { 0, 0 }, dark = { -6, -3 } }
 local function tone(k) k = k or 0; return k > 0 and "good" or k < 0 and "dark" or "neutral" end
 local function skip(s, id)
-	return type(s) ~= "table" or rawget(s, "deep") or s.ending or s.badEnding or s.crossroads or s.isHub or s.isVariantNode or s.stub or s.location == "void" or s.location == "real_world"
+	return type(s) ~= "table" or rawget(s, "deep") or s.onlyWritten or s.ending or s.badEnding or s.crossroads or s.isHub or s.isVariantNode or s.stub or s.location == "void" or s.location == "real_world"
 		or id == "pregame" or tostring(id):sub(1, 7) == "pm_pro_"
 end
 local function owedOf(s) local t = {}; for _, c in ipairs(s.choices or {}) do if not c.side and not c.genEntry and c.leadsTo and c.leadsTo ~= "__return" and not c.setPath then table.insert(t, c) end end; return t end
