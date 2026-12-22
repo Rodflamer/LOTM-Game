@@ -2,20 +2,21 @@
 local fs, luau = require("@lune/fs"), require("@lune/luau")
 local mods, children = {}, {}
 local function inst(n) return { Name = n, IsA = function(_, c) return c == "ModuleScript" end } end
-for _, n in { "XianCore", "XianArcs", "XianArcs2", "XianArcs3" } do table.insert(children, inst(n)) end
+for _, n in { "XianCore", "XianArcs", "XianArcs2", "XianArcs3", "XianArcs7", "XianArcs8", "XianArcs9" } do table.insert(children, inst(n)) end
 local RS = { GetChildren = function() return children end, WaitForChild = function(_, n) return inst(n) end }
 RS.XianPanels = inst("XianPanels")
+setmetatable(RS, { __index = function(_, k) if type(k) == "string" and k:match("^Xian") then return inst(k) end; if type(k) == "string" and k:match("^Input") then return { Connect = function() end } end end })
 local game_ = { GetService = function() return RS end, ReplicatedStorage = RS }
 local env
 local function load_(p) return luau.load(fs.readFile(p), { environment = env, debugName = p })() end
-env = setmetatable({ game = game_, require = function(i) if i.Name == "XianPanels" then return { count = function() end } end; if not mods[i.Name] then mods[i.Name] = load_("new/" .. i.Name .. ".luau") end return mods[i.Name] end, Color3 = { fromRGB = function() return {} end, new = function() return {} end }, Enum = setmetatable({}, { __index = function() return setmetatable({}, { __index = function() return {} end }) end }), Instance = {}, UDim = {}, UDim2 = {}, warn = warn, typeof = typeof }, { __index = getfenv and _G or nil })
+env = setmetatable({ script = { Parent = RS }, game = game_, require = function(i) if i.Name == "XianPanels" then return { count = function() end } end; if not mods[i.Name] then mods[i.Name] = load_("new/" .. i.Name .. ".luau") end return mods[i.Name] end, Color3 = { fromRGB = function() return {} end, new = function() return {} end }, Enum = setmetatable({}, { __index = function() return setmetatable({}, { __index = function() return {} end }) end }), Instance = {}, UDim = {new=function() return {} end}, UDim2 = {new=function() return {} end, fromScale=function() return {} end, fromOffset=function() return {} end}, Vector2 = {new=function() return {} end, zero={}}, Vector3 = {new=function() return {} end}, CFrame = {new=function() return {} end}, TweenInfo = {new=function() return {} end}, Random = {new=function() return {} end}, warn = warn, typeof = typeof }, { __index = getfenv and _G or nil })
 for _, k in { "math", "string", "table", "pairs", "ipairs", "next", "type", "tostring", "tonumber", "pcall", "select", "print", "assert", "error", "setmetatable", "bit32", "os", "utf8" } do env[k] = ({ math = math, string = string, table = table, pairs = pairs, ipairs = ipairs, next = next, type = type, tostring = tostring, tonumber = tonumber, pcall = pcall, select = select, print = print, assert = assert, error = error, setmetatable = setmetatable, bit32 = bit32, os = os, utf8 = utf8 })[k] end
 local X = load_("new/XianStoryX.luau")
 local Core = env.require(inst("XianCore"))
 local STEPS = {}
-for _, f in { "XianStory", "XianStory2", "XianStory3", "XianStory110", "XianStory116" } do
-	local ok, m = pcall(load_, "src/" .. f .. ".luau")
-	if ok and m.STEPS then for id, s in m.STEPS do s.id = s.id or id; STEPS[id] = s end else print("skip", f, tostring(m):sub(1, 80)) end
+for _, f in require("./storyfiles")() do          -- every XianStory file, so no act can be left out
+	local ok, m = pcall(load_, f)
+	if ok and m.STEPS then for id, s in m.STEPS do s.id = s.id or id; STEPS[id] = s end else error("could not load " .. f .. ": " .. tostring(m)) end
 end
 X.install(STEPS)
 local total, arcsN = 0, #X.arcs.list
@@ -35,7 +36,7 @@ for id in X.arcs.STEPS do if not inc[id] and not st[id] then table.insert(bad, "
 print(("steps %d, arcs %d, arc chapters %d, echoes %d; flags set %d, read but never set: %s; set but unread %d; bad: %s"):format(total, arcsN, (function() local n = 0 for _ in X.arcs.STEPS do n += 1 end return n end)(), #X.arcs.echoes, (function() local n = 0 for _ in flagsSet do n += 1 end return n end)(), table.concat(missing, ","), unread, table.concat(bad, " ")))
 local paths = { "beast", "demon", "human", "architect", "weaver", "none", "hybrid" }
 local seen, stuck, stuckAt, fates, lens, echoN, sigs, per = {}, 0, {}, {}, 0, 0, {}, {}
-local N = 700
+local args = require("@lune/process").args; local N = tonumber(args[1]) or 700; math.randomseed(tonumber(args[2]) or os.time())          -- lune run test/bot.luau <lives> <seed>
 for n = 1, N do
 	local p = paths[(n - 1) % #paths + 1]
 	local G = { path = p == "hybrid" and "beast" or p, hybridPath = p == "hybrid" and "beast_human" or nil, hybridLevel = 5, flags = {}, karma = 0, majorRealm = 0, minorRealm = 0, qi = 0, hpMax = 50, spiritStones = 1e6, insightMax = 50, reincarnations = n % 9, nirvanas = n % 5, pathsExperienced = {}, weapon = { rarity = "Epic", weaponType = "sword" }, bloodline = { rarity = "Rare", name = "x" }, talent = 500, body = {} }

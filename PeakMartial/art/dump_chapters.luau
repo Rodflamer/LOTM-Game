@@ -14,9 +14,9 @@ for _, k in { "math", "string", "table", "pairs", "ipairs", "next", "type", "tos
 local X = load_("new/XianStoryX.luau")
 local Core = env.require(inst("XianCore"))
 local STEPS = {}
-for _, f in { "XianStory", "XianStory2", "XianStory3", "XianStory110", "XianStory116" } do
-	local ok, m = pcall(load_, "src/" .. f .. ".luau")
-	if ok and m.STEPS then for id, s in m.STEPS do s.id = s.id or id; STEPS[id] = s end else print("skip", f, tostring(m):sub(1, 80)) end
+for _, f in require("../test/storyfiles")() do          -- every XianStory file, so no act can be left out
+	local ok, m = pcall(load_, f)
+	if ok and m.STEPS then for id, s in m.STEPS do s.id = s.id or id; STEPS[id] = s end else error("could not load " .. f .. ": " .. tostring(m)) end
 end
 X.install(STEPS)
 local total, arcsN = 0, #X.arcs.list

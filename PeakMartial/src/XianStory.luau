@@ -1,6 +1,6 @@
 -- v116 (cache-bust: 2026-04-30)
 -- ═══════════════════════════════════════════════════════════════════════════════
--- XianStory — Main Story Module for Xian: Path of Cultivation
+-- XianStory — Main Story Module for Peak Martial (the god of this world is Xian)
 -- All story steps, three karma variants (Neutral / Good / Evil), clan branches,
 -- realm-gated choices, and cultivation-aware branching.
 -- No endings are decided — only branching paths.
@@ -2477,7 +2477,7 @@ S.world_after = {
 }
 
 S.epilogue = {
-	id="epilogue", title="Path of Cultivation — Continuing",
+	id="epilogue", title="The Path Continues",
 	desc="The main story is complete. Your cultivation continues.",
 	logTitle="The Road Continues",
 	logText="Xian speaks once more."..NL2c..NL2c.."'You arrived looking for a game. You found a world in need of exactly the kind of person who arrives without a plan and figures it out as they go.'"..NL2c..NL2c.."'Was this arranged?'"..NL2c..NL2c.."'No. I found you. You were appropriate. That is all.'"..NL2c..NL2c.."'Did you know it would work out?'"..NL2c..NL2c.."'No. I hoped. Even gods hope. It is one of the few things we share with mortals.'"..NL2c..NL2c.."It fades."..NL2c..NL2c.."Your cultivation continues. There are more realms. More stages. The formation needs you strong."..NL2c..NL2c.."The road ahead is longer than the road behind."..NL2c..NL2c.."You begin.",

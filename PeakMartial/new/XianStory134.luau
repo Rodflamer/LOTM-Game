@@ -4,7 +4,7 @@
 --    which leads on to the next act. XianBridges.REWIRE points the old choices here and copies the act's flags.
 -- 2. Long runs where every choice led to the same next chapter now split: the eastern range, the voice under the
 --    seal, the no-sect trail, the outside pressure on the Abyss thread, the dreaming village, the abandoned camp.
--- Loaded by name (XianStory%d+). Choices whose leadsTo is filled in by XianBridges.install are marked "@next".
+-- Loaded by name (XianStory%d+). Source of truth: LOTM-Game repo, PeakMartial/new/XianStory134.luau
 local P = "\n\n"
 local S = {}
 local function ch(id, loc, title, desc, text, choices)
@@ -32,13 +32,13 @@ end
 rest(20, "a21_entry", "reliquary_terraces", "A Camp Below the Terraces",
 	"You do not get far. Riv finds a hollow out of the wind a few li down the south road, where a spring runs warm and the lamps of the Terraces still show on the ridge behind you." .. P ..
 	"For six days you sit with what the Archive told you. Mercy and control, woven into one cloth. Every time you close your eyes the threads of the world rearrange themselves into that pattern, and every time you open them the pattern is still there." .. P ..
-	"On the seventh morning Riv saddles the horses without being asked. 'Whenever you are ready,' he says. 'The south is not going anywhere. Though I would not swear to that, with this south.'",
-	"Ask Riv why he never asks questions", "He has been at your side since the north and you know almost nothing about him.",
-	"Riv laughs, then stops laughing. 'Because I asked one once,' he says. 'Of a man who carried something heavier than he could tell me about. He told me anyway. It killed him, the telling. Not the thing. The telling.'" .. P ..
-	"He pokes the fire. 'So I wait. If you want me to know, I will know. If you do not, I will still hold the horses.'" .. P ..
+	"On the seventh morning Riv saddles the horses without being asked. 'Whenever you are ready,' she says. 'The south is not going anywhere. Though I would not swear to that, with this south.'",
+	"Ask Riv why she never asks questions", "She has been at your side since the north and you know almost nothing about her.",
+	"Riv laughs, then stops laughing. 'Because I asked one once,' she says. 'Of a man who carried something heavier than he could tell me about. He told me anyway. It killed him, the telling. Not the thing. The telling.'" .. P ..
+	"She pokes the fire. 'So I wait. If you want me to know, I will know. If you do not, I will still hold the horses.'" .. P ..
 	"Above you the hymn on the Terraces changes key, very slightly, the way it has every night since you left.",
-	{ "Tell him one true thing about the Archive", "Not all of it. One thing.", 6, "You told Riv one true thing, and he kept it." },
-	{ "Thank him, and keep your silence", "Some things are lighter shared. This is not one.", 0, "You kept your silence, and Riv held the horses anyway." })
+	{ "Tell her one true thing about the Archive", "Not all of it. One thing.", 6, "You told Riv one true thing, and she kept it." },
+	{ "Thank her, and keep your silence", "Some things are lighter shared. This is not one.", 0, "You kept your silence, and Riv held the horses anyway." })
 
 rest(25, "a26_entry", "sealed_throne_antechamber", "Air That Moves",
 	"You sit on the top stair of the antechamber with your back against the cold stone and let ordinary air move across your face until it stops feeling like a miracle." .. P ..
@@ -62,7 +62,7 @@ rest(27, "a28_entry", "monastery_of_nine_names", "Below the Nine Words",
 	{ "Say nothing, and stay", "Staying is the answer.", 4, "You said nothing on the tea terrace, and stayed beside Dawei until dark." })
 
 rest(28, "a29_entry", "shifting_third_archive", "A Camp at the Edge of the Stillness",
-	"You make camp just outside the Third Archive, where the stillness begins. Riv swears the tents will not be in the same place tomorrow. In the morning they are, which frightens him more." .. P ..
+	"You make camp just outside the Third Archive, where the stillness begins. Riv swears the tents will not be in the same place tomorrow. In the morning they are, which frightens her more." .. P ..
 	"The construct does not come out to you. But at night you feel its regard resting on the camp, careful and curious, the way a deer watches a fire from the treeline." .. P ..
 	"Your cultivation settles here in a way it has not since the north. Something in the Archive is holding still so that you can.",
 	"Walk into the stillness alone at night", "Meet it without the company watching.",
@@ -98,7 +98,7 @@ rest(32, "a33_entry", "last_reliquary", "Before the Last Road",
 	"You do not walk the last road yet. You sit in the doorway with your companions and cultivate in the new air, and for the first time on the whole expedition nobody is waiting for anything." .. P ..
 	"Bai Feng counts the company twice, the way she has every night since the east, and this time gets the number she wanted.",
 	"Ask the company where they will go", "After. When there is an after.",
-	"Riv wants a house with a door that stays where he put it. Kessen wants a library with no sealed books in it. Wei Lan wants to see the ironwood grow back, and Dawei wants to cook his mother's recipes badly for people who will be polite about it." .. P ..
+	"Riv wants a house with a door that stays where she put it. Kessen wants a library with no sealed books in it. Wei Lan wants to see the ironwood grow back, and Dawei wants to cook his mother's recipes badly for people who will be polite about it." .. P ..
 	"Bai Feng does not answer for a long time. Then: 'Wherever you go. If that is allowed.'" .. P ..
 	"They all look at you.",
 	{ "'It is allowed. All of it.'", "Every one of those afters.", 8, "In the doorway of the Last Reliquary you promised the company their afters." },

@@ -22,6 +22,32 @@ Rules:
 
 ---
 
+## 2026-12-21  v28 part 50: late story files in the repo, wider offline checks (place v827)
+
+### Bugs
+- At the end of Act 20 and in one Act 28 chapter, a realm choice took the road without marking it as taken. It marks it now (XianStoryX.shareLocks).
+- Main story Acts 17 to 33 were never in the painting queue, because the queue was built from a chapter list without them. They are included from now on (art/dump_chapters.luau).
+- The play-through bot had stopped running after earlier changes; it runs again (test/bot.luau).
+
+### Polish
+- XianStory117 to XianStory133 (Acts 17 to 33) are now in the repo, byte for byte the same as Studio. The older repo copies of XianStory, XianStory116 and XianStory134 are up to date too.
+- The offline checks load every XianStory file by themselves, and stop with an error if one does not load (test/storyfiles.luau).
+- New check, about 2 seconds: `lune run test/story_check.luau` looks for broken links, dead ends, choices that skip a locked road, and writer's notes left in the story.
+
+### Checked
+- story_check: 43,345 chapters, passes, all of Acts 16 to 33 present.
+- Will test at stages 1, 4 and 9 over 43,238 chapters: 0 errors.
+- The same lock check inside Studio: 60 decisions, no choice skips a lock, no broken links.
+- Bot: 120 lives, none stuck in a main story chapter. It does not walk Acts 16 to 33, since the road into Act 16 is added by XianGame at start.
+- Not played again on screen after this change.
+
+### Watch out
+- Save data unchanged.
+- Correction to part 49: Act 16 was in the headless tests, in an older version. Only Acts 17 to 33 were missing.
+- The ink screen modules (XianInk, XianInkStory, XianInkShell, XianInkSkin, XianInkPages, XianHub) are still only in the place, and the repo's XianStoryX and XianMind lack their ink parts.
+
+---
+
 ## 2026-12-21  v28 part 49: late story playtest, Acts 16 to 33 (place v826)
 
 ### Bugs

@@ -1002,7 +1002,7 @@ function X.shareLocks(STEPS)
 			local road, k = {}, 0
 			for _, c in ipairs(s.choices) do if c.major and c.lockFlag and c.leadsTo and not extra(c) and not road[c.leadsTo] then road[c.leadsTo] = c; k += 1 end end
 			if k >= 2 then for i = #s.choices, 1, -1 do local c = s.choices[i]; if extra(c) and road[c.leadsTo] then table.remove(s.choices, i) end end end          -- "Take notes" must never decide the story
-			if k >= 2 then for _, c in ipairs(s.choices) do
+			if k >= 1 then for _, c in ipairs(s.choices) do
 				local o = c.leadsTo and road[c.leadsTo]
 				if o and c ~= o and not c.lockFlag then
 					c.lockFlag, c.locksOut, c.major = o.lockFlag, o.locksOut, true

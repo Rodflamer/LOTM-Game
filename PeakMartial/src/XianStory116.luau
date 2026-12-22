@@ -358,4 +358,77 @@ S.a16_trace_lean = {
   logText="Bai Feng kneels in the middle of the old road and lets the wall down — not all at once, but like a woman lowering herself into cold water. You see the moment the lean takes hold of her attention: her breath catches, her open hands tremble, and her eyes track something across the southern sky that is not in the sky at all."..NL..NL.."\"South,\" she breathes, \"and west of south. Past three kingdoms — the river one, then the dry one, then a kingdom of salt. It's under water. Drowned. There's a city over it that doesn't know what it's standing on.\" Her voice steadies into something almost not her own. \"I can hold the bearing. I'll know it from anywhere now. It's written in me.\""..NL..NL.."That last sentence is the cost. When she finally surfaces and the wall comes back up, something has changed in her face — a faint, permanent tilt of attention toward the south, like a compass needle that will never again point quite true to anything else. She has the bearing. The bearing has a piece of her. \"It knows my name now,\" she says, trying to make it light and failing. \"Fair's fair. I know its bearing. We just have to reach it before it gets bored of being patient.\"",
   location="old_pilgrim_road",
   choices={
-    {title="\"I'm sorry. You won't carry this alone.\"", desc="Promise to share 
+    {title="\"I'm sorry. You won't carry this alone.\"", desc="Promise to share the weight of what she took on", leadsTo="a16_baifeng_after", flag="a16_promise_share", karma=4,
+     recap="You apologized to Bai Feng for the hook and swore she would not carry the reading's cost alone."},
+    {title="\"Good. Now we have a destination. Back to town.\"", desc="Take the bearing and move on, cost noted", leadsTo="a16_hub", flag="a16_took_bearing", karma=-3,
+     gate=function(G) return G.flags and not G.flags.a16_left end,
+     recap="You took the hard-won bearing and pressed on, leaving the cost to Bai Feng to bear."},
+  },
+}
+
+S.a16_baifeng_after = {
+  id="a16_baifeng_after", act=16, seq=7, lane=2,
+  title="A Piece of Her",
+  branchName="The Weight Shared",
+  branchDesc="In the aftermath of the reading, you and Bai Feng make a quiet pact about the hook in her — naming it so it cannot grow in the dark.",
+  desc="You and Bai Feng make a pact to name and watch the hook the reading left in her.",
+  logTitle="Named, So It Cannot Hide",
+  logText="You sit with her on the cold flagstones until her breathing is wholly her own again. The south still tugs at her — you can see it in the way her gaze keeps drifting — but it is no longer pulling her under."..NL..NL.."\"Tell me when it gets louder,\" you say. \"Every time. Even when it's embarrassing. Even when it sounds like your own idea.\" She nods, and you both understand the bargain: a hook hidden grows; a hook named can be watched. It is not a cure. It is the only protection you can actually offer — to be a second pair of eyes on her own mind."..NL..NL.."\"It's strange,\" Bai Feng says as you start back down toward the lights of Lanqiao. \"I'm afraid of it, and I've never wanted to reach a place so much in my life. I can't tell anymore where the wanting stops being mine.\" She manages a real smile, small and tired. \"That's the job now, isn't it. You watch me. I'll watch the bearing. And we go south together before the thing that's calling decides patience was a mistake.\"",
+  location="lanqiao_river_town",
+  choices={
+    {title="Return to Lanqiao with the bearing and the pact", desc="Back to the hub", leadsTo="a16_hub", flag="a16_bf_after_done",
+     recap="You and Bai Feng returned to Lanqiao bound by a pact to watch the hook, the bearing now yours."},
+  },
+}
+
+S.a16_baifeng_spared = {
+  id="a16_baifeng_spared", act=16, seq=5, lane=4,
+  title="The Wall Held",
+  branchName="A Friend Kept Whole",
+  branchDesc="You refuse to let the lean read Bai Feng. You lose the precise bearing for now, but she comes off the road herself, and that mattered more.",
+  desc="You spare Bai Feng the reading — losing the exact bearing, keeping her whole.",
+  logTitle="Compass Pointing Home",
+  logText="\"Build the wall back,\" you tell her, and you stay with her while she does it — talking about nothing, about the temple cats, about the slow water, anything to give her attention somewhere to be that is not the south. Slowly, the strain leaves her face. The lean is still there, faint and patient, but it is outside her again, on the far side of a door she has shut."..NL..NL.."\"We don't have the exact bearing,\" she admits, almost guilty. \"Only that it's south and far. We'll have to find the Second Archive the slow way, with maps and rumor and Shan's records and our own two feet.\""..NL..NL.."\"Then that's how we'll find it,\" you say, and she lets out a breath she seems to have been holding for days. Whatever the south is, you will go to it with Bai Feng beside you as herself — not as a needle dragged half out of true. It is a slower start. It may cost you in the kingdoms, where every day of lead matters. But she is whole, and on the long road south you suspect that will turn out to have been the wise economy, not the soft one.",
+  location="lanqiao_river_town",
+  choices={
+    {title="Return to Lanqiao, the bearing unread", desc="Back to the hub, your friend intact", leadsTo="a16_hub", flag="a16_spared_done",
+     recap="You returned with Bai Feng whole and the bearing unread, trusting the slow way to find the Archive."},
+  },
+}
+
+-- ─────────────────────────────────────────────────────────────────────────────────────────────
+-- CONVERGENCE: DEPARTURE
+-- ─────────────────────────────────────────────────────────────────────────────────────────────
+S.a16_departure = {
+  id="a16_departure", act=16, seq=8, lane=3,
+  title="Casting Off",
+  branchName="Leaving the Healed North",
+  branchDesc="However you have chosen to leave, the moment of departure is the same: Lanqiao at your back, the mortal kingdoms ahead, and the lean drawing you on.",
+  desc="You leave Lanqiao — by whatever means and at whatever cost you chose — and turn south.",
+  logTitle="The Threshold Crossed",
+  logText="There is a particular silence to leaving a place you have saved. The town does not cheer. A few people lift a hand from a doorway; a monk rings the temple bell once, low, the way it is rung for travelers and the dead. Whatever you have decided — records carried or records sealed, hull chartered or road chosen, bearing read or friend spared — you carry the weight of that decision down to the water with you, and it changes the shape of the goodbye."..NL..NL.."Shan looks back once at the temple on the hill, and his face is unreadable. Bai Feng faces resolutely south. Xian stands at the prow like a figurehead carved by someone who had seen too much. The current takes the hull, the stone bridge slides astern, and Lanqiao — the last threshold that felt like home — folds into the river-haze behind you."..NL..NL.."\"It was never finished,\" Xian says quietly, to the water more than to you. \"That is the thing no one tells you about saving a world. You do not get to be there for the rest of it. You only get to choose which unfinished thing you leave to go and finish next.\" The river widens. The north releases you. The south, patient and drowned and waiting, draws you on.",
+  location="ninefold_ferry_docks",
+  nextStep="a16_exit",
+}
+
+-- ─────────────────────────────────────────────────────────────────────────────────────────────
+-- SPINE: EXIT
+-- ─────────────────────────────────────────────────────────────────────────────────────────────
+S.a16_exit = {
+  id="a16_exit", act=16, seq=9, lane=3,
+  title="The Mortal Kingdoms Ahead",
+  branchName="Into the South",
+  branchDesc="Lanqiao is behind you and the first mortal kingdom rises out of the haze ahead. The Archives Beyond truly begin here.",
+  desc="The north is behind you; the mortal kingdoms and the Second Archive lie ahead.",
+  logTitle="Downriver",
+  logText="By the second day the country has changed. The terraced hills of the north flatten into broad mortal farmland, and the weave thins — out here, away from the temple and the Throne, the world is just the world, made of dirt and weather and people who have never heard the word Architect. The lean is the only thing that still feels like home, and it pulls steady and true toward a horizon you cannot yet see over."..NL..NL.."Somewhere ahead lies the first of the mortal kingdoms, and beyond it the dry kingdom, and beyond that — if Bai Feng's reading holds, or if Shan's records prove out, or simply if the lean does not lie — a kingdom of salt with a drowned city standing unknowing on the roof of the Second Archive. The work you came into this world to do is not over. It has only changed its name and moved south."..NL..NL.."You came here as someone the world needed once and might never need so badly again. You are leaving that comfortable certainty behind on the river with everything else. Whatever the Architects meant — mercy, control, or a test — the next answer is downriver, and you are nearly there.",
+  location="ninefold_ferry_docks",
+  nextStep="a17_entry",
+  choices={
+    {title="Press on toward the first mortal kingdom", desc="Continue the journey south into Act 17", leadsTo="a17_entry", flag="a16_into_act17", major=true,
+     recap="You pressed on past the edge of the healed north, into the mortal kingdoms and the Archives beyond."},
+  },
+}
+
+M.STEPS = S
+return M
