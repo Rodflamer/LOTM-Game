@@ -168,7 +168,12 @@ function Cin.play(S, step, o)
 	local pg = lp:WaitForChild("PlayerGui")
 	local old = pg:FindFirstChild("XianCinema"); if old then old:Destroy() end
 	local sg = mk("ScreenGui", pg, { Name = "XianCinema", IgnoreGuiInset = true, DisplayOrder = 60, ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling })
-	local root = mk("Frame", sg, { Size = U(1, 0, 1, 0), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 1, BorderSizePixel = 0, Active = true })
+	pcall(function()          -- v28 part 48: the same lettering as the rest of the game
+		local fam = require(RS:WaitForChild("XianInk", 5)).FAMILY
+		local R, B = Font.new(fam, Enum.FontWeight.Regular), Font.new(fam, Enum.FontWeight.Bold)
+		sg.DescendantAdded:Connect(function(t) if t:IsA("TextLabel") or t:IsA("TextButton") then t.FontFace = t.Font == Enum.Font.Gotham and R or B; t.TextSize = math.floor(t.TextSize * 1.12 + 0.5) end end)
+	end)
+	local root = mk("Frame", sg, { Name = "Root", Size = U(1, 0, 1, 0), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 1, BorderSizePixel = 0, Active = true })
 	tw(root, 0.35, { BackgroundTransparency = 0 })
 	local qte = o.qte
 	local tint = qte and C3(150, 20, 20) or nil
@@ -228,6 +233,7 @@ function Cin.play(S, step, o)
 	task.delay(1.9, function()
 		if not alive then return end
 		tw(card, 0.6, { Position = U(0.5, 0, 0.2, 0) })
+		if o.read and qte then moment() return end          -- v28 part 48: you have just read the chapter, so the clock is next
 		panel.Visible = true; show()
 	end)
 	-- the crossroads: the clock starts once the scene is read
@@ -238,7 +244,11 @@ function Cin.play(S, step, o)
 			local flash = mk("Frame", root, { Size = U(1, 0, 1, 0), BackgroundColor3 = RED, BackgroundTransparency = 0.35, BorderSizePixel = 0, ZIndex = 8 }); tw(flash, 0.5, { BackgroundTransparency = 1 })
 		end
 		local box
-		if qte then box = mk("Frame", root, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.56, 0), Size = U(0.62, 0, 0.6, 0), BackgroundTransparency = 1, ZIndex = 6 })
+		local tall = root.AbsoluteSize.Y          -- v28 part 48: on a phone the roads take the title's place and share the height there is
+		local short = qte and tall < 600
+		local rowH = 62
+		if short then card.Visible = false; local n = 0; for _, d in ipairs(q.cards) do if not d.c.timeout then n += 1 end end; rowH = math.clamp(math.floor((tall * 0.8 - 54) / math.max(1, n)) - 8, 36, 54) end
+		if qte then box = mk("Frame", root, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, short and 0.5 or 0.56, 0), Size = U(short and 0.78 or 0.62, 0, short and 0.8 or 0.6, 0), BackgroundTransparency = 1, ZIndex = 6 })
 		else          -- v28: cinematic mode can have many roads, so they scroll, and the title card makes room
 			card.Visible = false
 			box = mk("ScrollingFrame", root, { AnchorPoint = V2(0.5, 1), Position = U(0.5, 0, 0.97, 0), Size = U(0.46, 0, 0.5, 0), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 6, CanvasSize = U(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 4, ScrollBarImageColor3 = GOLD })
@@ -267,15 +277,16 @@ function Cin.play(S, step, o)
 				local open = d.st == "open"
 				local k = c.karma or 0
 				local col = not open and C3(70, 66, 80) or k <= -15 and C3(200, 60, 60) or k >= 15 and C3(230, 190, 90) or C3(200, 200, 215)
-				local small = not qte          -- v28: in cinematic mode the choices are small and low, so the painting stays the scene
-				local b = mk("TextButton", box, { LayoutOrder = i, Size = U(1, 0, 0, small and 44 or 62), BackgroundColor3 = C3(14, 10, 16), BackgroundTransparency = 0.15, AutoButtonColor = open, Text = "", ZIndex = 6 }); corner(b, 10)
+				local small = short or not qte          -- v28: in cinematic mode the choices are small and low, so the painting stays the scene
+				local big = short and rowH >= 48          -- a phone with room to spare
+				local b = mk("TextButton", box, { LayoutOrder = i, Size = U(1, 0, 0, short and rowH or small and 44 or 62), BackgroundColor3 = C3(14, 10, 16), BackgroundTransparency = 0.15, AutoButtonColor = open, Text = "", ZIndex = 6 }); corner(b, 10)
 				mk("UIStroke", b, { Color = col, Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border })
 				mk("UIPadding", b, { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) })
-				local tl = mk("TextLabel", b, { Size = U(1, 0, 0, small and 18 or 26), Position = U(0, 0, 0, small and 5 or 6), BackgroundTransparency = 1, Text = c.title, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = col, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 7 })
-				if small then mk("UITextSizeConstraint", tl, { MaxTextSize = 15 }) end
+				local tl = mk("TextLabel", b, { Size = U(1, 0, 0, big and 22 or small and 18 or 26), Position = U(0, 0, 0, small and 5 or 6), BackgroundTransparency = 1, Text = c.title, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = col, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 7 })
+				if small then mk("UITextSizeConstraint", tl, { MaxTextSize = big and 20 or 15 }) end
 				local sub = open and ((c.desc or ""):match("^[^%.!?]*[%.!?]") or c.desc or "") or ("Needs: " .. tostring(d.cwhy or "something you are not"))
-				local sl = mk("TextLabel", b, { Size = U(1, 0, 0, small and 15 or 22), Position = U(0, 0, 0, small and 25 or 34), BackgroundTransparency = 1, Text = sub, Font = Enum.Font.Gotham, TextScaled = true, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 7 })
-				if small then mk("UITextSizeConstraint", sl, { MaxTextSize = 12 }) end
+				local sl = mk("TextLabel", b, { Size = U(1, 0, 0, big and 18 or small and 15 or 22), Position = U(0, 0, 0, big and 28 or small and 25 or 34), BackgroundTransparency = 1, Text = sub, Font = Enum.Font.Gotham, TextScaled = true, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 7 })
+				if small then mk("UITextSizeConstraint", sl, { MaxTextSize = big and 15 or 12 }) end
 				b.Position = U(0, 0, 0, 30); b.BackgroundTransparency = 1; tw(b, 0.25 + i * 0.05, { BackgroundTransparency = 0.15 })
 				if open then b.MouseButton1Click:Connect(function() pick(d) end) end
 			end

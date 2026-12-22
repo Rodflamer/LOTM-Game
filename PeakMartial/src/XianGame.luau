@@ -2746,7 +2746,7 @@ local function mkChoice(par,title,desc,karmaEffect,onClick,isMajor)
 	if isMajor then
 		local badge=Instance.new("TextLabel"); badge.BackgroundTransparency=1; badge.TextSize=10; badge.Font=Enum.Font.GothamBold
 		badge.TextColor3=C.gold; badge.TextXAlignment=Enum.TextXAlignment.Left
-		badge.Size=UDim2.new(1,0,0,13); badge.Text="★ MAJOR CHOICE — This decision shapes your story permanently"; badge.Parent=f
+		badge.Size=UDim2.new(1,0,0,13); badge.Text="★ MAJOR CHOICE: shapes your story for good"; badge.Parent=f
 	end
 	local tl=Instance.new("TextLabel"); tl.BackgroundTransparency=1; tl.TextSize=14; tl.Font=Enum.Font.GothamBold
 	tl.TextColor3=isMajor and C.gold or CA; tl.TextXAlignment=Enum.TextXAlignment.Left; tl.TextWrapped=true

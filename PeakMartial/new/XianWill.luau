@@ -250,6 +250,7 @@ function W.choices(G, step)
 			local c = shut or open
 			if c then
 				main = mk(shut and "force" or "hold", h, c.leadsTo, { karma = c.karma, flag = c.flag, cross = c.cross, major = c.major, tag = c.tag })
+				main.desc = shut and "This road is shut to you. Open it anyway." or "Hold nothing back, and mean it."
 				main.title = (shut and "WILL: Force it.  " or "WILL: With everything you have.  ") .. tostring(c.title)
 				main.recap = ((c.recap or c.desc or "") ~= "" and ((c.recap or c.desc) .. NL .. NL) or "") .. main.recap
 				r = nil
@@ -266,6 +267,7 @@ function W.choices(G, step)
 			end
 			if best then
 				main = mk("force", h, best.leadsTo, { karma = best.karma, flag = best.flag, lockFlag = best.lockFlag, fx = best.fx, tag = best.tag, fight = best.fight })
+				main.desc = "This road is shut to you. Open it anyway."
 				main.title = "WILL: Force it.  " .. tostring(best.title)
 				main.recap = ((best.recap or best.desc or "") ~= "" and ((best.recap or best.desc) .. NL .. NL) or "") .. main.recap
 			end

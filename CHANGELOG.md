@@ -22,6 +22,31 @@ Rules:
 
 ---
 
+## 2026-12-21  v28 part 48: phone layout, timed crossroads (place v820)
+
+### Bugs
+- On phones the story screen, menu and quiz were drawn about half size (choice rows 21 px, menu rows 23 px). Screens under 600 px tall now draw larger: choice rows 38 px, menu rows 39 px (XianInk.makeRoot, XianInkStory, XianHub, XianMind.quizInk).
+- The choice list had no working height limit (Roblox's automatic sizing ignores a maximum). It now stops under the title, scrolls, and says "Scroll for more" (XianInkStory).
+- The game could turn to portrait, where the text would be unreadable. Locked to landscape (StarterGui.ScreenOrientation).
+- Spoken lines written in single quotes got a deed's ending ("...before they arrive.", as gently as you can). They now get a spoken one (XianMind.voice).
+- The MAJOR CHOICE label ran off its card on a phone; shortened (XianGame).
+
+### Polish
+- "Face the moment" from the story screen goes straight to the clock instead of paging through the chapter you just read (XianCinema, XianInkShell).
+- The cinema screen uses the game's own lettering, and its cards fit a phone (XianCinema).
+- Will cards that force or commit to a road have a line of description (XianWill).
+- Gentle characters' wording rewritten, and left off deeds it does not suit (XianMind).
+
+### Checked
+- In Studio on a test save, with the ink screens sized to 844x390: hub, menu, story, quiz and the timed crossroads. 74 chapters at PC, 844x390 and 667x375: nothing overlaps, and "Scroll for more" shows only when there is more. No errors.
+- The clock running out at a crossroads leads on to the "do nothing" road.
+- Headless Will test over all 42,726 chapters: 0 errors, as before.
+- Not tested: a real phone (touch, notch, speed). Choice rows are 37 to 40 px, a little under the usual 44.
+
+### Watch out
+- Save data unchanged.
+- XianInk, XianInkStory, XianHub and XianInkShell exist only in the place, not in this repo, so their part of this change is only in place v820.
+
 ## 2026-12-21  v28 part 47: Will playtest, two fixes (place v815)
 
 ### Bugs

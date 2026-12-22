@@ -264,7 +264,7 @@ local VOICE = {
 	zealot = { q = { any = { "With conviction: ", "As if it were scripture: " } }, a = { any = { ", certain it is right", ", without a flicker of doubt" } } },
 	schemer = { q = { any = { "With a pleasant smile: ", "Choosing every word: " } }, a = { any = { ", already two moves ahead", ", smiling the whole time" } } },
 	deranged = { q = { any = { "Giggling: ", "To someone who isn't there: ", "Far too cheerfully: " } }, a = { any = { ", humming", ", because the voices think it's funny", ", grinning at nothing" } } },
-	gentle = { q = { any = { "Softly: ", "As kindly as you can: " } }, a = { any = { ", as gently as you can", ", careful not to hurt anyone" } } },
+	gentle = { q = { any = { "Softly: ", "As kindly as you can: " } }, a = { any = { ", quietly and kindly", ", and hope nobody minds" } } },
 	coward = { q = { any = { "Quietly, ready to run: ", "Very politely: " } }, a = { any = { ", from a safe distance", ", one eye on the way out" } } },
 	glutton = { q = { any = { "Hungrily: ", "Already thinking of the reward: " } }, a = { any = { ", for what it will get you", ", counting the gain" } } },
 	hound = { q = { any = { "Loyally: ", "Standing by your people: " } }, a = { any = { ", for your people", ", shoulder to shoulder" } } },
@@ -295,11 +295,12 @@ function M.voice(G, c, step)
 	local pool
 	if st and h % 2 == 0 then pool = STATEV[st] elseif id then local v = VOICE[id]; pool = v and { q = v.q.any, a = v.a.any } end
 	if not pool or ((h * 7919) // 1009) % (st and 2 or 3) ~= 0 then return t end          -- slight: about one choice in three (one in two once your mind has tipped)
-	if t:sub(1, 1) == "\"" or t:sub(1, 3) == "\u{201C}" then
+	if t:sub(1, 1) == "\"" or t:sub(1, 1) == "'" or t:sub(1, 3) == "\u{201C}" or t:sub(1, 3) == "\u{2018}" then
 		local q = pool.q[((h // 13) % #pool.q) + 1]
 		return q .. t
 	end
 	if t:find("[%?\"]") or #t > 70 then return t end
+	if id == "gentle" and not st then local l = t:lower(); for _, w in ipairs({ "fight", "storm", "shatter", "burn", "strength", "demand", "kill", "destroy", "gentl", "kind", "quiet", "silen", "nothing", "blow", "force" }) do if l:find(w, 1, true) then return t end end end          -- v28 part 48: deeds no gentle word fits
 	local a = pool.a[((h // 13) % #pool.a) + 1]
 	return (t:gsub("[%.!]+$", "")) .. a
 end
