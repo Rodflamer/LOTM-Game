@@ -263,7 +263,7 @@ end
 -- ───────────────────────────── 3. every journey is explained
 local TRAVEL = {
 	apart = { "There is no road to {to}. You stop walking, at some point, and you are there.", "You do not travel to {to} so much as run out of other places.", "The distance folds, politely, and {to} is in front of you.", "One step is on the ground. The next one isn't, quite. This is {to}." },
-	town = { "First a dog, then a wall, then a gate with a bored man leaning on it. {to}.", "People start to walk beside you, then in front of you, then into you. This is {to}.", "The road turns to paving under you, and the paving turns into {to}.",
+	town = { "First a dog, then a wall, then a gate with a bored man leaning on it. Then {to}.", "People start to walk beside you, then in front of you, then into you. This is {to}.", "The road turns to paving under you, and the paving turns into {to}.",
 		"The road fills up as you go: carts, then houses, then noise, until {to} closes around you.", "You smell {to} before you see it: smoke, cooking and too many people." },
 	temple = { "The last part of the way is steps, cut into the mountain by people who wanted the climb to hurt.", "Bells reach you long before {to} does." },
 	wild = { "Nobody has mended this path in years. After the second river there is nothing left of it to mend.", "The last house has a light in it. After that there are no more lights.", "You follow a stream uphill until it is only wet stones, and then you follow the stones.",
@@ -308,6 +308,31 @@ local function explained(st)
 end
 local function area(loc) return tostring(loc or ""):match("^([^_]+)") end
 -- called from go(): fromStep is where you were, st is where the story takes you; detour/returning explain themselves
+-- part 54: a new act opens by saying, in two or three lines, how you got here: your own main choices since the last one
+local OPENED = { "It has been a long road to this place.", "Before anything else, you stop, and look back the way you came.", "So much has happened that you have to lay it out in order, like cards on a table.", "On the way here you go over it once more." }
+local IRREG = { left = 1, gave = 1, took = 1, told = 1, went = 1, let = 1, chose = 1, kept = 1, held = 1, broke = 1, stood = 1, sent = 1, swore = 1, spoke = 1, fought = 1, made = 1, brought = 1, bound = 1, set = 1, sat = 1, rode = 1, stayed = 1, bore = 1, laid = 1, led = 1 }
+function M.recap(G, st, STEPS, fromId)
+	if not st.act or st.arcTitle or G.flags.actAt == st.act then return nil end
+	local first = G.flags.actAt == nil
+	G.flags.actAt = st.act
+	local ch = G.storyFlow and G.storyFlow.choices
+	if first or type(ch) ~= "table" then return nil end
+	local got = {}
+	for id, c in pairs(ch) do
+		local s = STEPS[id]
+		if id ~= fromId and s and s.act and s.act ~= st.act and tonumber(s.act) and tonumber(st.act) and tonumber(s.act) >= tonumber(st.act) - 2 and type(c) == "table" and type(c.recap) == "string" and #c.recap >= 45 and #c.recap <= 175 and not c.recap:find("[{\n]") then
+			local v = c.recap:match("^You (%a+)")
+			if v and (v:find("ed$") or IRREG[v]) and c.recap:find("%.$") then table.insert(got, { s = tonumber(s.act), id = id, t = c.recap, m = math.abs(c.karma or 0) }) end
+		end
+	end
+	if #got < 2 then return nil end
+	table.sort(got, function(a, b) if a.s ~= b.s then return a.s > b.s end if a.m ~= b.m then return a.m > b.m end return a.id < b.id end)          -- the newest act first, then what weighed most
+	local use = { got[1], got[2], got[3] }
+	table.sort(use, function(a, b) if a.s ~= b.s then return a.s < b.s end return a.id < b.id end)
+	local out = { OPENED[hash(tostring(st.id)) % #OPENED + 1] }
+	for _, x in ipairs(use) do table.insert(out, x.t) end
+	return table.concat(out, " ")
+end
 function M.bridge(G, fromStep, st, how, near)
 	if type(st) ~= "table" or type(fromStep) ~= "table" then return nil end
 	local a, b = fromStep.location, st.location

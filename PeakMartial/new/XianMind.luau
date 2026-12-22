@@ -175,7 +175,7 @@ M.DRIFT_TO = { kind = "gentle", cautious = "stoic", greedy = "glutton", social =
 M.STATES = {
 	righteous = { name = "RIGHTEOUS", col = C3(255, 225, 140), calm = { "kind", "humble" }, harm = { "cruel", "deceit" },
 		blurb = "You have chosen the right thing so many times that it has become who you are. People feel it before you speak. Cruelty and lies are now beyond you, except when the whole road turns on them.",
-		lock = "You are Righteous now. You will not act with %s.",
+		lock = "a harder heart. You are Righteous now, and will not act with %s.",
 		lines = { "A mother pulls her child out of your way, then sees your face and lets go of his arm.", "Someone here was waiting for a person like you. They say so, out loud, and are not embarrassed.",
 			"You notice the one person in this place who is being treated unfairly. You always notice now.", "The guards straighten when you pass. Not out of fear. Out of something worse: hope.",
 			"An old monk bows to you and you have no idea why. Then you remember a choice you made months ago, very far from here.", "You feel the weight of being good. It is heavier than you thought, and you carry it anyway.",
@@ -185,7 +185,7 @@ M.STATES = {
 			"An old woman asks you to hold her basket while she ties her shoe. She walks off without counting what is in it." } },
 	unhinged = { name = "UNHINGED", col = C3(235, 70, 90), calm = { "cruel", "reckless" }, harm = { "cautious", "humble" },
 		blurb = "Too much blood, too many lies, too many nights with the voices. Something in you has come loose, and it likes it out here. Caution and humility now cost you dearly; cruelty feels like breathing.",
-		lock = "Something loose in you laughs at the idea of %s.",
+		lock = "a steadier mind. Something loose in you laughs at the idea of %s.",
 		lines = { "You laugh at something nobody else heard. The innkeeper decides not to charge you.", "The trees here are whispering. You answer them. They stop.",
 			"You catch your reflection in a puddle smiling, a second before you do.", "A dog looks at you and walks backwards out of the street.",
 			"Someone says your name and you can't remember, for a moment, whether it is yours.", "You count the people here and decide, quite calmly, the order you would kill them in. Then you smile and say good morning.",
@@ -433,7 +433,139 @@ function M.score(answers)
 	local list = table.clone(M.ORDER); table.sort(list, function(a, b) return sc[a] > sc[b] end)
 	return list[1], list[2], sc
 end
-function M.quiz(S, onDone)          -- part 38: onDone runs after "Go on" (the door choice carries on by itself)
+-- v29 ink UI: the questionnaire is told the way the story is: Xian's own painting fills the screen, the question runs as a
+-- subtitle on the black below, the answers are the story's bullets on the left. The older look stays as M.quizClassic.
+function M.quizInk(S, onDone)
+	local G = S.G
+	if M.type(G) then return end
+	local Ink = require(RS:WaitForChild("XianInk"))
+	local V = require(RS:WaitForChild("XianInkViews"))
+	local IC = Ink.C
+	local hard = F(G).hard
+	local WHO = hard and "The world" or "Xian"
+	local gui = screen("XianMind")
+	local root, scale = Ink.makeRoot(gui, "Quiz", { phone = 1.45, minW = 860 })
+	local PA = require(RS:WaitForChild("XianArt"))
+	local key = hard and "pm_pro_white_hard" or "pm_pro_white"
+	local pic = PA.id(key) or (PA.STEPS and PA.STEPS[key])
+	if type(pic) == "number" then pic = "rbxassetid://" .. pic end
+	local ground = mk("Frame", root, { Name = "Ground", Size = U(1, 0, 1, 0), BackgroundColor3 = IC.ink, BorderSizePixel = 0, ZIndex = 0, Active = true })
+	local img = V.painting(root, 1)
+	V.setPainting(img, pic or "", 2.4)
+	Ink.every(img, function(T) img.Position = UDim2.fromScale(0.5 + 0.008 * math.sin(T * 0.08), 0.5 + 0.006 * math.sin(T * 0.06 + 1)) end)
+	local shade = Ink.bottomShade(root); shade.ZIndex = 2; shade.Size = UDim2.fromScale(1, 0.62)
+	local line = V.para({ name = "Question", text = "", rich = true, width = 1000, size = 28, anchor = V2(0.5, 1), pos = UDim2.new(0.5, 0, 1, -46), alignX = Enum.TextXAlignment.Center, z = 4, parent = root })
+	local left = V.box("Answers", { AnchorPoint = V2(0, 1), ZIndex = 4, Parent = root }, { V.list(nil, 0) })
+	local function place() left.Position = UDim2.new(0, 40, 1, -(46 + math.max(34, line.AbsoluteSize.Y / math.max(0.01, scale.Scale)) + 24)) end
+	line:GetPropertyChangedSignal("AbsoluteSize"):Connect(place); place()
+	local corner = V.box("Corner", { AnchorPoint = V2(1, 1), Position = UDim2.new(1, -40, 1, -4), ZIndex = 4, Parent = root }, { V.list(Enum.FillDirection.Horizontal, 24, { VerticalAlignment = Enum.VerticalAlignment.Center }) })
+	local count = Ink.text({ name = "Count", text = "", size = 18, color = IC.grey, order = 1, parent = corner })
+
+	-- a line comes in typed, like the story's; then the answers arrive one by one
+	local typing = 0
+	local function esc(s) return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")) end
+	local function say(text, speaker, after)
+		typing += 1; local my = typing
+		line.Text = (speaker and ('<font color="#%s">%s: </font>'):format(IC.speaker:ToHex(), speaker) or "") .. esc(text)
+		local total = utf8.len((speaker and (speaker .. ": ") or "") .. text) or #text
+		line.MaxVisibleGraphemes = 0
+		task.spawn(function()
+			local t0 = os.clock()
+			while typing == my and gui.Parent do
+				local k = math.floor((os.clock() - t0) * 95)
+				if k >= total then break end
+				line.MaxVisibleGraphemes = k
+				task.wait()
+			end
+			if typing == my and gui.Parent then line.MaxVisibleGraphemes = -1 end
+		end)
+		after()
+	end
+	local gen = 0
+	local function answers(items)          -- { { text, act, detail } }
+		gen += 1; local my = gen
+		V.clear(left)
+		for i, it in ipairs(items) do
+			local b
+			b = V.bullet({ text = esc(it[1]), detail = it[3], size = 21, width = 680, order = i, parent = left, onClick = function()
+				if gen ~= my then return end
+				gen += 1          -- one answer only
+				for _, o in ipairs(left:GetChildren()) do if o:IsA("GuiObject") and o ~= b then Ink.fade(o, 0.18) end end
+				task.delay(0.24, it[2])
+			end })
+			Ink.reveal(b, { delay = 0.25 + i * 0.07, dur = 0.4 })
+			local pad = b:FindFirstChildOfClass("UIPadding")
+			pad.PaddingLeft = UDim.new(0, 54)
+			Ink.tween(pad, 0.5, { PaddingLeft = UDim.new(0, 28) }, Enum.EasingStyle.Quart, Enum.EasingDirection.Out, 0.25 + i * 0.07)
+		end
+	end
+
+	-- draw 20 of the 60
+	local pool = {}; for i = 1, #M.Q do pool[i] = i end
+	for i = #pool, 2, -1 do local j = math.random(i); pool[i], pool[j] = pool[j], pool[i] end
+	local N = math.min(20, #pool)
+	local given, n, over = {}, 0, false
+	local skip
+	local function finish()
+		if over then return end
+		over = true
+		local id, second = M.score(given)
+		local f = F(G); f.mindType = id; f.mindSecond = second; f.mindStrain = 10
+		pcall(S.saveG)
+		corner.Visible = false
+		local T = M.TYPES[id]
+		local calm, harm = {}, {}
+		for _, x in ipairs(T.calm) do table.insert(calm, M.TONE_NAME[x]) end
+		for _, x in ipairs(T.harm) do table.insert(harm, M.TONE_NAME[x]) end
+		local short = T.name:gsub("^The ", "")
+		say(hard and (short .. ".") or ("Ah. " .. short .. ". That settles a bet."), WHO, function()
+			V.clear(left)
+			local name = Ink.text({ text = T.name, size = 44, order = 1, parent = left })
+			local b1 = V.para({ text = T.blurb, width = 620, size = 21, color = IC.white, order = 2, parent = left })
+			local b2 = V.para({ text = "Choices that feel " .. table.concat(calm, ", ") .. " calm you. Choices that feel " .. table.concat(harm, ", ") .. " strain you, and strain adds up. There is a little of " .. M.TYPES[second].name:gsub("^The ", "the ") .. " in you too.", width = 620, size = 19, color = IC.grey, order = 3, parent = left })
+			mk("UIPadding", b1, { PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 10) })
+			mk("UIPadding", b2, { PaddingBottom = UDim.new(0, 10) })
+			local go = V.bullet({ text = "Go on", size = 22, width = 300, order = 4, parent = left, onClick = function()
+				Ink.fade(root, 0.45)
+				task.delay(0.5, function() gui:Destroy() end)
+				if onDone then pcall(onDone) else pcall(function() require(RS.XianStoryX).render(S) end) end
+			end })
+			for i, o in ipairs({ name, b1, b2, go }) do Ink.reveal(o, { delay = 0.2 + i * 0.12, dur = 0.5 }) end
+		end)
+	end
+	local nextQ
+	nextQ = function()
+		n += 1
+		if n > N then return finish() end
+		local Q = M.Q[pool[n]]
+		count.Text = ("%d of %d"):format(n, N)
+		say(Q[1], WHO, function()
+			local items = {}
+			for i = 2, #Q do local a = Q[i]; table.insert(items, { a[1], function() table.insert(given, a[2]); nextQ() end }) end
+			answers(items)
+		end)
+	end
+	skip = Ink.word({ text = "Skip the questions", size = 18, color = IC.grey, order = 2, parent = corner, onClick = function()
+		if over then return end
+		gen += 1
+		for k = math.max(n, 1), N do local Q = M.Q[pool[k]]; if Q and #Q >= 2 then table.insert(given, Q[math.random(2, #Q)][2]) end end
+		n = N; finish()
+	end })
+	say(hard and "You are still here. Then you will be measured. Answer, and remember that the world knows its liars."
+		or "Before you go, humour me. I like to know who I've wronged. Twenty questions. There are no right answers. Well. There are, but I won't tell you which.", WHO, function()
+		answers({ { "Ask", function() nextQ() end } })
+	end)
+	Ink.reveal(corner, { dur = 0.6, delay = 0.9 })
+	return gui
+end
+function M.quiz(S, onDone)
+	if RS:GetAttribute("InkUI") == false then return M.quizClassic(S, onDone) end
+	local ok, r = pcall(M.quizInk, S, onDone)
+	if ok then return r end
+	warn("XianMind quizInk: " .. tostring(r))
+	return M.quizClassic(S, onDone)
+end
+function M.quizClassic(S, onDone)          -- part 38: onDone runs after "Go on" (the door choice carries on by itself)
 	local G = S.G
 	if M.type(G) then return end
 	local hard = F(G).hard
@@ -504,7 +636,84 @@ function M.quiz(S, onDone)          -- part 38: onDone runs after "Go on" (the d
 end
 
 -- ─────────────────────────────────────────────── breakdown and breakthrough scenes
-local function scene(titleTxt, body, col, buttons)
+-- ink UI: told the way the story is. A painting, the words below it one passage at a time, then the answers on the left.
+local function sceneInk(titleTxt, body, col, buttons, pic)
+	local Ink = require(RS:WaitForChild("XianInk"))
+	local V = require(RS:WaitForChild("XianInkViews"))
+	local IC = Ink.C
+	local storm = titleTxt == "TRIBULATION"
+	local gui = screen("XianMindScene")
+	local root, scale = Ink.makeRoot(gui, "Scene", { phone = 1.45, minW = 860 })
+	local ground = mk("TextButton", root, { Name = "Ground", Text = "", AutoButtonColor = false, Size = U(1, 0, 1, 0), BackgroundColor3 = IC.ink, BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 0 })
+	Ink.tween(ground, 0.4, { BackgroundTransparency = 0 }, Enum.EasingStyle.Quad)
+	local img = V.painting(root, 1)
+	V.setPainting(img, pic or require(RS:WaitForChild("XianArt")).id("none") or "", 2.2)
+	local shade = Ink.bottomShade(root); shade.ZIndex = 2; shade.Size = UDim2.fromScale(1, 0.62)
+	local line = V.para({ name = "Line", text = "", width = 1000, size = 28, anchor = V2(0.5, 1), pos = UDim2.new(0.5, 0, 1, -46), alignX = Enum.TextXAlignment.Center, z = 4, parent = root })
+	local left = V.box("Answers", { AnchorPoint = V2(0, 1), ZIndex = 4, Parent = root }, { V.list(nil, 0) })
+	local function place() left.Position = UDim2.new(0, 40, 1, -(46 + math.max(34, line.AbsoluteSize.Y / math.max(0.01, scale.Scale)) + 24)) end
+	line:GetPropertyChangedSignal("AbsoluteSize"):Connect(place); place()
+
+	local parts = {}
+	if not storm then table.insert(parts, V.plain(titleTxt)) end
+	for _, s in ipairs(string.split(body, "\n\n")) do if s:match("%S") then table.insert(parts, (s:gsub("%s%s+", " "))) end end
+
+	local at, typing, busy = 0, 0, false
+	local go
+	local function answers()
+		for i, b in ipairs(buttons) do
+			local w
+			w = V.bullet({ text = (b[1]:gsub("%s%s+", " "):gsub("&", "&amp;")), detail = b[3], size = 21, width = 680, order = i, parent = left, onClick = function()
+				if busy then return end
+				busy = true
+				Ink.fade(root, 0.35); Ink.tween(ground, 0.35, { BackgroundTransparency = 1 }, Enum.EasingStyle.Quad)
+				task.delay(0.4, function() gui:Destroy() end)
+				pcall(b[2])
+			end })
+			Ink.reveal(w, { delay = 0.35 + i * 0.09, dur = 0.4, dx = -26 })
+		end
+	end
+	local function say()
+		at += 1; typing += 1; local my = typing
+		local text = parts[at]; local total = utf8.len(text) or #text
+		line.Text = text; line.MaxVisibleGraphemes = 0
+		task.spawn(function()
+			local t0 = os.clock()
+			while typing == my and gui.Parent do
+				local k = math.floor((os.clock() - t0) * 95)
+				if k >= total then break end
+				line.MaxVisibleGraphemes = k
+				task.wait()
+			end
+			if typing == my and gui.Parent then line.MaxVisibleGraphemes = -1; typing += 1 end
+		end)
+		if at == #parts then go.button.Visible = false; answers() end
+	end
+	local function press()
+		if line.MaxVisibleGraphemes ~= -1 then typing += 1; line.MaxVisibleGraphemes = -1 return end          -- the first press finishes the line
+		if at < #parts then say() end
+	end
+	go = Ink.word({ text = "Go on", size = 20, color = IC.grey, pos = UDim2.new(1, -44, 1, -14), anchor = V2(1, 1), z = 5, parent = root, onClick = press })
+	ground.Activated:Connect(press)
+	if storm then          -- the sky answers once, as the scene opens
+		local bolt = mk("Frame", root, { Name = "Bolt", Size = U(1, 0, 1, 0), BackgroundColor3 = C3(226, 232, 255), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 3 })
+		task.delay(0.7, function()
+			if not bolt.Parent then return end
+			bolt.BackgroundTransparency = 0.45; Ink.tween(bolt, 0.9, { BackgroundTransparency = 1 }, Enum.EasingStyle.Quart)
+			local base = img.Position
+			for i = 1, 7 do if not img.Parent then return end; img.Position = base + UDim2.fromOffset(math.random(-7, 7) * (1 - i / 8), math.random(-5, 5) * (1 - i / 8)); task.wait(0.04) end
+			img.Position = base
+		end)
+	end
+	say()
+	return gui
+end
+local function scene(titleTxt, body, col, buttons, pic)
+	if RS:GetAttribute("InkUI") ~= false then
+		local ok, g = pcall(sceneInk, titleTxt, body, col, buttons, pic)
+		if ok then return g end
+		warn("XianMind sceneInk: " .. tostring(g))
+	end
 	local gui = screen("XianMindScene")
 	local bg = mk("Frame", gui, { Size = U(1, 0, 1, 0), BackgroundColor3 = C3(6, 4, 10), BackgroundTransparency = 1, BorderSizePixel = 0 }); tw(bg, 0.6, { BackgroundTransparency = 0.03 })
 	local box = mk("Frame", bg, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.5, 0), Size = U(0.5, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1 })
@@ -513,7 +722,7 @@ local function scene(titleTxt, body, col, buttons)
 	mk("TextLabel", box, { LayoutOrder = 1, Size = U(1, 0, 0, 40), BackgroundTransparency = 1, Font = Enum.Font.GothamBlack, TextSize = 32, TextColor3 = col, Text = titleTxt })
 	mk("TextLabel", box, { LayoutOrder = 2, Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Font = Enum.Font.Garamond, TextSize = 23, TextWrapped = true, TextColor3 = INK, Text = body })
 	for i, b in ipairs(buttons) do
-		local t = mk("TextButton", box, { LayoutOrder = 2 + i, Size = U(0, 360, 0, 42), BackgroundColor3 = i == 1 and col:Lerp(C3(0, 0, 0), 0.55) or C3(34, 30, 46), Font = Enum.Font.GothamBold, TextSize = 15, TextColor3 = INK, Text = b[1] }); corner(t, 10)
+		local t = mk("TextButton", box, { LayoutOrder = 2 + i, Size = U(0, 360, 0, 42), BackgroundColor3 = i == 1 and col:Lerp(C3(0, 0, 0), 0.55) or C3(34, 30, 46), Font = Enum.Font.GothamBold, TextSize = 15, TextColor3 = INK, Text = b[1] .. (b[3] and ("  (" .. b[3] .. ")") or ""), TextWrapped = true }); corner(t, 10)
 		t.MouseButton1Click:Connect(function() gui:Destroy(); pcall(b[2]) end)
 	end
 	return gui
@@ -577,16 +786,27 @@ function M.tribulation(G, maj, realmName)
 end
 function M.breakthrough(ctx, maj)
 	local G = ctx.G
+	M.risenAt = os.clock()          -- part 54: the music hears this
 	local rn = ctx.MAJOR_REALMS and (ctx.MAJOR_REALMS[maj + 1] or {}).name or ""
-	local line, key = M.tribulation(G, maj, rn)
-	local id = M.type(G)
-	if id then local f = F(G); f.mindStrain = math.max(0, M.strain(G) - 10); line = line .. "\n\n" .. M.TYPES[id].name .. ": " .. M.TYPES[id].blurb:match("^[^.]+%.") .. " The breakthrough eases your Strain a little." end
-	local function nudge(L, Md, msg) local f = F(G); f.mLight = math.clamp((f.mLight or 0) + L, 0, 120); f.mMad = math.clamp((f.mMad or 0) + Md, 0, 120); pcall(function() ctx.addLog(msg) end); pcall(ctx.saveG) end
-	task.delay(2.6, function() scene("TRIBULATION", line, GOLD, {
-		{ "Face it, and answer honestly", function() nudge(3, -2, "You faced your inner demon and answered it. Your dao heart is a little clearer.") end },
-		{ "Laugh in its face", function() nudge(-1, 3, "You laughed at your inner demon. It laughed back. Something in you loosened.") end },
-		{ "Breathe, and let it pass", function() end },
-	}) end)
+	-- part 54: every realm has its own breakthrough, and its three choices do something (XianBreak)
+	local B = require(RS:WaitForChild("XianBreak"))
+	if M.type(G) then local f = F(G); f.mindStrain = math.max(0, M.strain(G) - 10) end
+	if G._autoBroke then          -- the Auto Breakthrough pass spends it the way you spent the last one
+		G._autoBroke = nil
+		local way = B.tally(G).last or "heart"; local _, gain = B.take(G, maj, way, ctx)
+		task.delay(2.6, function() pcall(function() require(RS.XianPanels).toast(rn .. ": " .. gain, GOLD, 6) end) end)
+		return
+	end
+	local line = B.scene(G, maj, rn)
+
+	local okA, RA = pcall(function() return require(RS:WaitForChild("XianRealmArt")) end)
+	local pic = okA and RA.IMG and RA.IMG[math.clamp(maj, 0, 30)] or nil          -- the realm just reached
+	local opts = {}
+	for i, way in ipairs(B.WAYS) do table.insert(opts, { B.R[math.clamp(maj, 1, 30)][i + 1][1], function()
+		local said, gain = B.take(G, maj, way, ctx)
+		task.delay(0.45, function() scene(rn, said .. "\n\n" .. gain .. ".", GOLD, { { "Go on", function() end } }, pic) end)
+	end, B.GAIN[way] }) end
+	task.delay(2.6, function() scene(B.STORM[maj] and "TRIBULATION" or rn, line, GOLD, opts, pic) end)
 end
 
 -- ─────────────────────────────────────────────── the Cultivator tab section
@@ -597,6 +817,7 @@ function M.card(p, ctx, rebuild)
 	mk("UIListLayout", f, { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
 	local function t(s, size, col, font) return mk("TextLabel", f, { Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Font = font or Enum.Font.Gotham, TextSize = size, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = col, Text = s }) end
 	pcall(function() local look = require(RS:WaitForChild("XianDepth")).look(G); t("How you look", 16, INK, Enum.Font.GothamBold); t(look, 13, DIM) end)          -- v28 phase C
+	pcall(function() local B = require(RS:WaitForChild("XianBreak")).look(G); if B then t("How you broke through", 16, INK, Enum.Font.GothamBold); t(B, 13, DIM) end end)          -- part 54
 	t("Who you are", 16, INK, Enum.Font.GothamBold)
 	local id = M.type(G)
 	if not id then

@@ -272,6 +272,11 @@ F.CLUE = CLUE
 function F.fight(S, step, c, after)
 	local cx = ctx(); if not cx or not cx.tabPanels then return false end
 	local G = S.G
+	if c.wound then          -- part 54: an old wound is fought as an old wound
+		local W = require(RS:WaitForChild("XianWounds"))
+		if type(G.flags.trauma) == "table" and G.flags.trauma[c.wound] then return W.fight(S, c.wound, function() after() end) end
+		return false
+	end
 	local ok, err = pcall(function()
 		local P, Core, B, XC = require(RS.XianPanels), require(RS.XianCore), require(RS.XianBattle), require(RS.XianCombat)
 		local f = F.foe(G, step, c)
@@ -282,7 +287,7 @@ function F.fight(S, step, c, after)
 		local real = F.realmName(f.realm) .. " stage " .. f.stage
 		B.open(cx, P, Core, { mission = true, id = "story_fight", name = "Fight:  " .. f.name .. "  (strength unknown)",
 			onWin = function() task.defer(function() after() end); return { "You win. They were " .. real .. ". What happens next is up to you." } end,
-			onLose = function() S.addLog(f.name .. " beat you. They were " .. real .. ". You get away with your life, and the choice stays unmade."); pcall(function() require(RS.XianSoul).trauma(G, "defeat", "the day " .. f.name .. " beat you") end); pcall(S.saveG) end }, npc)
+			onLose = function() S.addLog(f.name .. " beat you. They were " .. real .. ". You get away with your life, and the choice stays unmade."); pcall(function() require(RS.XianSoul).trauma(G, "defeat", "the day " .. f.name .. " beat you", { name = f.name, realm = f.realm }) end); pcall(S.saveG) end }, npc)
 	end)
 	if not ok then warn("XianFate.fight: " .. tostring(err)) end
 	return ok

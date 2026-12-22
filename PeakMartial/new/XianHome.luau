@@ -355,6 +355,13 @@ function H.voice()
 	local ab; local function at() local has = G.gamepasses and G.gamepasses.autoCultivate; ab.Text = not has and "Gamepass" or G.autoCultivate and "ON" or "OFF"; ab.TextColor3 = has and G.autoCultivate and GREEN or INK end
 	ab = button(r, "", GREY, function() if G.gamepasses and G.gamepasses.autoCultivate then G.autoCultivate = not G.autoCultivate; at() else ctx.switchTab("store") end end, { AnchorPoint = V2(1, 0.5), Position = U(1, 0, 0.5, 0), Size = U(0, 110, 0, 28) })
 	at(); task.spawn(function() while ab.Parent do task.wait(2); at() end end)
+	do          -- part 54: the Auto Breakthrough pass
+		local br = card(p, C3(78, 70, 104), 8); br.LayoutOrder = f.LayoutOrder + 2
+		local r2 = row(br, 30); text(r2, "Auto-breakthrough", 13, C3(190, 170, 255), BOLD, { Size = U(0.6, 0, 1, 0), AutomaticSize = Enum.AutomaticSize.None, TextYAlignment = Enum.TextYAlignment.Center })
+		local bb; local function bt() local has = G.gamepasses and G.gamepasses.autoBreak; local on = has and not (G.flags and G.flags.autoBreakOff); bb.Text = not has and "Gamepass" or on and "ON" or "OFF"; bb.TextColor3 = on and GREEN or INK end
+		bb = button(r2, "", GREY, function() if G.gamepasses and G.gamepasses.autoBreak then G.flags = G.flags or {}; G.flags.autoBreakOff = not G.flags.autoBreakOff or nil; bt() else ctx.switchTab("store") end end, { AnchorPoint = V2(1, 0.5), Position = U(1, 0, 0.5, 0), Size = U(0, 110, 0, 28) })
+		bt(); task.spawn(function() while bb.Parent do task.wait(2); bt() end end)
+	end
 	local n = 0
 	Shared.onPress = function(g)
 		n += 1; local my = n

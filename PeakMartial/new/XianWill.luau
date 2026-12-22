@@ -100,6 +100,14 @@ function W.onChoice(G, c, step, S)
 	local sid = tostring(step and step.id)
 	local fresh = not table.find(w.at, sid)          -- the same chapter never feeds your Will twice in a row
 	if fresh then table.insert(w.at, sid); while #w.at > 14 do table.remove(w.at, 1) end end
+	if c.wlTrain then          -- part 54: training. Asking for more than you have left breaks something instead
+		if c.wlHard then
+			local strain = tonumber(f.mindStrain) or 0
+			if strain >= 60 then grow(G, S, -3, "Your mind was already frayed, and you asked it for more. Something slipped.") else grow(G, S, c.wlTrain, "You asked yourself for more, and it was there.") end
+			f.mindStrain = math.clamp(strain + 6, 0, 99)
+		else grow(G, S, c.wlTrain, "You held.") end
+		return
+	end
 	-- what you are, and whether you stay it
 	if id and not c.otherVoice and fresh then
 		local d = M.weigh(G, c)
@@ -191,7 +199,8 @@ local function plain(c) return c.leadsTo and c.leadsTo ~= "__return" and not c.s
 local function badStop(s) return s.ending or s.badEnding or s.crossroads or s.isHub or s.isVariantNode or s.arcTitle or s.qte or s.mustChoose or s.location == "void" or s.location == "white_room" or s.location == "real_world" or s.location == "within" end
 local function roads(G, step)
 	local r = {}
-	for _, c in ipairs(step.choices or {}) do if plain(c) and gateOk(G, c) and W.STEPS and W.STEPS[c.leadsTo] and not mind().deadIn(G, W.STEPS[c.leadsTo].logText) then table.insert(r, c) end end
+	local X = require(RS.XianStoryX)
+	for _, c in ipairs(step.choices or {}) do if plain(c) and gateOk(G, c) and not (X.isSpent and X.isSpent(G, step, c)) and W.STEPS and W.STEPS[c.leadsTo] and not mind().deadIn(G, W.STEPS[c.leadsTo].logText) then table.insert(r, c) end end
 	return r
 end
 -- walk the road ahead: where you come out, and the titles you never live through
@@ -226,12 +235,20 @@ local function forceable(G, c, step)
 	local need = math.max(tonumber(c.power) or 0, type(c.req) == "table" and tonumber(c.req.realm) or 0)
 	return math.max(0, need - (G.majorRealm or 0))
 end
+W.TRAIN = require(RS:WaitForChild("XianWillT", 10))          -- part 54
+function W.trainAt(G, step)
+	local f = F(G); local N = tonumber(f.lifeN) or 0
+	if N < 4 or N - (tonumber(f.wlTrainAt) or -99) < W.TRAIN.EVERY then return nil end
+	local ok, kind = pcall(function() return require(RS.XianScene).kind(step.location) end)
+	if not ok or not W.TRAIN.K[kind] or f["wltr_" .. kind] or not (W.STEPS and W.STEPS["wl_train_" .. kind .. "_1"]) then return nil end
+	return kind
+end
 function W.choices(G, step)
 	if type(step) ~= "table" or #(step.choices or {}) == 0 or step.id == "pregame" then return {} end
 	for _, c in ipairs(step.choices) do if c.setPath then return {} end end          -- the path is not chosen by force
 	local out = {}
 	local f = F(G); local st = W.stage(G); local sid = tostring(step.id); local h = hash(sid)
-	if step.wlEvolve or step.wlWorld then return out end
+	if step.wlEvolve or step.wlWorld or step.wlTrain then return out end
 	if step.wlLine then          -- a storyline has its own Will choice; if you are too weak for it yet, you can still hold on
 		if st < (step.wlNeed or 1) then table.insert(out, { title = "WILL: Carry this away with you, and grow into it", desc = "", recap = "You weren't strong enough to finish it. You took the weight of it home with you, and lifted it every day.", rulesDesc = true, will = true, wlKind = "line", wlLeave = false, leadsTo = "__return", karma = 0 }) end
 		return out
@@ -305,6 +322,10 @@ function W.choices(G, step)
 		local ok, bad = pcall(function() return mind().insane(G) and DARK[mind().type(G) or ""] end)
 		if ok and bad then main.recap = main.recap .. NL .. NL .. "The other voice laughed all the way through it. So did you." end
 		table.insert(out, main)
+	end
+	if not away and not quiet and not step.ending and not step.crossroads and not step.isHub and not step.npc and not step.life then          -- part 54: a place to train it, about every six chapters, each kind of place once a life
+		local kind = W.trainAt(G, step)
+		if kind then table.insert(out, { title = "WILL: " .. W.TRAIN.K[kind][2], desc = "Train your Will here. You can stop whenever you like, and you come back to this chapter.", recap = "You decided to find out how much of you there was.", rulesDesc = true, will = true, wlKind = "line", leadsTo = "wl_train_" .. kind .. "_1", ret = step.id, karma = 0 }) end
 	end
 	if not away and not quiet and not step.ending and not step.crossroads and not step.isHub then
 		if W.ready(G) and W.STEPS["wl_grow_" .. (st + 1)] then
@@ -400,6 +421,22 @@ function W.install(STEPS)
 			return nil
 		end })
 		n += 1
+	end
+	for _, kind in ipairs(W.TRAIN.ORDER) do          -- part 54: training scenes
+		local K = W.TRAIN.K[kind]
+		for i, b in ipairs(K[3]) do
+			local id = ("wl_train_%s_%d"):format(kind, i); local g = W.TRAIN.GROW[i]; local to = i < 3 and ("wl_train_%s_%d"):format(kind, i + 1) or "__return"
+			step(STEPS, id, b[1], "within", b[2], K[1], {
+				{ title = b[3], desc = ("Your Will grows by %d."):format(g[1]), recap = b[4], rulesDesc = true, leadsTo = to, karma = 0, wlFree = true, wlTrain = g[1] },
+				{ title = b[5], desc = ("Your Will grows by %d. It costs you blood, and Strain. If your Strain is 60 or more, it will go wrong."):format(g[2]), recap = b[6], rulesDesc = true, leadsTo = to, karma = 0, wlFree = true, wlTrain = g[2], wlHard = true, fx = { hp = -8 } },
+				{ title = "Stop here", desc = "", recap = W.TRAIN.STOP[(hash(kind) + i) % #W.TRAIN.STOP + 1], rulesDesc = true, leadsTo = "__return", side = true, karma = 0, wlFree = true, wlTrain = 1 },
+			}, { wlTrain = kind, route = function(G)
+				local f = F(G); STEPS[id].location = f.storyLocation or "road"          -- you train where you stand
+				f["wltr_" .. kind] = true; f.wlTrainAt = tonumber(f.lifeN) or 0
+				return nil
+			end })
+			n += 1
+		end
 	end
 	local B = require(RS.XianWillB)
 	for k, e in pairs(B.EVOLVE) do

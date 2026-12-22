@@ -122,13 +122,18 @@ function Core.alignName(rank) for _, a in ipairs(Core.ALIGN) do if a.rank == ran
 -- Qi numbers stay huge (x20 per realm) for spectacle. What you FEEL is the click target: presses per stage at x1.
 -- Expected multiplier at realm m is about 1.5 * 1.3^m, so a player who keeps up spends ~35 presses on a stage everywhere;
 -- falling behind on stones / work / house / weapon makes it slower, getting ahead makes it faster.
-Core.BASE, Core.REALM, Core.STAGE = 50, 20, 1.12
+Core.BASE, Core.REALM, Core.STAGE = 5000, 20, 1.12          -- part 54: was 50. Bigger numbers, so that one press can be a small part of a stage
 Core.STAGES = 10          -- v15: ten minor stages in every realm
 -- a realm is a leap (vitality x2.4, attack x3); a stage inside it is a step (x1.04, x1.06)
 function Core.hpBase(maj, min) return 50 * 2.4 ^ (maj or 0) * 1.04 ^ (min or 0) end
 function Core.atkBase(maj, min) return 5 * 3 ^ (maj or 0) * 1.06 ^ (min or 0) end
 function Core.qiNeed(maj, min) return math.max(1, math.floor(Core.BASE * Core.REALM ^ maj * Core.STAGE ^ min)) end
-function Core.clickTarget(maj) maj = maj or 0; return (80 + 130 * math.min(1, maj / 3)) * 1.32 ^ maj end
+-- part 54: cultivation is slow enough for the story to happen in. A player who keeps up spends about 15 minutes on the mortal realm,
+-- 25 to 60 on each of the next six, and hours at the top (test/speed.luau prints the table; tune it here and nowhere else).
+Core.PACE = { 2.8, 1.2, 1.225 }          -- at the start, what is added by realm 6, growth per realm
+function Core.clickTarget(maj) maj = maj or 0; return (80 + 130 * math.min(1, maj / 3)) * Core.PACE[3] ^ maj * (Core.PACE[1] + Core.PACE[2] * math.min(1, maj / 6)) end
+-- seconds between two presses: agility and haste help, but nobody presses faster than the breath allows
+function Core.pressTime(agi, cut, haste) return math.max(0.55, (0.9 - math.min(0.2, ((agi or 1) - 1) * 0.005) - math.min(0.25, (cut or 0) * 0.5)) * (1 - math.min(0.35, haste or 0))) end
 function Core.expectedMult(maj) return 1.5 * 1.3 ^ (maj or 0) end
 
 -- ───────────────────────────── what the ranks DO
@@ -376,7 +381,7 @@ function Core.ult(G)
 end
 
 -- ───────────────────────────── multiplier (every source, in order; the Stats tab prints this list)
-Core.SOFTEN = 0.85          -- v26 balance: each Qi factor above x1 is raised to this power
+Core.SOFTEN = 0.7          -- part 54: was 0.85. v26 balance: each Qi factor above x1 is raised to this power
 function Core.breakdown(G, extra)
 	extra = extra or {}
 	local L = {}
@@ -430,7 +435,7 @@ function Core.breakdown(G, extra)
 	return math.max(1, total), L, best
 end
 function Core.atk(maj, min, talent, str) return math.floor(Core.atkBase(maj, min) * (1 + (talent or 1) / 20000) * (1 + ((str or 1) - 1) * 0.02)) end
-function Core.gain(G, mult) return math.max(1, Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0) / Core.clickTarget(G.majorRealm or 0) * mult + ((G.body and G.body.strength or 1) - 1) * 0.5) end
+function Core.gain(G, mult) return math.max(1, Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0) / Core.clickTarget(G.majorRealm or 0) * mult * (1 + math.min(0.5, ((G.body and G.body.strength or 1) - 1) * 0.005))) end
 
 -- ───────────────────────────── breakthrough: stages are steady, a new REALM is a tribulation
 function Core.breakChance(G)

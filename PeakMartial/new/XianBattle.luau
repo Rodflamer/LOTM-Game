@@ -331,6 +331,7 @@ function B.open(ctx, P, Core, quest, npc)
 	local s = B.new(B.me(G, P, Core, XC),
 		{ name = npc.name, hp = math.floor(npc.currentHp * ((G.flags and G.flags.hard) and 1.25 or 1)), max = math.floor(npc.maxHp * ((G.flags and G.flags.hard) and 1.25 or 1)), atk = math.max(1, math.floor(npc.atk * ((G.flags and G.flags.hard) and 1.25 or 1))), sig = npc.sig }, { rounds = quest.surviveRounds })          -- v27: HARD foes hit harder
 	local ov = mk("TextButton", gui, { Name = "XBattle", Size = U(1, 0, 1, 0), BackgroundColor3 = C3(4, 3, 9), BackgroundTransparency = 0.12, AutoButtonColor = false, Text = "", ZIndex = 200 })
+	do local dim = Instance.new("Frame"); dim.Name = "Dim"; dim:SetAttribute("InkSkip", true); dim.Size = U(1, 0, 1, 0); dim.BackgroundColor3 = C3(4, 3, 9); dim.BackgroundTransparency = 0.12; dim.BorderSizePixel = 0; dim.ZIndex = 199; dim.Parent = ov end          -- part 54: the theme clears the overlay itself, and the page behind showed through the fight
 	local box = mk("ScrollingFrame", ov, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.5, 0), Size = U(1, -32, 1, -24), BackgroundColor3 = C3(15, 14, 21), BorderSizePixel = 0, ScrollBarThickness = 3, CanvasSize = U(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 201 })
 	round(box, 12); line(box, C3(60, 54, 80), 1); mk("UISizeConstraint", box, { MaxSize = V2(760, 560) })
 	mk("UIPadding", box, { PaddingTop = UDim.new(0, 16), PaddingBottom = UDim.new(0, 16), PaddingLeft = UDim.new(0, 18), PaddingRight = UDim.new(0, 18) })
@@ -401,6 +402,9 @@ function B.open(ctx, P, Core, quest, npc)
 	local function draw()
 		local function s1(X, c, m) X.v.Text = Core.fmt(math.ceil(c)) .. " / " .. Core.fmt(m); Tween:Create(X.b, TweenInfo.new(0.2), { Size = U(math.clamp(c / m, 0, 1), 0, 1, 0) }):Play() end
 		s1(A, s.me.hp, s.me.max); s1(Z, s.foe.hp, s.foe.max)
+		-- part 54: the music listens to these: an extreme fight is one against somebody far above you, or one you are close to losing
+		if not ov:GetAttribute("Extreme") and ((s.foe.max * s.foe.atk) >= (s.me.max * s.me.atk) * 1.6 or s.me.hp <= s.me.max * 0.35 or npc.boss) then ov:SetAttribute("Extreme", true) end
+		ov:SetAttribute("Result", s.over or nil)
 		local I = B.intentOf(s)
 		it.Text = s.over and (s.over == "won" and "Victory" or "Defeat") or (I[3] .. (s.rounds and ("    Endure: round %d of %d"):format(s.round, s.rounds) or ""))
 		it.TextColor3 = s.over == "won" and GREEN or (s.over or I[2] >= 2) and RED or I[2] == 0 and BLUE or GOLD

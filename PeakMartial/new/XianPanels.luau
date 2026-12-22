@@ -465,6 +465,7 @@ P.TIPS = {
 	cultivate = { "Cultivate", "Press CULTIVATE or hold C. Qi only grows while you cultivate.", "Fill the bar to climb a stage. Every tenth stage is a tribulation: the chance is shown before you face it." },
 	story = { "Journey", "Click to read on. At the end of a chapter your choices appear; a grey one tells you what it needs. Some chapters also offer extra actions for rewards.", "Choices change karma, open or close roads, and people remember them. Some lead somewhere you cannot come back from." },
 	chronicle = { "Chronicle", "Everyone you met, the dead you left, your debts and your reputation. The world remembers all of it.", "The three MENACES live here too. Cruelty, dark power and infamy feed them; loop actions calm them. At 10 one breaks loose." },
+	wounds = { "Old wounds", "Losing a fight, or a person, can leave a wound. Wounds shut some story choices.", "Go back and fight what hurt you. Fear makes it a little stronger than it really was; each try makes it smaller." },
 	storyflow = { "Story map", "Every chapter is a dot. Lit roads are the ones you walked.", "Forks are choices; curves are roads that rejoin. Tap a dot you have lived to recall it." },
 	library = { "Secrets", "Each sealed page shows only a name. The name is a clue to what you must live through.", "Once you have, spend Insight to understand it. Each one adds 2% Qi for good." },
 	gacha = { "Fortune", "Roll for elements, a bloodline, a weapon soul and a clan. The odds are exact and pity guarantees rare rolls.", "Every roll leaves ESSENCE. Save it to buy a roll that cannot land below Epic, Legendary or Mythic." },
@@ -668,9 +669,20 @@ end
 function P.tribulation(onDone)
 	local pg = Players.LocalPlayer.PlayerGui
 	if pg:FindFirstChild("XianTrib") then return end
+	local ask = require(game:GetService("ReplicatedStorage"):WaitForChild("XianBreak")).ask((G.majorRealm or 0) + 1)
+	if G.gamepasses and G.gamepasses.autoBreak and not (G.flags and G.flags.autoBreakOff) then          -- part 54: the Auto Breakthrough pass
+		local ok = Core.tryRealm(G)
+		G._autoBroke = ok or nil
+		P.toast(ok and ask[2] or (ask[3] .. " You gather yourself to try again."), ok and GREEN or RED, 4)
+		if not ok then G.tribSnooze = os.clock() + 6 end
+		task.defer(onDone, ok); return
+	end
 	local sg = mk("ScreenGui", pg, { Name = "XianTrib", DisplayOrder = 65, IgnoreGuiInset = true, ResetOnSpawn = false })
 	local f = card(sg, C3(150, 120, 255), 18); f.AnchorPoint = V2(0.5, 0.5); f.Position = U(0.5, 0, 0.45, 0); f.Size = U(0, 380, 0, 0)
-	text(f, "HEAVENLY TRIBULATION", 20, C3(190, 170, 255), BOLD, { TextXAlignment = Enum.TextXAlignment.Center })
+	local nxt = (G.majorRealm or 0) + 1          -- part 54: lightning only from Nascent Soul on; before that each realm asks for its own thing
+	f.Size = U(0, 440, 0, 0)
+	text(f, (ctx.MAJOR_REALMS[nxt + 1] or { name = "Breakthrough" }).name:upper(), 20, C3(190, 170, 255), BOLD, { TextXAlignment = Enum.TextXAlignment.Center })
+	text(f, ask[1], 15, INK, REG, { TextXAlignment = Enum.TextXAlignment.Center })
 	local c = Core.breakChance(G)
 	text(f, ("Chance %.0f%%"):format(c * 100), 26, c > 0.6 and GREEN or C3(255, 180, 90), BOLD, { TextXAlignment = Enum.TextXAlignment.Center })
 	local L = { ("Insight %d / %d"):format(G.insight or 0, G.insightMax or 50), ("Bloodline +%.0f%%"):format(Core.BLOOD.brk[math.max(1, Core.bloodRank(G))] * 100), ("Yard +%.1f%%"):format(Core.abodeBonus(G, "brk") * 100) }
@@ -681,7 +693,7 @@ function P.tribulation(onDone)
 	button(f, "FACE IT", C3(150, 120, 255), function()
 		sg:Destroy()
 		local ok, _, free = Core.tryRealm(G)
-		if ok then P.toast("The heavens give way.", GREEN, 4) else P.toast(free and "The heavens refuse, but your blood pays the price." or "The heavens refuse. Your Qi scatters.", RED, 4) end
+		if ok then P.toast(ask[2], GREEN, 4) else P.toast(free and (ask[3] .. " Your blood pays the price.") or (ask[3] .. " A quarter of your Qi scatters."), RED, 4) end
 		onDone(ok)
 	end)
 	button(f, "Prepare more", C3(110, 100, 130), function() sg:Destroy(); G.tribSnooze = os.clock() + 12; onDone(nil) end)

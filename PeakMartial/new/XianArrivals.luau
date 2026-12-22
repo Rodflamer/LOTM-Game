@@ -133,7 +133,7 @@ function M.install(STEPS)
 end
 
 -- called from go() on the way to chapter `id`. Returns a chapter to play first, or nil.
-function M.due(G, id, STEPS)
+function M.due(G, id, STEPS, quiet)          -- part 54: quiet = something cut in a moment ago; the side roads wait, a great place does not
 	local st = STEPS[id]
 	if type(st) ~= "table" or G.flags.arcReturn or st.ending or st.crossroads or st.arcTitle or st.arrival or st.skipDetour or st.returning or st.isHub then return nil end
 	if st.location == "void" or st.location == "real_world" then return nil end
@@ -144,7 +144,7 @@ function M.due(G, id, STEPS)
 	for kind, r in pairs(RET) do
 		if G.flags.skDone and G.flags.skDone[kind] and not G.flags["ret_" .. kind .. "_seen"] then
 			G.flags.retAt[kind] = G.flags.retAt[kind] or (G.flags.arrN + 8)
-			if G.flags.arrN >= G.flags.retAt[kind] then
+			if not quiet and G.flags.arrN >= G.flags.retAt[kind] then
 				G.flags["ret_" .. kind .. "_seen"] = true
 				return r[1].id
 			end

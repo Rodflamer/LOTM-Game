@@ -22,6 +22,43 @@ Rules:
 
 ---
 
+## 2026-12-22  v28 part 54: no loops, slower road, old wounds, music for every scene (place v856)
+
+### Bugs
+- **The story could loop.** A choice that led back to an older main chapter let you live it (and its rewards) again, for example after beating Wang Shan's brothers. It now takes you on to the nearest chapter you have not lived; a choice with a reward is spent once used; a won fight always goes forward (XianStoryX.onward, X.forward).
+- About 900 chapters showed part of a sentence as somebody's name ("You go in sideways:" in the speaker colour, repeated on every page). Text only counts as speech now if a quote follows (XianProse.truth).
+- "Your body is still a mortal body" and similar lines are checked against your real realm, and change with it (XianProse.truth).
+- Every realm asked and answered with the same lightning message. Each realm now has its own prompt, success, failure and scene (XianBreak, XianPanels).
+- The page showed through behind a fight. It is dimmed now (XianBattle).
+- Heaven's lightning came back with the same words every time. Three different strikes, then it stops; kind characters may fight it too (XianSoul).
+- A wandering scene you walked away from was dealt again word for word (XianStoryX).
+- "The arc" and "the saga" are gone from what people say in Acts 16 to 33; "the Golden Scale Merchants's" is fixed; one travel line began without a capital (XianProse, XianDeep, XianScene).
+
+### Polish
+- **Music follows the story** (XianMusic): grim, tense, chase, eerie, mystery, sorrow, tender, hope, triumph, heaven and calm scenes, read from each chapter's own words, with about 90 big scenes set by hand; otherwise the place decides. Fights play a duel piece, or an epic one when the foe is far above you or you fall below 35% health. Breakthroughs, wins and losses have their own. All tracks are free Creator Store music by id.
+- **Settings: music mute, and a volume line you drag.** Both are saved.
+- **Breakthrough choices do something**: body, qi or heart, each with a lasting gain shown before you pick (XianBreak).
+- **Auto Breakthrough gamepass**, with an On/Off switch in Settings for owners (XianPasses, XianPanels, XianMusic). It has no Roblox id yet, so the store shows "Soon".
+- **Quests > Old wounds**: fight the people who hurt you. Fear makes them up to a quarter stronger than they were (XianWounds, XianNav).
+- **Cultivation is slower**: about 13 minutes of pressing for the first realm, 23 for the second, about 50 by the sixth, about 41 hours in all. Multipliers that sped it up were cut (XianCore, XianGame).
+- **Will training** inside the story: 7 kinds of place, three steps each, with a safe and a costly way (XianWillT, XianWill).
+- Fewer interruptions between main chapters, side sagas at most once every 10 chapters, and a new act opens by recalling your own last choices (XianStoryX, XianScene.recap).
+
+### Checked
+- Played by a test bot on the real story screen: Act 31 to the end, and all of the endings "Ascend", "Lay the burden down" and "Set out"; and one new life from birth to Act 24, about 290 chapters. No errors, no quest loops.
+- By hand: mute, volume, an extreme fight (epic music) and losing it, the Awakening scene, the Foundation prompt, an old wound fought and closed, the pass breaking through by itself.
+- story_check, return_check, will_test, life, battle, v15, speed, bot (3 lives) and the new music_check pass. core_test still fails on line 20, as it did before.
+- Not checked: how the music sounds (picked by title and measured loudness), phones, and buying the pass.
+
+### Watch out
+- **Save data: all Qi numbers are 100 times bigger. Old saves are converted once, marked by `G.counters.q54`.**
+- **New save fields: `flags.bk`, `autoBreakOff`, `cutN`, `actAt`, `actRecap`, `sagaAt`, `woundsOver`, `wltr_*`, `wlTrainAt`, `hvStrikes`; `storyFlow.spent`; `counters.musicPct`, `counters.musicMute`; trauma entries now keep the foe, its realm and your tries.**
+- To sell the pass: create it on Roblox and put its id in XianPasses, `key = "autoBreak"`.
+- XianGame and the ink part of XianPanels were edited in the place only; the copies in this repo are older. XianStoryX, XianNav, XianPanels, XianDress and XianFate were patched in place, so the ink UI work in them is untouched.
+- Will training chapters use their town's picture until they get their own.
+
+---
+
 ## 2026-12-22  v28 part 53: played to the last page (place v845)
 
 ### Bugs

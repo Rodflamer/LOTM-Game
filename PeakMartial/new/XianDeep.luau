@@ -12,7 +12,7 @@ local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i))
 local function F(G) G.flags = G.flags or {}; return G.flags end
 local function pick(t, h) return t[h % #t + 1] end
 local function soul() local ok, S = pcall(function() return require(RS.XianSoul) end); return ok and S or nil end
-local function fill(t, d) return (t:gsub("{(%a+)}", function(k) local v = d[k]; return v ~= nil and tostring(v) or "{" .. k .. "}" end)) end
+local function fill(t, d) return (t:gsub("{(%a+)}", function(k) local v = d[k]; return v ~= nil and tostring(v) or "{" .. k .. "}" end):gsub("(%l%l)s's%f[%A]", function(p) return (p == "nt" or p == "rn") and p .. "s'" or nil end)) end          -- "the Golden Scale Merchants' men"
 local function fillS(t, d)          -- part 51: the same, with a capital where a sentence starts
 	local function cap(pre, k) local v = d[k]; if v == nil then return nil end; v = tostring(v); return pre .. v:sub(1, 1):upper() .. v:sub(2) end
 	t = t:gsub("^(){(%a+)}", function(_, k) return cap("", k) end):gsub("(\n){(%a+)}", cap):gsub("([%.%?!] ){(%a+)}", cap)
@@ -32,7 +32,8 @@ local ALLY = { "a disciple named {n} who failed every exam but this one", "a hir
 	"a disgraced guard named {n} who still salutes out of habit", "a beggar boy who calls himself {n} and lies about everything except loyalty", "a one-armed swordswoman named {n}",
 	"a runaway scholar named {n} with ink on every finger", "a quiet mountain girl named {n} who can track a bird by its shadow", "an old servant named {n} who used to be someone important" }
 local WHO = { "an old man selling roasted chestnuts", "a blind woman with a zither", "a beggar who never begs", "a monk with a cracked bowl", "a child who knows too many names", "an old sweeper at the gate", "a drunk who is never quite drunk", "a fisherman with no river" }
-local MINION = { "{foeS}'s guards", "hired swords from {faction}", "{faction} enforcers", "masked men in grey", "{foeS}'s sworn brothers", "a pack of cultivators who work for coin" }
+local MINION = { "{foeS}'s guards", "hired swords from {faction}", "{faction} enforcers", "masked men in grey", "{foeS}'s sworn brothers", "a pack of cultivators who work for coin",
+	"three brothers who share one sword style", "deserters with good armour and no pay", "{foeS}'s old students", "a line of silent archers", "river fighters with hooked poles", "{faction}'s debt collectors", "swordsmen from the losing side of an old war", "bounty hunters who have never met {foeS}" }
 local ADJ = { "Nine-Dragon", "Withered", "Azure", "Blood-Moon", "Silent", "Thousand-Year", "Starfall", "Hollow", "Burning", "Frost-Lotus", "Black Tortoise", "Heaven-Swallowing", "Ninth-Bell", "Ash-Crane" }
 local NOUN = { "Pearl", "Sword Embryo", "Scripture", "Core", "Seal", "Lamp", "Bell", "Root", "Mirror", "Pill", "Bone", "Map" }
 local FAC = { "the Crimson Cloud Sect", "the Myriad Treasure Pavilion", "the Iron Lotus Guild", "the Ninth Bell Temple", "the Jade Abyss Clan", "the House of Hanging Lanterns", "the Black River Gang",
@@ -97,6 +98,13 @@ local STYLE = {
 		go = { { "Ask the ones nobody asks", "Servants see everything." }, { "Get the innocent clear first", "The fight can wait. They can't." }, { "Try to understand them", "Every enemy was somebody's child." }, { "Protect the others", "Your back is their shield now." }, { "End it with mercy", "Fewer graves. Always fewer graves." } },
 		alt = { { "Pay for everyone's dinner", "Kindness is cheap. Gratitude isn't." }, { "Take a blow meant for someone else", "It hurts. It also matters." }, { "Forgive what you just learned", "Carrying it would only slow you down." }, { "Stay behind so others can run", "Someone has to be last out." }, { "Offer your enemy a way out", "Even now. Especially now." } } },
 }
+-- part 54: a saga runs for up to twelve acts, and the same five words on every card made each act feel like the last. Two more sets, in turn
+STYLE.bold.go2 = { { { "Knock, and give your real name", "Let them wonder what sort of person does that." }, { "Take the front steps two at a time", "If they are going to see you, let them see you in a hurry." } }, { { "Lean on it until it gives", "It has been holding for years. You have only just started." }, { "Go over the top", "They built it high. They did not build it for you." } }, { { "Say it to their face", "Some things should not be said behind a back." }, { "Read it out loud", "Every word, in front of everyone it was hidden from." } }, { { "Plant your feet", "This far. You have picked the spot." }, { "Walk towards the noise", "Everybody else is walking away from it." } }, { { "Finish it at noon", "No shadows to hide in, for either of you." }, { "Ask for a circle, and step into it", "The old way. Everyone understands the old way." } } }
+STYLE.bold.alt2 = { { { "Break the lock, then the door, then the frame", "You were never good at waiting." }, { "Set off every alarm they have", "Let them come to you, tired and in their nightshirts." } }, { { "Go through the people guarding it", "They were paid to stand there. They were not paid enough." }, { "Burn it down and walk over the ashes", "It is only an obstacle while it is standing." } }, { { "Shake the rest out of them", "There is always a little more, and they always say there isn't." }, { "Make them say it on their knees", "You want to remember how it looked." } }, { { "Leave your guard down and swing", "You will bleed for it. So will they, more." }, { "Use the crowd as cover", "You will not like yourself tomorrow." } }, { { "Break everything they built", "Down to the foundation stones, so nobody builds on them." }, { "Nail your name to the gate", "Let the next one read it first." } } }
+STYLE.sly.go2 = { { { "Arrive with the laundry", "Nobody has ever looked twice at a basket of sheets." }, { "Take a job in the kitchen", "Three days of onions, and you know every name in the house." } }, { { "Wait for the change of guard", "There is a yawn between every two shifts." }, { "Copy the key", "It takes a bar of soap and a steady hand." } }, { { "Let them think you don't know", "It is the only thing you have that they want." }, { "Swap the letter for one of your own", "The seal is easy. The handwriting takes all night." } }, { { "Be somewhere else when it goes off", "And be seen there, laughing, by a dozen people." }, { "Tell each of them a different hour", "Then watch who turns up when." } }, { { "Leave by the way you came, whistling", "By the time they count, you will be a mile off." }, { "Let someone else take the credit", "They will enjoy it, and nobody will ever ask you a thing." } } }
+STYLE.sly.alt2 = { { { "Buy the gatekeeper's debts", "Now he works for you. He just hasn't been told." }, { "Bring a forged order", "People will do nearly anything for a big red stamp." } }, { { "Drop one rumour in two places", "Come back in the morning and step over what is left." }, { "Poison the well a little", "Not enough to kill. Enough for a quiet afternoon." } }, { { "Keep it, and send them a hint every month", "A secret pays better when it is not sold all at once." }, { "Trade it for a favour with no name on it", "You will know what to ask for when the day comes." } }, { { "Give them the name of a friend", "They will look there first. It buys you an hour." }, { "Cut the rope while they are still on it", "They would have done it to you. You tell yourself that." } }, { { "Leave a dead man's ring where it will be found", "Let them hunt a ghost for a year or two." }, { "Sell both sides the same map", "Neither of them will ever compare." } } }
+STYLE.kind.go2 = { { { "Sit down with the old men by the gate", "It takes a pot of tea, and it is worth every cup." }, { "Mend something while you wait", "People talk to a person whose hands are busy." } }, { { "Open the back way for the servants", "None of this was ever their quarrel." }, { "Carry the ones who can't walk", "It is slow. You did not come here to be fast." } }, { { "Ask what it cost them", "Nobody has ever asked. You can tell by their face." }, { "Let them tell it their own way", "It takes most of the night, and you don't interrupt." } }, { { "Put yourself between them", "Arms out. No weapon in either hand." }, { "Count heads, and count again", "One is missing. You go back for that one." } }, { { "Bury both sides together", "The ground does not mind who they fought for." }, { "Send them home with bread for the road", "It is a long way, and they are only people now." } } }
+STYLE.kind.alt2 = { { { "Give the gatekeeper your coat", "It is cold, and his has holes in it." }, { "Sit up all night with a sick child", "The way in can wait until the fever breaks." } }, { { "Hold it up so the others can pass under", "Your arms shake. They keep coming. You keep holding." }, { "Give your place in the line away", "Somebody behind you needs it more." } }, { { "Tell them you would have done the same", "It might even be true." }, { "Burn the proof", "It would only have hurt someone who has been hurt enough." } }, { { "Take the blame for it", "They were looking for somebody to be angry with." }, { "Give yourself up in their place", "They let the others go. That was all you asked." } }, { { "Ask them to stay for supper", "There is enough. There is always enough if you cut it small." }, { "Give back what they lost", "It was never yours. It feels lighter to hand it over." } } }
 local STYLES = { "bold", "sly", "kind" }
 M.STYLE = STYLE
 
@@ -114,7 +122,7 @@ local ENTRY = "You think it's over. You walk away from {arc} the way you walk aw
 local ENTRIES = { ENTRY,
 	"{arc} is over. You have decided it is over, which is not the same thing.\n\nThree nights later, in a rented room near {place}, you wake to find {ally} sitting on the end of your bed with a finger to their lips.\n\n'Don't shout,' they say. 'There are people downstairs asking for you. They work for {foe}, of {faction}, and they think you have {item}.' They look at you for a moment. 'You don't, do you?'",
 	"Somebody has put your face on a wall near {place}. It is not a good likeness, but the words under it are clear enough: {foe}, of {faction}, will pay for news of whoever walked away from {arc} with {item}.\n\nYou never had it. You never even saw it.\n\n'They spelled your name wrong,' says a voice at your shoulder. It belongs to {ally}. 'Mine is on the next wall. They spelled that one right. Shall we talk?'",
-	"You owe {arc} nothing more, and you have started to sleep again. Then a letter finds you on the road out of {place}. No seal, no greeting.\n\nTHEY THINK YOU HAVE IT, it says. {foe}, of {faction}. {item}. RUN, OR COME AND ASK ME WHY.\n\nThe one who wrote it is waiting at the next inn with two cups already poured: {ally}. 'You came and asked,' they say. 'Good. The last one ran.'",
+	"That business is finished, and you have started to sleep again. Then a letter finds you on the road out of {place}. No seal, no greeting.\n\nTHEY THINK YOU HAVE IT, it says. {foe}, of {faction}. {item}. RUN, OR COME AND ASK ME WHY.\n\nThe one who wrote it is waiting at the next inn with two cups already poured: {ally}. 'You came and asked,' they say. 'Good. The last one ran.'",
 	"It begins with small things. A fruit seller near {place} who won't meet your eye. A bag that has been searched, and packed again very neatly. Then one evening your door is open, and {ally} is standing in what is left of your room.\n\n'This wasn't me,' they say. 'This was {foe}, of {faction}. They are looking for {item}. Somebody who was there for {arc} told them you have it.' They pick up a chair and set it back on its legs. 'They did my room yesterday.'",
 	"The dead man by the road out of {place} has your name on a piece of paper in his fist. Under it, in the same careful hand, are two more words: FIND IT.\n\n'He was one of theirs,' says {ally}, coming out of the trees with both hands where you can see them. '{foe}, of {faction}. They want {item}, and ever since {arc} they've been sure you have it. There will be another one behind him. There always is.'",
 	"You tell the story of {arc} once, at a fire near {place}, because somebody asks and the night is long. It is a mistake. By morning one of the listeners is gone, and by the next evening everyone on the road knows that {foe}, of {faction}, is looking for {item}, and for you.\n\nOne of the other listeners stayed: {ally}. 'I would have told you not to,' they say. 'But it was a good story. And I'm in the next part of it, I'm afraid.'",
@@ -129,15 +137,21 @@ local function sid(k, a, s, b)
 	return ("dp_%s_%d%s%d"):format(k, a, ("abc"):sub(b, b), s)
 end
 local function region(loc) local W; pcall(function() W = require(RS.XianWander) end); return W and W.region(loc) or "road" end
-local function env(E, a) return (a or 0) >= 8 and E.B or E end          -- the second book has its own foe, item and faction
+local function env(E, a)          -- the second book has its own foe, item and faction
+	local e = (a or 0) >= 8 and E.B or E
+	if (a or 0) < 1 or not e then return e end
+	local c = rawget(e, "_act"); if not c then c = {}; rawset(e, "_act", c) end          -- part 54: every act sends somebody new after you. The ones you beat stay beaten
+	if not c[a] then c[a] = setmetatable({ minion = fill(MINION[(hash(tostring(E.arc)) // 41 + a) % #MINION + 1], e) }, { __index = e }) end
+	return c[a]
+end
 local ENTRY2 = "Seasons pass. You tell yourself that {arc} is behind you now, a story you survived, and for a while it is true.\n\nThen {who} finds you on the road out of {place}, and says the name you hoped never to hear again: {oldfoeS}. Not because {oldfoeS} is back. Because of who came after. {foe}, of {faction}, has taken up everything {oldfoeS} left unfinished, and wants {item}, the thing {olditem} was only ever a piece of.\n\n{allyN} is already packing when you get back to the inn. 'I knew it,' they say. 'Stories like ours don't end. They just take a breath.'"
 local HAND = {}          -- v28 part 33: every second book written by hand (XianDeepB2), keyed by saga title
 pcall(function() HAND = require(RS:WaitForChild("XianDeepB2", 5)) or {} end)
-local function hand(E, a) local H = a >= 8 and rawget(E, "hand"); return H and H[a - 7] end
+local function hand(E, a) local H = a >= 8 and E.hand; return H and H[a - 7] end
 local HAND3 = {}         -- v28 part 34: every Book Two beat written by hand (XianDeepB3)
 pcall(function() HAND3 = require(RS:WaitForChild("XianDeepB3", 5)) or {} end)
 pcall(function() for k, v in require(RS:WaitForChild("XianDeepB3b", 5)) do HAND3[k] = v end end) -- v28 part 35: second half (200k script cap)
-local function beat(E, a, s) local Bt = a >= 8 and s >= 1 and s <= 5 and rawget(E, "beats"); local A = Bt and Bt[a - 7]; if A then return A[s * 2 - 1], A[s * 2] end end
+local function beat(E, a, s) local Bt = a >= 8 and s >= 1 and s <= 5 and E.beats; local A = Bt and Bt[a - 7]; if A then return A[s * 2 - 1], A[s * 2] end end
 local function shortName(nm)
 	local s = tostring(nm):match("^(.-),") or tostring(nm)
 	local cut
@@ -167,6 +181,10 @@ local function choices(st)
 	local So = soul()
 	local L = {}
 	local function add(c) table.insert(L, c) end
+	local function word(sty, what, n)          -- part 54: a different set of words each act
+		local v = (hash(tostring(k)) + a + n) % 3
+		return v == 0 and sty[what][n] or sty[what .. "2"][n][v]
+	end
 	local function cross(xk, why)          -- v28 part 32: the web. Step sideways into a story that is tangled with this one
 		local X = xk and M.ARCS[xk]; if not X then return end
 		add(ch("Go with " .. X.allyN .. " into their story", why or ("Their story, " .. X.arc .. ", is tied up with yours. Follow it a while."), 1, sid(xk, 1, 0),
@@ -186,7 +204,7 @@ local function choices(st)
 	end
 	local T = M.TYPES[E.acts[a]]
 	if s == 0 then
-		for bb = 1, 3 do local sty = STYLE[STYLES[bb]]; add(ch(fill(T.br[bb], E), sty.go[1][2], sty.k, sid(k, a, 1, bb), { tag = sty.tag, fx = sty.fx })) end
+		for bb = 1, 3 do local sty = STYLE[STYLES[bb]]; add(ch(fill(T.br[bb], E), word(sty, "go", 1)[2], sty.k, sid(k, a, 1, bb), { tag = sty.tag, fx = sty.fx })) end
 		if a >= 2 then add(ch("Walk away from all of this", "The story will go on without you. Stories do.", 0, "__return", { flag = "dp_" .. k .. "_left" })) end
 		return L
 	end
@@ -223,10 +241,11 @@ local function choices(st)
 	local nxt = s < 5 and sid(k, a, s + 1, b) or sid(k, a, 6)
 	local other = b % 3 + 1
 	local altK = b == 3 and 5 or -5
-	local alt = ch(sty.alt[s][1], sty.alt[s][2], altK, nxt, { tag = b == 3 and "mercy" or "ruthless", fx = b == 2 and { stones = 4 } or b == 1 and { mastery = 2, hp = -8 } or { harmony = 2 } })
+	local aw, gw = word(sty, "alt", s), word(sty, "go", s)
+	local alt = ch(aw[1], aw[2], altK, nxt, { tag = b == 3 and "mercy" or "ruthless", fx = b == 2 and { stones = 4 } or b == 1 and { mastery = 2, hp = -8 } or { harmony = 2 } })
 	if b ~= 3 and altK < 0 and s >= 2 then alt.flag = "lx_hurt_dp" .. k .. a .. b .. s end          -- cruelty is seen by Heaven, and Heaven judges
 	if s == 4 then alt.flag = "dpq_tr_" .. T.tr .. "_" .. k .. a; alt.desc ..= " It will cost you something that doesn't heal." end
-	add(ch(sty.go[s][1], sty.go[s][2], sty.k, nxt, { tag = sty.tag, fx = sty.fx }))
+	add(ch(gw[1], gw[2], sty.k, nxt, { tag = sty.tag, fx = sty.fx }))
 	add(alt)
 	add(ch("Try another way: " .. fill(T.br[other], E):lower(), ({ "You stop, think it over, and start again from the other side.", "The first way was the obvious one. You leave it, and try this.", "It isn't too late to do this differently. Not yet.", "You change your mind halfway through a step.", "Something about it feels wrong. You go round.", "Everyone expects you to go on as you began. So you don't." })[(hash(k) + a * 5 + s) % 6 + 1], 0, s < 5 and sid(k, a, s + 1, other) or nxt))
 	if s == 2 then
@@ -236,7 +255,8 @@ local function choices(st)
 		local g = So.GROUPS[h % #So.GROUPS + 1]
 		add(ch(fill(g.t, { who = E.foeS }), g.d, g.k, nxt, { tag = g.tag, fx = g.fx, pers = g.key, gate = So.groupGate(g), hidden = true, flag = g.flag and (g.flag .. "_dp" .. k .. a) or nil }))
 	elseif s == 4 then
-		add(ch("Cut " .. E.foeS .. " down", "Not the end of them. But they will carry what you give them today.", -3, nxt, { fight = { name = E.foe }, flag = "dp_" .. k .. "_hurt", tag = "courage" }))
+		add(ch("Cut " .. E.foeS .. " down", "Not the end of them. But they will carry what you give them today.", -3, nxt, { fight = { name = E.foe }, flag = "dp_" .. k .. "_hurt" .. (a >= 8 and "2" or ""), tag = "courage", hidden = true,
+			gate = function(G) return not F(G)["dp_" .. k .. "_hurt" .. (a >= 8 and "2" or "")] end }))          -- part 54: you only cut them down once
 		do local okR, rc = pcall(function() return require(RS.XianRealms).deepChoice(E, h, nxt, sid(k, a, s, b)) end); if okR and rc then add(rc) end end          -- part 43: a choice for realms 17-30
 		if So and So.eatGate then add(ch("Eat one of " .. E.minion, "They caught one. Nobody is watching. You are so hungry.", -15, nxt, { fight = { name = "A captive from " .. E.faction }, gate = So.eatGate, pers = "eat", hidden = true, tag = "hunger", flag = "lx_ate_dp" .. k .. a })) end
 	end
@@ -300,7 +320,7 @@ function M.install(STEPS)
 					E.acts[p] = pool[i]
 				end
 				M.ARCS[k] = E; table.insert(M.LIST, k)
-				for _, c in ipairs(exits) do c.leadsTo = sid(k, 0, -1) end          -- the arc's ways out now lead on into its saga
+				for _, c in ipairs(exits) do c.leadsTo = sid(k, 0, -1); c.sagaExit = true end          -- the arc's ways out now lead on into its saga
 				made += mk(STEPS, E, k, 0, -1, 0)
 				for ai = 1, #E.acts do
 					made += mk(STEPS, E, k, ai, 0, 0)
@@ -472,7 +492,17 @@ function M.text(G, st, t)
 	local f = F(G); local E = M.ARCS[d.k]; if not E then return t end
 	local k = d.k
 	local mem = {}
-	if d.s == 0 and d.a >= 2 then
+	-- part 54: a fight you won stays won, and the next page knows it
+	local took = G.storyFlow and G.storyFlow.choices
+	local function won(s, pre) if took then for b = 1, 3 do local c = took[sid(k, d.a, s, b)]; if type(c) == "table" and tostring(c.title):sub(1, #pre) == pre then return true end end end return false end
+	if d.s == 3 and won(2, "Fight ") then
+		local mn = env(E, d.a).minion
+		table.insert(mem, (mn:gsub("^%l", string.upper)) .. ({ " are behind you now, on the ground or on the run. Nobody else gets up to stop you.", " will not try that again. The way on is open, and very quiet.", " are finished. One of them held the door for you afterwards, with the hand that still worked." })[(hash(k) + d.a) % 3 + 1])
+	elseif d.s == 5 and won(4, "Cut ") then
+		table.insert(mem, env(E, d.a).foeS .. " is bleeding, and has stopped smiling. You did that. They will be more careful from here on, and so will everyone who works for them.")
+	end
+	if d.s == 0 and d.a >= 9 and f["dp_" .. k .. "_hurt2"] and E.B then table.insert(mem, E.B.foeS .. " still carries the wound you gave them.") end
+	if d.s == 0 and d.a >= 2 and d.a <= 7 then
 		if f["dp_" .. k .. "_hurt"] then table.insert(mem, E.foeS .. " still carries the wound you gave them. They have not forgiven it, and they have not forgotten your face.") end
 		if f["dp_" .. k .. "_ally"] then table.insert(mem, E.allyN .. ({ " is still beside you, as they have been since the inn on the road out of " .. E.place .. ".", " walks half a step behind you now, where a friend walks, or a bodyguard.", " has stopped asking whether you are sure.", " has mended your coat without being asked, badly.", " knows your bad side by now, and stays on it." })[(d.a - 2) % 5 + 1]) end
 		for ai = 1, d.a - 1 do if f["lx_ate_dp" .. k .. ai] then table.insert(mem, "People have started whispering about what you ate. They step aside when you pass, and do not look at your mouth."); break end end

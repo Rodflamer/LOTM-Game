@@ -91,14 +91,14 @@ M.TRAUMA = {
 	heaven = { "The Sky Is Watching", { "heaven", "lightning", "tribulation", "the sky" }, "Every time the sky darkens you wait for it to strike." },
 	dark = { "What Was in the Dark", { "descend", "tunnel", "into the dark", "cave" }, "Dark places make your breath come short and fast." },
 }
-function M.trauma(G, kind, why)
+function M.trauma(G, kind, why, foe)          -- part 54: foe = { name, realm }, whoever did it, so that you can go back to them (XianWounds)
 	local f = F(G); local T = M.TRAUMA[kind]; if not T then return end
 	f.trauma = type(f.trauma) == "table" and f.trauma or {}
 	if f.trauma[kind] then return end
-	f.trauma[kind] = { why = tostring(why or ""), at = f.lifeN or 0 }
+	f.trauma[kind] = { why = tostring(why or ""), at = f.lifeN or 0, foe = foe and foe.name or nil, realm = foe and foe.realm or nil }
 	f["tr_" .. kind] = true
 	f.mindStrain = math.clamp((f.mindStrain or 0) + 15, 0, 100)
-	G._storyNote = { title = "A WOUND THAT STAYS:  " .. T[1], text = T[3] .. NL .. NL .. "Until you face it, some choices that touch it will be beyond you." }
+	G._storyNote = { title = "A WOUND THAT STAYS:  " .. T[1], text = T[3] .. NL .. NL .. "Until you face it, some choices that touch it will be beyond you. It is waiting under Quests, in Old wounds." }
 end
 function M.heal(G, kind) local f = F(G); if type(f.trauma) == "table" then f.trauma[kind] = nil end; f["tr_" .. kind] = nil; f["tr_healed_" .. kind] = true end
 -- X.allowed: a wound can make a minor choice impossible
@@ -301,8 +301,18 @@ local function buildHeaven()
 		ch("Take half, and close your meridians against the rest", "Help is fine. Ownership isn't.", 0, "__return", { flag = "lx_hvhalf", fx = { qi = 10, insight = 6 } }),
 		ch("Refuse it, and break through your own way", "Never again under Heaven's hand. Not even its kind hand.", -6, "__return", { flag = "lx_hvrefuse", fx = { hp = -30, insight = 10 }, major = true, tag = "defiance" }) },
 		{ arc = A, loc = "heaven_garden_peak" })
+	node("hv_strike2", "The Second Bolt", "This time you smell it first: hot metal, and rain that isn't coming. The hair stands up along your arms. You have perhaps a breath.\n\nThe first bolt was anger. This one has been aimed. It comes in low and sideways, under the clouds, the way a man throws a knife when he has already missed once and been laughed at. The old pine beside the road takes the edge of it, and is a black stick with a red heart.\n\nIt was a very old pine. It hadn't refused anybody.", {
+		ch("Catch it on your blade", "You have been hit by this once. You know how it holds its shoulders.", -3, "__return", { wlFree = true, fight = { name = "The Second Bolt", realm = 4 }, flag = "lx_hvstruck", fx = { insight = 5 } }),
+		ch("Get off the road, away from anyone it could miss you and hit", "There's a cart coming, with a family in it.", 4, "__return", { fx = { hp = -20 }, tag = "kindness" }),
+		ch("Plant a cutting from the pine", "You find one green twig on the far side. It isn't an apology. It's just what you'd want somebody to do.", 3, "__return", { fx = { insight = 3 } }) },
+		{ arc = A, loc = "heaven_garden_peak" })
+	node("hv_strike3", "Heaven Clears Its Throat", "It doesn't come from the sky at all. It comes up, out of a puddle, on a mild evening, while you are washing a spoon.\n\nYou end up on your back in a ring of steaming mud with the spoon still in your hand. It has a little curl at the end now, like a fern. Overhead there's one small cloud, white, no bigger than a sheep. It has the look of somebody who has been told to do a thing three times and has started to wonder about whoever keeps telling them.\n\nNeither of you moves.", {
+		ch("Get up, and finish this", "Once more, then. Properly.", -4, "__return", { wlFree = true, fight = { name = "Heaven's Third Bolt", realm = 5 }, flag = "lx_hvstruck", fx = { insight = 7 } }),
+		ch("Ask it whether it wants to keep doing this", "Nobody ever asked it. You can tell by how long it takes to answer.", 2, "__return", { fx = { insight = 6 }, tag = "kindness" }),
+		ch("Go on washing up", "You hold its eye the whole time. After a while it goes and rains on somebody's beans.", -1, "__return", { fx = { insight = 3 }, tag = "defiance" }) },
+		{ arc = A, loc = "heaven_garden_peak" })
 	node("hv_strike", "Lightning From a Clear Sky", "No clouds. No warning. The sky is blue and empty, and then it isn't: a bolt as thick as a tree comes down where you were standing a breath ago, and the ground there is glass.\n\nHeaven does not send dogs or envoys for you any more. You refused it, and Heaven answers refusal the oldest way it knows. It will try again. It will always try again.", {
-		ch("Stand still and let it come", "If it wants you, let it look you in the eye.", -3, "__return", { fight = { name = "Heaven's Lightning", realm = 3 }, flag = "lx_hvstruck", fx = { insight = 4 } }),
+		ch("Stand still and let it come", "If it wants you, let it look you in the eye.", -3, "__return", { wlFree = true, fight = { name = "Heaven's Lightning", realm = 3 }, flag = "lx_hvstruck", fx = { insight = 4 } }),
 		ch("Keep moving", "A target that never stops is hard to hit.", 0, "__return", { fx = { hp = -15 } }),
 		ch("Shout back at the sky", "It hears you. It hates that it hears you.", -2, "__return", { fx = { insight = 2 }, tag = "defiance" }) },
 		{ arc = A, loc = "heaven_garden_peak" })
@@ -321,7 +331,7 @@ local FACE = {
 local function buildTrauma()
 	for k, T in pairs(M.TRAUMA) do
 		node("tr_" .. k, "Old Wound: " .. T[1], FACE[k] .. "\n\nIt has been like this since {why}. It is not getting better on its own.", {
-			ch("Face it", "Go back into it, on purpose, and stay there until it stops having power over you. It will hurt.", 6, "__return", { flag = "lx_trface_" .. k, fx = { insight = 5, hp = -10 }, tag = "sacrifice", major = true }),
+			ch("Face it", "Go back into it, on purpose, and stay there until it stops having power over you. It will hurt.", 6, "__return", { flag = "lx_trface_" .. k, fx = { insight = 5 }, tag = "sacrifice", major = true, wound = k, fight = { name = T[1] } }),          -- part 54: facing it is a fight
 			ch("Bury it deeper", "Not today. Maybe not ever.", 0, "__return", { flag = "lx_trbury_" .. k, major = true }),
 			ch("Let it make you harder", "If the world is going to wound you, you will stop being the kind of thing that bleeds.", -6, "__return", { flag = "lx_trharden_" .. k, tag = "ruthless", major = true }) },
 			{ arc = "Old Wounds", loc = "waystation_inn" })
@@ -426,7 +436,10 @@ function M.due(G, id, STEPS)
 		if hv < 5 and sin >= 70 then f.hvStage = 5; return "hv_trib" end
 		if hv < 6 and sin >= 90 then f.hvStage = 6; return "hv_war" end
 		if not f.hvGiftSeen and (G.majorRealm or 0) >= 3 and sin < 30 then f.hvGiftSeen = true; return "hv_gift" end
-		if f.hvJudge == "Opposer" and N >= (f.hvStrikeN or 0) + 25 then f.hvStrikeN = N; return "hv_strike" end
+		if f.hvJudge == "Opposer" and N >= (f.hvStrikeN or 0) + 40 then          -- part 54: three strikes, each its own scene, and then Heaven has to think of something else
+			local n = tonumber(f.hvStrikes) or (f.hvStrikeN and 1 or 0)
+			if n < 3 then f.hvStrikeN = N; f.hvStrikes = n + 1; return ({ "hv_strike", "hv_strike2", "hv_strike3" })[n + 1] end
+		end
 		if not f.hvBless and N >= 30 and sin <= 0 and (G.karma or 0) >= 10 then f.hvBless = true; return "hv_bless" end
 		if f.lx_hvblessed and not f.hvLeash and N >= (f.hvBlessN or 0) + 15 then f.hvLeash = true; return "hv_leash" end
 	end

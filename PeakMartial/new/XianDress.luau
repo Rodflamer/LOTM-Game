@@ -20,6 +20,7 @@ D.TABS = {
 	storyflow = { {}, "天 命" },          -- the story map draws its own painting
 	library = { { "tab_secrets", "nirvana" }, "秘 闻" },
 	quest = { { "tab_quests", "forest1" }, "任 务" },
+	wounds = { { "none", "nirvana" }, "旧 伤" },
 	jobs = { { "tab_work", "abode1" }, "营 生" },
 	gacha = { { "tab_rolls", "bloodline" }, "机 缘" },
 	artifact = { { "tab_arsenal", "sword" }, "兵 器" },

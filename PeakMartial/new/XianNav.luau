@@ -11,18 +11,19 @@ local BG1, BG2 = C3(12, 11, 18), C3(17, 15, 25)
 N.GROUPS = {
 	{ "Cultivate", C3(150, 120, 255), { { "cultivate", "Cultivate" }, { "realms", "Realms" }, { "body", "Body" }, { "abode", "Abode" }, { "forest", "Forest" }, { "alchemy", "Alchemy" } } },
 	{ "Story", C3(255, 190, 90), { { "story", "Journey" }, { "chronicle", "Chronicle" }, { "storyflow", "Story map" }, { "library", "Secrets" } } },
-	{ "Quests", C3(110, 220, 150), { { "quest", "Quests" }, { "jobs", "Work" } } },
+	{ "Quests", C3(110, 220, 150), { { "quest", "Quests" }, { "wounds", "Old wounds" }, { "jobs", "Work" } } },
 	{ "Fortune", C3(255, 130, 150), { { "gacha", "Rolls" }, { "artifact", "Arsenal" } } },
 	{ "Rebirth", C3(200, 120, 255), { { "reincarnation", "Rebirth" }, { "reinctree", "Path tree" }, { "hybrid", "Hybrid" } } },
 	{ "Self", C3(110, 200, 230), { { "stats", "Cultivator" }, { "inventory", "Inventory" }, { "leaderboard", "Ranks" }, { "store", "Store" } } },          -- v23: Updates moved to the title screen (WHAT'S NEW)
 }
 -- v2 (2026-12-15): tabs open as you grow, breakthroughs land on screen (idle Qi removed in v3)
-N.GATE = { chronicle = 2, inventory = 1, quest = 1, realms = 2, incomeugrade = 2, body = 3, jobs = 3, leaderboard = 3, artifact = 3, abode = 5, storyflow = 5, library = 8, sect = 8, forest = 10, alchemy = 10, reincarnation = 20, reinctree = 20, hybrid = 20 }
-N.NEWS = { chronicle = "Chronicle: everyone you met, everything you did, and what is hunting you", inventory = "Inventory: everything you carry", quest = "Quests: goals that pay out", realms = "Realms: the road ahead, all thirty of them", incomeugrade = "Meridians: turn Spirit Stones into permanent Qi", body = "Body: train six stats that change how you cultivate", jobs = "Work: earn Spirit Stones on the side", leaderboard = "Ranks: see who climbs fastest", artifact = "Arsenal: refine your weapon soul", abode = "Abode: build a house; every room is a bonus", storyflow = "Story map: every road you could take", library = "Secrets: spend Insight on lore and techniques", sect = "Sect: duties, missions and allies", forest = "Forest: tame spirit beasts", alchemy = "Alchemy: brew pills", reincarnation = "Rebirth: start a stronger life", reinctree = "Path tree: spend rebirth points", hybrid = "Hybrid: fuse two paths" }
+N.GATE = { wounds = 999, chronicle = 2, inventory = 1, quest = 1, realms = 2, incomeugrade = 2, body = 3, jobs = 3, leaderboard = 3, artifact = 3, abode = 5, storyflow = 5, library = 8, sect = 8, forest = 10, alchemy = 10, reincarnation = 20, reinctree = 20, hybrid = 20 }
+N.NEWS = { wounds = "Old wounds: what hurt you is waiting, and can be beaten", chronicle = "Chronicle: everyone you met, everything you did, and what is hunting you", inventory = "Inventory: everything you carry", quest = "Quests: goals that pay out", realms = "Realms: the road ahead, all thirty of them", incomeugrade = "Meridians: turn Spirit Stones into permanent Qi", body = "Body: train six stats that change how you cultivate", jobs = "Work: earn Spirit Stones on the side", leaderboard = "Ranks: see who climbs fastest", artifact = "Arsenal: refine your weapon soul", abode = "Abode: build a house; every room is a bonus", storyflow = "Story map: every road you could take", library = "Secrets: spend Insight on lore and techniques", sect = "Sect: duties, missions and allies", forest = "Forest: tame spirit beasts", alchemy = "Alchemy: brew pills", reincarnation = "Rebirth: start a stronger life", reinctree = "Path tree: spend rebirth points", hybrid = "Hybrid: fuse two paths" }
 function N.open(G, id)
 	if G._tour then return true end          -- v17: the guided tour shows every tab once
 	if G.path == nil or G.path == "none" then return id == "story" end
 	if (G.reincarnations or 0) > 0 or (G.nirvanas or 0) > 0 then return true end
+	if id == "wounds" and G.flags and type(G.flags.trauma) == "table" and next(G.flags.trauma) then return true end          -- part 54: opens with your first wound
 	local need = N.GATE[id]; if not need then return true end
 	if G.flags and G.flags.tabOpen and G.flags.tabOpen[id] then return true end
 	return (G.majorRealm or 0) * 10 + (G.minorRealm or 0) >= need
@@ -66,6 +67,7 @@ function N.tick(G, gb, drawSub, ctx, Shared)
 	end
 	lastMaj, lastMin = maj, mn
 	primed = Shared.loaded == true and G._gameHasStarted == true
+	if primed then G.counters = G.counters or {}; if not G.counters.q54 then G.counters.q54 = 1; if (G.counters.cultivate or 0) > 0 then G.qi = math.min((G.qi or 0) * 100, require(RS:WaitForChild("XianCore")).qiNeed(maj, mn) * 0.99) end end end          -- part 54: Qi is counted in numbers a hundred times bigger; a save keeps its place in the stage
 	-- v3: no idle Qi. Qi only comes from cultivating (pressing, holding C, or the Auto-Cultivate pass) and story rewards.
 end
 function N.build(ctx, Shared)

@@ -245,7 +245,7 @@ end
 function X.apply(G, fx, S)
 	local C, got = core(), {}
 	local need = C.qiNeed(G.majorRealm or 0, G.minorRealm or 0)
-	if fx.qi then local q = need * fx.qi; G.qi = math.clamp((G.qi or 0) + q, 0, need); table.insert(got, "+" .. C.fmt(q) .. " Qi") end
+	if fx.qi then local q = need * fx.qi * (fx.qi > 0 and X.QI or 1); G.qi = math.clamp((G.qi or 0) + q, 0, need); table.insert(got, "+" .. C.fmt(q) .. " Qi") end
 	if fx.stones then local n = math.floor(fx.stones * 60 * 2.2 ^ math.min(G.majorRealm or 0, 20) * C.incomeMult(G)); G.spiritStones = math.max(0, (G.spiritStones or 0) + n); table.insert(got, (n >= 0 and "+" or "") .. C.fmt(n) .. " Spirit Stones") end
 	if fx.insight then G.insight = math.clamp((G.insight or 0) + fx.insight, 0, G.insightMax or 50); table.insert(got, "+" .. fx.insight .. " Insight") end
 	if fx.hp then G.hp = G.hpMax; table.insert(got, "Vitality restored") end
@@ -261,9 +261,14 @@ function X.apply(G, fx, S)
 	if S then pcall(S.recalcMult); pcall(S.recalcHp); pcall(S.updateArt); pcall(S.updateSidebar) end
 	return table.concat(got, "   ")
 end
-local TICK = { qi = { qi = 0.03 }, stones = { stones = 0.5 }, insight = { insight = 0.5 }, hp = { hp = 1, qi = 0.008 }, body = { qi = 0.01 }, mastery = { mastery = 2, qi = 0.008 }, herbs = { qi = 0.006 }, ["karma+"] = { karma = 0.5, insight = 0.2 }, ["karma-"] = { karma = -0.5, qi = 0.035 } }
+X.QI = 0.4          -- part 54: Qi the story hands you, against what the chapters ask for
+local TICK = { qi = { qi = 0.015 }, stones = { stones = 0.5 }, insight = { insight = 0.5 }, hp = { hp = 1, qi = 0.004 }, body = { qi = 0.005 }, mastery = { mastery = 2, qi = 0.004 }, herbs = { qi = 0.003 }, ["karma+"] = { karma = 0.5, insight = 0.2 }, ["karma-"] = { karma = -0.5, qi = 0.017 } }          -- part 54: halved, and X.QI on top
 function X.tick(G, lp, S, firstTime)
-	if lp.onTick then pcall(lp.onTick, G, core().qiNeed(G.majorRealm or 0, G.minorRealm or 0), G.qiMultiplier or 1) end
+	if lp.onTick then          -- part 54: an old loop may give at most 0.6% of a stage a turn, whatever it asks for
+		local n, q0 = core().qiNeed(G.majorRealm or 0, G.minorRealm or 0), G.qi or 0
+		pcall(lp.onTick, G, n, G.qiMultiplier or 1)
+		if (G.qi or 0) > q0 then G.qi = math.min(n, q0 + n * 0.006) end
+	end
 	local fx = lp.kind and TICK[lp.kind]
 	if fx then X.apply(G, fx) end
 	if lp.kind == "body" and math.random() < 0.06 then X.apply(G, { body = 1 }) end
@@ -307,6 +312,23 @@ function X.markJump(G, from, to)
 	for _, j in ipairs(J) do if j[1] == from and j[2] == to then return end end
 	table.insert(J, { from, to }); while #J > 120 do table.remove(J, 1) end
 end
+X.CUT = 4          -- part 54: chapters of your own road between one interruption and the next, whoever is interrupting
+-- part 54: a choice you have made is made. It is not offered again in this life, and a fight you have won stays won
+local function skey(t) return tostring(hash(tostring(t)) % 1000003) end
+function X.spend(G, id, title)
+	local sf = G.storyFlow; if type(sf) ~= "table" then return end
+	sf.spent = type(sf.spent) == "table" and sf.spent or {}
+	local s = sf.spent[id] or "|"; local k = skey(title)
+	if not s:find("|" .. k .. "|", 1, true) then sf.spent[id] = s .. k .. "|" end
+end
+function X.isSpent(G, step, c)
+	if step.id == "gen_scene" or step.life or step.badEnding or step.crossroads or c.will or c.genEntry or c.otherVoice or c.power or c.fromInst or c.goOn or (c.leadsTo == "__return" and c.side) or (c.cost and c.leadsTo == step.id) then return false end
+	local sf = G.storyFlow; if type(sf) ~= "table" then return false end
+	local s = type(sf.spent) == "table" and sf.spent[step.id]
+	if type(s) == "string" and s:find("|" .. skey(c.title) .. "|", 1, true) then return true end
+	local was = type(sf.choices) == "table" and sf.choices[step.id]
+	return type(was) == "table" and was.title == c.title
+end
 function X.nextArc(G, targetId)
 	local A = X.arcs; if not A then return nil end
 	if G.path == nil or G.path == "none" then return nil end          -- never inside the prologue
@@ -317,7 +339,7 @@ function X.nextArc(G, targetId)
 	G.arcSeen = G.arcSeen or {}
 	if X.midAct(targetId) then return nil end
 	G.arcClock = (G.arcClock or 0) + 1
-	if G.arcClock < 2 then return nil end                       -- at least two decisions between arcs
+	if G.arcClock < 5 or (G.flags.cutN or 9) < X.CUT then return nil end                       -- part 54: at least five decisions of your own story between arcs (was two), and four after anything else cut in
 	local k, best = X.kind(G), nil
 	for _, arc in ipairs(A.list) do
 		if not G.arcSeen[arc.id] and (arc.who == k or arc.who == "any") and X.check(G, arc.req) and (not arc.test or select(2, pcall(arc.test, G)) == true) then          -- v27: arcs may test anything
@@ -376,7 +398,46 @@ function X.mainNext(G, STEPS)
 	local took = G.storyFlow.choices and G.storyFlow.choices[at.id]; if took and ok(took.leadsTo) then return took.leadsTo end
 	if ok(at.nextStep) then return at.nextStep end
 	for _, c in ipairs(at.choices or {}) do if not c.cross and ok(c.leadsTo) and not STEPS[c.leadsTo].detour then return c.leadsTo end end
+	return X.onward(G, STEPS, at.id)
+end
+-- part 54: from a chapter you have already lived through, the first one ahead of it you haven't: down the road you took, and then the nearest way on from there
+function X.onward(G, STEPS, from)
+	local v, ch = G.storyFlow and G.storyFlow.visited or {}, G.storyFlow and G.storyFlow.choices or {}
+	if v.a33_exit or v.epilogue and not v.new_threat_emerges then return nil end
+	local here = STEPS[G.flags.storyStep or ""]; local act = tonumber(here and here.act or nil)
+	local function can(id)
+		local s = type(id) == "string" and id ~= "__return" and STEPS[id]
+		if not s or not isMain(s) or s.ending or s.badEnding or tostring(s.id):find("^pm_") then return nil end
+		if act and tonumber(s.act) and tonumber(s.act) < act or s.flagReq and not G.flags[s.flagReq] or (tonumber(s.realmReq) or 0) > (G.majorRealm or 0) then return nil end
+		return s
+	end
+	local seen, at = {}, from
+	while at and STEPS[at] and not seen[at] do          -- the road you took
+		seen[at] = true
+		local nx = ch[at] and ch[at].leadsTo; if not can(nx) then nx = STEPS[at].nextStep end
+		if not can(nx) then break end
+		if not v[nx] then return nx end
+		if seen[nx] then break end
+		at = nx
+	end
+	local q, i, saw = { at }, 1, { [at or ""] = true }
+	while q[i] and i <= 60 do          -- and from where it stops, the nearest new chapter
+		local s = STEPS[q[i]]; i += 1
+		local to = { s.nextStep }
+		for _, c in ipairs(s.choices or {}) do if not c.cross and not c.ret and not c.side and not c.genEntry and not c.web and not c.setPath and (not c.gate or select(2, pcall(c.gate, G)) == true) then table.insert(to, c.leadsTo or "") end end
+		for _, id in pairs(to) do if not saw[id] and can(id) then saw[id] = true; if not v[id] then return id end; table.insert(q, id) end end
+	end
 	return nil
+end
+-- a main chapter you were in a moment ago can be gone back to while it still has something to say. An older one is behind you: the road goes on instead
+function X.forward(G, STEPS, step, to)
+	local t = STEPS[to]; local v = G.storyFlow and G.storyFlow.visited
+	if not v or not v[to] or not isMain(t) or t.isHub or t.route or t.ending or not isMain(step) then return to end
+	local l, n = type(G.flags.lastIds) == "string" and string.split(G.flags.lastIds, "|") or {}, 0
+	local near = false
+	for i = #l, 1, -1 do if isMain(STEPS[l[i]]) then n += 1; if l[i] == to then near = true end; if n >= 3 then break end end end
+	if near then for _, c in ipairs(t.choices or {}) do if not c.side and not c.ret and not c.genEntry and not c.filler and not X.isSpent(G, t, c) and (not c.gate or select(2, pcall(c.gate, G)) == true) then return to end end end
+	return X.onward(G, STEPS, to) or to
 end
 local function go(S, id, why)
 	local G = S.G
@@ -392,12 +453,18 @@ local function go(S, id, why)
 	do local r = S.STEPS[id]; if r and r.route then local ok, to = pcall(r.route, G); if ok and to and S.STEPS[to] then id = to end end end          -- v12: a person's story picks the chapter that fits where you are with them
 	if not S.STEPS[id] then S.addLog("The road there is not written yet."); return end
 	do local cok, cid = pcall(function() return require(RS.XianCross).due(G, id) end); if cok and cid and S.STEPS[cid] then G.flags.arcReturn = id; id = cid end end          -- v19: a crossroads takes over the chapter it guards, once
-	local calm = asked == "__return" and tostring(fromId):match("^wl_") ~= nil or asked ~= "__return" and X.midAct(id)          -- part 51: nothing cuts in between two beats of a saga's act; v28 part 46: out of a Will chapter you come back to your own road, and nothing else jumps in
-	if not calm then local mok, mid = pcall(function() return require(RS.XianMenace).due(G, id, S.STEPS[id]) end); if mok and mid and S.STEPS[mid] then G.flags.arcReturn = id; S.STEPS[mid].route(G); id = mid end end          -- v18: a menace at 10 takes over the next chapter
-	if not calm then local wok, wid = pcall(function() return require(RS.XianOrigins2).due(G, id, S.STEPS) end); if wok and wid and S.STEPS[wid] then G.flags.arcReturn = id; id = wid end end          -- v21: let enough things pass and Xian comes to ask why
-	if not calm then local aok, aid = pcall(function() return require(RS.XianArrivals).due(G, id, S.STEPS) end); if aok and aid and S.STEPS[aid] then G.flags.arcReturn = id; id = aid end end          -- v28 part 27: you ARRIVE at great places, and old faces come back
-	if not calm then local lok, lid = pcall(function() return require(RS.XianSoul).due(G, id, S.STEPS) end); if lok and lid and S.STEPS[lid] then G.flags.arcReturn = id; id = lid; local r = S.STEPS[lid].route; if r then pcall(r, G) end end end
-	if not calm then local vok, vid = pcall(function() return require(RS.XianWill).due(G, id, S.STEPS) end); if vok and vid and S.STEPS[vid] then G.flags.arcReturn = id; id = vid; pcall(S.STEPS[vid].route, G) end end          -- v28 part 29: wandering, nemeses, love, wounds, the heavens
+	local calm = asked == "__return" and tostring(fromId):match("^wl_") ~= nil or asked ~= "__return" and X.midAct(id)
+	local beforeCut = id
+	if asked == "__return" then G.flags.cutN = 0 elseif not G.flags.arcReturn then G.flags.cutN = (G.flags.cutN or X.CUT) + 1 end
+	local quiet = not calm and (G.flags.cutN or 9) < X.CUT          -- part 54: one clock for everything that cuts in. While it runs, time still passes for your wounds, enemies and loves
+	if quiet then pcall(function() local So = require(RS.XianSoul); G.flags.lifeN = (G.flags.lifeN or 0) + 1; So.process(G) end) end          -- part 51: nothing cuts in between two beats of a saga's act; v28 part 46: out of a Will chapter you come back to your own road, and nothing else jumps in
+	if not calm and not quiet then local mok, mid = pcall(function() return require(RS.XianMenace).due(G, id, S.STEPS[id]) end); if mok and mid and S.STEPS[mid] then G.flags.arcReturn = id; S.STEPS[mid].route(G); id = mid end end          -- v18: a menace at 10 takes over the next chapter
+	if not calm and not quiet then local wok, wid = pcall(function() return require(RS.XianOrigins2).due(G, id, S.STEPS) end); if wok and wid and S.STEPS[wid] then G.flags.arcReturn = id; id = wid end end          -- v21: let enough things pass and Xian comes to ask why
+	if not calm then local aok, aid = pcall(function() return require(RS.XianArrivals).due(G, id, S.STEPS, quiet) end); if aok and aid and S.STEPS[aid] then G.flags.arcReturn = id; id = aid end end          -- v28 part 27: you ARRIVE at great places, and old faces come back
+	if not calm and not quiet then local lok, lid = pcall(function() return require(RS.XianSoul).due(G, id, S.STEPS) end); if lok and lid and S.STEPS[lid] then G.flags.arcReturn = id; id = lid; local r = S.STEPS[lid].route; if r then pcall(r, G) end end end
+	if not calm and not quiet then local vok, vid = pcall(function() return require(RS.XianWill).due(G, id, S.STEPS) end); if vok and vid and S.STEPS[vid] then G.flags.arcReturn = id; id = vid; pcall(S.STEPS[vid].route, G) end end          -- v28 part 29: wandering, nemeses, love, wounds, the heavens
+	if id ~= beforeCut then G.flags.cutN = 0 end
+	do local rok, rt = pcall(function() return isMain(S.STEPS[id]) and require(RS.XianScene).recap(G, S.STEPS[id], S.STEPS, fromId) end); G.flags.actRecap = rok and type(rt) == "string" and { to = id, text = rt } or nil end          -- part 54
 	do local sok, btxt = pcall(function()          -- v28 part 26: every journey is explained
 			local wasAsked = asked ~= "__return" and asked ~= id and not (S.STEPS[asked] and S.STEPS[asked].route)
 			local fs, ts = S.STEPS[fromId], S.STEPS[id]; local near = not how and not wasAsked and fs and ts and fs.act and fs.act == ts.act and X.APART[fs.location or ""] and X.APART[ts.location or ""]          -- part 49: next door, not a journey
@@ -405,6 +472,11 @@ local function go(S, id, why)
 		end)
 		G.flags.bridge = (sok and type(btxt) == "string") and { to = id, text = btxt } or nil
 	end
+	if id == "gen_scene" and fromId ~= id and not how then pcall(function()          -- part 54: a wandering scene you walked away from is gone; the road does not deal you the same one again
+		local Gen = require(RS.XianGen); local w = Gen.world(G)
+		if w.cur and w.cur.met then w.last = nil; Gen.advance(G) end
+		if w.cur then w.cur.met = true end
+	end) end
 	G.flags.storyStep = id
 	-- v26: the karma reset at the start of a life's opening chapter is gone. It often fired right after a breakthrough and wiped karma players had earned.
 	do local en = S.STEPS[id]; if en and en.ending then G.world = type(G.world) == "table" and G.world or {}; G.world.endings = G.world.endings or {}; if not G.world.endings[id] then G.world.endings[id] = os.time(); S.addLog("ENDING: " .. en.ending .. ". Every ending is a true one.") end end end          -- v20: endings are remembered
@@ -446,12 +518,14 @@ function X.text(G, st)
 	if st.skipDetour then local ok, r = pcall(function() return require(RS.XianScene).skipText(G, t) end); if ok and type(r) == "string" then t = r end end          -- v28 part 26
 	do local ok, r = pcall(function() return require(RS.XianSoul).text(G, st, t) end); if ok and type(r) == "string" then t = r end end          -- v28 part 29
 	do local b = G.flags and G.flags.bridge; if type(b) == "table" and b.to == st.id and type(b.text) == "string" then t = b.text .. NL .. NL .. t end end          -- v28 part 26: why you are here
+	do local r = G.flags and G.flags.actRecap; if type(r) == "table" and r.to == st.id and type(r.text) == "string" then t = r.text .. NL .. NL .. t end end          -- part 54: a new act remembers the last one
 	if t:find("{name}", 1, true) then local lp = game:GetService("Players").LocalPlayer; t = t:gsub("{name}", lp and lp.Name or "You") end
 	if st.tail then
 		local a = core().align(G.karma).rank
 		local add = st.tail[X.kind(G)] or (a >= 3 and st.tail.good) or (a <= -3 and st.tail.evil)
 		if add then t = t .. NL .. NL .. add end
 	end
+	do local ok, r = pcall(function() return require(RS.XianProse).truth(G, t) end); if ok and type(r) == "string" then t = r end end          -- part 54: nothing the story says about you may be out of date
 	return t
 end
 
@@ -592,7 +666,8 @@ end
 -- v21: going on without choosing. It is remembered, it can lead somewhere of its own, and Xian keeps count.
 function X.pass(S, step, w)
 	local G = S.G
-	G._undo = { from = step.id, karma = G.karma, flags = table.clone(G.flags), sf = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[step.id], title = "Do nothing" }          -- v22: Second Thoughts
+	G._undo = { from = step.id, karma = G.karma, flags = table.clone(G.flags), sf = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[step.id], sp = G.storyFlow and type(G.storyFlow.spent) == "table" and G.storyFlow.spent[step.id] or nil, title = "Do nothing" }          -- v22: Second Thoughts
+	X.spend(G, step.id, "Do nothing")
 	G.flags["passive_" .. step.id] = true; G.flags.passives = (G.flags.passives or 0) + 1
 	if w.flag then G.flags[w.flag] = true; remember(G, w.flag, w.title) end
 	if (w.karma or 0) ~= 0 then G.karma = math.clamp((G.karma or 0) + w.karma, -250, 250) end
@@ -795,6 +870,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 			else local sb = X.slim(S.instCol, "Second Thoughts: take back \u{201C}" .. (tostring(u.title):gsub("^\u{201C}", ""):gsub("\u{201D}$", ""):gsub("^[\"']+", ""):gsub("[\"']+$", "")) .. "\u{201D}  (once a day)", Color3.fromRGB(150, 200, 255), function()
 				for k2 in pairs(G.flags) do G.flags[k2] = nil end; for k2, v2 in pairs(u.flags) do G.flags[k2] = v2 end; G.karma = u.karma; G.flags.undoDay = today; G.flags.storyStep = u.from
 				if G.storyFlow and G.storyFlow.choices then G.storyFlow.choices[u.from] = u.sf end
+				if G.storyFlow and type(G.storyFlow.spent) == "table" then G.storyFlow.spent[u.from] = u.sp end
 				G._undo = nil; S.addLog("Second thoughts: you went back to choose again."); pcall(S.updateSidebar); pcall(S.saveG); X.render(S)
 			end); sb.TextTruncate = Enum.TextTruncate.None; sb.TextWrapped = true; sb.AutomaticSize = Enum.AutomaticSize.Y end
 		end
@@ -808,7 +884,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 		if w and S.STEPS[w.leadsTo or ""] then
 			local g = X.gateOf(G, step)
 			if done < g then S.mkLocked(S.instCol, IA, ("Doing nothing is a choice too. It opens after %d loop action%s reach their goal (%d / %d)."):format(g, g > 1 and "s" or "", done, g))
-			else S.mkAction(S.instCol, "Do nothing: " .. w.title, (w.desc or "") .. NL .. "Not choosing is a choice. It will be remembered.", Color3.fromRGB(150, 160, 190), function() X.pass(S, step, w) end) end
+			elseif not X.isSpent(G, step, { title = "Do nothing" }) then S.mkAction(S.instCol, "Do nothing: " .. w.title, (w.desc or "") .. NL .. "Not choosing is a choice. It will be remembered.", Color3.fromRGB(150, 160, 190), function() X.pass(S, step, w) end) end
 		else
 			S.mkLocked(S.instCol, Color3.fromRGB(90, 84, 110), "Continue   (a choice must be made here)")
 		end
@@ -884,6 +960,20 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 			local gw = st == "locked" and not gateOk and c.gateWhy and select(2, pcall(c.gateWhy, G)) or nil
 			if not (st == "locked" and type(gw) ~= "string" and c.hidden) then table.insert(cards, { c = c, st = st, shutBy = shutBy, gw = gw, cwhy = cwhy, prep = prepBy }) end
 		end
+		if step.id ~= "gen_scene" and not step.crossroads then          -- part 54: no going round in circles. What you did here is done; when nothing is left, the road goes on
+			local fresh, old = false, {}
+			for _, d in ipairs(cards) do
+				if X.isSpent(G, step, d.c) then old[d] = true
+				elseif d.st == "open" and not d.c.will and not d.c.genEntry and not d.c.otherVoice and not d.c.side and d.c ~= fb then fresh = true end
+			end
+			if next(old) then
+				local way = not fresh and (isMain(step) and X.mainNext(G, S.STEPS) or (not isMain(step) and not step.life and "__return")) or nil
+				local kept = {}
+				for _, d in ipairs(cards) do if not old[d] or (not fresh and not way and not d.c.fight) then table.insert(kept, d) end end
+				if way then table.insert(kept, { c = { title = "Go on", desc = "You have done what there was to do here. The road is where you left it.", karma = 0, leadsTo = way, goOn = true, recap = "You had done what there was to do, and went on." }, st = "open" }) end
+				if #kept > 0 then cards = kept end
+			end
+		end
 		local head = {}
 		local function free(d) return (d.c.leadsTo == "__return" and d.c.side) or d.c.genEntry or d.c.will end          -- the unwritten road's way back and its side door never count
 		local function count() local n = 0; for d in pairs(head) do if not free(d) then n += 1 end end; return n end
@@ -935,7 +1025,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					pcall(function() require(RS.XianFate).afterChoice(G, step, c) end)
 					do local wok, we = pcall(function() require(RS.XianWill).onChoice(G, c, step, S) end); if not wok then warn("XianWill.onChoice: " .. tostring(we)) end end          -- v28 part 46
 					pcall(function() require(RS.XianMind).onChoice(G, c, step, S) end)          -- v28: Strain
-					G._undo = { from = step.id, karma = G.karma, flags = table.clone(G.flags), sf = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[step.id], title = c.title, noUndo = (c.setPath or not tostring(c.title):find("%w") or tostring(step.location or ""):lower():find("void") or tostring(step.location or ""):lower():find("real")) and true or nil }          -- v22: Second Thoughts (part 38: never the path, a blank, or the prologue)
+					G._undo = { from = step.id, karma = G.karma, flags = table.clone(G.flags), sf = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[step.id], sp = G.storyFlow and type(G.storyFlow.spent) == "table" and G.storyFlow.spent[step.id] or nil, title = c.title, noUndo = (c.setPath or not tostring(c.title):find("%w") or tostring(step.location or ""):lower():find("void") or tostring(step.location or ""):lower():find("real")) and true or nil }          -- v22: Second Thoughts (part 38: never the path, a blank, or the prologue)
 					if c.lockFlag then G.flags[c.lockFlag] = true end
 					if c.cost then local cm = 1; pcall(function() cm = require(RS.XianMind).costMult(G, c) end); G.spiritStones = math.max(0, (G.spiritStones or 0) - math.floor(c.cost * cm)) end
 					if c.cross and c.leadsTo ~= "__return" then G.flags.arcReturn = nil; G.flags.retStack = nil end          -- v19: an extreme road does not come back
@@ -956,6 +1046,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					X.deed(G, c.tag or ((c.karma or 0) >= 5 and "mercy") or ((c.karma or 0) <= -5 and "ruthless") or nil)
 					G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.choices = G.storyFlow.choices or {}
 					local out = {}; for _, o in ipairs(ch) do if o ~= c then table.insert(out, o.title) end end
+					if not c.will and not c.genEntry and not c.goOn then X.spend(G, step.id, c.title) end          -- part 54
 					G.storyFlow.choices[step.id] = { title = c.title, leadsTo = c.leadsTo, karma = c.karma or 0, npc = step.npc, recap = c.recap or c.desc or "", branchName = step.branchName or step.title, lockedOut = out }
 					if (c.karma or 0) ~= 0 then G.karma = math.clamp((G.karma or 0) + c.karma, -250, 250) end
 					local res = c.fx and X.apply(G, c.fx, S) or ""
@@ -963,10 +1054,12 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					S.addLog("Choice: " .. c.title); S.addLogEntry("You chose:", c.title .. NL .. NL .. (c.recap or "") .. (res ~= "" and NL .. res or "") .. NL .. "Karma " .. math.floor(G.karma or 0) .. "  (" .. core().align(G.karma).name .. ")")
 					if c.web then pcall(function() require(RS.XianWeb).take(G, c) end) end          -- v28: the web
 					local to = c.leadsTo
+					if to and to ~= "__return" and not c.ret and not c.side and not c.web then to = X.forward(G, S.STEPS, step, to) end          -- part 54
+					if c.sagaExit then local N = tonumber(G.flags.lifeN) or 0; if N - (tonumber(G.flags.sagaAt) or -99) < 10 then to = "__return" else G.flags.sagaAt = N end end          -- part 54: not every small story turns into a long one straight away
 					if to and to ~= "__return" and not step.arcTitle and not c.ret and not c.major and not step.crossroads then local arc = X.nextArc(G, to); if arc then to = arc end end
 					do local sk = {}          -- v28 part 26: what you walked past here may follow you
 						for _, i in ipairs(X.instants(G, step)) do if not prog.inst[i.id or i.title] and not i.mindQuiz and not i.echo and not i.fu then table.insert(sk, i) end end
-						if #sk > 0 then local dok, det = pcall(function() return require(RS.XianScene).skipDetour(G, step, sk, to) end); if dok and det and S.STEPS[det] then to = det end end
+						if #sk > 0 and (G.flags.cutN or 9) >= X.CUT then local dok, det = pcall(function() return require(RS.XianScene).skipDetour(G, step, sk, to) end); if dok and det and S.STEPS[det] then to = det; G.flags.cutN = 0 end end
 					end
 					if to then go(S, to) else pcall(S.saveG); X.render(S) end
 				end
@@ -1087,6 +1180,7 @@ function X.install(STEPS)
 		end
 	end
 	X.arcs.merged = true; X.STEPS = STEPS
+	pcall(function() require(RS.XianProse).plain(STEPS) end)
 	for id, s in pairs(X.arcs.STEPS) do STEPS[id] = s end
 	do local rok, re = pcall(function() require(RS:WaitForChild("XianRoads", 10)).install(STEPS) end); if not rok then warn("XianRoads: " .. tostring(re)) end end          -- part 49: written choices and hub text
 	local ok, e = pcall(function() require(RS:WaitForChild("XianBridges")).install(STEPS) end); if not ok then warn("XianBridges: " .. tostring(e)) end

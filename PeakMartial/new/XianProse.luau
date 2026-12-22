@@ -398,8 +398,10 @@ local LEAD = {
 	},
 }
 local BODY = {          -- by major realm band: how your body feels and looks
-	{ "Your body is still a mortal body: it aches, it tires, it wants its dinner. Cultivation has only begun to change it, a thread of Qi through a coarse cloth.",
+	mortal = { "Your body is still a mortal body: it aches, it tires, it wants its dinner. Cultivation has only begun to change it, a thread of Qi through a coarse cloth.",
 	  "Your hands are rough from the road. Your sleeves are frayed. Nobody would look at you twice, and some days that is the best protection you have." },
+	{ "Your body has only just woken up. It still aches and wants its dinner, but it hears things now, and heals in a night what used to take a week.",
+	  "You catch yourself tasting the air before you walk into a room. You never used to do that. You are not sure when you started." },
 	{ "Your Qi sits low in your belly like a small warm coal. You breathe and feel it stir. A year ago you would not have believed in it; now you could not imagine its absence.",
 	  "You have grown leaner since you began cultivating, and quieter on your feet. People notice you now, sometimes, without knowing why." },
 	{ "Your meridians hum faintly under your skin, like wires in a wind. You can hear a heartbeat across a room if you listen, and you have learned, mostly, not to listen.",
@@ -408,6 +410,15 @@ local BODY = {          -- by major realm band: how your body feels and looks
 	  "Your robes hang on you differently now; the air around you moves when you move, as if it knows you. Mortals step aside before they know they are stepping." },
 	{ "You no longer quite feel your body as a body. It is a house you live in and keep in good repair, and through its windows you watch the world go small.",
 	  "When you breathe, the Qi of the land breathes with you, a little, for a li around. Birds go quiet. Old trees lean. You try not to notice how much it pleases you." },
+	{ "You left mortality behind so long ago that you have to remember to blink. You do it for other people's sake.",
+	  "You keep your weight off the floorboards out of courtesy. If you forgot, for a moment, there would be no floor." },
+	{ "There is weather inside you, and it is kinder than the weather outside. You still wear a body. It is a good coat, and you are fond of it.",
+	  "Somewhere in you a small sun is going down over a small sea. You feel the evening come on, and speak a little more softly." },
+	-- on some roads a body is another thing altogether
+	beast = { "Your ears turn before your head does. Something under your skin is always half awake, and it is a better judge of people than you are.",
+	  "You smell the rain an hour before it comes, and the lie a moment before it is told. The beast in you takes no pride in it. That is just what noses are for." },
+	demon = { "The hunger is quiet today. It sits behind your ribs with its hands folded, like a guest who knows that dinner is coming.",
+	  "Your shadow is a little late in following you. You have stopped looking back to check." },
 }
 local MIND = {          -- by personality: what goes on in your head
 	stoic = { "You let it come. That is the trick, if there is one: let the world move, and stay where you are.", "Inside you, nothing much stirs. You have trained it not to. You watch your own calm the way you would watch a still pond, and wonder, briefly, what lives at the bottom." },
@@ -438,7 +449,38 @@ local ALIGN = {          -- by karma: how the world sits on you
 	good = { "Your conscience is clear, or clear enough. It makes the Qi run sweeter. It makes you, some days, a little too sure of yourself.", "People trust you on sight now. You have earned it, and you try very hard not to spend it." },
 	bright = { "There is a light in you that others can see. Children follow you. Old women bless you as you pass. It is a heavy thing to carry, being someone's hope." },
 }
-local function band(G) local r = G.majorRealm or 0; return r <= 1 and 1 or r <= 3 and 2 or r <= 5 and 3 or r <= 8 and 4 or 5 end
+-- part 54: what the story says about your body has to be true of you: mortal only while you are one, and after that by realm and by path
+local function band(G, h)
+	local r = G.majorRealm or 0
+	if r > 0 and BODY[G.path] and (h or 0) % 8 == 0 then return G.path end
+	return r <= 0 and "mortal" or r <= 1 and 1 or r <= 3 and 2 or r <= 5 and 3 or r <= 8 and 4 or r <= 12 and 5 or r <= 19 and 6 or 7
+end
+-- sentences written for a nobody, for the day you aren't one: { from realm, what it says, what it says to you }
+local TRUTH = {
+	{ 3, "Then, one by one, they decide you are nobody.", "Then, one by one, they decide you are not here for them." },
+	{ 7, "Then, one by one, they decide you are not here for them.", "They don't start again until you are a long way off." },
+	{ 1, "Your body is still a mortal body", "Your body has not been a mortal body for some time now" },
+	{ 4, "Nobody would look at you twice", "People look at you twice now, and then at the ground" },
+}
+-- the late acts were written with "the arc" and "the saga" in them. Nobody living a life calls it that
+local PLAIN = { { "final philosophical reckoning of the arc", "last reckoning" }, { "simply end with the arc", "simply end with the journey" }, { "final act of the arc", "last stretch of the journey" }, { "whole long arc", "whole long journey" }, { "long arc come", "long journey come" }, { "whole arc", "whole journey" }, { "the arc's", "the journey's" }, { "of the arc", "of the journey" }, { "the arc come", "the journey come" }, { "the arc finished", "the journey finished" }, { "this saga", "this story" }, { "the saga", "the story" }, { "The saga", "The story" }, { "entire saga", "entire story" } }
+function P.plain(STEPS)
+	local function fix(o, k) local t = o[k]; if type(t) ~= "string" or not (t:find("arc", 1, true) or t:find("saga", 1, true)) then return end; for _, x in ipairs(PLAIN) do t = t:gsub(x[1], x[2]) end; if t ~= o[k] then o[k] = t end end
+	for _, s in pairs(STEPS) do if s.act then
+		fix(s, "logText"); fix(s, "desc"); fix(s, "branchDesc")
+		for _, c in ipairs(s.choices or {}) do fix(c, "title"); fix(c, "desc"); fix(c, "recap") end
+	end end
+end
+function P.truth(G, t)
+	if type(t) ~= "string" then return t end
+	-- the story screen takes "Words:" at the start of a paragraph for somebody speaking. Unless what follows is speech, a hard space after the colon tells it otherwise
+	t = ("\n" .. t):gsub("(\n%u[%w' %-]-:)%s+([^%s'\"\226])", "%1\u{A0}%2"):sub(2)
+	local r = G.majorRealm or 0
+	for _, x in ipairs(TRUTH) do
+		if r >= x[1] then local i, j = t:find(x[2], 1, true); if i then t = t:sub(1, i - 1) .. x[3] .. t:sub(j + 1) end end
+	end
+	return t
+end
 local function alignKey(G)
 	local k = G.karma or 0
 	return k <= -30 and "dark" or k < 0 and "wayward" or k == 0 and "neutral" or k < 60 and "good" or "bright"
@@ -471,12 +513,12 @@ local memo = {}          -- the same chapter reads the same every time it is dra
 function P.wrap(G, step, body)
 	if type(body) ~= "string" or #body >= 650 or not step or not step.arcTitle or step.braid or step.detour or step.badEnding or step.novel then return body end
 	local id = tostring(step.id or "")
-	local mk = id .. "|" .. #body
+	local mk = id .. "|" .. #body .. "|" .. tostring(G.majorRealm or 0) .. tostring(G.path)          -- part 54: a new realm, a new line
 	if memo[mk] then return memo[mk] end
 	local h = hash(id)
 	local before, after = {}, {}
 	local lead = take(G, LEAD[role(id)], id, "lead"); if lead then table.insert(before, lead) end
-	if h % 4 == 0 then local b = take(G, BODY[band(G)], id, "body"); if b then before[#before] = (before[#before] and (before[#before] .. " ") or "") .. b end end
+	if h % 4 == 0 then local b = take(G, BODY[band(G, h)], id, "body"); if b then before[#before] = (before[#before] and (before[#before] .. " ") or "") .. b end end
 	local okM, M = pcall(function() return require(game:GetService("ReplicatedStorage"):WaitForChild("XianMind")) end)
 	local ty = okM and M and M.type and M.type(G)
 	if ty and MIND[ty] and h % 3 ~= 1 then local m = take(G, MIND[ty], id, "mind"); if m then table.insert(after, m) end end
