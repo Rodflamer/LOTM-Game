@@ -382,6 +382,7 @@ end
 
 -- ───────────────────────────── multiplier (every source, in order; the Stats tab prints this list)
 Core.SOFTEN = 0.7          -- part 54: was 0.85. v26 balance: each Qi factor above x1 is raised to this power
+local direct          -- part 57: bonuses that are not squeezed (see Core.speed)
 function Core.breakdown(G, extra)
 	extra = extra or {}
 	local L = {}
@@ -424,18 +425,32 @@ function Core.breakdown(G, extra)
 	local al = Core.align(G.karma)
 	if al.rank ~= 0 then add("Alignment: " .. al.name, 1 + math.abs(al.rank) * 0.02, "Walking far in either direction has power.") end
 	if (G.taintBreakthroughs or 0) > 0 then add("Demonic taint", G.taintDebuffMult or 0.8) end
-	if G.flags and G.flags.hard then add("The world's grudge (HARD)", 0.8, "You were rude to the world that called you. It noticed.") end          -- v27
+	if G.flags and G.flags.hard then add("The world's grudge (HARD)", 0.6, "You were rude to the world that called you. It noticed.") end          -- v27
 	local boost = 1
 	for _, x in ipairs(G.activeBoosts or {}) do if (x.endsAt or 0) > (extra.now or 0) then boost += x.qiMultBonus or 0 end end
 	if boost > 1 then add("Pills and boosts", boost) end
 	if extra.awaken and extra.awaken > 1 then add("Blood awakening", extra.awaken) end
 	if extra.surge then add("Qi Surge", 5) end
-	local total = 1
-	for _, x in ipairs(L) do if x.mult > 1 then x.mult = x.mult ^ Core.SOFTEN end; total *= x.mult end          -- v26: every bonus is softened, so big stacks stay sane
+	local total, d = 1, 1
+	for _, x in ipairs(L) do if x.mult > 1 then x.mult = x.mult ^ Core.SOFTEN end; total *= x.mult; if x.name == "Pills and boosts" or x.name == "Blood awakening" or x.name == "Qi Surge" or x.name == "The world's grudge (HARD)" or x.name == "Demonic taint" then d *= x.mult end end
+	if gp > 1 then d *= ((1 + ((t / 100) ^ 0.7) * 0.6 * gp) / (1 + ((t / 100) ^ 0.7) * 0.6)) ^ Core.SOFTEN end
+	direct[G] = d          -- v26: every bonus is softened, so big stacks stay sane
 	return math.max(1, total), L, best
 end
 function Core.atk(maj, min, talent, str) return math.floor(Core.atkBase(maj, min) * (1 + (talent or 1) / 20000) * (1 + ((str or 1) - 1) * 0.02)) end
-function Core.gain(G, mult) return math.max(1, Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0) / Core.clickTarget(G.majorRealm or 0) * mult * (1 + math.min(0.5, ((G.body and G.body.strength or 1) - 1) * 0.005))) end
+-- part 57: what an ordinary cultivator of a realm has gathered in bonuses (measured by test/speed.luau)
+local ORD = { { 0, 3.2 }, { 1, 3.8 }, { 3, 5.8 }, { 6, 10.2 }, { 10, 20 }, { 15, 45 }, { 20, 86 }, { 25, 187 }, { 29, 290 } }
+function Core.ordinary(maj)
+	maj = math.max(0, maj or 0)
+	for i = 2, #ORD do local a, b = ORD[i - 1], ORD[i]; if maj <= b[1] or i == #ORD then local k = (maj - a[1]) / (b[1] - a[1]); return a[2] * (b[2] / a[2]) ^ k end end
+end
+-- How much of your multiplier the body can use. Against an ordinary cultivator: twice the bonuses = a third faster, ten times = 2.6 times as fast, a hundred times = 7 times.
+-- Pills, surges, awakenings, paid talent and the HARD grudge are not squeezed: they do exactly what they say.
+Core.USE = 0.42
+direct = setmetatable({}, { __mode = "k" })
+function Core.speed(G, mult) local E, d = Core.ordinary(G.majorRealm or 0), direct[G] or 1; return (math.max(0.01, mult / d) / E) ^ Core.USE * d end          -- 1 = as fast as an ordinary cultivator of your realm
+function Core.presses(G, mult) return Core.clickTarget(G.majorRealm or 0) / (Core.ordinary(G.majorRealm or 0) * Core.speed(G, mult)) end
+function Core.gain(G, mult) return math.max(1, Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0) / Core.clickTarget(G.majorRealm or 0) * Core.ordinary(G.majorRealm or 0) * Core.speed(G, mult) * (1 + math.min(0.5, ((G.body and G.body.strength or 1) - 1) * 0.005))) end
 
 -- ───────────────────────────── breakthrough: stages are steady, a new REALM is a tribulation
 function Core.breakChance(G)
@@ -445,6 +460,7 @@ function Core.breakChance(G)
 	c += Core.BLOOD.brk[math.max(1, Core.bloodRank(G))] + Core.abodeBonus(G, "brk") + Core.techBonus(G, "calm") + Core.treeB(G, "brk") + Core.traitB(G, "brk")
 	c += (G.breakPity or 0) * 0.08 + (G.breakPill or 0)
 	c += Core.hyB(G, "brk") + Core.conB(G, "brk") + Core.artB(G, "brk")
+	if G.flags and G.flags.hard then c -= 0.12 end          -- part 57
 	return clamp(c, 0.15, 0.99)
 end
 function Core.tryRealm(G, rnd)
@@ -453,7 +469,7 @@ function Core.tryRealm(G, rnd)
 	if (rnd or math.random)() <= c then G.breakPity = 0; G.trialUsed = nil; return true, c end
 	G.breakPity = (G.breakPity or 0) + 1
 	local free = Core.bloodRank(G) >= 9 and not G.trialUsed
-	if free then G.trialUsed = true else G.qi = math.floor((G.qi or 0) * 0.75); G.hp = math.max(1, math.floor((G.hp or 1) * 0.6)) end
+	if free then G.trialUsed = true else G.qi = math.floor((G.qi or 0) * ((G.flags and G.flags.hard) and 0.5 or 0.75)); G.hp = math.max(1, math.floor((G.hp or 1) * 0.6)) end
 	return false, c, free
 end
 

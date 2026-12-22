@@ -47,40 +47,7 @@ function X.place(loc)
 end
 local REWARD = { qi = "Qi", stones = "Spirit Stones", insight = "Insight", hp = "Vitality restored", body = "Body training", mastery = "Weapon mastery", herbs = "Herbs", sect = "Contribution", ["karma+"] = "+Karma", ["karma-"] = "-Karma, Qi" }
 
--- ───────────────────────────── instant library: who you are decides what you can do here
--- { id, title, text, who, need = loops finished, align = {min,max}, closes = "kind"|"cruel"|nil, fx = {...}, tag }
-local I = {
-	{ id = "b_mark", who = "beast", title = "Mark this ground as yours", text = "Claw, scent and will. Anything that hunts here now hunts by your leave.", need = 1, closes = "kind", fx = { qi = 0.25, karma = -4 }, tag = "wild" },
-	{ id = "b_pack", who = "beast", title = "Call the pack", text = "You do not command them. You simply do not stop until they follow.", need = 2, fx = { qi = 0.15, hp = 1, karma = 2 }, tag = "bond" },
-	{ id = "b_spare", who = "beast", title = "Let the weak one run", text = "The kill was certain. You watch it go, and something older than hunger approves.", need = 1, align = { 1, 7 }, closes = "cruel", fx = { insight = 4, karma = 6 }, tag = "mercy" },
-	{ id = "b_devour", who = "beast", title = "Devour the strongest heart here", text = "You take its strength the old way.", need = 2, align = { -7, -1 }, closes = "kind", fx = { qi = 0.5, story = 0.01, karma = -10 }, tag = "hunger" },
-	{ id = "d_seal", who = "demon", title = "Leave a blood seal", text = "A promise written where it cannot be washed off. You will be able to find this place again. So will what you promised.", need = 1, fx = { qi = 0.2, karma = -5 }, tag = "pact" },
-	{ id = "d_take", who = "demon", title = "Take what they would not give", text = "They said no. It made the taking quicker.", need = 1, closes = "kind", fx = { stones = 3, qi = 0.2, karma = -9 }, tag = "ruthless" },
-	{ id = "d_restrain", who = "demon", title = "Hold the hunger down", text = "It costs more than any fight. It also buys something no fight can.", need = 2, align = { -3, 7 }, closes = "cruel", fx = { insight = 5, story = 0.01, karma = 8 }, tag = "control" },
-	{ id = "d_feast", who = "demon", title = "Drink the fear in this place", text = "Every shut door is a cup.", need = 3, align = { -7, -4 }, closes = "kind", fx = { qi = 0.9, story = 0.015, karma = -14 }, tag = "hunger" },
-	{ id = "h_aid", who = "human", title = "Offer your hands", text = "Not your power. Your hands. They need a wall mended.", need = 1, closes = "cruel", fx = { insight = 3, karma = 6 }, tag = "mercy" },
-	{ id = "h_study", who = "human", title = "Ask who came before you", text = "Someone stood here with the same question. You find their answer, and the place it was crossed out.", need = 2, fx = { insight = 6, qi = 0.1 }, tag = "knowledge" },
-	{ id = "h_law", who = "human", title = "Pass judgement", text = "They ask you to decide. You decide. Nobody leaves the same.", need = 2, align = { 2, 7 }, closes = "cruel", fx = { karma = 5, story = 0.01 }, tag = "order" },
-	{ id = "h_use", who = "human", title = "Use them, politely", text = "You smile. You keep every promise exactly as worded.", need = 2, align = { -7, 0 }, closes = "kind", fx = { stones = 4, karma = -7 }, tag = "guile" },
-	{ id = "y_both", who = "hybrid", title = "Let both halves answer", text = "For one breath nothing in you argues.", need = 2, fx = { qi = 0.35, harmony = 1 }, tag = "harmony" },
-	{ id = "y_first", who = "hybrid", title = "Give in to the first blood", text = "The older half moves before you think.", need = 1, closes = "kind", fx = { qi = 0.4, harmony = -1, karma = -6 }, tag = "hunger" },
-	{ id = "y_second", who = "hybrid", title = "Give in to the second nature", text = "You choose, coldly, to be gentle.", need = 1, closes = "cruel", fx = { insight = 5, harmony = -1, karma = 6 }, tag = "control" },
-	{ id = "y_reveal", who = "hybrid", title = "Show them what you are", text = "Two shadows, one body. Some kneel. Some run. You remember which.", need = 3, fx = { story = 0.015, harmony = 1 }, tag = "truth" },
-	{ id = "t_line", who = "architect", title = "Shift one line", text = "You move a stone the width of a finger. The whole place sits differently afterwards.", need = 1, fx = { qi = 0.25, insight = 2 }, tag = "order" },
-	{ id = "t_seal", who = "architect", title = "Seal the place", text = "Nothing comes in now. Nothing goes out, either.", need = 2, closes = "kind", fx = { qi = 0.5, karma = -6 }, tag = "dominion" },
-	{ id = "t_shelter", who = "architect", title = "Draw them a shelter", text = "Four strokes. The rain stops at the edge of them.", need = 1, closes = "cruel", fx = { insight = 3, karma = 6 }, tag = "mercy" },
-	{ id = "t_read", who = "architect", title = "Read the foundations", text = "You learn who built it, and what they were afraid of.", need = 2, fx = { insight = 7 }, tag = "knowledge" },
-	{ id = "w_look", who = "weaver", title = "Look at their threads", text = "Short, short, long. You wish you had not counted.", need = 1, fx = { insight = 6 }, tag = "knowledge" },
-	{ id = "w_tug", who = "weaver", title = "Tug one thread", text = "Only a little. Somebody far away changes their mind.", need = 1, closes = "kind", fx = { qi = 0.35, karma = -5 }, tag = "guile" },
-	{ id = "w_knot", who = "weaver", title = "Tie two together", text = "They will meet. They will never know it was arranged.", need = 2, closes = "cruel", fx = { insight = 4, karma = 6 }, tag = "bond" },
-	{ id = "w_own", who = "weaver", title = "Spend a little of your own", text = "An inch. You hardly feel it. They will feel it for years.", need = 2, fx = { karma = 9, story = 0.01 }, tag = "sacrifice" },
-	{ id = "n_watch", who = "none", title = "Watch without acting", text = "You let the moment finish by itself. You learn what it does when nobody helps.", need = 1, fx = { insight = 3 }, tag = "knowledge" },
-	{ id = "n_step", who = "none", title = "Step in anyway", text = "You have no path, no sect and no reason. You step in.", need = 1, closes = "cruel", fx = { karma = 4, qi = 0.1 }, tag = "mercy" },
-	{ id = "n_grab", who = "none", title = "Pocket the advantage", text = "It was lying there. Nobody was looking. You were.", need = 1, closes = "kind", fx = { stones = 3, karma = -4 }, tag = "guile" },
-	{ id = "a_saint", who = "any", title = "Lay down your merit", text = "You spend virtue like water on cracked ground. It drinks all of it.", need = 2, align = { 5, 7 }, closes = "cruel", fx = { qi = 0.6, karma = -6, story = 0.02 }, tag = "sacrifice" },
-	{ id = "a_tyrant", who = "any", title = "Make them kneel", text = "You do not raise your voice. The floor does it for you.", need = 2, align = { -7, -5 }, closes = "kind", fx = { qi = 0.6, stones = 5, karma = 4, story = 0.02 }, tag = "dominion" },
-	{ id = "s_bribe", who = "any", title = "Buy the truth", text = "Spirit Stones change hands. So does a story.", need = 0, cost = 1, fx = { insight = 5 }, tag = "guile" },
-}
+-- part 57: the old instant library (the same thirty deeds everywhere) is gone. See XianSense (places) and XianRed (the Red Lantern).
 local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i)) % 2147483647 end return h end
 
 -- ───────────────────────────── requirement check -> ok, reason
@@ -105,7 +72,7 @@ function X.check(G, req, step)
 	end
 	local hard = G.flags and G.flags.hard          -- v27: HARD mode asks more of you
 	if req.realm and (G.majorRealm or 0) < req.realm + (hard and 1 or 0) then return false, "Major realm " .. (req.realm + 1 + (hard and 1 or 0)) .. (hard and " (HARD)" or "") .. "  (you: " .. ((G.majorRealm or 0) + 1) .. ")" end
-	if req.atk and (G.atk or 0) < req.atk * (hard and 1.3 or 1) then return false, "Attack " .. C.fmt(req.atk * (hard and 1.3 or 1)) .. "  (you: " .. C.fmt(G.atk or 0) .. ")" end
+	if req.atk and (G.atk or 0) < req.atk * (hard and 1.6 or 1) then return false, "Attack " .. C.fmt(req.atk * (hard and 1.6 or 1)) .. "  (you: " .. C.fmt(G.atk or 0) .. ")" end
 	if req.weapon and C.weaponRank(G) < req.weapon then return false, C.RARITIES[req.weapon] .. " weapon soul" end
 	if req.blood and C.bloodRank(G) < req.blood then return false, C.RARITIES[req.blood] .. " bloodline" end
 	if req.mastery and C.weaponData(G).mastery < req.mastery then return false, "Weapon mastery " .. req.mastery .. "  (you: " .. C.weaponData(G).mastery .. ")" end
@@ -164,7 +131,9 @@ function X.gateOf(G, step)
 end
 function X.instants(G, step)
 	local out = {}
-	for _, i in ipairs(step.instants or {}) do table.insert(out, i) end
+	do local done = X.prog(G, step.id).inst          -- part 57: an instant may open more of them (a question list), and may depend on what you know
+		local function add(i) local d = done[i.id or i.title]; local g = d or not i.gate or select(2, pcall(i.gate, G)) == true; if g then table.insert(out, i) end; if d and i.opens then for _, o in ipairs(i.opens) do add(o) end end end
+		for _, i in ipairs(step.instants or {}) do add(i) end end
 	local leaving = false          -- v28 part 22: the questions come at the END of the White Room, in the chapter whose roads lead out into the world
 	if step.location == "void" then for _, c in ipairs(step.choices or {}) do if c.leadsTo == "enter_world" then leaving = true end end end
 	if leaving then          -- v28: Xian's twenty questions, as an instant action, until you have answered them
@@ -179,17 +148,8 @@ function X.instants(G, step)
 	for _, e in ipairs(X.echoesOf(G, step)) do table.insert(out, { id = e.id, title = e.title, text = e.text, fx = e.fx, tag = e.tag, need = 0, echo = e.line, flag = e.flag }) end
 	local have = #out
 	if step.noInstants or step.id == "pregame" or step.location == "void" or step.location == "real_world" then return out end
-	local k, pool = X.kind(G), {}
-	for _, i in ipairs(I) do if i.who == k or i.who == "any" then table.insert(pool, i) end end
-	local h = hash(step.id)
-	local want = math.max(0, (step.isHub and 4 or 2 + h % 2) - math.max(0, have - #X.echoesOf(G, step)))
-	for j = 0, #pool - 1 do
-		if want <= 0 then break end
-		local i = pool[(h + j) % #pool + 1]
-		if (h + j * 3) % 2 == 0 or #pool - j <= want then table.insert(out, i); want -= 1 end
-	end
-	do local sok, fus = pcall(function() return require(RS.XianScene).followups(G, step, X.prog(G, step.id).inst) end)          -- v28 part 26: what you did here opens what you do next here
-		if sok and type(fus) == "table" then for _, f in ipairs(fus) do table.insert(out, f) end end end
+	do local sok, here = pcall(function() return require(RS:WaitForChild("XianSense", 10)).here(G, step, X.kind(G), X.place(step.location)) end)          -- part 57: things that belong in this place, each once in a life
+		if sok then for _, i in ipairs(here) do table.insert(out, i) end else warn("XianSense.here: " .. tostring(here)) end end
 	return out
 end
 -- echoes: up to two of your earlier deeds notice you in this chapter (each once per life)
@@ -246,7 +206,7 @@ function X.apply(G, fx, S)
 	local C, got = core(), {}
 	local need = C.qiNeed(G.majorRealm or 0, G.minorRealm or 0)
 	if fx.qi then local q = need * fx.qi * (fx.qi > 0 and X.QI or 1); G.qi = math.clamp((G.qi or 0) + q, 0, need); table.insert(got, "+" .. C.fmt(q) .. " Qi") end
-	if fx.stones then local n = math.floor(fx.stones * 60 * 2.2 ^ math.min(G.majorRealm or 0, 20) * C.incomeMult(G)); G.spiritStones = math.max(0, (G.spiritStones or 0) + n); table.insert(got, (n >= 0 and "+" or "") .. C.fmt(n) .. " Spirit Stones") end
+	if fx.stones then local n = math.floor(fx.stones * (G.flags and G.flags.hard and (fx.stones > 0 and 0.6 or 1.5) or 1) * 60 * 2.2 ^ math.min(G.majorRealm or 0, 20) * C.incomeMult(G)); G.spiritStones = math.max(0, (G.spiritStones or 0) + n); table.insert(got, (n >= 0 and "+" or "") .. C.fmt(n) .. " Spirit Stones") end
 	if fx.insight then G.insight = math.clamp((G.insight or 0) + fx.insight, 0, G.insightMax or 50); table.insert(got, "+" .. fx.insight .. " Insight") end
 	if fx.hp then G.hp = G.hpMax; table.insert(got, "Vitality restored") end
 	if fx.karma then G.karma = math.clamp((G.karma or 0) + fx.karma, -250, 250); table.insert(got, (fx.karma > 0 and "+" or "") .. fx.karma .. " Karma") end
@@ -455,6 +415,7 @@ local function go(S, id, why)
 	if not S.STEPS[id] then S.addLog("The road there is not written yet."); return end
 	do local cok, cid = pcall(function() return require(RS.XianCross).due(G, id) end); if cok and cid and S.STEPS[cid] then G.flags.arcReturn = id; id = cid end end          -- v19: a crossroads takes over the chapter it guards, once
 	local calm = asked == "__return" and tostring(fromId):match("^wl_") ~= nil or asked ~= "__return" and X.midAct(id)
+	do local a, b = S.STEPS[fromId], S.STEPS[id]; if (a and (a.opening or a.way)) or (b and b.opening) then calm = true end end          -- part 57: nothing cuts into the fall, the landing, or the end of a journey
 	local beforeCut = id
 	if asked == "__return" then G.flags.cutN = 0 elseif not G.flags.arcReturn then G.flags.cutN = (G.flags.cutN or X.CUT) + 1 end
 	local quiet = not calm and (G.flags.cutN or 9) < X.CUT          -- part 54: one clock for everything that cuts in. While it runs, time still passes for your wounds, enemies and loves
@@ -517,6 +478,8 @@ end
 function X.text(G, st)
 	local t = st.logText or st.desc or ""
 	if G.flags and G.flags.again == st.id and type(t) == "string" then t = X.short(t, st.id, #tostring(G.flags.lastIds)) end          -- part 53
+	if st.before then local ok, r = pcall(st.before, G); if ok and type(r) == "string" then t = r .. NL .. NL .. t end end          -- part 57: how you came to be here
+	if st.memory then local ok, r = pcall(st.memory, G); if ok and type(r) == "string" then t = t .. NL .. NL .. r end end
 	if st.skipDetour then local ok, r = pcall(function() return require(RS.XianScene).skipText(G, t) end); if ok and type(r) == "string" then t = r end end          -- v28 part 26
 	do local ok, r = pcall(function() return require(RS.XianSoul).text(G, st, t) end); if ok and type(r) == "string" then t = r end end          -- v28 part 29
 	do local b = G.flags and G.flags.bridge; if type(b) == "table" and b.to == st.id and type(b.text) == "string" then t = b.text .. NL .. NL .. t end end          -- v28 part 26: why you are here
@@ -810,8 +773,8 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 	local moveOn, openInst = {}, {}          -- v28: an instant that would move the story on is shown as a choice instead
 	do local keep = {}; for _, i in ipairs(insts) do if i.leadsTo and S.STEPS[i.leadsTo] then table.insert(moveOn, i) else table.insert(keep, i) end end; insts = keep end
 	if #insts > 0 then
-		txt(S.instCol, "INSTANT ACTIONS", 12, IA, Enum.Font.GothamBold)
-		if #(step.choices or {}) > 2 then txt(S.instCol, "These never end the chapter. Some prepare a choice for you; the card tells you which.", 11, AMBER) end
+		txt(S.instCol, "HERE AND NOW", 12, IA, Enum.Font.GothamBold)
+		txt(S.instCol, "These don't move the story on. Do as many as you like first.", 11, AMBER)
 		for _, i in ipairs(insts) do
 			local key = i.id or i.title
 			if prog.inst[key] then
@@ -852,7 +815,8 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 						pcall(function() local wn = require(RS.XianMenace).after(G, i); if wn and #wn > 0 then S.addLog("Warning: your " .. table.concat(wn, " and ") .. " is close to breaking loose.") end end)
 						local res = X.apply(G, i.fx or {}, S)
 						local aft; pcall(function() local Sc = require(RS.XianScene); aft = Sc.after(G, step, i); Sc.done(G, step, i) end)          -- v28 part 26: the scene goes on
-						local scene = (i.text or "") .. (aft and (NL .. NL .. aft) or "")
+						if i.scene then aft = nil end; if i.on then pcall(i.on, G) end          -- part 57: a written result says it all
+						local scene = (i.scene or i.text or "") .. (aft and (NL .. NL .. aft) or "")
 						G._storyNote = { title = "YOU:  " .. i.title, text = scene, col = GD }
 						S.addLog("Instant: " .. i.title); S.addLogEntry(i.title, scene .. NL .. NL .. res, GD)
 						if i.leadsTo then go(S, i.leadsTo) else pcall(S.saveG); X.render(S) end
@@ -997,6 +961,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 			table.sort(open, function(a, b2) return math.abs(a.c.karma or 0) < math.abs(b2.c.karma or 0) end)
 			for _, d in ipairs(open) do if not want() then break end; head[d] = true end          -- then the calmest
 		end
+		pcall(function() require(RS:WaitForChild("XianNow", 5)).read(G, step, cards, X.instants(G, step), X.speech) end)          -- part 57
 		for _, d in ipairs(cards) do d.head = head[d] == true end          -- v28 part 46: the ink screen folds the same ones
 		local function draw(d, par)
 			local c = d.c
@@ -1007,6 +972,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 				else local f = box(S, par, GREY, 1, 0.88); txt(f, X.speech(tostring(c.title)), 13, GREY, Enum.Font.GothamBold); txt(f, "Needs: " .. (d.cwhy or "something you have not become yet"), 11, AMBER) end
 			else
 				local fn
+				local rolled = false
 				fn = function(won)
 					if won ~= "go" and won ~= true and won ~= "path" and not step.crossroads and c.ret ~= step.id and #openInst > 0 then          -- v28: a reminder, never a block
 						confirm(S, S.choiceCol, ("You still have %d thing%s you could do here"):format(#openInst, #openInst > 1 and "s" or ""), table.concat(openInst, ", ") .. NL .. "Once you choose, this chapter is over.", CA, function() fn("go") end, { "Choose anyway", "Do them first" })
@@ -1015,6 +981,11 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					if c.setPath and (G.path == nil or G.path == "none") and won ~= "path" and won ~= true then          -- part 36: the path is the biggest choice of a life; ask once
 						confirm(S, S.choiceCol, "This choice sets your path for this life", (c.setPath == "none" and "NO PATH: nothing given, everything earned." or ("PATH OF THE " .. c.setPath:upper() .. ".")) .. NL .. "It shapes your Qi, your story and who you meet. Only rebirth changes it.", CA, function() fn("path") end, { "Walk this path", "Think again" })
 						return
+					end
+					if c.will and not rolled then          -- part 57: in HARD, wanting it is not enough
+						local wok, held = pcall(function() return require(RS.XianWill).try(G, c, step, S) end)
+						if wok and held == false then X.spend(G, step.id, c.title); pcall(S.saveG); X.render(S); return end
+						rolled = true
 					end
 					if c.fight and won ~= true then          -- v27: a kill choice is a real fight; lose it and the choice stays unmade
 						local fok, opened = pcall(function() return require(RS.XianFate).fight(S, step, c, function() fn(true) end) end)
@@ -1060,7 +1031,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					if c.sagaExit then local N = tonumber(G.flags.lifeN) or 0; if N - (tonumber(G.flags.sagaAt) or -99) < 10 then to = "__return" else G.flags.sagaAt = N end end          -- part 54: not every small story turns into a long one straight away
 					if to and to ~= "__return" and not step.arcTitle and not c.ret and not c.major and not step.crossroads then local arc = X.nextArc(G, to); if arc then to = arc end end
 					do local sk = {}          -- v28 part 26: what you walked past here may follow you
-						for _, i in ipairs(X.instants(G, step)) do if not prog.inst[i.id or i.title] and not i.mindQuiz and not i.echo and not i.fu then table.insert(sk, i) end end
+						for _, i in ipairs(X.instants(G, step)) do if not prog.inst[i.id or i.title] and not i.mindQuiz and not i.echo and not i.fu and not i.scene then table.insert(sk, i) end end
 						if #sk > 0 and (G.flags.cutN or 9) >= X.CUT then local dok, det = pcall(function() return require(RS.XianScene).skipDetour(G, step, sk, to) end); if dok and det and S.STEPS[det] then to = det; G.flags.cutN = 0 end end
 					end
 					if to then go(S, to) else pcall(S.saveG); X.render(S) end
@@ -1208,8 +1179,11 @@ function X.install(STEPS)
 			else warn("XianStoryX: " .. m.Name .. ": " .. tostring(B)) end
 		end
 	end
+	do local rok, re = pcall(function() return require(RS:WaitForChild("XianRed", 10)).install(STEPS) end); if not rok then warn("XianRed: " .. tostring(re)) end end          -- part 57: the Red Lantern, told in full
+	do local sok, se = pcall(function() return require(RS:WaitForChild("XianSense", 10)).sweep(STEPS) end); if not sok then warn("XianSense: " .. tostring(se)) end end          -- part 57: choices that don't belong in the scene go
 	do local wok, we = pcall(function() return require(RS:WaitForChild("XianWill", 10)).install(STEPS) end); if not wok then warn("XianWill: " .. tostring(we)) end end          -- v28 part 46: 20 Will storylines (written, so nothing pads them)
 	do local dok, de = pcall(function() return require(RS:WaitForChild("XianDeep", 10)).install(STEPS) end); if not dok then warn("XianDeep: " .. tostring(de)) end end          -- v28 part 30: short arcs grow sagas (last, so no padder touches them)
+	do local ook, oe = pcall(function() return require(RS:WaitForChild("XianOpening", 10)).install(STEPS) end); if not ook then warn("XianOpening: " .. tostring(oe)) end end          -- part 57: the drop, the landing, the way there
 	do local gok, ge = pcall(function() return require(RS:WaitForChild("XianGates", 10)).install(STEPS) end); if not gok then warn("XianGates: " .. tostring(ge)) end end          -- part 56
 end
 return X

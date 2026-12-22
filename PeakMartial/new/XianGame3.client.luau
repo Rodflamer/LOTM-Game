@@ -19,6 +19,7 @@ for _, id in ipairs({ "realms", "body", "forest", "chronicle", "wounds" }) do Ho
 do local ok, e = pcall(function() require(RS:WaitForChild("XianChronicle")).build(ctx) end); if not ok then warn("XianGame3 chronicle: " .. tostring(e)) end end          -- v18
 do local ok, e = pcall(function() require(RS:WaitForChild("XianWounds")).build(ctx, Shared) end); if not ok then warn("XianGame3 wounds: " .. tostring(e)) end end          -- part 54
 pcall(function() game:GetService("GuiService").TouchControlsEnabled = false end)          -- part 56: nobody walks here; on a phone the stick lay over Continue
+pcall(function() require(RS:WaitForChild("XianNow")).start() end)          -- part 57
 do local ok, e = pcall(function() require(RS:WaitForChild("XianMusic")).start(ctx, Shared) end); if not ok then warn("XianGame3 music: " .. tostring(e)) end end          -- part 54
 for n, f in pairs({ tabs = function() T.build(ctx, Shared); Home.build(ctx, Shared); Forest.build(ctx, Shared) end, flow = function() Flow.build(ctx, Shared) end, nav = function() Nav.build(ctx, Shared) end }) do if n ~= "nav" then local ok, e = pcall(f); if not ok then warn("XianGame3 " .. n .. ": " .. tostring(e)) end end end
 do local ok, e = pcall(Nav.build, ctx, Shared); if not ok then warn("XianGame3 nav: " .. tostring(e)) end end
@@ -59,7 +60,7 @@ local cmd = RS:WaitForChild("XianAdminCmd", 20)
 local apply = RS:WaitForChild("XianAdminApply", 20)
 local Core = require(RS:WaitForChild("XianCore"))
 local function refresh() for _, f in ipairs({ ctx.recalcMult, ctx.recalcHp, ctx.updateArt, ctx.updateSidebar, ctx.saveG }) do pcall(f) end; for id, fn in pairs(P.rebuild) do if ctx.tabPanels[id] and ctx.tabPanels[id].Visible then pcall(fn) end end end
-local DO = {
+local DO; DO = {
 	stones = function(v) G.spiritStones = math.max(0, (G.spiritStones or 0) + v) end, realm = function(v) G.majorRealm = math.clamp(math.floor(v), 0, 30); G.minorRealm = 0; G.qi = 0 end, stage = function(v) G.minorRealm = math.clamp(math.floor(v), 0, 9); G.qi = 0 end,
 	karma = function(v) G.karma = math.clamp(v, -250, 250) end, talent = function(v) G.talent = math.clamp(math.floor(v), 1, 10000) end, insight = function(v) G.insight = math.clamp(v, 0, G.insightMax or 50) end,
 	path = function(v) if v == "beast" or v == "demon" or v == "human" or v == "none" then G.path = v end end, rerolls = function(v) for _, k in ipairs({ "elementRerolls", "bloodlineRerolls", "clanRerolls", "weaponRerolls" }) do G[k] = (G[k] or 0) + v end end,
@@ -91,6 +92,10 @@ Shared.arcTestDeath = function()          -- v26: death on a "Go to arc" test ru
 	for _, f in ipairs({ ctx and ctx.recalcMult, ctx and ctx.recalcHp, ctx and ctx.updateSidebar, ctx and ctx.saveG }) do if f then pcall(f) end end
 	P.toast("You died on a test arc. Your story and cultivation start over.", RED, 8)
 end
+pcall(function() require(RS:WaitForChild("XianFate")).onWarDeath = function()          -- part 57: HARD: a lost war is a lost life
+	G._undo = nil; DO.resethard(); G.majorRealm, G.minorRealm, G.qi = 0, 0, 0
+	for _, f in ipairs({ ctx and ctx.recalcMult, ctx and ctx.recalcHp, ctx and ctx.updateSidebar, ctx and ctx.saveG }) do if f then pcall(f) end end
+end end)
 ctx.arcTestDeath = Shared.arcTestDeath          -- v22: Settings > Reset story
 if apply then apply.OnClientEvent:Connect(function(kind, a, b)
 	if kind == "set" and DO[a] then DO[a](b); refresh(); P.toast("Admin: " .. a .. " " .. tostring(b or ""), GOLD)

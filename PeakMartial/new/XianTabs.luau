@@ -381,7 +381,7 @@ function T.incomeugrade()
 		for _, x in ipairs(Core.TECHS) do
 			local l = Core.tech(G, x.id); local ok, why, cost = Core.canTech(G, x)
 			local k = card(p, l > 0 and C3(80, 110, 130) or nil, 10); local rr = row(k, 44)
-			text(rr, x.name .. "   " .. l .. " / 20", 14, INK, BOLD, { Size = U(1, -150, 0, 20), AutomaticSize = Enum.AutomaticSize.None }); text(rr, x.desc .. "   now +" .. ("%.0f%%"):format(l * x.per * 100) .. "   next +" .. ("%.0f%%"):format((l + 1) * x.per * 100), 12, DIM, REG, { Position = U(0, 0, 0, 22), Size = U(1, -150, 0, 18), AutomaticSize = Enum.AutomaticSize.None })
+			text(rr, x.name .. "   " .. l .. " / 20", 14, INK, BOLD, { Size = U(1, -150, 0, 20), AutomaticSize = Enum.AutomaticSize.None }); text(rr, x.desc .. "   now +" .. ("%g%%"):format(l * x.per * 100) .. "   next +" .. ("%g%%"):format((l + 1) * x.per * 100), 12, DIM, REG, { Position = U(0, 0, 0, 22), Size = U(1, -150, 0, 18), AutomaticSize = Enum.AutomaticSize.None })
 			button(rr, ok and Core.fmt(cost) or why, ok and GOLD or GREY, function() if Core.buyTech(G, x) then P.count("stones"); changed(); build() end end, { AnchorPoint = V2(1, 0.5), Position = U(1, 0, 0.5, 0), Size = U(0, 136, 0, 36) })
 		end
 	end
@@ -765,6 +765,8 @@ function T.stats()
 		kv(c, "Realm", (ctx.MAJOR_REALMS[(G.majorRealm or 0) + 1] or { name = "?" }).name .. ", " .. (ctx.MINOR_STAGES[(G.minorRealm or 0) + 1] or "")); kv(c, "Path", (G.hybridPath and Core.HYBRIDS[G.hybridPath] and Core.HYBRIDS[G.hybridPath].name) or (G.path or "none"):gsub("^%l", string.upper)); kv(c, "Alignment", a.name .. ("  (%+d)"):format(a.rank), Color3.fromRGB(a.col[1], a.col[2], a.col[3]))
 		kv(c, "Talent", Core.fmt(G.talent or 1) .. " / 10K"); kv(c, "Vitality", Core.fmt(G.hp or 0) .. " / " .. Core.fmt(G.hpMax or 0)); local ok, atk = pcall(function() return require(RS.XianCombat).getPlayerAtk(G) end); kv(c, "Attack in battle", ok and Core.fmt(atk) or "?"); kv(c, "Realm breakthrough", ("%.0f%%"):format(Core.breakChance(G) * 100)); kv(c, "Luck", ("%+.0f%%"):format(Core.luck(G) * 100)); kv(c, "Lives / Nirvanas", ((G.reincarnations or 0) + 1) .. " / " .. (G.nirvanas or 0))
 		text(p, "Qi multiplier     x" .. Core.fmt(total), 18, C3(130, 235, 235), BOLD); text(p, "About " .. math.max(1, math.ceil(Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0) / Core.gain(G, total))) .. " presses per stage. Everything below multiplies.", 13, DIM)
+		text(p, ("You cultivate %.1f times as fast as an ordinary cultivator of your realm."):format(Core.speed(G, total)), 13, Core.speed(G, total) >= 1 and C3(130, 235, 180) or DIM, BOLD)
+		text(p, "The body can only take in so much: twice the bonuses is a third faster, ten times is 2.6 times as fast. Pills and surges count in full.", 12, DIM)
 		do          -- v28: the breakdown in groups (what you were born with, what you trained, what you lived, where you belong, boosts)
 			local f = P.artBonus("qi", 1); if f > 1 then table.insert(L, { name = "Artifacts", mult = f }) end
 			local GROUPS = {

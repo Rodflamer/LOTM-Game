@@ -281,7 +281,7 @@ local TRAVEL = {
 -- part 52: the lines between places are not heard again until the others have had their turn
 local BACK = { "With that behind you, you turn back to the road you had meant to take.", "You pick up your own road where you left it.", "The detour is over. Your own road is still where you left it, looking a little put out.", "Then back, the long way, to the thing you were doing before all this.", "Nobody sees you off. You go back to your own business.",
 	"Where were you? Ah. Yes. There.", "You had somewhere to be, before this. You still do.", "It takes you a morning to find your own road again, and an hour to remember why you were on it.", "And that is that. The road you left has waited for you.", "Your own troubles are where you put them down. You pick them up." }
-local CHOSE = { "What you chose in {from} decides where you go next, and it is not here.", "You look back at {from} once. Then you stop looking back.", "By the time anybody in {from} has an opinion about it, you are gone.", "It is done, and {from} has no more to say to you.",
+local CHOSE = { "You leave {from} with what you decided there still going round in your head.", "You look back at {from} once. Then you stop looking back.", "By the time anybody in {from} has an opinion about it, you are gone.", "It is done, and {from} has no more to say to you.",
 	"There is no undoing it, so you go, and leave {from} to get used to it.", "What happened in {from} goes with you, a few steps behind.", "You leave {from} the way you leave most places now: quickly, and by the back." }
 local NOTHING = { "There is nothing left for you in {from}, so you go.", "You have seen what {from} had to show you.", "Nothing keeps you in {from}, and nothing tries to.", "You leave {from} on a day like any other." }
 local AFTERIT = { "After that, there is no reason to stay in {from}.", "After that, {from} feels smaller, and you leave it.", "After that, you do not stay in {from} for long." }
@@ -335,6 +335,7 @@ function M.recap(G, st, STEPS, fromId)
 end
 function M.bridge(G, fromStep, st, how, near)
 	if type(st) ~= "table" or type(fromStep) ~= "table" then return nil end
+	if st.opening or fromStep.opening or st.way or fromStep.way or (tostring(fromStep.id):match("^dm_hw%d") and tostring(st.id):match("^dm_[hw]")) then return nil end          -- part 57: the fall, the landing and the travel chapters tell the way themselves
 	local a, b = fromStep.location, st.location
 	if not a or not b or a == b or b == "void" or a == "void" or a == "real_world" or b == "real_world" or b == "within" or st.skipDetour then return nil end
 	if M.placeName(a) == M.placeName(b) or area(a) == area(b) then return nil end          -- the same place, or another corner of it

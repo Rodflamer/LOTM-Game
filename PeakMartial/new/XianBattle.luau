@@ -329,7 +329,7 @@ function B.open(ctx, P, Core, quest, npc)
 	G.quests = G.quests or {}; for _, k in ipairs({ "active", "completed", "notifications" }) do if type(G.quests[k]) ~= "table" then G.quests[k] = {} end end
 	local _, famText = B.family(G.elementAffinity and G.elementAffinity.name)
 	local s = B.new(B.me(G, P, Core, XC),
-		{ name = npc.name, hp = math.floor(npc.currentHp * ((G.flags and G.flags.hard) and 1.25 or 1)), max = math.floor(npc.maxHp * ((G.flags and G.flags.hard) and 1.25 or 1)), atk = math.max(1, math.floor(npc.atk * ((G.flags and G.flags.hard) and 1.25 or 1))), sig = npc.sig }, { rounds = quest.surviveRounds })          -- v27: HARD foes hit harder
+		{ name = npc.name, hp = math.floor(npc.currentHp * ((G.flags and G.flags.hard) and 1.5 or 1)), max = math.floor(npc.maxHp * ((G.flags and G.flags.hard) and 1.5 or 1)), atk = math.max(1, math.floor(npc.atk * ((G.flags and G.flags.hard) and 1.5 or 1))), sig = npc.sig }, { rounds = quest.surviveRounds })          -- v27: HARD foes hit harder
 	local ov = mk("TextButton", gui, { Name = "XBattle", Size = U(1, 0, 1, 0), BackgroundColor3 = C3(4, 3, 9), BackgroundTransparency = 0.12, AutoButtonColor = false, Text = "", ZIndex = 200 })
 	do local dim = Instance.new("Frame"); dim.Name = "Dim"; dim:SetAttribute("InkSkip", true); dim.Size = U(1, 0, 1, 0); dim.BackgroundColor3 = C3(4, 3, 9); dim.BackgroundTransparency = 0.12; dim.BorderSizePixel = 0; dim.ZIndex = 199; dim.Parent = ov end          -- part 54: the theme clears the overlay itself, and the page behind showed through the fight
 	local box = mk("ScrollingFrame", ov, { AnchorPoint = V2(0.5, 0.5), Position = U(0.5, 0, 0.5, 0), Size = U(1, -32, 1, -24), BackgroundColor3 = C3(15, 14, 21), BorderSizePixel = 0, ScrollBarThickness = 3, CanvasSize = U(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 201 })
@@ -428,9 +428,9 @@ function B.open(ctx, P, Core, quest, npc)
 			say("Won " .. Core.fmt(quest.rewardSS or 0) .. " stones" .. (#got > 0 and (", " .. table.concat(got, ", ")) or ""), "g")
 			G.quests.completed = G.quests.completed or {}; G.quests.completed[quest.id] = { completedAt = os.time() }; G.quests.active[quest.id] = nil
 		else
-			G.quests.active[quest.id] = nil; if quest.onLose then quest.onLose() end
+			G.quests.active[quest.id] = nil; local lost = quest.onLose and quest.onLose() or nil
 			if G.flags and G.flags.arcTest and ctx.arcTestDeath then task.defer(ctx.arcTestDeath) end          -- v26: dying on a test arc resets story and cultivation
-			say(quest.mission and "You are carried home. Nothing is lost." or "You lost. Grow stronger and return.", "r")
+			say(type(lost) == "string" and lost or quest.mission and "You are carried home. Nothing is lost." or "You lost. Grow stronger and return.", "r")
 		end
 		for _, f in ipairs({ ctx.updateSidebar, ctx.saveG }) do pcall(f) end
 		fb.Text = "Close"
@@ -455,7 +455,7 @@ function B.open(ctx, P, Core, quest, npc)
 		ov:Destroy()
 	end)
 	if npc.description and npc.description ~= "" then say(npc.description, "n") end
-	if G.flags and G.flags.hard then say("HARD: this foe is 25% stronger.", "r") end          -- v28: HARD shows where it bites
+	if G.flags and G.flags.hard then say("HARD: this foe is half as strong again.", "r") end          -- v28: HARD shows where it bites
 	draw()
 	return s
 end

@@ -49,7 +49,7 @@ for id, s in STEPS do
 		if t:find("This is a hub", 1, true) then bad("writer's note in the story", id .. ": " .. t:sub(1, 80)) end
 	end
 end
-for id in STEPS do local a = type(id) == "string" and tonumber(id:match("^a(%d+)_") or ""); if a and a >= 16 and a <= 33 and not into[id] then bad("late chapter nothing leads to", id) end end
+for id in STEPS do local a = type(id) == "string" and tonumber(id:match("^a(%d+)_") or ""); if a and a >= 16 and a <= 33 and not into[id] and not STEPS[id].retired then bad("late chapter nothing leads to", id) end end
 local al = {}; for a = 16, 33 do if acts[a] then table.insert(al, a .. "=" .. acts[a]) else bad("act missing", tostring(a)) end end
 print("chapters", total, "| by act", table.concat(al, " "))
 local any = false

@@ -9,24 +9,34 @@ local BOLD, REG = Enum.Font.GothamBold, Enum.Font.Gotham
 local GOLD, GREEN, RED, DIM, INK = C3(255, 205, 90), C3(110, 230, 150), C3(235, 95, 90), C3(150, 142, 170), C3(232, 226, 242)
 local BG1, BG2 = C3(12, 11, 18), C3(17, 15, 25)
 N.GROUPS = {
-	{ "Cultivate", C3(150, 120, 255), { { "cultivate", "Cultivate" }, { "realms", "Realms" }, { "body", "Body" }, { "abode", "Abode" }, { "forest", "Forest" }, { "alchemy", "Alchemy" } } },
+	{ "Cultivate", C3(150, 120, 255), { { "cultivate", "Cultivate" }, { "realms", "Realms" }, { "body", "Body" }, { "abode", "Abode" }, { "forest", "Forest" }, { "alchemy", "Alchemy" }, { "incomeugrade", "Meridians" } } },
 	{ "Story", C3(255, 190, 90), { { "story", "Journey" }, { "chronicle", "Chronicle" }, { "storyflow", "Story map" }, { "library", "Secrets" } } },
-	{ "Quests", C3(110, 220, 150), { { "quest", "Quests" }, { "wounds", "Old wounds" }, { "jobs", "Work" } } },
+	{ "Quests", C3(110, 220, 150), { { "quest", "Quests" }, { "sect", "Sect" }, { "wounds", "Old wounds" }, { "jobs", "Work" } } },
 	{ "Fortune", C3(255, 130, 150), { { "gacha", "Rolls" }, { "artifact", "Arsenal" } } },
 	{ "Rebirth", C3(200, 120, 255), { { "reincarnation", "Rebirth" }, { "reinctree", "Path tree" }, { "hybrid", "Hybrid" } } },
-	{ "Self", C3(110, 200, 230), { { "stats", "Cultivator" }, { "inventory", "Inventory" }, { "leaderboard", "Ranks" }, { "store", "Store" } } },          -- v23: Updates moved to the title screen (WHAT'S NEW)
+	{ "Self", C3(110, 200, 230), { { "stats", "Cultivator" }, { "inventory", "Inventory" }, { "leaderboard", "Ranks" }, { "store", "Store" }, { "updates", "Updates" } } },          -- part 57: Meridians, Sect and Updates are back in the menu; the ink menu had no way to any of them
 }
 -- v2 (2026-12-15): tabs open as you grow, breakthroughs land on screen (idle Qi removed in v3)
 N.GATE = { wounds = 999, chronicle = 2, inventory = 1, quest = 1, realms = 2, incomeugrade = 2, body = 3, jobs = 3, leaderboard = 3, artifact = 3, abode = 5, storyflow = 5, library = 8, sect = 8, forest = 10, alchemy = 10, reincarnation = 20, reinctree = 20, hybrid = 20 }
 N.NEWS = { wounds = "Old wounds: what hurt you is waiting, and can be beaten", chronicle = "Chronicle: everyone you met, everything you did, and what is hunting you", inventory = "Inventory: everything you carry", quest = "Quests: goals that pay out", realms = "Realms: the road ahead, all thirty of them", incomeugrade = "Meridians: turn Spirit Stones into permanent Qi", body = "Body: train six stats that change how you cultivate", jobs = "Work: earn Spirit Stones on the side", leaderboard = "Ranks: see who climbs fastest", artifact = "Arsenal: refine your weapon soul", abode = "Abode: build a house; every room is a bonus", storyflow = "Story map: every road you could take", library = "Secrets: spend Insight on lore and techniques", sect = "Sect: duties, missions and allies", forest = "Forest: tame spirit beasts", alchemy = "Alchemy: brew pills", reincarnation = "Rebirth: start a stronger life", reinctree = "Path tree: spend rebirth points", hybrid = "Hybrid: fuse two paths" }
 function N.open(G, id)
 	if G._tour then return true end          -- v17: the guided tour shows every tab once
-	if G.path == nil or G.path == "none" then return id == "story" end
-	if (G.reincarnations or 0) > 0 or (G.nirvanas or 0) > 0 then return true end
+	local vet = (G.reincarnations or 0) > 0 or (G.nirvanas or 0) > 0
+	if G.path == nil or G.path == "none" then return id == "story" or id == "updates" or (vet and id ~= "cultivate") end          -- part 57: a new life used to shut every tab you had until a path was chosen
+	if vet then return true end
 	if id == "wounds" and G.flags and type(G.flags.trauma) == "table" and next(G.flags.trauma) then return true end          -- part 54: opens with your first wound
 	local need = N.GATE[id]; if not need then return true end
 	if G.flags and G.flags.tabOpen and G.flags.tabOpen[id] then return true end
-	return (G.majorRealm or 0) * 10 + (G.minorRealm or 0) >= need
+	return math.max((G.majorRealm or 0) * 10 + (G.minorRealm or 0), (tonumber(G.bestRealm) or 0) * 10) >= need          -- the best realm you ever stood in counts: a tab, once earned, stays
+end
+-- part 57: a shut tab stays in the menu, dimmed, and says what opens it. Returns a short note for the menu and a full line for a tap
+function N.why(G, id, ctx)
+	if N.open(G, id) then return nil end
+	if G.path == nil or G.path == "none" then return nil, "Choose your path in the story first. Then this opens as you grow" end
+	if id == "wounds" then return "locked", "Opens when something in the story leaves a wound on you" end
+	local need = N.GATE[id] or 0; local maj, mn = need // 10, need % 10
+	local realm, stage = (ctx.MAJOR_REALMS[maj + 1] or { name = "a higher realm" }).name, tostring(ctx.MINOR_STAGES[mn + 1] or "")
+	return maj > 0 and "Realm " .. (maj + 1) or stage, "Opens at " .. realm .. (stage ~= "" and ", " .. stage or "") .. ". Cultivate to get there"
 end
 function N.pop(big, title, sub)
 	local pg = Players.LocalPlayer:FindFirstChild("PlayerGui"); if not pg then return end

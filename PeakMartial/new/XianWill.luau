@@ -93,6 +93,30 @@ end
 local GAIN = { hold = 2, force = 5, skip = 3, turn = 3, stop = 4, line = 4, world = 6 }
 local PULL = { hold = 5, force = 16, skip = 13, turn = 11, stop = 15, line = 0, world = 0 }
 local STRAIN = { hold = 0, force = 5, skip = 3, turn = 3, stop = 4, line = 0, world = 8 }
+-- part 57: in HARD mode a Will choice can fail. The stronger your Will (stage, and how far into it), the likelier it holds; a frayed mind makes it worse.
+local ASKS = { hold = 0.1, stop = 0.05, turn = 0, skip = -0.05, force = -0.08, line = 0.15, world = -0.1 }
+function W.odds(G, c, step)
+	if not (F(G).hard and c and c.will) or c.evolve or c.wlTrain or c.wlLeave ~= nil or tostring(c.leadsTo):match("^wl_train_") then return nil end
+	local st = W.stage(G)
+	local p = 0.28 + 0.065 * (st - 1) + (ASKS[c.wlKind or "hold"] or 0)
+	p -= math.max(0, (tonumber(F(G).mindStrain) or 0) - 40) / 60 * 0.2
+	return math.clamp(p, 0.1, 0.95)
+end
+local BROKE = { "You reach for it, and it isn't there. The world looks at you for a moment, the way you'd look at a child who has pushed a mountain, and then it goes on.", "It holds for a breath. Two. Then something behind your eyes gives like a wet rope, and you are on your knees, and nothing has moved but you.",
+	"You mean it. You have never meant anything so much. It turns out that the world has meant things for a good deal longer.", "It bends. You feel it bend. And then it comes back, all of it, in your face.", }
+function W.try(G, c, step, S)          -- false = it broke, and you pay for having tried
+	local p = W.odds(G, c, step); if not p then return true end
+	if (W.roll or math.random)() < p then log(S, ("YOUR WILL HOLDS.  (%d%%)"):format(math.floor(p * 100 + 0.5))); return true end
+	local f = F(G); local w = W.get(G)
+	f.mindStrain = math.clamp((tonumber(f.mindStrain) or 0) + 8, 0, 99)
+	G.hp = math.max(1, math.floor((G.hp or 1) * 0.6)); G.qi = math.floor((G.qi or 0) * 0.85)
+	w.pull = math.clamp((w.pull or 0) + 8, 0, 100)
+	grow(G, S, 1, "You failed, and learned the size of the thing.")
+	local t = BROKE[(#tostring(step and step.id) * 7 + #tostring(c.title)) % #BROKE + 1]
+	G._storyNote = { title = "YOUR WILL BREAKS", text = t .. "\n\nThat way is closed to you now. You will have to go by one of the others.", col = Color3.fromRGB(255, 110, 100) }
+	log(S, ("YOUR WILL BREAKS.  It had %d%% to hold. Strain +8, and you are hurt."):format(math.floor(p * 100 + 0.5)))
+	return false
+end
 function W.onChoice(G, c, step, S)
 	W.sync(G, S)
 	local f = F(G); local w = W.get(G)
@@ -135,7 +159,7 @@ function W.onChoice(G, c, step, S)
 	local k = c.wlKind or "hold"
 	w.n += 1
 	if fresh then grow(G, S, GAIN[k] or 2, "You used your Will.") end
-	w.pull = math.clamp(w.pull + math.floor((PULL[k] or 5) * (f.hard and 1.3 or 1) + 0.5), 0, 100)
+	w.pull = math.clamp(w.pull + math.floor((PULL[k] or 5) * (f.hard and 1.6 or 1) + 0.5), 0, 100)
 	if (STRAIN[k] or 0) > 0 and not dark then f.mindStrain = math.clamp((tonumber(f.mindStrain) or 0) + STRAIN[k], 0, 99) end
 	if dark and M.insane(G) then w.m += 1 elseif (c.karma or 0) > 0 then w.b += 1 elseif (c.karma or 0) < 0 then w.d += 1 end
 	if k ~= "hold" and k ~= "line" and step then

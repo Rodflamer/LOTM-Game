@@ -33,6 +33,7 @@ SCRUB = [          # v28 part 36: Roblox warned about smoking and gambling; scru
 jobs, skipped = {}, 0
 for k in sorted(c, key=lambda k: (rank(k), c[k].get("arc") or "", k)):
     if k in have or k == 'pm_pro_white_hard' or not re.fullmatch(r'[a-z0-9_]+', k): skipped += 1; continue
+    if c[k].get('loc') == 'real_world' or k in ('enter_world', 'op_fall') or k.startswith('op_land_'): continue          # part 57: gen_v57.py paints these
     if k in HARD or k.startswith('hard_') or c[k].get('hard'): continue          # hard mode has its own art (gen_hard.py)
     v = c[k]; t = v.get('t') or k
     where = (v.get('loc') or '').replace('_', ' ')

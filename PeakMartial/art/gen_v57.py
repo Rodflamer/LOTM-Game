@@ -1,0 +1,73 @@
+# v28 part 57: painted first, before everything else.
+#   out\home\home_realm_N.png    the title screen, one for every great realm, as exaggerated as that realm allows (XianNow.HOME)
+#   out\modern\<chapter>.png     everything that happens in the modern world: same brush, present-day clothes, rooms and streets (replaces the old ones too)
+#   out\drop\<chapter>.png       the long fall out of the White Room, and the landings
+import json, re
+c = json.load(open('chapters.json', encoding='utf-8'))
+jobs = {}
+YOU = 'The hero, seen from behind or in profile, '
+REALM = [
+ 'Mortal Shell: training a bare human body to the very limit. {y}in rough training trousers and wrapped fists, holds a boulder the size of a house on their shoulders on a cliff at dawn, one knee off the ground, sweat steaming, the stone under their feet cracking in rings, a waterfall and a row of broken iron training posts behind. No magic at all: only muscle, breath and will.',
+ 'Awakened Body: the first time a body holds Qi. {y}stands in horse stance in a mountain river that has stopped flowing around them; lines of white-gold light run under the skin of both arms; lightning, flame, frost and wind break out of the air by themselves in a ring around them; pebbles and river water hang in the air.',
+ 'Qi Condensed: Qi pressed until it becomes liquid. {y}holds a single shining drop between two palms, and the clouds of an entire valley are being pulled down into it in one enormous spiral funnel; trees bend toward it.',
+ 'Foundation Forged: {y}sits on top of nine gigantic stone terraces that are rising out of a splitting mountain range, each terrace glowing at the seams, whole hills sliding off their edges.',
+ 'Meridian Opened: {y}stands with arms wide while twelve towering gates of light stand open in a circle in the sky, and a river of Qi as wide as a city pours out of every one of them through the body.',
+ 'Qi Sea Formed: {y}stands on a small rock while a whole luminous ocean stands upright around them in walls a mile high, great fish of light swimming in it.',
+ 'Golden Core: night. {y}floats above a dark mountain range with a small golden sun burning in the belly; its light throws the shadows of the mountains out for a hundred miles, and it is day only there.',
+ 'Nascent Soul: {y}sits in lotus on a peak; behind them rises a second self made of pale light, as tall as the mountain, with its eyes just opening, holding the moonless sky up with one hand.',
+ 'Spirit Refining: a colossal furnace made of storm clouds hangs over the land; {y}stands calmly in its white-blue heart while their spirit is hammered by hammers of lightning the size of towers.',
+ 'Void Tribulation: the sky is torn open to black nothing, and nine rivers of lightning fall together on one tiny figure; {y}raises a single open hand and has stopped all nine.',
+ 'Immortal Ascension: {y}climbs a stair of light out of the clouds; the entire continent, its rivers and tiny lit cities, lies curved far below, and the clouds bow on both sides.',
+ 'True Immortal: {y}walks across a sea of clouds between floating palaces; every footstep leaves a garden growing in empty air; dragons of mist turn their heads to watch.',
+ 'Celestial Being: {y}sits among the stars using a constellation as a seat, drawing new lines between the stars with one finger.',
+ 'Dao Comprehension: {y}stands before an endless wall of unreadable shining strokes that is the sky itself, and with one touch of a finger the strokes re-arrange across the whole horizon.',
+ 'Heaven Defying: {y}pushes up with both hands against the sky, which is a cracked stone ceiling, and it is lifting; broken pieces of heaven fall past like burning moons.',
+ 'Primordial Qi: {y}breathes out, and the breath is the first mist of a world: mountains, seas and beasts forming inside a single exhaled cloud that fills everything.',
+ 'Sovereign: {y}sits on a throne made from a mountain range; the rivers of the land run toward it, forests lean, and a thousand banners the size of hills hang still in the wind.',
+ 'Half-Step Divine: {y}stands with one foot on the last mountain and the other on a sun, a halo of broken star rings turning slowly behind.',
+ 'Divine: {y}opens one eye of light over a dark world, and dawn, spring and rain arrive under that gaze all at once across a whole continent.',
+ 'Transcendent: {y}steps out through the frame of the sky as through a paper screen, leaving a person-shaped hole with starlight pouring in.',
+ 'World Devourer: {y}cups a small glowing planet in the palms like a bowl of tea, steam of clouds rising from it, dozens more worlds circling like lanterns.',
+ 'Eternal: {y}sits unmoving in the centre while a forest, a city, a ruin, a desert, an ocean and a forest again rise and fall in rings around them, all ages visible at once.',
+ 'Boundless: {y}is a silhouette with no edge, a whole night sky full of galaxies inside the outline, standing over a horizon that curves upward.',
+ 'Formless: only empty robes of light stand on a mountaintop, and the wind, the pines, the river and the clouds together make the shape of a gigantic calm person.',
+ 'Beyond Heaven: {y}stands above a stack of thirty-three glowing heavens laid one on another like pages, looking up into colourless light.',
+ 'Dao Origin: {y}kneels by a small spring in absolute darkness; every river, road and thread of light in existence begins in it and spreads outward.',
+ 'Chaos Realm: {y}stands at the eye of a storm made of fire, water, stone, time and colour not yet separated, conducting it with two fingers.',
+ 'Void Emperor: {y}sits on a throne of nothing, a hole in the picture; dead stars kneel in long rows before it.',
+ 'First Existence: total blackness, and {y}strikes one spark between two fingers; the spark is the first light there ever was, and shapes flinch into being around it.',
+ 'Before All Things: an unpainted scroll of raw silk; {y}is the only thing painted on it, holding the brush, and the ink running from the brush is becoming the sea.',
+ 'The One Before Creation: {y}sits quietly, enormous, with folded hands; the whole of creation, every world, turns slowly as a tiny lit wheel between their palms.',
+]
+HOME = ('STYLE (strict): painted wuxia/xianxia scenery in ink wash with soft colour, 16:9 landscape, dark as a game title screen: deep indigo and near-black, strong vignette, thin mist, with one brilliant light source in the middle third. EXAGGERATED and awe-inspiring: impossible scale, a tiny or towering figure, one clear idea. '
+        'Keep the left third calm and dark (menu text sits there). The person is fully clothed. No text, letters, numbers, logos, watermarks, UI, gore, or anything from an existing game, film, anime or book.')
+for i, t in enumerate(REALM): jobs['out\\home\\home_realm_%d.png' % i] = t.replace('{y}', YOU) + ' ' + HOME
+MODERN = ('STYLE (strict): the same painted ink-wash brush with soft colour as a wuxia painting, 16:9 landscape, night, near-black indigo and purple shadows, strong vignette, one small warm light as the brightest thing. BUT the scene is the MODERN WORLD of today: a small rented flat or a city street, a laptop, cables, plastic, concrete, streetlights. '
+          'Every person wears ordinary present-day clothes (hoodie, T-shirt, jeans, work shirt, trainers) and has a short everyday haircut. NO robes, NO swords, NO topknots, NO pagodas, NO lanterns, NO mountains, nothing ancient. The main person is a tired adult of thirty-five in a grey hoodie, seen from behind or in profile. '
+          'No smoking, alcohol, gambling, nudity, gore, readable text, letters, logos, watermarks or UI, and nothing from an existing game, film, anime or book.')
+SCENE = {
+ 'pregame': 'First evening without a job. The person sits on the edge of a bed in a tiny flat, a cardboard box of desk things (a mug, a small cactus) at their feet, an old laptop glowing on a crowded desk.',
+ 'pm_pro_boot': 'The person leans toward an old laptop on a crowded desk; its light is the only light in the room; on the screen, a small blurred farm field in a game; a cheap desk fan, a noodle cup with its lid on.',
+ 'pm_pro_creepy': 'The person has gone very still with one hand on the mouse: the laptop screen lights their face from below, and in the dark window behind the desk their own reflection is looking the other way.',
+ 'pm_pro_refund': 'The person sits back from the laptop with a phone to their ear and a bank card on the desk, trying to give the game back; the laptop screen is a flat, dead grey square of light and the whole room has turned the same grey, except one small warm light standing by the door where nobody is.',
+ 'pm_pro_again': 'The person sits down again at the desk with a towel round the neck after walking away; the laptop has turned itself to face them; cold blue light on an unmade bed.',
+ 'pm_pro_voice': 'Every sound in the flat has stopped: a drip of water hangs under the kitchen tap, the desk fan is frozen mid-turn, a moth hangs in the air, and the person is half out of the chair, turning toward the laptop, whose light is now warm gold.',
+ 'pm_pro_unplug': 'The person crouches under a desk with a pulled power plug in one hand, looking up: the laptop above is still shining.',
+ 'pm_pro_fall': 'A desk chair tipping over backwards in a small flat, the person falling with it in a hoodie and socks, a noodle cup and a mouse on its cable flying, the laptop blazing with white-gold light.',
+ 'cxx_home1': 'Home again: the same small modern flat, a laptop still on, a drink still cold, a coat on the chair; the person in a hoodie stands in the doorway and touches the wall as if it might not be there.',
+ 'loading_screen': 'Close on an old laptop in a dark flat; for a moment, reflected in the glass, a stranger stands behind the person in the hoodie.',
+}
+for k, v in c.items():
+    if k in ('pm_pro_stance', 'pm_pro_rid_angry', 'pm_pro_doorway') or not (v.get('loc') == 'real_world' or k in SCENE) or not re.fullmatch(r'[a-z0-9_]+', k): continue
+    jobs['out\\modern\\%s.png' % k] = 'SCENE: ' + (SCENE.get(k) or '%s. %s' % (v.get('t') or k, (v.get('txt') or '')[:380])) + ' ' + MODERN
+DROP = ('STYLE (strict): painted ink wash with soft colour, 16:9 landscape, deep indigo and near-black, strong vignette, one small warm light. The falling person is an adult from the MODERN world: grey hoodie, jeans, socks; everything below them is an ancient xianxia world. '
+        'Dramatic, enormous sense of height. No text, letters, logos, UI, gore, or anything from an existing game, film, anime or book.')
+FALL = {
+ 'enter_world': 'A pure white endless room whose floor has just opened like a trapdoor under the person; far, far below through the square hole is a dark world with rivers and tiny lights.',
+ 'op_fall': 'The person falls head-first through layers of night cloud, hoodie snapping in the wind; under them a whole ancient continent: mountain ranges, a wall of a city, a single road, all turning up toward them.',
+}
+for k, t in FALL.items(): jobs['out\\drop\\%s.png' % k] = t + ' ' + DROP
+for k, v in c.items():
+    if re.match(r'op_land_', k): jobs['out\\drop\\%s.png' % k] = 'The last second of the fall and the landing. %s: %s ' % (v.get('t') or k, (v.get('txt') or '')[:380]) + DROP
+json.dump(jobs, open('jobs_v57.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+print(len(jobs), 'part 57 jobs')

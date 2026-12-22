@@ -1,7 +1,7 @@
 -- XianFate v1 (v27, Phase B round 1, 2026-12-17): the story's teeth.
 --  1. RID     the prologue's refund road becomes the game you cannot get rid of: 5-10 tries (random per player), each a new way,
 --             each time it comes back, suspiciously in view. Insist past the last try and it gets angry: flags.hard (HARD mode:
---             x0.8 Qi, realm needs +1, stronger foes, the world hates you).
+--             see F.HARD for every penalty).
 --  2. KILL    every "kill" choice starts a real fight. The card shows the target's cultivation. Lose and nothing happens.
 --  3. PEOPLE  key people you turned away come back, rarely, in other roles (a friend now, not what they were going to be).
 --  4. SECTS   every sect is good, neutral or evil. Drift too far and you are expelled; much too far and they hunt you.
@@ -89,13 +89,16 @@ Then all the lights go out, the whole street, and in the dark something that is 
 Somewhere very deep down, something has written your name in a ledger.]]
 -- every penalty HARD mode applies, in one place, so the White Room and the stats panel say exactly what the code does
 F.HARD = {
-	"Your Qi gathers slower: four parts in five of what it should. (Qi x0.8)",
-	"Every road that asks for a realm asks one more of you, and every road that asks for strength asks a third more.",
-	"Everything you fight is a quarter stronger. (Foes +25% health and attack)",
-	"Trials that can kill you are a third more likely to. (Death chance x1.3)",
-	"The world has heard of you. Innkeepers, merchants, even the weather remember.",
+	"Your Qi gathers at little more than half of what it should. (Qi x0.6)",
+	"Breaking through fails more often, and a failure costs half of what you had gathered. (-12% chance, -50% Qi)",
+	"Every road that asks for a realm asks one more of you, and every road that asks for strength asks far more. (+1 realm, +60% attack)",
+	"Everything you fight is half as strong again. (Foes +50% health and attack)",
+	"Lose a fight in the story, and it is lost: that road closes, and they take a fifth of your Spirit Stones and your Qi. In a war, losing is death, and your story begins again.",
+	"Your Will can fail. The stronger it is, the likelier it holds; the chance is shown before you try, and a failure hurts.",
+	"Trials that can kill you are far more likely to. (Death chance x1.75)",
+	"The world has heard of you. Rewards are smaller, prices are higher, and nobody is pleased to see you. (Stones x0.6, costs x1.5)",
 }
-F.HARD_SHORT = "slower cultivation (Qi x0.8), harder requirements (+1 realm, +30% attack), stronger enemies (+25%), deadlier trials (x1.3), and a world that has heard of you."
+F.HARD_SHORT = "slower cultivation (Qi x0.6), breakthroughs that fail more and cost more, harder requirements (+1 realm, +60% attack), stronger enemies (+50%), fights you only get to lose once, a Will that can break, deadlier trials (x1.75), wars that end your life, and a world that has heard of you."
 function F.hardList() local t = {}; for _, x in ipairs(F.HARD) do table.insert(t, "  •  " .. x) end; return "WHAT THE WORLD WILL DO:" .. NL .. table.concat(t, NL) end
 local WHITE_HARD = [[You wake up, which is the first surprise.
 
@@ -268,6 +271,13 @@ function F.fightLine(G, step, c)
 	return ("STARTS A FIGHT:  %s.  %s"):format(f.name, set[h % #set + 1])
 end
 F.CLUE = CLUE
+-- part 57: HARD. You went to war, and you lost. This life is over; the story begins again
+function F.dieInWar(S, who, what)
+	local cx = ctx()
+	S.addLog("You lost " .. tostring(what or "the war") .. ", and your life with it.")
+	pcall(function() require(RS.XianPanels).toast("YOU DIED.  " .. tostring(who) .. " took " .. tostring(what or "the war") .. ". Your story begins again.", Color3.fromRGB(255, 90, 80), 10) end)
+	task.defer(function() if F.onWarDeath then F.onWarDeath() elseif cx and cx.arcTestDeath then cx.arcTestDeath() end end)
+end
 -- opens the battle; after(true) runs the choice when you win. Returns false if the battle screen is not available.
 function F.fight(S, step, c, after)
 	local cx = ctx(); if not cx or not cx.tabPanels then return false end
@@ -280,14 +290,23 @@ function F.fight(S, step, c, after)
 	local ok, err = pcall(function()
 		local P, Core, B, XC = require(RS.XianPanels), require(RS.XianCore), require(RS.XianBattle), require(RS.XianCombat)
 		local f = F.foe(G, step, c)
-		local diff = math.clamp(1 + 0.4 * (f.realm - (G.majorRealm or 0)), 0.5, 2.5)
+		local diff = math.clamp(1 + 0.4 * (f.realm - (G.majorRealm or 0)), 0.5, 2.5)          -- XianBattle adds HARD's half on top
 		local atk = math.max(5, XC.getPlayerAtk(G))
 		local hp = math.floor(atk * 6 * diff)
 		local npc = { name = f.name, maxHp = hp, currentHp = hp, atk = math.max(1, math.floor((G.hpMax or 50) * 0.11 * diff)) }
 		local real = F.realmName(f.realm) .. " stage " .. f.stage
 		B.open(cx, P, Core, { mission = true, id = "story_fight", name = "Fight:  " .. f.name .. "  (strength unknown)",
 			onWin = function() task.defer(function() after() end); return { "You win. They were " .. real .. ". What happens next is up to you." } end,
-			onLose = function() S.addLog(f.name .. " beat you. They were " .. real .. ". You get away with your life, and the choice stays unmade."); pcall(function() require(RS.XianSoul).trauma(G, "defeat", "the day " .. f.name .. " beat you", { name = f.name, realm = f.realm }) end); pcall(S.saveG) end }, npc)
+			onLose = function()
+				local hard = F.hard(G)
+				if hard and type(c.fight) == "table" and c.fight.fatal then F.dieInWar(S, f.name, c.fight.what); return "You do not get up. This life ends here." end          -- part 57
+				if hard then
+					local st = math.floor((G.spiritStones or 0) * 0.2); G.spiritStones = math.max(0, (G.spiritStones or 0) - st); G.qi = math.floor((G.qi or 0) * 0.8)
+					S.addLog("They take " .. Core.fmt(st) .. " Spirit Stones off you, and a fifth of your Qi goes with them. That road is closed.")
+					pcall(function() local X = require(RS.XianStoryX); X.spend(G, step.id, c.title); task.defer(X.render, S) end)
+				end
+				local out = hard and "They leave you where you fell, and take what they like." or nil
+				S.addLog(f.name .. " beat you. They were " .. real .. ". You get away with your life, and the choice stays unmade."); pcall(function() require(RS.XianSoul).trauma(G, "defeat", "the day " .. f.name .. " beat you", { name = f.name, realm = f.realm }) end); pcall(S.saveG); return out end }, npc)
 	end)
 	if not ok then warn("XianFate.fight: " .. tostring(err)) end
 	return ok
@@ -457,7 +476,7 @@ F.DEATH = { Common = 0.03, Uncommon = 0.05, Rare = 0.09, Epic = 0.15, Legendary 
 function F.deathChance(G, rarity, prep)
 	local p = (F.DEATH[rarity] or 0.1) * 0.88 ^ (G.majorRealm or 0)
 	if prep then p *= 0.7 end
-	if F.hard(G) then p *= 1.3 end
+	if F.hard(G) then p *= 1.75 end
 	return math.clamp(p, 0.01, 0.9)
 end
 local NEWCON = { "dragon_bone", "Dragon Bone Body", "Legendary", "龍", "Your bones remember being enormous.", "Fuse a dragon's marrow in the Graveyard", { atk = 0.35, hp = 0.35, qi = 0.25 } }

@@ -22,6 +22,46 @@ Rules:
 
 ---
 
+## 2026-12-22  v28 part 57: the fall, a harder hard mode, the missing tabs (place v875)
+
+### Added
+- **The opening in order.** The first scenes are the modern world. "Refund it" now comes only after the game has done something worth refunding (XianStoryX prologue).
+- **The drop.** Xian's questions end with the floor opening: the fall, a view of the whole land, then a landing for each path that leads into its first chapter (new module XianOpening).
+- Question lists at the start of each path, so the player learns where they are, and 38 travel chapters (`way_*`) with asking the way before places they have never been (XianOpening).
+- Red Lantern: the gifts are real Spirit Stones and items, the lamp-boy Moth answers basic questions about the world, the rite says plainly what it does to the boy, and its instant actions belong to that room (new module XianRed).
+- Instant actions sit in a green HERE AND NOW box, with notes on choices for fights, Will odds and realm needs (new module XianNow).
+- THE ROAD AHEAD: from two acts before a realm gate the story says what it will ask, and the choice itself shows the realm and how far off you are (XianGates.ahead, XianGates.warn).
+- A home painting per realm, separate from the Cultivate tab: slots are in, the 31 paintings are queued (XianNow.HOME).
+- **Hard mode is hard.** Qi x0.6, breakthroughs -12% and half the Qi lost on failure, gates one realm higher, foes x1.5, trials x1.75, stones x0.6, prices x1.5. "Settle it with the mortal kingdoms" is a war in chapters with real battles, and losing one ends the life. Will choices can fail; a stronger Will fails less (XianRed, XianWill, XianFate, XianCore).
+- Bonuses to cultivation speed matter more without racing past the story (XianCore.USE).
+
+### Bugs
+- **Sect, Meridians and Updates had no menu entry, and closed tabs were hidden without a word.** All three are back; a closed tab stays, dimmed, and says what opens it; a new life no longer shuts the tabs you had earned (XianNav, XianNow).
+- **The story was installed twice in the live game.** The second pass put filler chapters and double choices back into every chapter, among them a rainy road between the fall and the landing. It runs once now (XianGame).
+- **Losing a war in hard mode showed "You died" but the life went on.** The reset crashed. The admin buttons that reset the original and the hard story had the same fault (XianGame3).
+- The lost fight said "You are carried home. Nothing is lost." while you died (XianBattle, XianFate).
+- A wandering scene could cut into the fall, the landing or the end of a journey (XianStoryX, XianScene).
+- Choices that did not belong in their scene are swept out (new module XianSense).
+- Calm Mind showed +0% for its half percent (XianTabs).
+
+### Polish
+- The bridge line "...decides where you go next, and it is not here" is rewritten (XianScene).
+- What's new has an entry for this part (XianUpdates).
+
+### Checked
+- On the real story screen: the prologue; the fall and landing for demon, beast, human, architect and no path; the altar gifts (stones went up) and Moth's questions; the rite; a travel chapter and the crossroads.
+- Hard: a war battle lost on purpose restarts the life at Mortal Shell with hard still on; Will choices both failed and held.
+- All 25 tabs open with content; dimmed tabs explain themselves; simulated iPhone 7; no errors in the log.
+- story_check (43,759 chapters), return_check, gate_check, will_test (1, 4, 9), battle, life, v15, speed, music_check and bot.
+
+### Watch out
+- **New save fields under `flags` (`op_*`, `o_hw_*`, `way_*`). Old saves need no change and keep their place in the story.**
+- **Hard mode saves feel the new numbers at once.**
+- **Losing a hard-mode war sets the story back to the start and cultivation to Mortal Shell, on purpose.** Stones, items and rebirths are kept.
+- The new paintings, and the refund picture, wait on the Codex limit (26 Dec 2026, 4:01 PM). Until then those scenes use the art they had.
+
+---
+
 ## 2026-12-22  v28 part 56: acts ask for a realm, phone fixes (place v867)
 
 ### Added
