@@ -444,4 +444,5 @@ return {
 	yx_trial_side_way_bg1 = 88946096219692, yx_trial_side_way_bg2 = 113328636537359, yx_trial_side_way_bm1 = 100079765252811, yx_trial_side_way_bm2 = 121157586102053,
 	yx_trial_sold = 136362728803832, yx_trial_sold_way = 134149414127352, yx_trial_sold_way_bd1 = 74031948192066, yx_trial_sold_way_bd2 = 88648608340872,
 	yx_trial_sold_way_bg1 = 113878962678956, yx_trial_sold_way_bg2 = 116173494718365, yx_trial_sold_way_bm1 = 120681714279985, yx_trial_sold_way_bm2 = 129816638280854,
+	hz_demon_weaver_still = 92039094790884, hz_demon_weaver_end_pow = 91773182474656, hz_demon_weaver_reckon = 120291004148990, hz_demon_weaver_end_uni = 114221501534360, hz_demon_weaver_both = 92674392288345, hz_demon_weaver_rise = 134424496398988, hz_demon_weaver_wake = 80386408200018, hz_architect_demon_human_end_pow = 75623511650529, arr_ferry = 81491305757227,          -- v28 part 59: the clean repaints
 }

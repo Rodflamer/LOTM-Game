@@ -22,6 +22,23 @@ Rules:
 
 ---
 
+## 2026-12-22  v28 part 59: nine paintings that were left behind (place v883)
+
+### Added
+- Nine clean paintings that were finished but never uploaded: seven demon weaver scenes, "Order, at Any Price" and the Ninefold Ferry (XianArtCh).
+
+### Polish
+- The nine ferrymen no longer smoke and play dice; the line matches the painting now (XianArrivals).
+
+### Checked
+- Each of the nine shows in its own chapter on the real story screen, with no errors in the log. gate_check and return_check pass.
+
+### Watch out
+- Still held back: five tea-house `_bm1` paintings (a smoke-like curl; repaint), `sq_pupil_o1` and `hard_price_1`.
+- The old versions of these paintings are still on the owner's account, unused. Only the owner can remove them, in Creator Hub.
+
+---
+
 ## 2026-12-22  v28 part 58: the Lantern Market (place v881)
 
 ### Added
