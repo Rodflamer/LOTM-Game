@@ -792,6 +792,7 @@ function T.stats()
 			end
 		end
 		pcall(function() require(RS:WaitForChild("XianMind")).card(p, ctx, build) end)          -- v28 phase B: who you are
+		do local wok, we = pcall(function() require(RS:WaitForChild("XianWill")).card(p, ctx) end); if not wok then warn("XianWill.card: " .. tostring(we)) end end          -- v28 part 46: Will
 		do          -- v16: the people of your road, and the marks your choices left
 			local NAMES = { pebble = "Pebble, the gate orphan", huo = "Old Huo, the burned alchemist", lan = "Lan Qiu, the disgraced sword", zhou = "Zhou the Third, merchant heir", monk = "Brother Nothing, the blind monk", ash = "Ash-Mother, keeper of lost children" }
 			local any = false

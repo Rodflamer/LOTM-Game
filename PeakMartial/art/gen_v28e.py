@@ -6,7 +6,7 @@ art = open('../new/XianArt.luau', encoding='utf-8').read()
 have = set(re.findall(r'^\s*([a-z][a-z0-9_]*)\s*=\s*\d{9,}', art.split('A.STEPS = {')[1], re.M)) | set(re.findall(r'([a-z][a-z0-9_]*) = \d{9,}', art.split('local MORE = {')[1].split('}')[0]))
 HARD = {'pm_pro_white_hard', 'pm_pro_rid_angry', 'pm_pro_refund', 'fate_hunt_ran', 'pm_pro_doorway', 'pm_pro_white_door'}
 PRE = {'real_world', 'void', 'white_room', 'within'}
-ARCORDER = ['og_', 'bx_', 'dx_', 'hx_', 'yx_', 'nx_', 'sq_', 'gx_', 'ex_', 'kx_', 'rx_', 'wx_', 'ax_', 'lx_', 're_', 'nv_', 'sd_', 'cs_', 'sp_']
+ARCORDER = ['wl_', 'og_', 'bx_', 'dx_', 'hx_', 'yx_', 'nx_', 'sq_', 'gx_', 'ex_', 'kx_', 'rx_', 'wx_', 'ax_', 'lx_', 're_', 'nv_', 'sd_', 'cs_', 'sp_']
 def rank(k):          # v28 part 29: everything before the game is installed first, then the earliest arcs in play order
     v = c[k]
     if k.startswith('pm_pro') or k in HARD or (v.get('loc') or '') in PRE: return (0, 0)

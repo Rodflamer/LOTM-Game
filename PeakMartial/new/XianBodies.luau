@@ -420,7 +420,11 @@ end
 
 -- ═══════════════════════════════════════ the world-child becomes a move
 B.WC_REALM = 7          -- Nascent Soul: a soul that can stand outside its body can hold a world (hard mode: one more)
-function B.wcNeed(G) return B.WC_REALM + (hard(G) and 1 or 0) end
+function B.wcNeed(G)
+	local ok, st = pcall(function() local W = require(game:GetService("ReplicatedStorage").XianWill); return W.stage(G) >= W.WORLD_STAGE end)
+	if ok and st then return 0 end          -- v28 part 46: a strong enough Will can hold a world without the realm
+	return B.WC_REALM + (hard(G) and 1 or 0)
+end
 function B.installWorldChild(STEPS_)
 	local m = STEPS_ and STEPS_.sp_wc_merge
 	if not m or m._wcHooked then return end

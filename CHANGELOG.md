@@ -22,6 +22,29 @@ Rules:
 
 ---
 
+## 2026-12-21  v28 part 46: Will, 20 Will storylines, folded choices (place v812)
+
+### New
+- **Will**: a stat with 10 stages, from A Wish to The Throne Inside. It grows when you act like yourself, face an old wound, come back from high strain (or follow the other voice, if your personality is a dark one), and use Will. Each stage is taken in a short written chapter (XianWill, XianWillB).
+- **There is always a Will choice.** Depending on your stage it holds on, forces a road that is shut to you, skips chapters, turns the story, or ends a side story. Exceptions: the chapter where you choose your path, and the title screen step (XianWill.choices).
+- **20 Will storylines**, 6 chapters and a Throne ending each: 152 new chapters with the growth and world chapters (XianWillA, XianWillB). Will use strains the world; at 60% a storyline pulls you in. Every storyline chapter has "Let go, and go back to your own road": it costs nothing and your place is kept.
+- **Forced merge**: from Will stage 8 you can take the power of the world at any realm (XianWill.takeWorld, XianBodies.wcNeed).
+- **Stats page**: a Will card with strength, stage, what it can do, your hold on the world, strain on the world, storylines finished and where you bent the story (XianWill.card, XianTabs).
+
+### Polish
+- Long choice lists fold on the ink story screen: the strongest few, then "More paths (N)", which swaps the list for the rest (XianInkShell.onStory, XianStoryX card heads).
+- Coming back from a Will chapter never drops you into a roadside event (XianStoryX go).
+
+### Checked
+- Headless: 1,706 sampled chapters at Will stages 1, 4 and 9, 0 errors, none without a Will choice; all 20 storylines reach their ending (test/will_test.luau).
+- Played in Studio on a test save: folding, growing a stage, being pulled in, letting go, the forced merge, one Throne ending, the Stats card, Story map. No errors or warnings.
+- Not tested: phones, hard mode on screen, a crossroads with the Will choice on screen, the other 19 storylines on screen.
+
+### Watch out
+- **New save data: `G.flags.will`** (a table: strength, stage, pull, storyline progress). Old saves get it at stage 1 the first time it is read.
+- XianInkShell exists only in Studio; the folding edit is not in the repo.
+- The new chapters use shared place paintings until their own are made.
+
 ## 2026-12-21  v28 part 45: playtest of part 44, six fixes (place v808)
 
 ### Bugs

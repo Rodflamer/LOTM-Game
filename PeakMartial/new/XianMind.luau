@@ -287,7 +287,7 @@ local STATEV = {
 }
 function M.voice(G, c, step)
 	local t = c.title
-	if type(t) ~= "string" or #t < 6 or c.genEntry or c.leadsTo == "__return" or t:find("^%.%.%.") or t:find("^Let it pass") or t:find("^Go back") then return t end
+	if type(t) ~= "string" or #t < 6 or c.genEntry or c.will or c.wlFree or c.leadsTo == "__return" or t:find("^%.%.%.") or t:find("^Let it pass") or t:find("^Go back") then return t end
 	local id, st = M.type(G), M.state(G)
 	if not id and not st then return t end
 	local h = 5381; for i = 1, #t do h = (h * 33 + t:byte(i)) % 2147483647 end
@@ -304,6 +304,7 @@ function M.voice(G, c, step)
 end
 -- at 75% Strain, the choices that would strain you most are ones you can't make (never a major choice, never with fewer than 3 roads)
 function M.locks(G, c, step)
+	if c.will or c.wlFree then return nil end          -- v28 part 46
 	local st = M.STATES[M.state(G) or ""]
 	if st and not c.major and #(step.choices or {}) >= 3 then          -- v28: Righteous cannot be cruel; Unhinged cannot be careful
 		local t = M.tones(c); for _, x in ipairs(st.harm) do if t[x] then return st.lock:format(M.TONE_NAME[x] or x) end end

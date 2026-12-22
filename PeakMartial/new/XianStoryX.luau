@@ -277,6 +277,7 @@ function X.allowed(G, c, step)
 	do local S = X._S; local t = c.leadsTo and S and S.STEPS and S.STEPS[c.leadsTo]          -- v28 part 25: a road that needs someone you killed is closed
 		if t then local ok, who = pcall(function() return require(RS.XianMind).deadIn(G, (t.logText or "") .. " " .. (t.desc or "") .. " " .. (t.title or "")) end)
 			if ok and who then return false, who .. " is dead. You killed them, and this road died with them." end end end
+	if c.will or c.wlFree then return true end          -- v28 part 46: Will does not ask whether you may
 	do local pok, pw = pcall(function() return require(RS.XianPower) end); if pok and pw then local ok, why = pw.allowed(G, c); if not ok then return false, why end end end          -- v22: some roads need the strength to walk them
 	do local tok, tw = pcall(function() return require(RS.XianSoul).locked(G, c, step) end); if tok and tw then return false, tw end end          -- v28 part 29: a wound can make a choice impossible
 	local _, total = X.loopsDone(G, step)
@@ -356,10 +357,12 @@ local function go(S, id, why)
 	do local r = S.STEPS[id]; if r and r.route then local ok, to = pcall(r.route, G); if ok and to and S.STEPS[to] then id = to end end end          -- v12: a person's story picks the chapter that fits where you are with them
 	if not S.STEPS[id] then S.addLog("The road there is not written yet."); return end
 	do local cok, cid = pcall(function() return require(RS.XianCross).due(G, id) end); if cok and cid and S.STEPS[cid] then G.flags.arcReturn = id; id = cid end end          -- v19: a crossroads takes over the chapter it guards, once
-	do local mok, mid = pcall(function() return require(RS.XianMenace).due(G, id, S.STEPS[id]) end); if mok and mid and S.STEPS[mid] then G.flags.arcReturn = id; S.STEPS[mid].route(G); id = mid end end          -- v18: a menace at 10 takes over the next chapter
-	do local wok, wid = pcall(function() return require(RS.XianOrigins2).due(G, id, S.STEPS) end); if wok and wid and S.STEPS[wid] then G.flags.arcReturn = id; id = wid end end          -- v21: let enough things pass and Xian comes to ask why
-	do local aok, aid = pcall(function() return require(RS.XianArrivals).due(G, id, S.STEPS) end); if aok and aid and S.STEPS[aid] then G.flags.arcReturn = id; id = aid end end          -- v28 part 27: you ARRIVE at great places, and old faces come back
-	do local lok, lid = pcall(function() return require(RS.XianSoul).due(G, id, S.STEPS) end); if lok and lid and S.STEPS[lid] then G.flags.arcReturn = id; id = lid; local r = S.STEPS[lid].route; if r then pcall(r, G) end end end          -- v28 part 29: wandering, nemeses, love, wounds, the heavens
+	local calm = asked == "__return" and tostring(fromId):match("^wl_") ~= nil          -- v28 part 46: out of a Will chapter you come back to your own road, and nothing else jumps in
+	if not calm then local mok, mid = pcall(function() return require(RS.XianMenace).due(G, id, S.STEPS[id]) end); if mok and mid and S.STEPS[mid] then G.flags.arcReturn = id; S.STEPS[mid].route(G); id = mid end end          -- v18: a menace at 10 takes over the next chapter
+	if not calm then local wok, wid = pcall(function() return require(RS.XianOrigins2).due(G, id, S.STEPS) end); if wok and wid and S.STEPS[wid] then G.flags.arcReturn = id; id = wid end end          -- v21: let enough things pass and Xian comes to ask why
+	if not calm then local aok, aid = pcall(function() return require(RS.XianArrivals).due(G, id, S.STEPS) end); if aok and aid and S.STEPS[aid] then G.flags.arcReturn = id; id = aid end end          -- v28 part 27: you ARRIVE at great places, and old faces come back
+	if not calm then local lok, lid = pcall(function() return require(RS.XianSoul).due(G, id, S.STEPS) end); if lok and lid and S.STEPS[lid] then G.flags.arcReturn = id; id = lid; local r = S.STEPS[lid].route; if r then pcall(r, G) end end end
+	if not calm then local vok, vid = pcall(function() return require(RS.XianWill).due(G, id, S.STEPS) end); if vok and vid and S.STEPS[vid] then G.flags.arcReturn = id; id = vid; pcall(S.STEPS[vid].route, G) end end          -- v28 part 29: wandering, nemeses, love, wounds, the heavens
 	do local sok, btxt = pcall(function()          -- v28 part 26: every journey is explained
 			local wasAsked = asked ~= "__return" and asked ~= id and not (S.STEPS[asked] and S.STEPS[asked].route)
 			return require(RS.XianScene).bridge(G, S.STEPS[fromId], S.STEPS[id], how or (wasAsked and "taken" or nil))
@@ -789,6 +792,9 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 	do local vok, vc = pcall(function() return require(RS.XianMind).otherVoice(G, step) end)          -- v28 part 24: the other voice adds a choice of its own
 		if vok and vc then local t = {}; for _, c in ipairs(ch) do table.insert(t, c) end; table.insert(t, vc); ch = t end
 	end
+	do local wok, wc = pcall(function() return require(RS.XianWill).choices(G, step) end)          -- v28 part 46: there is always a Will choice
+		if wok and wc and #wc > 0 then local t = {}; for _, c in ipairs(ch) do table.insert(t, c) end; for _, c in ipairs(wc) do table.insert(t, c) end; ch = t elseif not wok then warn("XianWill: " .. tostring(wc)) end
+	end
 	local opN, weakN = 0, 0
 	do local pok, pw = pcall(function() return require(RS.XianPower) end)          -- v22: a cultivator far above this place sees other ways through it
 		if pok and pw then
@@ -817,7 +823,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 			if not (st == "locked" and type(gw) ~= "string" and c.hidden) then table.insert(cards, { c = c, st = st, shutBy = shutBy, gw = gw, cwhy = cwhy, prep = prepBy }) end
 		end
 		local head = {}
-		local function free(d) return (d.c.leadsTo == "__return" and d.c.side) or d.c.genEntry end          -- the unwritten road's way back and its side door never count
+		local function free(d) return (d.c.leadsTo == "__return" and d.c.side) or d.c.genEntry or d.c.will end          -- the unwritten road's way back and its side door never count
 		local function count() local n = 0; for d in pairs(head) do if not free(d) then n += 1 end end; return n end
 		for _, d in ipairs(cards) do if d.c == fb or d.c.major or d.c.web or d.c.otherVoice or free(d) then head[d] = true end end          -- v28 part 24: the other voice is never folded away
 		local nonfree = 0; for _, d in ipairs(cards) do if not free(d) then nonfree += 1 end end
@@ -837,6 +843,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 			table.sort(open, function(a, b2) return math.abs(a.c.karma or 0) < math.abs(b2.c.karma or 0) end)
 			for _, d in ipairs(open) do if not want() then break end; head[d] = true end          -- then the calmest
 		end
+		for _, d in ipairs(cards) do d.head = head[d] == true end          -- v28 part 46: the ink screen folds the same ones
 		local function draw(d, par)
 			local c = d.c
 			if d.st == "shut" then
@@ -847,7 +854,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 			else
 				local fn
 				fn = function(won)
-					if won ~= "go" and won ~= true and won ~= "path" and not step.crossroads and #openInst > 0 then          -- v28: a reminder, never a block
+					if won ~= "go" and won ~= true and won ~= "path" and not step.crossroads and c.ret ~= step.id and #openInst > 0 then          -- v28: a reminder, never a block
 						confirm(S, S.choiceCol, ("You still have %d thing%s you could do here"):format(#openInst, #openInst > 1 and "s" or ""), table.concat(openInst, ", ") .. NL .. "Once you choose, this chapter is over.", CA, function() fn("go") end, { "Choose anyway", "Do them first" })
 						return
 					end
@@ -864,6 +871,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 						if qok and Mi and not Mi.type(G) then G.flags.xianAsked = true; pcall(Mi.quiz, S, function() fn("go") end); return end
 					end
 					pcall(function() require(RS.XianFate).afterChoice(G, step, c) end)
+					do local wok, we = pcall(function() require(RS.XianWill).onChoice(G, c, step, S) end); if not wok then warn("XianWill.onChoice: " .. tostring(we)) end end          -- v28 part 46
 					pcall(function() require(RS.XianMind).onChoice(G, c, step, S) end)          -- v28: Strain
 					G._undo = { from = step.id, karma = G.karma, flags = table.clone(G.flags), sf = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[step.id], title = c.title, noUndo = (c.setPath or not tostring(c.title):find("%w") or tostring(step.location or ""):lower():find("void") or tostring(step.location or ""):lower():find("real")) and true or nil }          -- v22: Second Thoughts (part 38: never the path, a blank, or the prologue)
 					if c.lockFlag then G.flags[c.lockFlag] = true end
@@ -1007,6 +1015,7 @@ function X.install(STEPS)
 			else warn("XianStoryX: " .. m.Name .. ": " .. tostring(B)) end
 		end
 	end
+	do local wok, we = pcall(function() return require(RS:WaitForChild("XianWill", 10)).install(STEPS) end); if not wok then warn("XianWill: " .. tostring(we)) end end          -- v28 part 46: 20 Will storylines (written, so nothing pads them)
 	do local dok, de = pcall(function() return require(RS:WaitForChild("XianDeep", 10)).install(STEPS) end); if not dok then warn("XianDeep: " .. tostring(de)) end end          -- v28 part 30: short arcs grow sagas (last, so no padder touches them)
 end
 return X
