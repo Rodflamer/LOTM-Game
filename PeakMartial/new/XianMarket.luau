@@ -2,7 +2,7 @@
 -- The rules, the prizes and the reasons nothing here is a bet are in XianMarketRules. This file only draws and listens.
 -- Everything on the page is drawn (no paintings yet). A painting named "tab_market" in XianArt shows up behind it by itself.
 local RS, RunS, UIS, SS = game:GetService("ReplicatedStorage"), game:GetService("RunService"), game:GetService("UserInputService"), game:GetService("SoundService")
-local Ink, V, K = require(RS:WaitForChild("XianInk")), require(RS:WaitForChild("XianInkViews")), require(RS:WaitForChild("XianMarketRules"))
+local Ink, V, K, Help = require(RS:WaitForChild("XianInk")), require(RS:WaitForChild("XianInkViews")), require(RS:WaitForChild("XianMarketRules")), require(RS:WaitForChild("XianMarketHelp"))
 local C, new = Ink.C, Ink.new
 local M = {}
 local V2, U, UO, rgb = Vector2.new, UDim2.new, UDim2.fromOffset, Color3.fromRGB
@@ -357,13 +357,32 @@ function M.build()
 	local caption = Ink.text({ name = "Crowd", text = "", size = 18, color = C.dim, anchor = V2(0.5, 1), pos = U(EDGE + (1 - EDGE) / 2, 0, 1, -30), z = 5, wrap = true, alignX = Enum.TextXAlignment.Center, auto = Enum.AutomaticSize.Y, sizeUDim = U(1 - EDGE, -100, 0, 0), parent = root })
 	local area = new("Frame", { Name = "Area", BackgroundTransparency = 1, Position = U(EDGE, 24, 0, 70), Size = U(1 - EDGE, -48, 1, -140), ZIndex = 5, Visible = false, Parent = root }); glow(area, 0, 0, 640, C.ember, 1, 0.985).Position = UDim2.fromScale(0.5, 0.4)
 	local words, mode, cur, token = {}, "games", nil, 0
-	local show
+	local show, sit, seat
 
 	local function stop() token += 1; if cur then for _, c in ipairs(cur.conns) do c:Disconnect() end; cur.stage:Destroy(); cur = nil end; area.Visible = false end
 	local function foot(t, col) caption.Text = t; caption.TextColor3 = col or C.grey end
 	local function paint() purse.Text = ("%s Spirit Stones\n%d market jade"):format(Core.fmt(G.spiritStones or 0), K.num(G, "mk_jade")); for k, w in pairs(words) do w.choose(k == mode); w.label.TextColor3 = k == mode and C.pure or C.sub end end
 
-	local function sit(g)          -- sit down at a game
+	-- how to play. The first time you choose a game you see this before you sit down. over = the game underneath waits (chess), so you go back to the same board
+	local function guide(g, over)
+		local was = caption.Text; if not over then stop(); mode = "rules"; for _, l in ipairs(lamps) do l.Visible = false end end
+		G.counters["mk_r_" .. g.id] = 1; area.Visible, kinds.Visible, list.Visible = false, false, true; list.CanvasPosition = V2(); V.clear(list); V.clear(note); caption.Text = ""
+		Help.draw(list, g.id, math.floor(root.Size.X.Offset * (1 - EDGE)) - 120, Ink, V, { rect = rect, disc = disc, round = round, edge = edge, line = Ink.isSmall(root) and 2.5 or 1.5 })
+		Ink.text({ text = g.name, size = 27, color = C.flame, order = 1, parent = note }); V.para({ text = g.who, width = nw(), size = 18, color = C.dim, order = 2, parent = note })
+		V.para({ text = ("%s and %s help: %s."):format(K.STAT[g.stat], K.STAT[g.stat2], g.helps), width = nw(), size = 18, color = JADE, order = 3, parent = note })
+		if over then Ink.word({ text = "Back to the board", size = 24, bullet = true, color = C.flame, order = 4, parent = note, onClick = function() list.Visible, area.Visible = false, true; seat(g); if caption.Text == "" then caption.Text = was end end })
+		else Ink.word({ text = "Sit down and play", size = 24, bullet = true, color = C.flame, order = 4, parent = note, onClick = function() sit(g) end }); Ink.word({ text = "Back to the games", size = 21, bullet = true, color = C.grey, order = 5, parent = note, onClick = function() show("games") end }) end
+	end
+	M.guide = function(id) guide(K.BY[id]) end
+	function seat(g)          -- the left column while you play
+		V.clear(note)
+		Ink.text({ text = g.name, size = 27, color = C.flame, order = 1, parent = note }); V.para({ text = g.who, width = nw(), size = 18, color = C.dim, order = 2, parent = note }); if not Ink.isSmall(root) then V.para({ text = g.say[rnd:NextInteger(1, #g.say)], width = nw(), size = 19, color = C.speaker, order = 3, parent = note }) end; V.para({ text = g.how, width = nw(), size = 19, color = C.grey, order = 4, parent = note })
+		V.para({ text = ("%s %d and %s %d help: %s."):format(K.STAT[g.stat], lv(g.stat), K.STAT[g.stat2], lv(g.stat2), g.helps), width = nw(), size = 18, color = JADE, order = 5, parent = note })
+		Ink.word({ text = "How to play", size = 21, bullet = true, color = C.gold, order = 6, parent = note, onClick = function() guide(g, g.id == "chess") end })
+		Ink.word({ text = "Leave the table", size = 21, bullet = true, color = C.grey, order = 7, parent = note, onClick = function() show("games") end })
+	end
+
+	function sit(g)          -- sit down at a game
 		stop(); murmur(0.03); mode = "play"; for _, l in ipairs(lamps) do l.Visible = false end; list.Visible, area.Visible = false, true; caption.Text = ""; local sm = Ink.isSmall(root); area.Position, area.Size = U(EDGE, sm and 6 or 24, 0, sm and 58 or 70), U(1 - EDGE, sm and -20 or -48, 1, sm and -112 or -140)
 		local my = token; local T = { conns = {} }; cur = T; local sc; kinds.Visible = false
 		T.stage = new("Frame", { Name = "Table", BackgroundTransparency = 1, AnchorPoint = V2(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UO(W, H), ZIndex = 5, Parent = area }); sc = new("UIScale", { Parent = T.stage })
@@ -387,24 +406,25 @@ function M.build()
 			Ink.word({ text = "Play again", size = 25, bullet = true, color = C.flame, anchor = V2(0.5, 0.5), pos = UO(W / 2 - 120, 390), z = 32, parent = veil, onClick = function() sit(g) end }); Ink.word({ text = "Walk on", size = 25, bullet = true, color = C.grey, anchor = V2(0.5, 0.5), pos = UO(W / 2 + 120, 390), z = 32, parent = veil, onClick = function() show("games") end })
 			M.last = { id = g.id, grade = grade, level = level }
 		end
-		V.clear(note)
-		Ink.text({ text = g.name, size = 27, color = C.flame, order = 1, parent = note }); V.para({ text = g.who, width = nw(), size = 18, color = C.dim, order = 2, parent = note }); if not Ink.isSmall(root) then V.para({ text = g.say[rnd:NextInteger(1, #g.say)], width = nw(), size = 19, color = C.speaker, order = 3, parent = note }) end; V.para({ text = g.how, width = nw(), size = 19, color = C.grey, order = 4, parent = note })
-		V.para({ text = ("%s %d and %s %d help: %s."):format(K.STAT[g.stat], lv(g.stat), K.STAT[g.stat2], lv(g.stat2), g.helps), width = nw(), size = 18, color = JADE, order = 5, parent = note })
-		Ink.word({ text = "Leave the table", size = 21, bullet = true, color = C.grey, order = 6, parent = note, onClick = function() show("games") end })
+		seat(g)
 		paint(); task.spawn(function() local ok, e = pcall(PLAY[g.id], T); if not ok then warn("XianMarket " .. g.id .. ": " .. tostring(e)); if token == my then show("games") end end end)
 	end
 	M.sit = function(id) sit(K.BY[id]) end
 
 	function show(m)
-		stop(); murmur(0.2); for _, l in ipairs(lamps) do l.Visible = true end; if m ~= mode then list.CanvasPosition = V2() end; mode = m; list.Visible, kinds.Visible = true, true; V.clear(list); V.clear(note); paint(); local w = math.floor(root.Size.X.Offset * (1 - EDGE)) - 110; foot(CROWD[rnd:NextInteger(1, #CROWD)], C.dim)
+		if m == "rules" then m = "games" end; stop(); murmur(0.2); for _, l in ipairs(lamps) do l.Visible = true end; if m ~= mode then list.CanvasPosition = V2() end; mode = m; list.Visible, kinds.Visible = true, true; V.clear(list); V.clear(note); paint(); local w = math.floor(root.Size.X.Offset * (1 - EDGE)) - 110; foot(CROWD[rnd:NextInteger(1, #CROWD)], C.dim)
 		if m == "games" then
 			V.para({ text = "Everything here is free to play, and nothing you own is ever at stake. Win by watching, timing and thinking. A trained body helps.", width = nw(), size = 18, color = C.grey, order = 1, parent = note })
 			if Shell.N and Shell.N.open(G, "body") then Ink.word({ text = "Train your body", size = 20, bullet = true, color = JADE, order = 2, parent = note, onClick = function() Shell.open("body") end }) end
 			local eggs = 0; for _, l in ipairs(K.BEAST) do for _, b in ipairs(l) do if K.num(G, "mk_e_" .. b) > 0 then eggs += 1 end end end; if eggs > 0 then V.para({ text = eggs .. " of 12 beasts hatched", width = nw(), size = 18, color = C.gold, order = 3, parent = note }) end
+			V.bullet({ text = "How to play", detail = "The rules of every game, step by step", size = 24, width = w, order = 0, parent = list, onClick = function() show("help") end })
 			for i, g in ipairs(K.GAMES) do
 				local n = K.left(G, g.id); local prize = g.id == "chess" and ("Up to " .. Core.fmt(K.worth(G, "chess", 3, income(), 4))) or ("Up to " .. Core.fmt(K.worth(G, g.id, 3, income())))
-				V.bullet({ text = g.name, detail = ("%s.  %s and %s help.\n%s Spirit Stones.  %s."):format(g.who, K.STAT[g.stat], K.STAT[g.stat2], prize, n > 0 and (n .. (n == 1 and " full prize left today" or " full prizes left today")) or "today's full prizes are won"), size = 24, width = w, order = i, parent = list, onClick = function() sit(g) end })
+				V.bullet({ text = g.name, detail = ("%s.  %s and %s help.\n%s Spirit Stones.  %s."):format(g.who, K.STAT[g.stat], K.STAT[g.stat2], prize, n > 0 and (n .. (n == 1 and " full prize left today" or " full prizes left today")) or "today's full prizes are won"), size = 24, width = w, order = i, parent = list, onClick = function() if K.num(G, "mk_r_" .. g.id) == 0 then guide(g) else sit(g) end end })
 			end
+		elseif m == "help" then
+			V.para({ text = "Choose a game to read its rules. " .. Help.PRIZE, width = nw(), size = 18, color = C.grey, order = 1, parent = note }); Ink.word({ text = "Back to the games", size = 21, bullet = true, color = C.grey, order = 2, parent = note, onClick = function() show("games") end })
+			for i, g in ipairs(K.GAMES) do V.bullet({ text = g.name, detail = Help.RULES[g.id][1][2], size = 24, width = w, order = i, parent = list, onClick = function() guide(g) end }) end
 		elseif m == "stall" then
 			V.para({ text = "Named goods at fixed prices. What it says is what you get. Market jade is only won at the games. The shelves fill up again every day.", width = nw(), size = 18, color = C.grey, order = 1, parent = note })
 			for i, s in ipairs(K.STOCK) do
@@ -421,7 +441,7 @@ function M.build()
 	end
 	M.show = function(m) show(m) end
 	for i, k in ipairs({ { "stall", "The stall" }, { "games", "The games" }, { "fence", "The Fence" } }) do words[k[1]] = Ink.word({ text = k[2], size = 25, bullet = true, color = C.sub, order = i, h = 44, parent = kinds, onClick = function() show(k[1]) end }) end
-	task.spawn(function() while root.Parent do task.wait(11); if root.Visible and mode ~= "play" then foot(CROWD[rnd:NextInteger(1, #CROWD)], C.dim) end end end)
+	task.spawn(function() while root.Parent do task.wait(11); if root.Visible and mode ~= "play" and mode ~= "rules" then foot(CROWD[rnd:NextInteger(1, #CROWD)], C.dim) end end end)
 	root:GetPropertyChangedSignal("Visible"):Connect(function() if not root.Visible then stop(); murmur(0); mode = "games"; pcall(changed) end end)
 	Shell.addScene("market", { root = root, show = function() show(mode == "play" and "games" or mode) end })
 	-- and a way in from the Rolls page, where you'd look for it

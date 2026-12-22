@@ -25,6 +25,13 @@ for lv = 2, 4 do ok(K.worth(G(), "chess", 1, 1, lv) > K.worth(G(), "chess", 3, 1
 local t0 = os.clock(); local b = X.new(); X.play(b, X.at(8, 2) * 100 + X.at(8, 5)); local _, _, n = X.think(b, -1, 2, Random_.new(3)); print(("depth 2: %d nodes %.2fs"):format(n, os.clock() - t0))
 t0 = os.clock(); _, _, n = X.think(b, -1, 3, Random_.new(3)); print(("depth 3: %d nodes %.2fs"):format(n, os.clock() - t0))
 
+-- how to play: every game has its rules, and the numbers in them are the real ones
+do local H = luau.load(fs.readFile("new/XianMarketHelp.luau"), { debugName = "help" })(); local function has(id, t) local a = ""; for _, r in H.RULES[id] do a ..= r[2] .. "\n" end; ok(a:find(t, 1, true), "help " .. id .. ": " .. t) end
+	for _, g in K.GAMES do ok(H.RULES[g.id] and #H.RULES[g.id] >= 5, "help for " .. g.id) end
+	for _, p in K.PATTERN do has("bones", p[1]) end; ok(K.cauldron(G()).need == 7, "seven vents"); ok(K.eggGrade(0.33) == 1 and K.eggGrade(0.66) == 2 and K.eggGrade(0.32) == 0, "egg grades"); ok(K.bowls(G(), 3, Random_.new(1)).n == 4 and K.bowls(G(), 2, Random_.new(1)).n == 3, "fourth bowl"); ok(K.FULL == 3 and K.cut(3, 3) == 3, "prizes")
+	for i, p in H.PIECES do ok(p[1] == X.RED[i] and p[2] == X.BLACK[i] and p[4] == X.NAME[i], "piece " .. i) end
+end
+
 -- money: a win pays, three a day in full, a loss is never charged, the day turns, other counters are left alone
 do local g = G(); local s = g.spiritStones; local got, full = K.pay(g, "bowls", 2, 1); ok(full and g.spiritStones > s and K.num(g, "mk_jade") == 2, "pay"); K.pay(g, "bowls", 1, 1); K.pay(g, "bowls", 1, 1); ok(K.left(g, "bowls") == 0, "left"); local j = K.num(g, "mk_jade"); local _, f4 = K.pay(g, "bowls", 3, 1); ok(not f4 and K.num(g, "mk_jade") == j, "4th pays no jade")
 	g.counters.mk_day -= 1; ok(K.left(g, "bowls") == 3, "new day"); ok(g.counters.musicPct == 40 and K.num(g, "mk_t_bowls") == 4, "kept") end

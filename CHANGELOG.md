@@ -22,6 +22,28 @@ Rules:
 
 ---
 
+## 2026-12-22  v28 part 60: how to play, for every market game (place v885)
+
+### Added
+- How to play for all eight market games: the goal, the steps, how you win, and a tip, in plain words (XianMarketHelp, new).
+- Chess has a picture for each of the seven pieces, with green dots for where it may go.
+- The first time you choose a game you see its rules before you sit down. After that you go straight to the table.
+- "How to play" at the top of the games list opens the rules of any game, and every table has its own "How to play" button (XianMarket).
+
+### Polish
+- In chess the board waits while you read, and you come back to the same position. In the other games you start a fresh round after reading, so nothing runs on without you. It costs nothing.
+- The lanterns go out behind the rules, so the text is easy to read.
+
+### Checked
+- Live on PC size and phone size: all eight pages open, no text is cut off, the first and second visit behave differently as they should, and a chess game survived reading the rules halfway. No errors in the log.
+- test/market.luau now checks that every game has rules and that the main numbers and chess pieces in them match the game. market and gate_check pass.
+
+### Watch out
+- **Save data: one new number per game in `counters`, `mk_r_<game>` = 1 once its rules have been seen.** Nothing old changes.
+- If a number changes in XianMarketRules, change the sentence in XianMarketHelp too.
+
+---
+
 ## 2026-12-22  v28 part 59: nine paintings that were left behind (place v883)
 
 ### Added
