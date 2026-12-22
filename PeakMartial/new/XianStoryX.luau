@@ -348,6 +348,36 @@ local function box(S, par, ac, thick, shade)
 end
 local GREEN, RED, AMBER, GREY = Color3.fromRGB(110, 230, 150), Color3.fromRGB(235, 95, 90), Color3.fromRGB(255, 190, 90), Color3.fromRGB(120, 112, 140)
 
+-- part 52: a side trip inside a side story used to overwrite the way back out of the first one, and the main story was lost
+local function isMain(st) return type(st) == "table" and not st.arcTitle and not st.arrival and not st.returning and st.id ~= "gen_scene" end
+function X.setRet(G, step, id)
+	local f = G.flags
+	if isMain(step) then f.retStack = nil
+	elseif f.arcReturn and f.arcReturn ~= id then
+		local s = type(f.retStack) == "string" and string.split(f.retStack, "|") or {}
+		table.insert(s, f.arcReturn); while #s > 8 do table.remove(s, 1) end
+		f.retStack = table.concat(s, "|")
+	end
+	f.arcReturn = id
+end
+function X.popRet(G)
+	local f = G.flags; local id = f.arcReturn; f.arcReturn = nil
+	if type(f.retStack) == "string" then
+		local s = string.split(f.retStack, "|"); f.arcReturn = table.remove(s)
+		f.retStack = #s > 0 and table.concat(s, "|") or nil
+		if not id then id = f.arcReturn; f.arcReturn = nil end
+	end
+	return id
+end
+-- where your own road was going: on from the last main chapter you stood in
+function X.mainNext(G, STEPS)
+	local v = G.storyFlow and G.storyFlow.visited or {}; local at = STEPS and STEPS[G.flags.mainAt or ""]; if not at then return nil end
+	local function ok(id) return id and id ~= "__return" and not v[id] and isMain(STEPS[id]) end
+	local took = G.storyFlow.choices and G.storyFlow.choices[at.id]; if took and ok(took.leadsTo) then return took.leadsTo end
+	if ok(at.nextStep) then return at.nextStep end
+	for _, c in ipairs(at.choices or {}) do if not c.cross and ok(c.leadsTo) and not STEPS[c.leadsTo].detour then return c.leadsTo end end
+	return nil
+end
 local function go(S, id, why)
 	local G = S.G
 	if running then running.stop = true; running = nil end
@@ -356,7 +386,7 @@ local function go(S, id, why)
 	if id == "__return" then
 		local from = G.flags.storyStep
 		local wb; pcall(function() wb = require(RS.XianWeb).pop(G) end)          -- v28: a crossing brings you back to the arc you left
-		if wb and S.STEPS[wb] then id = wb else id = G.flags.arcReturn or "ongoing_cultivation"; G.flags.arcReturn = nil end
+		if wb and S.STEPS[wb] then id = wb else id = X.popRet(G) or X.mainNext(G, S.STEPS) or "ongoing_cultivation" end
 		X.markJump(G, from, id)          -- v26: the way back from a side arc is drawn on the map
 	end
 	do local r = S.STEPS[id]; if r and r.route then local ok, to = pcall(r.route, G); if ok and to and S.STEPS[to] then id = to end end end          -- v12: a person's story picks the chapter that fits where you are with them
@@ -380,6 +410,7 @@ local function go(S, id, why)
 	do local en = S.STEPS[id]; if en and en.ending then G.world = type(G.world) == "table" and G.world or {}; G.world.endings = G.world.endings or {}; if not G.world.endings[id] then G.world.endings[id] = os.time(); S.addLog("ENDING: " .. en.ending .. ". Every ending is a true one.") end end end          -- v20: endings are remembered
 	local st = S.STEPS[id]
 	G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.visited = G.storyFlow.visited or {}; G.storyFlow.visited[id] = true
+	if isMain(st) then G.flags.mainAt = id; G.flags.retStack = nil end          -- part 52
 	if st.location then G.flags.storyLocation = st.location end
 	S.addLogEntry(st.logTitle or st.title or "", X.text(G, st))
 	if st.fx then local r = X.apply(G, st.fx, S); if r ~= "" then S.addLogEntry("Consequence", r, GREEN) end end
@@ -882,8 +913,8 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					G._undo = { from = step.id, karma = G.karma, flags = table.clone(G.flags), sf = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[step.id], title = c.title, noUndo = (c.setPath or not tostring(c.title):find("%w") or tostring(step.location or ""):lower():find("void") or tostring(step.location or ""):lower():find("real")) and true or nil }          -- v22: Second Thoughts (part 38: never the path, a blank, or the prologue)
 					if c.lockFlag then G.flags[c.lockFlag] = true end
 					if c.cost then local cm = 1; pcall(function() cm = require(RS.XianMind).costMult(G, c) end); G.spiritStones = math.max(0, (G.spiritStones or 0) - math.floor(c.cost * cm)) end
-					if c.cross and c.leadsTo ~= "__return" then G.flags.arcReturn = nil end          -- v19: an extreme road does not come back
-					if c.ret then G.flags.arcReturn = c.ret end          -- a side story gives you back to the road you left
+					if c.cross and c.leadsTo ~= "__return" then G.flags.arcReturn = nil; G.flags.retStack = nil end          -- v19: an extreme road does not come back
+					if c.ret then X.setRet(G, step, c.ret) end          -- a side story gives you back to the road you left
 					if c.npc then pcall(function() require(RS.XianSide).act(G, c.npc) end) end
 					if c.men then local mok, me = pcall(function() require(RS.XianMenace).act(G, c.men, S) end); if not mok then warn("XianMenace act: " .. tostring(me)) end end
 					if c.gen then local gok, ge = pcall(function() require(RS.XianGen).act(G, c.gen, S) end); if not gok then warn("XianGen act: " .. tostring(ge)) end end
@@ -991,7 +1022,7 @@ end
 -- part 49: a choice's description without the signposts the padders add ("Leads on: ..."), for the story text
 function X.plainDesc(d)
 	d = tostring(d or "")
-	for _, p in ipairs({ "  Leads on: .*$", "  Then on to: .*$", "  Same road as \"[^\"]*\"%.", "  Turns off onto a side road%.", "  You cut past \"[^\"]*\" entirely%.", "  You turn back to the main road%." }) do d = d:gsub(p, "") end
+	for _, p in ipairs({ "  Leads on: .*$", "  Then on to: .*$", "  Same road as \"[^\"]*\"%.", "  Turns off onto a side road%.", "  You cut past \"[^\"]*\" entirely%.", "  You turn back to the main road%.", "  Risky: about %d+%%%.", "  Costs [^ ]+ stones%.", "%s+Skips .- and rejoins at .*$" }) do d = d:gsub(p, "") end
 	return d
 end
 -- part 49: sealed places. Doors into other storylines (a stranger, a child by the gate) wait under "More paths" here instead of standing in front

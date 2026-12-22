@@ -22,6 +22,35 @@ Rules:
 
 ---
 
+## 2026-12-22  v28 part 52: a wolf life, and side trips that lost the main story (place v840)
+
+### Bugs
+- **The main story could be skipped.** A side trip taken inside a side story overwrote the way back out of the first one, so you came back to "The Road Continues" (late-game text) instead of your next main chapter. Return points are now kept one inside the other, and if one is ever missing you go on from the last main chapter you stood in (XianStoryX.setRet, popRet, mainNext).
+- After a path's own ending (King of the Untamed and the others) the story talked about the Sealed Throne, the seven and the Warden, which that life had never seen. A new chapter, "The Same Dream", now leads to the Crossroads of Three Winds, where the shared story starts (XianOrigins, XianWill).
+- A romance scene you left undecided played again a few chapters later. It waits 60 chapters now (XianSoul).
+- Wolves were given lines about their hands, sleeves and robes (XianProse).
+- "Risky: about 70%", "Costs 20 stones" and "Skips ... and rejoins at ..." were read out as story (XianStoryX.plainDesc).
+- "The road goes on to What Came After." and "Wandering: The Caravan of Masks" in the middle of a sentence (XianBraid, XianExpand, XianDeep).
+
+### Polish
+- Sagas open in eight different ways and "Let it go" has eight answers. Both had one (XianDeep).
+- More lines for the journey between places, and none comes back until the others have been used (XianScene).
+
+### Checked
+- A full wolf life from a new save, before and after the fixes: repeated sentences fell from 114 in 70 chapters to 17 in 71. No errors, no dead ends.
+- A second run of 116 chapters (45 of them on the Unwritten Road): the main story carried on through crisis, response, the abyss cultivator, the council and the seventh. No errors.
+- Three sagas, each declined and then reached again by the same choice: none opened again.
+- Unwritten Road: the scenery changes from scene to scene.
+- Home and story screens laid out at 812 x 375 (phone size): everything fits and long choice lists scroll. A real phone and touch are still not tested.
+- story_check and the new test/return_check.luau pass; Will test at stages 1, 4 and 9: 0 errors; bot: 160 lives.
+
+### Watch out
+- **Save data: new flags `G.flags.mainAt` (last main chapter), `G.flags.retStack` (return points, text joined with "|"), `G.flags.romSeen` and `G.flags.bridgeSeen`.** Old saves load as before.
+- Set a return point with `X.setRet(G, step, id)`, not by writing `G.flags.arcReturn` inside a side story.
+- `ServerStorage.PM_stage` still holds an older XianStoryX. Deploying it would undo parts 51 and 52.
+
+---
+
 ## 2026-12-21  v28 part 51: playtest, repeated lines, sagas, places outside the world (place v835)
 
 ### Bugs

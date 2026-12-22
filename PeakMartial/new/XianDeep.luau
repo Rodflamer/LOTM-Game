@@ -110,6 +110,18 @@ for i, T in ipairs(M.TYPES) do table.insert(PH[T.ph], i) end
 local ROMAN = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII" }
 local SKIPARC = { "^People of the Road", "^Romance", "^Hunted", "^The Heavens", "^Old Wounds", "^More Than One", "^HARD", "^Fate$", "BREAKS LOOSE", "^Detour", "^The Watcher" }
 local ENTRY = "You think it's over. You walk away from {arc} the way you walk away from everything, without looking back.\n\nBut stories don't end just because you've stopped listening to them. A week later, on the road out of {place}, you hear a name for the first time: {foe}, of {faction}. They are looking for {item}. And somebody has told them that you know where it is.\n\nThat night, at the inn, {ally} sits down across from you without asking and says: 'You're the one they're hunting, aren't you? Good. So am I.'"
+-- part 52: eight ways for the trouble to find you, and eight ways to say no to it
+local ENTRIES = { ENTRY,
+	"{arc} is over. You have decided it is over, which is not the same thing.\n\nThree nights later, in a rented room near {place}, you wake to find {ally} sitting on the end of your bed with a finger to their lips.\n\n'Don't shout,' they say. 'There are people downstairs asking for you. They work for {foe}, of {faction}, and they think you have {item}.' They look at you for a moment. 'You don't, do you?'",
+	"Somebody has put your face on a wall near {place}. It is not a good likeness, but the words under it are clear enough: {foe}, of {faction}, will pay for news of whoever walked away from {arc} with {item}.\n\nYou never had it. You never even saw it.\n\n'They spelled your name wrong,' says a voice at your shoulder. It belongs to {ally}. 'Mine is on the next wall. They spelled that one right. Shall we talk?'",
+	"You owe {arc} nothing more, and you have started to sleep again. Then a letter finds you on the road out of {place}. No seal, no greeting.\n\nTHEY THINK YOU HAVE IT, it says. {foe}, of {faction}. {item}. RUN, OR COME AND ASK ME WHY.\n\nThe one who wrote it is waiting at the next inn with two cups already poured: {ally}. 'You came and asked,' they say. 'Good. The last one ran.'",
+	"It begins with small things. A fruit seller near {place} who won't meet your eye. A bag that has been searched, and packed again very neatly. Then one evening your door is open, and {ally} is standing in what is left of your room.\n\n'This wasn't me,' they say. 'This was {foe}, of {faction}. They are looking for {item}. Somebody who was there for {arc} told them you have it.' They pick up a chair and set it back on its legs. 'They did my room yesterday.'",
+	"The dead man by the road out of {place} has your name on a piece of paper in his fist. Under it, in the same careful hand, are two more words: FIND IT.\n\n'He was one of theirs,' says {ally}, coming out of the trees with both hands where you can see them. '{foe}, of {faction}. They want {item}, and ever since {arc} they've been sure you have it. There will be another one behind him. There always is.'",
+	"You tell the story of {arc} once, at a fire near {place}, because somebody asks and the night is long. It is a mistake. By morning one of the listeners is gone, and by the next evening everyone on the road knows that {foe}, of {faction}, is looking for {item}, and for you.\n\nOne of the other listeners stayed: {ally}. 'I would have told you not to,' they say. 'But it was a good story. And I'm in the next part of it, I'm afraid.'",
+	"'Is it true?' the child asks. Word of {arc} has got as far as {place}, and it has grown on the way. In the child's version you walked off with {item} and laughed.\n\nThe child isn't the only one who has heard it. {foe}, of {faction}, has heard it too, and has sent forty people to ask you the same question less politely.\n\nIt is {ally} who tells you, out of breath, having run ahead of them. 'I know it isn't true,' they say. 'Nobody is going to care.'",
+}
+local LETGO = { "Not every story needs you in it. This one will go on without you.", "Somebody else can chase it. You have a road of your own.", "You wish them luck, and you mean it, and you walk the other way.", "Ten steps later it is already somebody else's story.",
+	"You say no. It is a short word, and it holds.", "They look at you for a moment, nod, and go on alone.", "You let this one go past, the way you let a cart go past on a narrow road.", "You have learned to tell which doors are yours. This one isn't." }
 local function sid(k, a, s, b)
 	if s == -1 then return a > 0 and ("dp_%s_%db"):format(k, a) or "dp_" .. k end          -- a > 0: the second book's way in
 	if s == 0 then return ("dp_%s_%do"):format(k, a) end
@@ -138,7 +150,7 @@ local function words(st)
 	local d = st.deep; local E = env(M.ARCS[d.k], d.a); local h = hash(st.id)
 	local T = d.a > 0 and (M.TYPES[E.acts[d.a]] or M.TYPES[E.acts[#E.acts]]) or nil          -- part 36: 3 five-act sagas carry orphan act 6-7 chapters; never crash on them
 	local out = {}
-	if d.s == -1 then table.insert(out, (d.a > 0 and E.entry2) or E.entry or ENTRY)
+	if d.s == -1 then table.insert(out, (d.a > 0 and E.entry2) or E.entry or pick(ENTRIES, hash(tostring(d.k) .. "way")))
 	elseif d.s == 0 then table.insert(out, (hand(E, d.a) or {})[2] or T.o)
 	elseif d.s == 6 then table.insert(out, (hand(E, d.a) or {})[3] or T.x)
 	else local _, bl = beat(E, d.a, d.s); table.insert(out, bl or T.s[d.s]) end
@@ -146,7 +158,7 @@ local function words(st)
 	local look = SENSE[E.reg] or SENSE.road; local h0 = hash(tostring(d.k)); local a = math.max(d.a, 1)
 	if d.s == 0 or d.s == 3 then table.insert(out, look[(h0 + a * 2 + (d.s == 3 and 1 or 0)) % #look + 1]) end
 	if d.s >= 1 and d.s <= 5 then local how = STYLE[STYLES[d.b]].how[d.s]; table.insert(out, how[(h0 + a) % #how + 1]) end
-	return fillS(table.concat(out, NL .. NL), E)
+	return (fillS(table.concat(out, NL .. NL), E):gsub("Wandering: ", ""))
 end
 
 local function choices(st)
@@ -169,7 +181,7 @@ local function choices(st)
 	if s == -1 then
 		add(ch("Follow the story", "It isn't finished with you. You might as well find out how it ends.", 0, sid(k, 1, 0), { flag = "dp_" .. k .. "_in" }))
 		add(ch("Take " .. E.allyN .. " with you", "Two people hunted by the same enemy might as well walk the same road.", 2, sid(k, 1, 0), { flag = "dp_" .. k .. "_ally", tag = "bond" }))
-		add(ch("Let it go", "Not every story needs you in it. This one will go on without you.", 0, "__return", { flag = "dp_" .. k .. "_left" }))
+		add(ch("Let it go", pick(LETGO, hash(tostring(k) .. "no")), 0, "__return", { flag = "dp_" .. k .. "_left" }))
 		return L
 	end
 	local T = M.TYPES[E.acts[a]]

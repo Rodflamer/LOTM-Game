@@ -433,7 +433,7 @@ local function scene(STEPS, did, s, sc, to, toTitle, skipTo)
 		local c = ch[3]; c.leadsTo = skipTo; c.desc = c.desc .. "  You cut past \"" .. tostring(toTitle) .. "\" entirely."
 	end
 	STEPS[did] = { id = did, title = sc[1], branchName = "Detour: " .. sc[1], arcTitle = s.arcTitle, location = s.location, desc = "A side road off " .. tostring(s.title or "the road") .. ".",
-		logTitle = sc[1], logText = ((PR.DETOUR and PR.DETOUR[sc[1]]) or sc[2]) .. "\n\nThe road you left leads on to " .. tostring(toTitle) .. ". This way gets there too, in its own time.",
+		logTitle = sc[1], logText = ((PR.DETOUR and PR.DETOUR[sc[1]]) or sc[2]) .. "\n\nThe road you left leads on to " .. (tostring(toTitle) == "What Came After" and "whatever comes next" or (tostring(toTitle):gsub("^After:%s*", ""))) .. ". This way gets there too, in its own time.",
 		loops = {}, noLoops = true, noInstants = true, bespoke = true, detour = true, choices = ch }
 end
 function E.branch(STEPS)

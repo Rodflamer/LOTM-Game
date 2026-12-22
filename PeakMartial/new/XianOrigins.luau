@@ -11,9 +11,19 @@ local O = {}
 
 local function c(title, desc, to, karma, flag, major) return { title = title, desc = desc, leadsTo = to, karma = karma or 0, flag = flag, major = major or nil } end
 local function ends(flag)
-	return { c("Live on in the world you made", "Your story has its ending. The world does not. New trouble is already on the road.", "ongoing_world", 0, flag),
-		c("Walk on, past the edge of your story", "Into the long road of cultivation, where other people's stories cross yours.", "ongoing_cultivation", 0, flag) }
+	return { c("Live on in the world you made", "Your story has its ending. The world does not. New trouble is already on the road.", "og_after", 0, flag),          -- part 52: was ongoing_world, which talks about a Throne you may never have seen
+		c("Walk on, past the edge of your story", "Into the long road of cultivation, where other people's stories cross yours.", "og_after", 0, flag) }
 end
+-- part 52: after a path's own ending comes the road to the waystone, where the shared story starts. If you have already stood there, the old road goes on.
+local AFTER = { id = "og_after", title = "The Same Dream", branchName = "The Same Dream", logTitle = "The Same Dream", location = "mortal_world", desc = "A stone, three strangers, and something singing under the ground.",
+	logText = "For a while, nobody needs anything from you. That is how you know your own story is over.\n\nThen the dreams start. It is the same one every night: a stone with writing on it, broken in two, at a place where roads meet. Three strangers wait there, not together, not looking at each other. And under the ground, a very long way down, something is singing. It has only one note. It has been holding it for a long time.\n\nOn the seventh morning you wake up already facing that way.\n\n'Ah,' says Xian, who has not said a word since your story ended. 'So you can hear it too.'",
+	bespoke = true, tenDone = true, loopCount = 1, gateLoops = 0,
+	choices = { c("Go and find the stone", "You have followed worse things than a dream.", "crossroads", 2, "og_after_went"),
+		c("Ask Xian what is singing", "'A door,' Xian says, after a while. 'Or whatever a door has instead of a heart.' It won't say more, so you go and look for yourself.", "crossroads", 0, "og_after_asked"),
+		c("Say your goodbyes first, then go", "It takes nine days. It should have taken longer.", "crossroads", 4, "og_after_goodbye") },
+	route = function(G) local v = G.storyFlow and G.storyFlow.visited or {}; if v.epilogue or v.world_after then return "ongoing_world" end
+		if not v.crossroads then return nil end
+		local ok, X = pcall(function() return require(game:GetService("ReplicatedStorage").XianStoryX) end); return ok and X.mainNext and X.mainNext(G, X.STEPS) or "ongoing_cultivation" end }
 
 O.SAGAS = {
 	demon = { name = "The Red Lantern", first = "dm_wake" },
@@ -317,7 +327,9 @@ function O.apply(VAR)
 end
 
 function O.install(STEPS)
-	local n, e = 0, 0
+	local n, e = 1, 0
+	STEPS.og_after = AFTER
+	if STEPS.ongoing_cultivation then STEPS.ongoing_cultivation.route = function(G) local v = G.storyFlow and G.storyFlow.visited or {}; if not v.crossroads and not v.ninth_thread_activation and not v.epilogue then return "og_after" end; return nil end end
 	for path, list in pairs(O.CH) do
 		local saga = O.SAGAS[path].name
 		for _, r in ipairs(list) do

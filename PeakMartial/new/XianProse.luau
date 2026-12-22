@@ -459,10 +459,11 @@ local function recent(G, line)          -- no line repeats inside the last 8 cha
 	G.flags.proseRecent = "|" .. table.concat(parts, "|") .. "|"
 	return false
 end
+local function paws(id, l) return (id:find("^bt_") or id:find("^og_bt_")) and (l:find("[Hh]ands?%f[%W]") or l:find("[Ss]leeve") or l:find("[Rr]obe") or l:find("[Ff]inger") or l:find("[Ss]tones")) end          -- part 52: a wolf has none of these
 local function take(G, t, seed, salt)
 	for i = 0, #t - 1 do
 		local l = t[(hash(seed .. salt) + i) % #t + 1]
-		if not recent(G, l) then return l end
+		if not recent(G, l) and not paws(seed, l) then return l end
 	end
 	return nil
 end

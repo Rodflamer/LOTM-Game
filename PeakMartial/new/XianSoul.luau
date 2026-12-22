@@ -457,8 +457,11 @@ function M.due(G, id, STEPS)
 		for _, k in ipairs(keys) do
 			local s = r[k]
 			local friend = false; for _, fl in ipairs(M.LOVE[k][2]) do if f[fl] then friend = true end end
+			local rid = "rm_" .. k .. "_" .. ((tonumber(s) or 0) + 1)          -- part 52: a meeting you left undecided does not play again a few chapters later
+			f.romSeen = type(f.romSeen) == "table" and f.romSeen or {}
+			if friend and f.romSeen[rid] and N - f.romSeen[rid] < 60 then friend = false end
 			if friend and not dead(G, k) and (s == nil or type(s) == "number") and not (f.haremDone and not f.harem and #P >= 1) then
-				f.romAt = N; return "rm_" .. k .. "_" .. ((tonumber(s) or 0) + 1)
+				f.romAt = N; f.romSeen[rid] = N; return rid
 			end
 		end
 		if f.harem and #P >= 2 and h % 3 == 0 then f.romAt = N; return "rm_table" end

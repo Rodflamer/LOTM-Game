@@ -6,7 +6,7 @@ local okPR, PR = pcall(function() return require(game:GetService("ReplicatedStor
 
 local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + string.byte(s, i)) % 2147483647 end; return h end
 -- part 36: "Tomorrow, After: X" read badly, so the After: prefix is dropped
-local function fill(t, from, to) to = (tostring(to):gsub("^After:%s*", "")); from = (tostring(from):gsub("^After:%s*", "")) return (t:gsub("{from}", (from:gsub("%%", "%%%%"))):gsub("{to}", (to:gsub("%%", "%%%%")))) end
+local function fill(t, from, to) to = (tostring(to):gsub("^After:%s*", "")); from = (tostring(from):gsub("^After:%s*", "")); if to == "What Came After" then to = "whatever comes next"; t = t:gsub("^{to}", "Whatever comes next"):gsub("\n{to}", "\nWhatever comes next"):gsub("([%.!?] ){to}", "%1Whatever comes next") end return (t:gsub("{from}", (from:gsub("%%", "%%%%"))):gsub("{to}", (to:gsub("%%", "%%%%")))) end
 
 -- stage 1: what the choice leads to at once. Each scene's three choices point at the second stage of a road: g, m or d.
 B.S1 = {
@@ -154,7 +154,7 @@ function B.install(STEPS)
 					local ch2 = {}
 					for _, e in ipairs(B.END[t]) do table.insert(ch2, { title = e[1], desc = e[2], karma = e[3], leadsTo = N }) end
 					if #roads > 0 then
-						table.insert(ch2, { title = B.OFF[h % #B.OFF + 1], desc = "A detour. " .. toTitle .. " will still be there.", karma = 0, leadsTo = roads[(h + #t) % #roads + 1], ret = N, side = true, recap = "You left the road for a while." })
+						table.insert(ch2, { title = B.OFF[h % #B.OFF + 1], desc = "A detour. " .. (toTitle == "What Came After" and "Your own road" or (tostring(toTitle):gsub("^After:%s*", ""))) .. " will still be there.", karma = 0, leadsTo = roads[(h + #t) % #roads + 1], ret = N, side = true, recap = "You left the road for a while." })
 					end
 					local base = { arcTitle = st.arcTitle, location = st.location, loops = {}, noLoops = true, noInstants = true, bespoke = true, detour = true, braid = true }
 					local a = table.clone(base); a.id = id1; a.title = s1[1]; a.branchName = s1[1]; a.logTitle = s1[1]

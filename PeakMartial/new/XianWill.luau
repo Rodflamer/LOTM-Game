@@ -390,7 +390,7 @@ function W.install(STEPS)
 			n += 1
 		end
 		step(STEPS, ("wl_%s_end"):format(L.key), L.fin[1], "sealed_throne_interior", L.fin[2], arc, {
-			{ title = "Live on in the world you bent", desc = "", recap = "Your story has its ending. The world does not. New trouble is already on the road.", rulesDesc = true, leadsTo = "ongoing_world", cross = true, flag = "ending_wl_" .. L.key, karma = 0, wlFree = true },
+			{ title = "Live on in the world you bent", desc = "", recap = "Your story has its ending. The world does not. New trouble is already on the road.", rulesDesc = true, leadsTo = "og_after", cross = true, flag = "ending_wl_" .. L.key, karma = 0, wlFree = true },
 			{ title = "Wake on the road you left, with all of this inside you", desc = "", recap = "It happened. It will go on having happened. And here is your own road, just as it was.", rulesDesc = true, leadsTo = "__return", side = true, flag = "ending_wl_" .. L.key, karma = 0, wlFree = true },
 		}, { ending = L.ending, wlEnd = L.key, route = function(G)
 			local w = W.get(G); w.done[L.key] = true; w.cur = nil; w.pull = 0

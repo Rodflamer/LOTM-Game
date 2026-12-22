@@ -263,16 +263,42 @@ end
 -- ───────────────────────────── 3. every journey is explained
 local TRAVEL = {
 	apart = { "There is no road to {to}. You stop walking, at some point, and you are there.", "You do not travel to {to} so much as run out of other places.", "The distance folds, politely, and {to} is in front of you.", "One step is on the ground. The next one isn't, quite. This is {to}." },
-	town = { "The road fills up as you go: carts, then houses, then noise, until {to} closes around you.", "You smell {to} before you see it: smoke, cooking and too many people." },
+	town = { "First a dog, then a wall, then a gate with a bored man leaning on it. {to}.", "People start to walk beside you, then in front of you, then into you. This is {to}.", "The road turns to paving under you, and the paving turns into {to}.",
+		"The road fills up as you go: carts, then houses, then noise, until {to} closes around you.", "You smell {to} before you see it: smoke, cooking and too many people." },
 	temple = { "The last part of the way is steps, cut into the mountain by people who wanted the climb to hurt.", "Bells reach you long before {to} does." },
-	wild = { "The road gives up somewhere along the way, and after that it is just you and the trees.", "You leave the paths behind. Out here the only signs are tracks." },
+	wild = { "Nobody has mended this path in years. After the second river there is nothing left of it to mend.", "The last house has a light in it. After that there are no more lights.", "You follow a stream uphill until it is only wet stones, and then you follow the stones.",
+		"The trees close behind you like a door somebody is being quiet about.", "It takes three days, and on two of them you see nobody at all.", "The birds stop talking when you come, and start again when you have passed.",
+		"The road gives up somewhere along the way, and after that it is just you and the trees.", "You leave the paths behind. Out here the only signs are tracks." },
 	ruin = { "Nobody else is going where you are going. The road shows it: grass through the stones, then no road at all.", "The closer you get to {to}, the quieter the birds become." },
 	war = { "You smell {to} before you hear it, and you hear it long before you want to.", "Burned fields, then empty villages, then soldiers who look at you too long." },
 	throne = { "Every gate on the way is taller than the last, and every guard is a little more polite.", "The roads here are paved and empty. Nobody walks to {to} unless they have to." },
 	archive = { "The way to {to} is not marked. You have to ask, and the people who know do not like being asked.", "Paper smell, dust and silence, long before you see the doors." },
-	road = { "You walk. Days go by the way they do on a road: weather, blisters and other people's stories.", "The road does what roads do. It takes you on." },
-	cave = { "The light goes first, then the sounds of the surface, then your sense of how long you have been walking.", "Down. Then further down. The air gets colder and older." },
+	road = { "You sleep under a cart one night and in a temple porch the next.", "The milestones count down to somewhere you aren't going.", "Two days of dust, one of rain, and then a morning so clear it feels like an apology.",
+		"You walk. Days go by the way they do on a road: weather, blisters and other people's stories.", "The road does what roads do. It takes you on." },
+	cave = { "You go in while it is still day. It stops being day almost at once.", "The way in is narrow, and it was not made for anyone your size.", "Behind you the mouth of it shrinks to a coin, then a star, then nothing.",
+		"The light goes first, then the sounds of the surface, then your sense of how long you have been walking.", "Down. Then further down. The air gets colder and older." },
 }
+-- part 52: the lines between places are not heard again until the others have had their turn
+local BACK = { "With that behind you, you turn back to the road you had meant to take.", "You pick up your own road where you left it.", "The detour is over. Your own road is still where you left it, looking a little put out.", "Then back, the long way, to the thing you were doing before all this.", "Nobody sees you off. You go back to your own business.",
+	"Where were you? Ah. Yes. There.", "You had somewhere to be, before this. You still do.", "It takes you a morning to find your own road again, and an hour to remember why you were on it.", "And that is that. The road you left has waited for you.", "Your own troubles are where you put them down. You pick them up." }
+local CHOSE = { "What you chose in {from} decides where you go next, and it is not here.", "You look back at {from} once. Then you stop looking back.", "By the time anybody in {from} has an opinion about it, you are gone.", "It is done, and {from} has no more to say to you.",
+	"There is no undoing it, so you go, and leave {from} to get used to it.", "What happened in {from} goes with you, a few steps behind.", "You leave {from} the way you leave most places now: quickly, and by the back." }
+local NOTHING = { "There is nothing left for you in {from}, so you go.", "You have seen what {from} had to show you.", "Nothing keeps you in {from}, and nothing tries to.", "You leave {from} on a day like any other." }
+local AFTERIT = { "After that, there is no reason to stay in {from}.", "After that, {from} feels smaller, and you leave it.", "After that, you do not stay in {from} for long." }
+local TAKEN = { "You never reach where you were going. On the way, the world has other plans, and they find you first.", "You set out for one place and arrive in the middle of something else.", "You had a plan for today. The road had another." }
+local function turn(G, list, h, from)
+	local f = G and G.flags; if type(f) ~= "table" then return (pick(list, h):gsub("{from}", function() return from or "" end)) end
+	f.bridgeSeen = type(f.bridgeSeen) == "table" and f.bridgeSeen or {}
+	local best, bestAt
+	for i = 0, #list - 1 do
+		local l = list[(h + i) % #list + 1]; local at = table.find(f.bridgeSeen, hash(l)) or 0
+		if not best or at < bestAt then best, bestAt = l, at end
+		if at == 0 then break end
+	end
+	if bestAt > 0 then table.remove(f.bridgeSeen, bestAt) end
+	table.insert(f.bridgeSeen, hash(best)); while #f.bridgeSeen > 40 do table.remove(f.bridgeSeen, 1) end
+	return (best:gsub("{from}", function() return from or "" end))
+end
 -- a chapter that already tells you how you got there does not need us to tell it again
 local ARRIVE = { "you run", "you walk", "you arrive", "you reach", "you climb", "you follow", "you ride", "you leave", "you go ", "you come ", "by dawn", "by nightfall", "days later", "a day later", "the road", "journey", "you travel", "you make it", "you find yourself", "you are carried", "they carry", "you wake" }
 local function explained(st)
@@ -294,18 +320,18 @@ function M.bridge(G, fromStep, st, how, near)
 	local ch = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[fromStep.id]
 	if near then          -- two rooms of the same place: no travelling
 	elseif how == "return" then
-		table.insert(parts, pick({ "With that behind you, you turn back to the road you had meant to take.", "You pick up your own road where you left it.", "The detour is over. Your own road is still where you left it, looking a little put out.", "Then back, the long way, to the thing you were doing before all this.", "Nobody sees you off. You go back to your own business." }, h // 3))          -- part 51: not the same sentence every time
+		table.insert(parts, turn(G, BACK, h // 3))          -- part 51: not the same sentence every time
 	elseif how == "taken" then
-		table.insert(parts, "You never reach where you were going. On the way, the world has other plans, and they find you first.")
+		table.insert(parts, turn(G, TAKEN, h // 3))
 	elseif ch and type(ch.recap) == "string" and ch.recap:find("^You ") and #ch.recap < 220 then
-		table.insert(parts, "After that, there is no reason to stay in " .. from .. ".")          -- part 49: what you did is already told above this line
+		table.insert(parts, turn(G, AFTERIT, h // 3, from))          -- part 49: what you did is already told above this line
 	elseif ch then
-		table.insert(parts, "What you chose in " .. from .. " decides where you go next, and it is not here.")
+		table.insert(parts, turn(G, CHOSE, h // 3, from))
 	elseif not told then
-		table.insert(parts, "There is nothing left for you in " .. from .. ", so you go.")
+		table.insert(parts, turn(G, NOTHING, h // 3, from))
 	end
 	local named = false
-	if not told then local far = false; pcall(function() far = M.kind(b) == "wild" and require(game:GetService("ReplicatedStorage").XianStoryX).APART[b] == true end); local tl = pick(far and TRAVEL.apart or TRAVEL[M.kind(b)] or TRAVEL.road, h); named = tl:find("{to}", 1, true) ~= nil; table.insert(parts, (tl:gsub("{to}", function() return to end))) end
+	if not told then local far = false; pcall(function() far = M.kind(b) == "wild" and require(game:GetService("ReplicatedStorage").XianStoryX).APART[b] == true end); local tl = turn(G, far and TRAVEL.apart or TRAVEL[M.kind(b)] or TRAVEL.road, h); named = tl:find("{to}", 1, true) ~= nil; table.insert(parts, (tl:gsub("{to}", function() return to end))) end
 	local carry = G.flags and G.flags.sceneCarry
 	if carry and carry.from == fromStep.id and type(carry.text) == "string" then table.insert(parts, carry.text) end
 	if #parts == 0 then return nil end
