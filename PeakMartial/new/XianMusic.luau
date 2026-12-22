@@ -13,8 +13,8 @@ M.TRACKS = {
 	peak = { { 86279612648826, 322 }, { 113780446812530, 150 } },
 	water = { { 96296618101706, 150 }, { 100459581939648, 150 } },
 	ruin = { { 71281395165080, 196 }, { 72757633968527, 110 } },
-	deep = { { 1842083922, 40 }, { 1842084891, 40 } },
-	void = { { 1842084891, 40 }, { 1840777443, 40 } },
+	deep = { { 1842083922, 26 }, { 1842084891, 45 } },
+	void = { { 1842084891, 45 }, { 1840777443, 26 } },
 	war = { { 109925170637787, 141 }, { 85773471616697, 124 } },
 	home = { { 105295183348263, 150 }, { 134890152734685, 259 } },
 	-- scenes
@@ -141,7 +141,7 @@ local function play(G, m)
 	local quick = FAST[m] or FAST[mood]
 	stop(cur, quick and 0.9 or FADE); cur, mood = s, m
 	s:Play()
-	Tween:Create(s, TweenInfo.new(quick and 0.6 or FADE), { Volume = math.clamp(140 / tr[2], 0.45, 1.8) * (M.LEVEL[m] or 1) }):Play()
+	Tween:Create(s, TweenInfo.new(quick and 0.6 or FADE), { Volume = math.clamp(140 / tr[2], 0.45, 5) * (M.LEVEL[m] or 1) }):Play()
 	s.Ended:Connect(function() if cur == s then cur = nil; listenAt = os.clock() + (FAST[m] and 0 or math.random(4, 10)) end end)          -- a little quiet between two pieces
 	return s
 end
@@ -194,6 +194,20 @@ local function addSwitch(top)
 			G.flags = G.flags or {}; G.flags.autoBreakOff = not G.flags.autoBreakOff or nil
 			ab.set("Auto-breakthrough", st()); pcall(ctx.saveG); pcall(Ink.pulse, ab.value)
 		end })
+		-- part 56: on a phone the drawer covers the whole screen, so it needs its own way out, and seven rows have to fit
+		local page, sc = top.Parent, top:FindFirstChildOfClass("UIScale")
+		local shut = Ink.word({ name = "Close", text = "Close", size = 30, h = 60, anchor = Vector2.new(1, 0), z = 4, parent = page, onClick = function() require(RS:WaitForChild("XianInkShell")).settings.close() end })
+		local function squeeze()
+			local small = Ink.isSmall(root)
+			shut.button.Position = UDim2.fromOffset(small and 880 or 470, small and 60 or 80)
+			if not sc or root.AbsoluteSize.Y < 10 then return end
+			local whole = top.AbsoluteSize.Y / math.max(0.01, sc.Scale)
+			local room = page.AbsoluteSize.Y - (top.AbsolutePosition.Y - page.AbsolutePosition.Y) - 6
+			sc.Scale = math.clamp(room / math.max(1, whole), 0.6, small and 1.25 or 1)
+		end
+		root:GetPropertyChangedSignal("Size"):Connect(function() task.defer(squeeze) end)
+		root:GetPropertyChangedSignal("Visible"):Connect(function() if root.Visible then task.defer(squeeze) end end)
+		task.defer(squeeze)
 		ab.button.Visible = has(); show()
 		root:GetPropertyChangedSignal("Visible"):Connect(function() if root.Visible then show(); ab.set("Auto-breakthrough", st()); ab.button.Visible = has() end end)
 	end)

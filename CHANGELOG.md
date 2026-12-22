@@ -22,6 +22,38 @@ Rules:
 
 ---
 
+## 2026-12-22  v28 part 56: acts ask for a realm, phone fixes (place v867)
+
+### Added
+- **Realm gates.** Every second act from Act 16 asks for a cultivation realm: 16 Qi Condensed, 18 Foundation Forged, 20 Meridian Opened, 22 Qi Sea Formed, 24 Golden Core, 26 Nascent Soul, 28 Spirit Refining, 30 Void Tribulation, 32 Immortal Ascension. Hard mode asks one realm more (new module XianGates; hooks in XianStoryX and XianRealms.onBreak).
+- Nine waiting chapters, `gate_16` to `gate_32`. While you wait you can cultivate, live a side story or walk an unwritten road. A message says when the road is open.
+
+### Bugs
+- Coming back to a finished chapter could show only locked choices: "Go on" was made but never reached the ink screen (XianStoryX).
+- **On a phone, Settings could not be closed.** It has a Close word now, and all rows fit (XianMusic).
+- On a phone the joystick lay over Continue and Settings. Roblox's touch controls are off now (XianGame3).
+- "Hold C" is no longer shown on touch screens (XianPanels).
+
+### Polish
+- Quiet music pieces are lifted to the level of the others; one void track was almost silent (XianMusic).
+- Shorter Auto Breakthrough text, it was cut off in the Store on a phone (XianPasses).
+
+### Checked
+- On the real story screen: all nine gates stop you and open, played on to the last page, no act replayed while waiting, no errors.
+- Simulated iPhone 7: title, gate chapter, Cultivate, menu, Store, Settings.
+- Two players on one server: a human and a demon life, over 130 chapters each, no game errors.
+- Pass: a copy of the server code given a made-up result. Cancelled gives nothing, bought unlocks at once, then a breakthrough happened without a prompt. Roblox's own payment window was not used.
+- Music: 60 tracks load and give sound; moods change with the scene; volume, mute and unmute work.
+- story_check, return_check, gate_check (new), will_test (1, 4, 9), life, battle, v15, speed, music_check and bot pass.
+
+### Watch out
+- **New save fields: `flags.gateR`, `flags.gateAt`, `flags.gateDry`.** Old saves need no change.
+- **Old saves already in Act 16 or later meet the next gate too, but are asked for one realm at a time, starting at Qi Condensed.**
+- **Lives with no path have no gates, because they cannot cultivate.**
+- XianInkViews still says "hold C" in its tutorial on phones (Bonkierr's file, left alone).
+
+---
+
 ## 2026-12-22  v28 part 55: no path left out, days after the last page, pass on sale (place v861)
 
 ### Bugs

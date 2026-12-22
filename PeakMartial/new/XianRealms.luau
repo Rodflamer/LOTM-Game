@@ -214,6 +214,7 @@ function R.onBreak(G, S)          -- called on every major breakthrough
 	local txt = cur.how .. "\n\n" .. cur.means .. "\n\nLifespan: " .. cur.life .. ".\n" .. cur.world
 	for _, e in ipairs(R.ELEMENTS) do if e[1] == r then txt = txt .. "\n\nNEW ELEMENT: " .. e[2] .. ". " .. e[3] end end
 	if r == 9 then local k = G.karma or 0; txt = txt .. "\n\n" .. ((k <= -60 and "The storm read a long list of Sin. You survived it anyway. Heaven will remember that you did.") or (k >= 60 and "The storm read your Luck and turned half its bolts aside. You felt almost sorry for it.") or "The storm read an even Ledger and hit you exactly as hard as you deserved.") end
+	pcall(function() require(game:GetService("ReplicatedStorage").XianGates).notice(G) end)          -- part 56
 	if S and S.addLogEntry then pcall(S.addLogEntry, "Realm " .. (r + 1) .. ": " .. name, txt) end
 	if first and S and S.addLog then pcall(S.addLog, "The Ladder of Heaven: you stand on the shore of " .. sh[2] .. ". (Story tab: The Ladder of Heaven)") end
 end

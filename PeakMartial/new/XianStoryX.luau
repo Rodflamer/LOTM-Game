@@ -335,7 +335,7 @@ function X.nextArc(G, targetId)
 	local tg = X.STEPS and X.STEPS[targetId]; if tg and (tg.location == "void" or tg.location == "real_world") then return nil end
 	local cur = X.STEPS and X.STEPS[G.flags.storyStep]          -- part 40: never cut into the middle of a conversation
 	if tg and cur and tg.npc and tg.npc == cur.npc and (tg.act == nil or tg.act == cur.act) then return nil end
-	if tostring(targetId):find("^a3[23]_") or targetId == "pm_after_go" then return nil end          -- part 49: nothing cuts into the last two acts
+	if tostring(targetId):find("^a3[23]_") or targetId == "pm_after_go" or targetId == "gate_sit" or targetId == "gate_saga" then return nil end          -- part 49: nothing cuts into the last two acts
 	G.arcSeen = G.arcSeen or {}
 	if X.midAct(targetId) then return nil end
 	G.arcClock = (G.arcClock or 0) + 1
@@ -451,6 +451,7 @@ local function go(S, id, why)
 		X.markJump(G, from, id)          -- v26: the way back from a side arc is drawn on the map
 	end
 	do local r = S.STEPS[id]; if r and r.route then local ok, to = pcall(r.route, G); if ok and to and S.STEPS[to] then id = to end end end          -- v12: a person's story picks the chapter that fits where you are with them
+	do local gok, gid = pcall(function() return require(RS.XianGates).due(G, id, S.STEPS) end); if gok and gid and S.STEPS[gid] then id = gid; if asked ~= "__return" then asked = gid end end end          -- part 56: later acts ask for a realm
 	if not S.STEPS[id] then S.addLog("The road there is not written yet."); return end
 	do local cok, cid = pcall(function() return require(RS.XianCross).due(G, id) end); if cok and cid and S.STEPS[cid] then G.flags.arcReturn = id; id = cid end end          -- v19: a crossroads takes over the chapter it guards, once
 	local calm = asked == "__return" and tostring(fromId):match("^wl_") ~= nil or asked ~= "__return" and X.midAct(id)
@@ -472,6 +473,7 @@ local function go(S, id, why)
 		end)
 		G.flags.bridge = (sok and type(btxt) == "string") and { to = id, text = btxt } or nil
 	end
+	if fromId == id and S.STEPS[id].gateAct then G.flags.bridge = nil end          -- part 56: you sat down, you did not travel
 	if id == "gen_scene" and fromId ~= id and not how then pcall(function()          -- part 54: a wandering scene you walked away from is gone; the road does not deal you the same one again
 		local Gen = require(RS.XianGen); local w = Gen.world(G)
 		if w.cur and w.cur.met then w.last = nil; Gen.advance(G) end
@@ -971,7 +973,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 				local kept = {}
 				for _, d in ipairs(cards) do if not old[d] or (not fresh and not way and not d.c.fight) then table.insert(kept, d) end end
 				if way then table.insert(kept, { c = { title = "Go on", desc = "You have done what there was to do here. The road is where you left it.", karma = 0, leadsTo = way, goOn = true, recap = "You had done what there was to do, and went on." }, st = "open" }) end
-				if #kept > 0 then cards = kept end
+				if #kept > 0 then cards = kept; if S._ink then S._ink.cards = cards end end          -- part 56: the ink screen got the list from before "Go on" was added, and stopped there
 			end
 		end
 		local head = {}
@@ -1208,5 +1210,6 @@ function X.install(STEPS)
 	end
 	do local wok, we = pcall(function() return require(RS:WaitForChild("XianWill", 10)).install(STEPS) end); if not wok then warn("XianWill: " .. tostring(we)) end end          -- v28 part 46: 20 Will storylines (written, so nothing pads them)
 	do local dok, de = pcall(function() return require(RS:WaitForChild("XianDeep", 10)).install(STEPS) end); if not dok then warn("XianDeep: " .. tostring(de)) end end          -- v28 part 30: short arcs grow sagas (last, so no padder touches them)
+	do local gok, ge = pcall(function() return require(RS:WaitForChild("XianGates", 10)).install(STEPS) end); if not gok then warn("XianGates: " .. tostring(ge)) end end          -- part 56
 end
 return X

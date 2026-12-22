@@ -438,7 +438,7 @@ function P.qol()
 	local function goal()
 		if G.path == nil or G.path == "none" then return "Finish the prologue", "Story: day one of unemployment goes badly", "story" end
 		local pp = (G.reincarnations or 0) > 0 and 99 or (G.majorRealm or 0) * 10 + (G.minorRealm or 0)          -- v2: goals follow the tabs as they unlock
-		if pp < 2 then return "Cultivate to Stage " .. (pp < 1 and "II" or "III"), math.floor((G.qi or 0) / Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0) * 100) .. "% to the next stage. Hold C", "cultivate" end
+		if pp < 2 then return "Cultivate to Stage " .. (pp < 1 and "II" or "III"), math.floor((G.qi or 0) / Core.qiNeed(G.majorRealm or 0, G.minorRealm or 0) * 100) .. "% to the next stage" .. (game:GetService("UserInputService").PreferredInput == Enum.PreferredInput.Touch and "" or ". Hold C"), "cultivate" end
 		if not G.weapon then return "Discover your weapon soul", "Fortune, then Weapon: the first roll is free", "gacha" end
 		if not G.bloodline then return "Awaken a bloodline", "Fortune, then Bloodline", "gacha" end
 		if (G.elementRerolls or 0) > 0 and #(G.elements or {}) == 0 then return "Roll your first element", "Fortune", "gacha" end
@@ -462,7 +462,7 @@ function P.qol()
 end
 -- ═══════════════════════════════════════════════ tab tips (v15): the first time a tab opens, three lines on what it is for
 P.TIPS = {
-	cultivate = { "Cultivate", "Press CULTIVATE or hold C. Qi only grows while you cultivate.", "Fill the bar to climb a stage. Every tenth stage is a tribulation: the chance is shown before you face it." },
+	cultivate = { "Cultivate", "Press CULTIVATE" .. (game:GetService("UserInputService").PreferredInput == Enum.PreferredInput.Touch and "" or " or hold C") .. ". Qi only grows while you cultivate.", "Fill the bar to climb a stage. Every tenth stage is a tribulation: the chance is shown before you face it." },
 	story = { "Journey", "Click to read on. At the end of a chapter your choices appear; a grey one tells you what it needs. Some chapters also offer extra actions for rewards.", "Choices change karma, open or close roads, and people remember them. Some lead somewhere you cannot come back from." },
 	chronicle = { "Chronicle", "Everyone you met, the dead you left, your debts and your reputation. The world remembers all of it.", "The three MENACES live here too. Cruelty, dark power and infamy feed them; loop actions calm them. At 10 one breaks loose." },
 	wounds = { "Old wounds", "Losing a fight, or a person, can leave a wound. Wounds shut some story choices.", "Go back and fight what hurt you. Fear makes it a little stronger than it really was; each try makes it smaller." },
@@ -507,7 +507,7 @@ end
 -- ═══════════════════════════════════════════════ tutorial: short, shows the tab it talks about, skippable
 local TUT = {
 	{ "Welcome to Peak Martial", "You died at your desk. Now you start over as a cultivator. Two things drive everything: CULTIVATE to grow stronger, and the STORY to decide who you become. New tabs open as you grow. Press H any time to see this again.", "story" },
-	{ "Cultivate", "Press CULTIVATE or hold C to gather Qi. Qi never grows by itself: you only gain it while cultivating. Fill the bar to reach the next stage. Ten stages make a realm, and each new realm is a TRIBULATION: a chance you can see, raised by Insight, pills and your bloodline.", "cultivate" },
+	{ "Cultivate", "Press CULTIVATE" .. (game:GetService("UserInputService").PreferredInput == Enum.PreferredInput.Touch and "" or " or hold C") .. " to gather Qi. Qi never grows by itself: you only gain it while cultivating. Fill the bar to reach the next stage. Ten stages make a realm, and each new realm is a TRIBULATION: a chance you can see, raised by Insight, pills and your bloodline.", "cultivate" },
 	{ "Your stats", "Left side: QI is your progress. VITALITY is your health in battle. INSIGHT raises tribulation odds and buys Secrets. KARMA is your alignment, from Saint to Fiend, and it opens or locks story choices. Spirit Stones are money.", "cultivate" },
 	{ "Story", "Click to read on. At the end of a chapter your CHOICES appear, and they decide where you go; a grey one tells you what it needs. Some chapters also offer extra actions. They are optional: LOOPS pay out Qi, stones and insight while they run, and INSTANTS happen once. If one of them closes a choice, it warns you first.", "story" },
 	{ "Arcs, endings, death", "Personal arcs about your path and your past will cut into the main road. Most end in an aftermath you choose. Turn away too soon and you can die: Xian brings you back, but it costs permanent Qi. The Story map shows every road.", "story" },
@@ -517,7 +517,7 @@ local TUT = {
 }
 -- v17 (2026-12-16): the forced tour. The screen dims, one real button glows, the player must click it. One line per tab, every tab once.
 P.TOUR = {
-	cultivate = "Press CULTIVATE or hold C. Qi only grows while you cultivate. Fill the bar to climb.",
+	cultivate = "Press CULTIVATE" .. (game:GetService("UserInputService").PreferredInput == Enum.PreferredInput.Touch and "" or " or hold C") .. ". Qi only grows while you cultivate. Fill the bar to climb.",
 	realms = "All thirty realms. Each new realm is a tribulation, and its odds are shown first.",
 	body = "Six stats. Strength adds Qi per press, agility cuts the cooldown.",
 	incomeugrade = "Spend Spirit Stones on permanent Qi. It survives rebirth.",
