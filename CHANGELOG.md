@@ -40,6 +40,7 @@ Rules:
 - Live: erase by name and on myself with real clicks; a save erased from outside while playing isn't written back, and the player is sent out. Two live servers at once was not tested: Studio runs one.
 
 ### Watch out
+- **All player data was wiped on 2026-12-22 at the owner's request: 13 saves, 6 daily backups, 9 places in the Ranks. Passes and donation records were kept.**
 - **All writes of a save go through `writeSave` (XianServer). If a save existed and is gone, it is not put back. Never call UpdateAsync on the save store directly.**
 - **The client still runs the game. A cheater can change what their own screen shows, but not their save beyond the limits, nor the Ranks. Flags and story progress are not checked.**
 - Admins' own saves aren't judged, and a gift from the admin panel opens a 45 second window for that player.
