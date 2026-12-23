@@ -13,7 +13,7 @@ for _, f in fs.readDir("new") do
 	if f:match("^XianBeats%d+%.luau$") then
 		local B = luau.load(fs.readFile("new/" .. f))()
 		for id, l in B._came or {} do local s = STEPS[id]
-			if not s then bad += 1; print("NO CHAPTER", f, id) else for _, w in l do n += 1; local hit = 0; for _, c in s.choices do if c.recap == w[2] then hit += 1 end end; if hit ~= 1 and not (hit == 0 and replaced(f, id, w)) then bad += 1; print("HITS " .. hit, id, w[1]) end end
+			if not s then bad += 1; print("NO CHAPTER", f, id) else for _, w in l do n += 1; local hit = 0; for _, c in s.choices do if c.recap == w[2] then hit += 1 end end; if type(s.wait) == "table" and s.wait.recap == w[2] then hit += 1 end; if hit ~= 1 and not (hit == 0 and replaced(f, id, w)) then bad += 1; print("HITS " .. hit, id, w[1]) end end
 				for _, c in s.choices do if not c.told and not c.realmLore and not c.pers and not c.how and not c.side and c.leadsTo ~= "gen_scene" then table.insert(flat, id .. ": " .. tostring(c.title)) end end end
 		end
 		for id, l in B._to or {} do for a, b in l do if not STEPS[b] then bad += 1; print("NO ROAD", id, b) end; for _, c in STEPS[id].choices do if c.leadsTo == a then bad += 1; print("STILL", id, a) end end end end

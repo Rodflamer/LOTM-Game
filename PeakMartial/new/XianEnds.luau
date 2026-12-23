@@ -62,7 +62,7 @@ function M.install(STEPS)
 			local s = STEPS["hz_" .. key .. "_" .. sid]
 			if s then
 				local all = { s.wait }; for _, c in ipairs(s.choices or {}) do table.insert(all, c) end
-				for _, c in pairs(all) do local w = type(c) == "table" and c.flag and say[c.flag]; if w then
+				for _, c in pairs(all) do local w = type(c) == "table" and c.flag and say[c.flag]; if w and not (c.told and not w[1]) then
 					if w[1] then c.title = w[1]; c.desc = ""; c.rulesDesc = true end
 					c.recap = w[2]; c.told = true
 				end end

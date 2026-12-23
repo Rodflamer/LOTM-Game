@@ -22,6 +22,26 @@ Rules:
 
 ---
 
+## 2026-12-23  v28 part 73: every mixed-blood road gets its own story (place v962)
+
+### Added
+- The 26 mixed-blood roads each have their own three chapters after waking: lying still, letting one blood rise, and holding them all. Before this they shared the same page. Every one has its own place, its own person and its own problem (new XianBeats43, 44, 45).
+- Every choice on those pages has a written result (XianBeats43, 44, 45).
+
+### Bugs
+- "Let it rule" showed the same line on every road, even where the road had its own (XianEnds).
+- "Do nothing" choices ignored their written result (XianStoryX).
+
+### Checked
+- Offline suites pass, no dead ends. All 1,085 written results land on exactly one choice, and that check now counts the "do nothing" choices too (test/came_check).
+- Live on a test save: all 78 new pages open on the right road, and eight lives of seven chapters ran with no faults. Parts of four of those lives were read through.
+
+### Watch out
+- Old saves are not touched. No save data changed.
+- The new chapters have no paintings of their own yet.
+
+---
+
 ## 2026-12-23  v28 part 72: choices that lead to scenes, and a story in the right order (place v959)
 
 ### Added
