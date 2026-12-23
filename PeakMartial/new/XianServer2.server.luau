@@ -2,8 +2,9 @@
 local RS, Players = game:GetService("ReplicatedStorage"), game:GetService("Players")
 local function ev(n) local r = RS:FindFirstChild(n) or Instance.new("RemoteEvent"); r.Name = n; r.Parent = RS; return r end
 local cmd, apply, show, hide = ev("XianAdminCmd"), ev("XianAdminApply"), ev("AdminShow"), ev("AdminHide")
-local OWNER = 101860718                     -- tyrengramm (by UserId: names can change)
-local admins = { [OWNER] = true }
+local Guard = require(game:GetService("ServerScriptService"):WaitForChild("XianGuard"))
+local OWNER, admins = Guard.OWNER, Guard.admins          -- part 64: by UserId, shared with the anti-cheat
+local asked = {}          -- [admin] = the player they're about to erase, until they press it a second time
 local last = {}
 local OK = {}
 for w in ("stones realm stage karma talent insight path rerolls house facilities meridians work mastery refine harmony contribution reincarnations nirvanas story heal qi paths arcs tutorial storyreset essence vigour pets constitutions storyorig storyhard resetorig resethard"):gmatch("%S+") do OK[w] = true end
@@ -21,17 +22,38 @@ cmd.OnServerEvent:Connect(function(plr, action, target, value)
 	elseif action == "@luck" or action == "@qi" or action == "@both" then apply:FireAllClients("event", action:sub(2), math.clamp(tonumber(value) or 2, 1, 5))
 	elseif action == "@endevent" then apply:FireAllClients("event", "end")
 	elseif action == "@allheal" then apply:FireAllClients("set", "heal")
+	elseif action == "@eraseask" or action == "@erase" then          -- part 64: the owner only, one player at a time, and never in one press
+		if plr.UserId ~= OWNER then return apply:FireClient(plr, "say", "Only the owner can erase data.") end
+		if action == "@erase" then
+			local a = asked[plr]; asked[plr] = nil
+			if not a or a.id ~= value or os.clock() - a.at > 60 then return apply:FireClient(plr, "say", "Pick the player again: that took too long.") end
+			local ok, err = Guard.erase(a.id)
+			print("[ADMIN] erase", a.name, a.id, ok, err)
+			return apply:FireClient(plr, "erased", a.name, ok and (err or true) or false)
+		end
+		asked[plr] = nil
+		local id, name
+		if type(value) == "string" and value:match("%S") then
+			value = value:match("^%s*@?(.-)%s*$")
+			if value:match("^%d+$") then id = tonumber(value) else local ok, v = pcall(function() return Players:GetUserIdFromNameAsync(value) end); id = ok and v or nil end
+			local ok, v = pcall(function() return Players:GetNameFromUserIdAsync(id) end); name = ok and v or nil
+		elseif typeof(target) == "Instance" and target:IsA("Player") then id, name = target.UserId, target.Name end
+		if not id or not name then return apply:FireClient(plr, "say", "No player found with that name or id.") end
+		local ok, d = Guard.look(id)
+		if not ok then return apply:FireClient(plr, "say", "The data store can't be reached. Try again in a minute.") end
+		asked[plr] = { id = id, name = name, at = os.clock() }
+		apply:FireClient(plr, "eraseask", { id = id, name = name, has = type(d) == "table", realm = type(d) == "table" and tonumber(d.majorRealm) or 0, lives = type(d) == "table" and tonumber(d.reincarnations) or 0 })
 	elseif target == "ALL" then          -- v28 part 21: give to every player in this server
-		if OK[action] and (value == nil or type(value) == "number" and value == value or type(value) == "string") then apply:FireAllClients("set", action, value) end
+		if OK[action] and (value == nil or type(value) == "number" and value == value or type(value) == "string") then for _, p in ipairs(Players:GetPlayers()) do Guard.gift(p) end; apply:FireAllClients("set", action, value) end
 	elseif typeof(target) == "Instance" and target:IsA("Player") then
 		if action == "@kick" then if target.UserId ~= OWNER then target:Kick("Removed by an admin: " .. tostring(value)) end
 		elseif action == "@grant" or action == "@revoke" then
 			if plr.UserId ~= OWNER or target.UserId == OWNER then return end
 			admins[target.UserId] = action == "@grant" or nil; (action == "@grant" and show or hide):FireClient(target)
-		elseif OK[action] and (value == nil or type(value) == "number" and value == value or type(value) == "string") then apply:FireClient(target, "set", action, value) end
+		elseif OK[action] and (value == nil or type(value) == "number" and value == value or type(value) == "string") then Guard.gift(target); apply:FireClient(target, "set", action, value) end
 	end
 end)
-Players.PlayerRemoving:Connect(function(p) last[p] = nil end)
+Players.PlayerRemoving:Connect(function(p) last[p] = nil; asked[p] = nil end)
 
 -- ───────────────────────────── global chat: filtered here, shared between servers, never stored
 do

@@ -11,6 +11,7 @@ re.Name = "XianPassOwned"; re.Parent = remotes
 local sorted = DSS:GetOrderedDataStore("XianDonatorsSorted_v1")          -- the same board XianServer reads
 local donStore = DSS:GetDataStore("XianDonators_v1")
 local owned, lastAsk, checking = {}, {}, {}
+local Guard = require(game:GetService("ServerScriptService"):WaitForChild("XianGuard"))          -- part 64: a save can't claim passes Roblox hasn't sold
 -- the creator owns every pass automatically: their passes work, but nothing counts as a donation
 local function isCreator(pl) return game.CreatorType == Enum.CreatorType.User and pl.UserId == game.CreatorId end
 
@@ -36,14 +37,17 @@ end
 local function check(pl)
 	if checking[pl] then return end
 	checking[pl] = true
-	local set, gifts = owned[pl] or {}, {}
+	local set, gifts, sure = owned[pl] or {}, {}, true
 	for _, p in ipairs(P.LIST) do
 		if p.id ~= 0 and not set[p.key] then
 			local ok, has = pcall(function() return MPS:UserOwnsGamePassAsync(pl.UserId, p.id) end)
+			if not ok then sure = false end
 			if ok and has then set[p.key] = true; if p.kind == "donate" then table.insert(gifts, p) end end
 		end
 	end
+	for k in pairs(owned[pl] or {}) do set[k] = true end          -- bought while we were asking
 	owned[pl] = set; checking[pl] = nil
+	Guard.owned[pl] = sure and set or nil          -- if Roblox didn't answer, the last save's passes stand
 	if pl.Parent then send(pl) end
 	for _, p in ipairs(gifts) do pcall(credit, pl, p) end          -- one at a time, after the client already has its passes
 end

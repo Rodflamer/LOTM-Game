@@ -39,6 +39,9 @@ K.GAMES = {
 	{ id = "cages", name = "The Tasters", who = "The Pit-Master's two assistants", stat = "agility", stat2 = "perception", helps = "you catch smaller flinches",
 		how = "Four covered cages. The assistants carry them past each other, and lean away from the worst. Name it. Three rounds.",
 		say = { "\"We're not scared,\" says one of them, from behind the other.", "\"It's asleep,\" they say, in different voices." } },
+	{ id = "pond", name = "The Still Pond", who = "Uncle Heron, who hasn't moved since spring", stat = "endurance", stat2 = "spiritRes", helps = "the fish rest for longer", will = true,
+		how = "Hold out your hand over the water, and wait. The carp will come, and turn away, and come again. Touch only when it lies still in the ring and shines.",
+		say = { "\"...\" says Uncle Heron.", "\"Most of them only wanted to be quick,\" he says, some time later." } },
 }
 K.BY = {}; for _, g in ipairs(K.GAMES) do K.BY[g.id] = g end
 
@@ -172,6 +175,16 @@ function K.cages(G, round, rnd)
 	for i = 1, 4 do lean[i] = i == worst and (0.62 - 0.1 * round) * (1 + 0.6 * e) or rnd:NextNumber(0.03, 0.12 + 0.05 * round) end
 	return { worst = worst, lean = lean, passes = 2, time = 0.95 - 0.12 * round }
 end
+
+-- pond: how many times the carp comes and turns away, how near it gets (0 = the middle, 1 = the bank), how long it takes over it, and how long it rests at the end
+K.POND = { ring = 0.24, turns = { { 1, 2 }, { 2, 4 }, { 3, 5 } }, rest = { 1.5, 1.2, 0.95 } }
+function K.pond(G, round, rnd)
+	local e = max(K.ease(G, "endurance"), K.ease(G, "spiritRes") * 0.7); local t = K.POND.turns[round]; local n = rnd:NextInteger(t[1], t[2]); local list = {}
+	for i = 1, n do list[i] = { near = i == n and n > 1 and rnd:NextNumber(0.05, 0.14) or rnd:NextNumber(0.16, 0.5), time = rnd:NextNumber(1.5, 2.6) - 0.15 * round, away = rnd:NextNumber(0.9, 2.2), turn = rnd:NextNumber(-1.6, 1.6) } end
+	return { turns = list, rest = K.POND.rest[round] * (1 + 0.9 * e), time = 2.2 }
+end
+-- Will for a win here: only for the three full prizes of the day, so it can't be ground out
+function K.pondWill(grade, full) return full and ({ 1, 2, 3 })[grade] or 0 end
 
 -- the crowd at the rocks. The Young Master always wants the dearest dud (he works here); the Desperate Loser means well and is right about half the time
 K.YOUNG = { "\"This one! Wrap it! I don't even look at the price.\"", "\"My father's Ancestor would weep to hold this.\"", "\"Stand aside. I have an eye for quality.\"" }

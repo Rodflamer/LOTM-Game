@@ -123,6 +123,7 @@ function W.onChoice(G, c, step, S)
 	local f = F(G); local w = W.get(G)
 	local M = mind(); local id = M.type(G); local dark = id and DARK[id]
 	local sid = tostring(step and step.id)
+	do local ook, did = pcall(function() return require(RS.XianOaths).onChoice(G, c, step, S) end); if not ook then warn("XianOaths: " .. tostring(did)) elseif did then w.pull = math.max(0, w.pull - 3); return end end          -- part 63: easy power, and your word
 	local fresh = not table.find(w.at, sid)          -- the same chapter never feeds your Will twice in a row
 	if fresh then table.insert(w.at, sid); while #w.at > 14 do table.remove(w.at, 1) end end
 	if c.wlTrain then          -- part 54: training. Asking for more than you have left breaks something instead
@@ -318,7 +319,7 @@ function W.choices(G, step)
 	for _, c in ipairs(step.choices) do if c.setPath then return {} end end          -- the path is not chosen by force
 	local out = {}
 	local f = F(G); local st = W.stage(G); local sid = tostring(step.id); local h = hash(sid)
-	if step.wlEvolve or step.wlWorld or step.wlTrain then return out end
+	if step.wlEvolve or step.wlWorld or step.wlTrain or step.oath then return out end
 	if step.wlLine then          -- a storyline has its own Will choice; if you are too weak for it yet, you can still hold on
 		if st < (step.wlNeed or 1) then table.insert(out, { title = "WILL: Carry this away with you, and grow into it", desc = "", recap = "You weren't strong enough to finish it. You took the weight of it home with you, and lifted it every day.", rulesDesc = true, will = true, wlKind = "line", wlLeave = false, leadsTo = "__return", karma = 0 }) end
 		return out

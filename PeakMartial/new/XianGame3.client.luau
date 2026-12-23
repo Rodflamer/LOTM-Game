@@ -99,7 +99,10 @@ pcall(function() require(RS:WaitForChild("XianFate")).onWarDeath = function()   
 	for _, f in ipairs({ ctx and ctx.recalcMult, ctx and ctx.recalcHp, ctx and ctx.updateSidebar, ctx and ctx.saveG }) do if f then pcall(f) end end
 end end)
 ctx.arcTestDeath = Shared.arcTestDeath          -- v22: Settings > Reset story
+local eraseCard          -- part 64: set by the admin panel
 if apply then apply.OnClientEvent:Connect(function(kind, a, b)
+	if kind == "eraseask" then if eraseCard then eraseCard(a) end return
+	elseif kind == "erased" then P.toast(b == true and ("Erased: " .. tostring(a) .. " starts again from the very beginning.") or type(b) == "string" and b or ("Nothing was erased: " .. tostring(a) .. "'s save could not be reached. Try again."), b == true and GREEN or RED, 8) return end
 	if kind == "set" and DO[a] then DO[a](b); refresh(); P.toast("Admin: " .. a .. " " .. tostring(b or ""), GOLD)
 	elseif kind == "say" then P.toast(tostring(a), GOLD, 8)
 	elseif kind == "event" and a == "end" then Shared.event = nil; P.toast("Server event ended", GOLD, 4)
@@ -150,6 +153,24 @@ local function adminPanel()
 	section("STORY TOOLS", { { "Reset arcs", "arcs" }, { "Show tutorial", "tutorial" } })
 	section("GLOBAL (every player in this server)", { { "Announce", "@say", "s", GREEN }, { "Luck x2, 10 min", "@luck", 2, GREEN }, { "Qi x2, 10 min", "@qi", 2, GREEN }, { "Luck+Qi x3, 10 min", "@both", 3, GREEN }, { "End server event", "@endevent", nil, GREEN }, { "Heal everyone", "@allheal", nil, GREEN } })
 	section("MODERATION (target)", { { "Kick target", "@kick", "s", RED }, { "Make admin", "@grant", nil, RED }, { "Remove admin", "@revoke", nil, RED } })
+	-- part 64: erase one player's data. The first press only asks the server who that is; the second, on the card that then opens, does it
+	kit.text(s, "ERASE DATA (owner only)", 12, Color3.fromRGB(170, 160, 200), Enum.Font.GothamBold)
+	local ebox = kit.round(kit.mk("TextBox", s, { Name = "EraseWho", Size = UDim2.new(1, -6, 0, 32), BackgroundColor3 = Color3.fromRGB(46, 18, 26), TextColor3 = Color3.new(1, 1, 1), PlaceholderText = "username or id (empty = the player picked above)", Text = "", Font = Enum.Font.Gotham, TextSize = 13, ClearTextOnFocus = false }), 6)
+	local eb = fit(kit.button(s, "Erase data...", RED, function()
+		if ebox.Text == "" and target == "ALL" then P.toast("Pick one player, or type a name. Everyone at once isn't possible here.", RED, 5) return end
+		cmd:FireServer("@eraseask", target ~= "ALL" and target or nil, ebox.Text)
+	end, { Size = UDim2.new(1, -6, 0, 30) })); eb.Name = "EraseAsk"
+	eraseCard = function(w)
+		local old = sg:FindFirstChild("EraseCard"); if old then old:Destroy() end
+		local c = kit.round(kit.mk("Frame", sg, { Name = "EraseCard", Size = UDim2.new(0.9, 0, 0, 210), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 0), BackgroundColor3 = Color3.fromRGB(30, 10, 16), Active = true, ZIndex = 20 }), 10); kit.line(c, RED, 2); kit.mk("UISizeConstraint", c, { MaxSize = Vector2.new(400, 210) })
+		local function put(t, y, h, size, col, font) return kit.mk("TextLabel", c, { BackgroundTransparency = 1, Position = UDim2.new(0, 14, 0, y), Size = UDim2.new(1, -28, 0, h), Text = t, TextColor3 = col, Font = font or Enum.Font.Gotham, TextSize = size, TextWrapped = true, ZIndex = 21 }) end
+		put("Erase " .. w.name .. "?", 12, 26, 19, RED, Enum.Font.GothamBold)
+		local r = ctx.MAJOR_REALMS and ctx.MAJOR_REALMS[(w.realm or 0) + 1]
+		put(w.has and ("Id " .. w.id .. ". " .. (r and r.name or "Realm " .. tostring(w.realm)) .. ", " .. w.lives .. (w.lives == 1 and " rebirth." or " rebirths.")) or ("Id " .. w.id .. ". There is no save, only what may be left in the backup and the Ranks."), 42, 34, 13, GOLD)
+		put("The save, its backup and their places in the Ranks are deleted for good. Game passes and donations stay. If they're playing, they're sent out. This can't be undone.", 78, 66, 13, Color3.fromRGB(225, 215, 220))
+		local y = fit(kit.button(c, "Erase for good", RED, function() c:Destroy(); ebox.Text = ""; cmd:FireServer("@erase", nil, w.id) end, { Size = UDim2.new(0.5, -20, 0, 38), Position = UDim2.new(0, 14, 1, -52), ZIndex = 21 })); y.Name = "Yes"
+		local no = fit(kit.button(c, "Keep it", Color3.fromRGB(110, 100, 140), function() c:Destroy() end, { Size = UDim2.new(0.5, -20, 0, 38), Position = UDim2.new(0.5, 6, 1, -52), ZIndex = 21 })); no.Name = "No"
+	end
 	kit.text(s, "Pick ALL PLAYERS above to give anything to everyone. Everything you press is logged on the server.", 11, Color3.fromRGB(140, 130, 160))
 end
 local show = RS:WaitForChild("AdminShow", 20)

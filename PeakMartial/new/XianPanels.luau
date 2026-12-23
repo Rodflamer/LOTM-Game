@@ -255,6 +255,7 @@ local DUTY = {
 }
 function P.count(id, n)
 	G.counters = G.counters or {}; G.counters[id] = (G.counters[id] or 0) + (n or 1)
+	if id == "cultivate" then pcall(function() require(game:GetService("ReplicatedStorage").XianLoad).press(G) end) end          -- part 63: training weights
 	for _, q in ipairs(G.sectDuties and G.sectDuties.list or {}) do if q.id == id and not q.claimed then local was = q.have; q.have = math.min(q.need, q.have + (n or 1)); if was < q.need and q.have >= q.need then P.toast("Sect duty complete: " .. q.text, GREEN) end end end
 end
 local function duties()

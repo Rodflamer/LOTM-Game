@@ -53,6 +53,15 @@ H.RULES = {
 		{ "Winning", "One right is Well played, two is Finely done, all three is Flawless." },
 		{ "Tip", "Cages rattle now and then. That's only a trick to make you look away from the men." },
 	},
+	pond = {
+		{ "Goal", "Touch the carp while it lies still in the ring. There are three carp, one after another." },
+		{ "How to play", "1. A carp swims round the pond, and then it comes towards the ring in the middle.\n2. Most times it turns away again. Do nothing.\n3. When it stops in the ring and shines gold, touch anywhere on the pond." },
+		{ "Too soon, too late", "If you touch while it's still moving, it's gone, and so is that round. If you wait too long when it's shining, it swims off, and that round's gone as well." },
+		{ "Good to know", "Each carp is warier than the last. It turns away more often, comes closer first, and rests for less time." },
+		{ "Winning", "One carp is Well played, two is Finely done, all three is Flawless." },
+		{ "Will", "This game trains your Will too. Each of today's three full prizes here gives +1, +2 or +3 Will." },
+		{ "Tip", "Don't watch how near it is. Watch its tail. It isn't ready until the tail stops." },
+	},
 	chess = {
 		{ "Goal", "This is xiangqi, Chinese chess. You are red, at the bottom, and you move first. Trap the black general, so that he can be taken whatever Black does." },
 		{ "How to play", "1. Touch one of your red pieces. Green dots show every place it may go.\n2. Touch a dot to move there. A green ring means you can take that piece.\n3. Then Black moves. You take turns, one move each." },

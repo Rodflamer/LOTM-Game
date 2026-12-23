@@ -1,4 +1,4 @@
--- XianMarket (v28 part 58): the Lantern Market. A page under Fortune: the stall (named goods, fixed prices), eight games, and the Fence.
+-- XianMarket (v28 part 58): the Lantern Market. A page under Fortune: the stall (named goods, fixed prices), nine games, and the Fence.
 -- The rules, the prizes and the reasons nothing here is a bet are in XianMarketRules. This file only draws and listens.
 -- Everything on the page is drawn (no paintings yet). A painting named "tab_market" in XianArt shows up behind it by itself.
 local RS, RunS, UIS, SS = game:GetService("ReplicatedStorage"), game:GetService("RunService"), game:GetService("UserInputService"), game:GetService("SoundService")
@@ -270,6 +270,55 @@ function PLAY.cages(T)
 		Ink.pulse(cg[q.worst], RED); for _, x in ipairs({ -14, 14 }) do disc(cg[q.worst], 55 + x, 60, 12, rgb(255, 90, 60), 9) end; if not T.wait(1.4) then return end
 	end
 	T.done(won, ({ [0] = "Three hens. The assistants are very relieved, and then a little hurt.", "One in three. \"We hid it well,\" they agree.", "Two in three. They have started walking further apart.", "All three. The Pit-Master looks at his assistants for a long time." })[won])
+end
+
+-- waiting is the whole game. The carp comes close and turns away, and you do nothing, until it stops and shines
+function PLAY.pond(T)
+	local won = 0; local cx, cy, R = 320, 226, 196
+	for r = 1, 3 do
+		local q = K.pond(G, r, rnd); local st = T.fresh()
+		local water = disc(st, cx, cy, R * 2 + 36, rgb(26, 56, 70), 2); new("UIGradient", { Rotation = 70, Color = ColorSequence.new(rgb(170, 215, 225), rgb(70, 100, 130)), Parent = water }); edge(water, rgb(96, 104, 104), 7, 0.25)
+		for i = 1, 5 do local a = i * 1.27 + r; disc(st, cx + math.cos(a) * (R - 6), cy + math.sin(a) * (R - 6), 30 + i * 5 % 17, rgb(54, 104, 72), 7, 0.1) end          -- lily pads
+		local rr = R * 2 * K.POND.ring; local ring = disc(st, cx, cy, rr, C.gold, 3, 0.94); local line = edge(ring, C.gold, 2, 0.45); glow(st, cx + 150, cy - 130, 90, C.gold, 3, 0.96)
+		local fish = new("Frame", { Name = "Carp", BackgroundTransparency = 1, AnchorPoint = V2(0.5, 0.5), Size = UO(74, 34), ZIndex = 5, Parent = st })
+		local shine = glow(fish, 37, 17, 120, C.gold, 4, 0.9); shine.Visible = false
+		local tail = rect(fish, 10, 17, 24, 18, rgb(214, 96, 60), 5, 0.15); round(tail, UDim.new(0.45, 0)); local body = round(rect(fish, 42, 17, 52, 24, rgb(232, 118, 70), 6)); disc(fish, 34, 13, 13, rgb(245, 236, 224), 7); disc(fish, 58, 12, 4, rgb(20, 18, 22), 8)
+		local x, y, face, tm = cx + R * 0.85, cy, 0, 0
+		local function at(a, d, dt, still)
+			local nx, ny = cx + math.cos(a) * R * d, cy + math.sin(a) * R * d; local dx, dy = nx - x, ny - y
+			if dx * dx + dy * dy > 0.05 then local to = math.atan2(dy, dx); local df = (to - face + math.pi) % (2 * math.pi) - math.pi; face += df * math.min(1, dt * 9) end
+			x, y = nx, ny; tm += dt; fish.Position = UO(x, y); fish.Rotation = math.deg(face); tail.Rotation = still and 0 or math.sin(tm * 11) * 26
+		end
+		local touched = false; hit(st, W / 2, cy, 560, 440, 20, function() touched = true end)
+		T.line(("Carp %d of 3. Wait."):format(r)); local a, d = rnd:NextNumber(0, 6), 0.86; M.pond = nil
+		-- glide from where it is to (a2, d2) in t seconds. False = you touched the water, nil = you left
+		local function swim(a2, d2, t)
+			local a1, d1, u = a, d, 0
+			while u < 1 do
+				local dt = T.wait(); if not dt then return nil end; u = math.min(1, u + dt / t); local e = u * u * (3 - 2 * u); a, d = a1 + (a2 - a1) * e, d1 + (d2 - d1) * e; at(a, d, dt)
+				if touched then return false end
+			end
+			return true
+		end
+		local ok = swim(a + 1.6, 0.84, 2)
+		for i, p in ipairs(q.turns) do
+			if not ok then break end
+			ok = swim(a + p.turn, p.near, p.time); if ok then ok = swim(a + p.turn * 0.5 + 0.9, 0.86, p.away + 0.7) end
+			if ok and i == 2 then T.line("It's looking at your hand.") end
+		end
+		if ok then ok = swim(a + 1, 0, q.time) end
+		local got = false
+		if ok then
+			shine.Visible = true; line.Transparency = 0; body.BackgroundColor3 = rgb(255, 196, 92); M.pond = os.clock(); local left = q.rest          -- M.pond: when it began to shine
+			while left > 0 do local dt = T.wait(); if not dt then return end; left -= dt; at(a, 0, dt, true); if touched then got = true; break end end
+			M.pond = nil; shine.Visible = false; line.Transparency = 0.45; if not got then body.BackgroundColor3 = rgb(232, 118, 70) end
+		elseif ok == nil then return end
+		if got then won += 1; play("bell", 1 + won * 0.12); Ink.ripple(st, UO(cx, cy), 260, C.gold, 9); T.line("It let you. Cold, and heavy, and quite calm.", C.gold)
+		else play("slide", 0.8); local soon = touched; touched = false; if soon then Ink.ripple(st, UO(x, y), 200, C.grey, 9); T.line("Too soon. The whole pond jumps.", RED) else T.line("It waited for you, and you were still thinking. It goes.", RED) end; if swim(a + 2, 1.05, 0.5) == nil then return end end
+		if not T.wait(1.3) then return end
+	end
+	local n = K.pondWill(math.max(1, won), won > 0 and K.left(G, "pond") > 0); if n > 0 then pcall(function() require(RS.XianWill).grow(G, nil, n, nil) end) end
+	T.done(won, ({ [0] = "Uncle Heron opens one eye. He looks at the water, and at you, and shuts it again. There's no hurry.", "One. \"The other two,\" says Uncle Heron, \"were you.\"", "Two. He moves over a very little, so that there's room for you on the stone.", "All three. Uncle Heron turns his whole head to look at you. Somebody at the next stall drops a tray." })[won] .. (n > 0 and ("  Will +%d."):format(n) or ""))
 end
 
 function PLAY.chess(T)

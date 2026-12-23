@@ -118,6 +118,18 @@ local WHITE_HARD2 = [["It will not kill you for it. It will make you work. Earn 
 It turns its back on the dark, which takes a certain kind of nerve.
 
 "Now. Let me introduce myself properly."]]
+local ASK_HARD = [["I beg your pardon?" says the figure.
+
+You say it again. You've had a year of forms and hold music. You've had a manager who called it *an opportunity*. If there's a world on the other side of this, then you don't want it to be nice to you. You'd like to know, for once, that whatever you got, you got.
+
+It puts its head on one side. It looks past you, for some time, at a place where the white's a little less white.
+
+"There's something over there that would be glad to oblige you," it says slowly. "It's the world. It's a good deal older than I am, and it doesn't care for visitors. I usually ask it to be patient with them. I could not ask." It turns back. "I would have to tell you first. I'd never forgive myself. It's this."]]
+local ASK_HARD2 = [["It wouldn't be out of spite," it adds. "It would only stop holding back."
+
+Far off, at the edge of everything, something dark has pricked up its ears.
+
+"You may change your mind," says the figure. "I rather wish that you would."]]
 local function ridId(k) return k == 1 and "pm_pro_refund" or ("pm_pro_rid" .. k) end
 function F.ridMax(G)
 	G.flags = G.flags or {}
@@ -165,6 +177,18 @@ local function installRid(STEPS)
 		} }
 	local wd = STEPS.pm_pro_white_door
 	if wd then wd.route = function(G) if F.hard(G) then return "pm_pro_white_hard" end return nil end end
+	-- part 63: the other way in. You don't have to insult anybody, you can ask
+	if wd then
+		for _, id in ipairs({ "pm_pro_white", "pm_pro_white_door", "pm_pro_white_tub" }) do          -- three ways to fall, three White Rooms
+			if STEPS[id] then table.insert(STEPS[id].choices, { title = "\"Don't make it easy for me.\"", desc = "HARD MODE. It tells you exactly what that means before you decide.", recap = "You say it before you've thought about it. It comes out quite loud.", rulesDesc = true, karma = 0, leadsTo = "pm_pro_ask_hard", flag = "pro_wants_hard" }) end
+		end
+		STEPS.pm_pro_ask_hard = { id = "pm_pro_ask_hard", title = "Nobody Asks for That", branchName = "Nobody Asks for That", desc = "The white figure isn't sure that it heard you.", location = "void", noLoops = true, noInstants = true, loops = {}, bespoke = true,
+			logTitle = "Nobody Asks for That", logText = ASK_HARD .. "\n\n" .. F.hardList() .. "\n\n" .. ASK_HARD2,
+			choices = {
+				{ title = "\"Tell it I said please.\"", desc = "HARD MODE, for this whole story. Only starting the story again takes it back.", recap = "\"It heard you,\" says the figure. A long way off, very slowly, something sits up.", rulesDesc = true, karma = 0, leadsTo = "meet_xian", flag = "pro_asked_hard", fx = { flag = "hard" } },
+				{ title = "\"...The ordinary amount of trouble, then.\"", desc = "\"Oh, good,\" it says, and its shoulders come down. \"There's plenty of that.\"", karma = 0, leadsTo = "meet_xian", flag = "pro_not_hard" },
+			} }
+	end
 	-- the doorway is now where the angry road ends
 	local d = STEPS.pm_pro_doorway; if d and d.logText then d.logText = d.logText:gsub("^Your key sticks in the lock, the way it always does%.", "The lights come back on in the stairwell, one floor at a time, as if they are following you up. Your key sticks in the lock, the way it always does.") end
 end
@@ -481,15 +505,58 @@ function F.deathChance(G, rarity, prep)
 end
 local NEWCON = { "dragon_bone", "Dragon Bone Body", "Legendary", "龍", "Your bones remember being enormous.", "Fuse a dragon's marrow in the Graveyard", { atk = 0.35, hp = 0.35, qi = 0.25 } }
 local RARITY_WORD = { Common = "a hard road", Uncommon = "a long road", Rare = "a road few walk", Epic = "a road that kills", Legendary = "a road out of legend", Mythic = "a road out of myth", Divine = "a road the heavens guard" }
+-- part 63: more ways to be told, to begin and to come out of it, so that two trials in one life never read the same. They're dealt in order: your first trial gets the first, and so on
+-- MORE_ASK takes how, name, line, rarity; MORE_SIT the name; WON the name and the line
+local MORE_ASK = {
+	"You fall asleep in somebody's hayloft, and dream about a queue. When you get to the front of it there's a clerk.\n\n\"%s,\" says the clerk, and stamps something. \"You're entitled to %s. '%s' It's %s. Sign here if you've understood.\" You say that you haven't. \"Nobody has,\" says the clerk.\n\nYou wake up with ink on your thumb. You know the way, as you'd know the way to your own kitchen.",
+	"There's a stone by the road with writing on it. You must have walked past a hundred of them. This one's still wet.\n\n\"To whoever it is,\" it says. \"%s. Good. Then %s is yours to try for. '%s' It is %s. I didn't manage it, but I did like the walk.\"\n\nThere's an arrow underneath. Whoever cut it had to have three goes at the point.",
+	"A tortoise is sitting in the middle of the path. You go round it. A bit further on it's there again.\n\n\"%s,\" says the tortoise, when you've done this four times. \"I've got a message, and I've come a long way with it, so don't be clever. %s. '%s' It is %s. That's the message.\"\n\nIt turns round, which takes a while. You're to follow it, it seems. You get there before it does.",
+	"The doctor holds your wrist for much longer than he needs to. He gets a book down. He blows on it.\n\n\"%s,\" he reads, and looks at you over the top. \"Well, that would do it. Your pulse has got a second one behind it. It wants to be %s. '%s' I should tell you that it's %s.\"\n\nHe writes down an address, where another man would have written down a medicine.",
+}
+local MORE_SIT = {
+	"It's a bath. It's an ordinary stone bath, out on a hillside, and it's full of something that isn't water and isn't quite light.\n\nThere's a stool to put your clothes on. If you come up again, you'll come up as %s. The stool has been worn quite smooth, and you try to work out whether that's a good sign.",
+	"You had been told to bring nothing, so you've brought nothing, and now you don't know what to do with your hands.\n\nThe floor of the cave's as warm as a stove. You lie down on it. That's all there is to it, for you. The rest will be done by %s, coming up through the rock, to see if you'll fit.",
+	"There's somebody here already. She's sitting with her back to you, very straight, and it's a while before you see that she's made of salt.\n\n\"Don't mind her,\" you tell yourself, out loud. You sit down next to her. She nearly had it: there's a look on her face like somebody about to sneeze. It's called %s. You shut your eyes.",
+	"It's just a tree. You put your back against it, as you've been told to, and you wait to feel foolish.\n\nThen the tree leans back.\n\nIt has done this before. It's going to push, and you're going to let it, and either there'll be %s standing here in the morning or there'll be a slightly taller tree.",
+}
+local WON = {
+	"It hurts in a way that has no edges. Then it stops, and you are different all the way through.\n\n%s: '%s'",
+	"There's a moment, about halfway, when you could still say no. It's very polite about it. It waits.\n\nYou get up in the morning, and your shadow's a beat behind you, catching up.\n\n%s: '%s'",
+	"You scream for a bit. Then you've finished screaming, and it's still going on, so you start to hum. You're on the third verse when you notice that you've stopped hurting.\n\n%s: '%s'",
+	"It takes you to pieces, and it's careful. It lays you out in order. You see that there's a bit left over at the end, and it looks at it, and throws it away.\n\nYou never do find out what that was. You don't miss it.\n\n%s: '%s'",
+	"Something in your chest goes *click*, like a door that's been painted shut for years.\n\nThat's all. You'd braced yourself for so much more that you fall over.\n\n%s: '%s'",
+	"You die, you think. It isn't for long. You're only just getting used to it when somebody breathes in, and it's you.\n\nThe air tastes of tin and apples.\n\n%s: '%s'",
+	"It asks you one question, over and over, all night, and it isn't in words. Towards dawn you understand that you've been answering it. You've been answering it by staying.\n\n%s: '%s'",
+	"You come out on your hands and knees. There's a beetle on the path. You can hear its feet.\n\nYou stay down there with it for a while, getting used to how much of everything there is.\n\n%s: '%s'",
+}
+local DEAD = {
+	"The change starts, and then it stops halfway, and you understand very clearly that it is not going to finish.\n\nWhite.\n\n\"Not that one,\" Xian says gently. \"Not yet.\" And sends you back, with something broken that does not quite heal.",
+	"It's going well. It's going so well that you think about what you'll tell people, and that's when you feel it change its mind.\n\nWhite.\n\nXian's sitting on the floor, next to you, which is new. \"It wasn't anything that you did,\" they say. You both know that this isn't quite true. You go back with a piece of you still missing.",
+	"You run out. It's as simple as that. You had a certain amount, and it needed a bit more.\n\nWhite.\n\n\"You were very close,\" says Xian. \"I don't suppose that helps.\" It doesn't. You wake with a pain in a place where you're nearly sure that you haven't got a place.",
+	"You hold on. You were told not to, and at the very worst moment you hold on, with both hands, to the person that you were.\n\nWhite.\n\n\"I'd have done the same,\" says Xian, after a time. They put you back as well as they can. It isn't perfect. One of your hands stays cold.",
+}
+local function dealt(G, aid)          -- how many other trials have come to you in this life
+	local n = (tonumber(G.reincarnations) or 0) * 3
+	for k in pairs(type(G.arcSeen) == "table" and G.arcSeen or {}) do if k ~= aid and tostring(k):sub(1, 3) == "cx_" then n += 1 end end
+	return n
+end
 local function trial(STEPS, A, c, oldTest)
 	local id, name, rar, line, how = c[1], c[2], c[3], c[5], c[6]
+	local ASK, SIT, LATER          -- filled in below, once the pages exist
+	local function deal(G)
+		if not ASK then return end
+		local n = dealt(G, "cx_" .. id)
+		local function put(k, t) local s = STEPS["cx_" .. id .. k]; if s and t then s.logText = t end end
+		local a, b = n % 8 + 1, n % 4 + 1
+		put("_1", (ASK[a] or MORE_ASK[a - 4]):format(how, name, line, RARITY_WORD[rar] or "a hard road")); put("_2", (SIT[a] or MORE_SIT[a - 4]):format(name)); put("_won", WON[a]:format(name, line)); put("_dead", DEAD[b]); put("_later", LATER[b])
+	end
 	local aid = "cx_" .. id
 	local roll = aid .. "_roll"
 	local function pct(G) return math.floor(F.deathChance(G, rar, G.flags and G.flags[aid .. "_prep"]) * 100 + 0.5) end
 	build(STEPS, A, { id = aid, title = "Trial: " .. name, loc = "cave", prio = 2,
-		test = function(G) if G.flags and G.flags["con_" .. id] then return false end local ok, v = pcall(oldTest, G); return ok and v == true end,
+		test = function(G) if G.flags and G.flags["con_" .. id] then return false end local ok, v = pcall(oldTest, G); if ok and v == true then deal(G); return true end return false end,
 		nodes = {
-			{ "1", "A Body Calls", (({ "A wandering elder stops you on the road and looks at you the way a smith looks at good iron.\n\n\"You have done it,\" they say. \"%s. Most never do. The body that follows is called %s: '%s' It is %s. Some who try it die.\"\n\nThey draw you a map on the back of your hand, in ink that will not wash off.",
+			{ "1", "A Body Calls", ((function(t) ASK = t; return t end)({ "A wandering elder stops you on the road and looks at you the way a smith looks at good iron.\n\n\"You have done it,\" they say. \"%s. Most never do. The body that follows is called %s: '%s' It is %s. Some who try it die.\"\n\nThey draw you a map on the back of your hand, in ink that will not wash off.",
 				"There's a letter for you at the inn. Nobody saw who left it.\n\n\"%s,\" it begins, without a good morning. \"We keep a list of the people who have. It's short. What comes next is called %s. '%s' It is %s, and we would be lying if we said that they all came back.\"\n\nThere's a map on the other side. It's been drawn by somebody who had to stop and rest in the middle.",
 				"The old woman who sells you your dumplings doesn't let go of the bowl.\n\n\"%s,\" she says. \"Don't look at me like that. It shows, in the wrists.\" She has got a scar that goes all the way up her arm and in at the collar. \"There's a body that goes with it. They call it %s. '%s' It is %s. I got halfway.\"\n\nShe tells you where to go. She won't take your money.",
 				"You're being followed by a boy with a lantern, in the middle of the day. When you turn round, he bows.\n\n\"My master's too old to walk,\" he says, and shuts his eyes to remember it properly. \"%s. So you may be told. It is called %s. '%s' It is %s. If you die of it my master is very sorry.\"\n\nHe gives you the lantern. The way to the place is painted on the paper, and you can only read it when it's lit." })[(function() local h = 0; for i = 1, #id do h += id:byte(i) * i end; return h end)() % 4 + 1]):format(how, name, line, RARITY_WORD[rar] or "a hard road"),
@@ -497,11 +564,12 @@ local function trial(STEPS, A, c, oldTest)
 					{ "Go to the trial now", "Before you lose your nerve.", 0, "2" },
 					{ "Prepare for a season first", "Fewer people die who come ready.", 2, "2", { fx = { insight = 2, flag = aid .. "_prep" } } },
 					{ "Not yet", "The map will still be there.", 0, "later" } } },
-			{ "2", "The Trial of " .. name, (({ "The place on the map is real. It always is.\n\nWhat waits there is simple to describe and hard to survive: you open yourself, and either your body becomes %s, or it doesn't, and you die. The elder's last words follow you in: \"Stronger cultivators live more often. That is all the advice there is.\"",
+			{ "2", "The Trial of " .. name, ((function(t) SIT = t; return t end)({ "The place on the map is real. It always is.\n\nWhat waits there is simple to describe and hard to survive: you open yourself, and either your body becomes %s, or it doesn't, and you die. The elder's last words follow you in: \"Stronger cultivators live more often. That is all the advice there is.\"",
 				"It's further than it looked, and smaller. You'd walk past it if you weren't looking: a flat stone, and a hollow in the stone, the size of somebody sitting down.\n\nYou're to sit in it and stop holding yourself together. If it goes well, you'll get up again as %s. A good many people have sat here. The hollow's quite deep.",
 				"Somebody keeps the place swept. There's a broom, and a jug of water with a cloth over it, and a row of shoes along the wall. Some of the shoes are very old.\n\nYou take yours off, and put them at the end. It's called %s, what you came for. It'll come in when you let it, and then it will either have you or it won't.",
 				"You had thought that there would be a door. There's only a place where the birds stop.\n\nYou go in under the quiet, and stand there. You can feel it looking you over, for the join, for somewhere to start. All that you have to do is let it. By the evening there'll be %s, or there'll be a pair of boots." })[(function() local h = 0; for i = 1, #id do h += id:byte(i) * i end; return h end)() % 4 + 1]):format(name),
 				route = function(G)
+					deal(G)
 					local s = STEPS[aid .. "_2"]
 					if s and s.choices[1] then s.choices[1].title = ("Begin the trial  (death chance %d%%)"):format(pct(G)) end
 					return nil
@@ -513,12 +581,12 @@ local function trial(STEPS, A, c, oldTest)
 				local p = F.deathChance(G, rar, G.flags and G.flags[aid .. "_prep"])
 				return math.random() < p and (aid .. "_dead") or (aid .. "_won")
 			end },
-			{ "won", name, ("It hurts in a way that has no edges. Then it stops, and you are different all the way through.\n\n%s: '%s'"):format(name, line), quiet = true, fx = { flag = "con_" .. id },
+			{ "won", name, WON[1]:format(name, line), quiet = true, fx = { flag = "con_" .. id },
 				choices = { { "Walk out changed", "Your body is yours, and more.", 0, "end" } } },
-			{ "dead", "BAD ENDING: The Body Refused You", ("The change starts, and then it stops halfway, and you understand very clearly that it is not going to finish.\n\nWhite.\n\n\"Not that one,\" Xian says gently. \"Not yet.\" And sends you back, with something broken that does not quite heal."), quiet = true, bad = true,
+			{ "dead", "BAD ENDING: The Body Refused You", DEAD[1], quiet = true, bad = true,
 				fx = { story = -0.01, karma = -2, flag = aid .. "_died" },
 				choices = { { "Wake on the road", "Xian sends you back. Something stays broken.", 0, "end", { flag = "died_once" } } } },
-			{ "later", "Not Yet", ({ "You fold the map and put it away. The ink on your hand itches when you are strong enough to come back.", "Not today. You say it out loud, so as to have heard somebody say it.\n\nThe way there doesn't go anywhere. It only stops being the way that you're walking.", "You get as far as putting one foot over the line, and then you think about soup. You decide that it's a sign.\n\nIt'll be here. Things like this are very good at waiting.", "You turn round. You'd thought that you'd feel like a coward. What you feel is your own two knees, both of them, working.\n\nYou'll come back when you'd miss them less." })[(function() local h = 0; for i = 1, #id do h += id:byte(i) * i end; return h end)() % 4 + 1], quiet = true,
+			{ "later", "Not Yet", (function(t) LATER = t; return t end)({ "You fold the map and put it away. The ink on your hand itches when you are strong enough to come back.", "Not today. You say it out loud, so as to have heard somebody say it.\n\nThe way there doesn't go anywhere. It only stops being the way that you're walking.", "You get as far as putting one foot over the line, and then you think about soup. You decide that it's a sign.\n\nIt'll be here. Things like this are very good at waiting.", "You turn round. You'd thought that you'd feel like a coward. What you feel is your own two knees, both of them, working.\n\nYou'll come back when you'd miss them less." })[(function() local h = 0; for i = 1, #id do h += id:byte(i) * i end; return h end)() % 4 + 1], quiet = true,
 				choices = { { "Walk on", "It will wait.", 0, "end" } } },
 		} })
 	for _, k in ipairs({ "_later", "_dead" }) do local s = STEPS[aid .. k]; if s then for _, ch in ipairs(s.choices) do ch.reopen = aid end end end          -- you can come back to it

@@ -7,6 +7,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local XianSystems = require(ReplicatedStorage:WaitForChild("XianSystems"))
+local Guard = require(game:GetService("ServerScriptService"):WaitForChild("XianGuard"))
 
 -- XianRemotes folder is created by XianServer at its very first line (before requires).
 -- Use a 10s timeout so this script never hangs if something goes wrong.
@@ -33,6 +34,7 @@ local freeRollRequest = getOrCreate(remotes, "RemoteEvent", "RequestFreeRoll")
 freeRollRequest.OnServerEvent:Connect(function(player)
 	-- Client validates G.pendingFreeRolls > 0 before firing, server trusts for now
 	-- (In production, validate server-side with DataStore)
+	if not Guard.may(player, "roll", 5, 10) then return end
 	local element = XianSystems.rollElement()
 	freeRollEvent:FireClient(player, element)
 end)
@@ -42,6 +44,7 @@ local reincRequest = getOrCreate(remotes, "RemoteEvent", "RequestReincarnation")
 reincRequest.OnServerEvent:Connect(function(player, pathChoice)
 	-- Server fires back confirmation; client applies state changes
 	-- (In production: validate realm requirements server-side via DataStore)
+	if type(pathChoice) ~= "string" or #pathChoice > 40 or not Guard.may(player, "reinc", 3, 10) then return end
 	reincEvent:FireClient(player, pathChoice, true)
 end)
 

@@ -22,6 +22,51 @@ Rules:
 
 ---
 
+## 2026-12-22  v28 part 64: erase data and the anti-cheat (place v910)
+
+### Added
+- Admin > ERASE DATA (XianGame3, XianServer2, XianServer). Pick a player, or type any username or id, so they needn't be online. A card shows who it is, their realm and rebirths; only its second button erases. It removes the save, the daily backup and their places in the Ranks, then sends them out. Passes and donation records stay. Owner only, one player at a time.
+- Anti-cheat (XianGuard, new ModuleScript in ServerScriptService; test/guard_check.luau). Every save is checked against the last accepted one: stages per second, rebirths and nirvanas without the realm or lives for them, Spirit Stones faster than anybody could earn, numbers outside the game's caps. An impossible save is refused and the last good one stays. Four in a row over at least a minute sends the player home and tells the admins. Nobody is banned.
+- The Ranks are written from accepted saves only. What the client sends to TrackStat is ignored (XianServer).
+- Passes in a save are the ones Roblox says the player owns (XianPassServer).
+
+### Bugs
+- The old AdminGrant, AdminRevoke and AdminGiveElement remotes went by name, not UserId, and nothing used them. Removed (XianServer).
+- One NaN in a save made the data store refuse all of it. Bad numbers are dropped now.
+
+### Checked
+- guard_check: honest players at every speed get through, forged saves don't. This part is simulated.
+- Live on test saves, as a non-admin: forged realm, stones and rebirths, a fake Ranks claim, admin commands and an erase were all refused; a player who kept forging was sent home after a minute with a clean save.
+- Live: erase by name and on myself with real clicks; a save erased from outside while playing isn't written back, and the player is sent out. Two live servers at once was not tested: Studio runs one.
+
+### Watch out
+- **All writes of a save go through `writeSave` (XianServer). If a save existed and is gone, it is not put back. Never call UpdateAsync on the save store directly.**
+- **The client still runs the game. A cheater can change what their own screen shows, but not their save beyond the limits, nor the Ranks. Flags and story progress are not checked.**
+- Admins' own saves aren't judged, and a gift from the admin panel opens a 45 second window for that player.
+- Anything new that gives more than about 1M x 2.2^realm Spirit Stones a minute, or more than one stage a second, needs XianGuard's limits raised.
+
+---
+
+## 2026-12-22  v28 part 63: your word, and heavy boots (place v910)
+
+### Added
+- Promises (XianOaths, new): people met on the road ask for your word, nine promises in all. You can say no. If you say yes it comes back 6 or more chapters later, at a bad moment. Kept: Will +7 or +9. Broken: -6. An honest no: +1. Offers of easy power: refuse +5, find another way +3, take it -6 but the power is real.
+- Training weights (XianLoad, new, on the Breath & Vow page): Qi comes in slower while you wear them, and Will grows as you cultivate.
+- Still Pond, a ninth market game (XianMarket, XianMarketRules, XianMarketHelp).
+- Hard mode can be asked for in every White Room: "Don't make it easy for me." lists what it does, "Tell it I said please." turns it on (XianStoryX). The old road, trying again and again to refund the game, still works.
+
+### Polish
+- Saga fights have 12 victory lines for each kind of fight (XianDeep), and constitution trials deal their texts in order for each life (XianFate), so neither repeats inside a life.
+
+### Checked
+- test/oath_check.luau (new) and every other offline check pass.
+- Live on test saves, PC and phone size: hard mode both ways, weights, a promise asked and coming back, Still Pond lost and won with real clicks. Bot lives of 80 to 100 chapters, among them a hard-mode, a demon and a beast life, with 0 faults.
+
+### Watch out
+- **Save data: promises, weights and the new game keep small entries in `flags`. Old saves work without them.**
+
+---
+
 ## 2026-12-22  v28 part 62: breath and vows (place v902)
 
 ### Added

@@ -1,6 +1,7 @@
 -- XianVowPage (v28 part 62): the Breath & Vow page under Cultivate, and the two lines that lead to it from the Cultivate page. The rules are in XianVows.
 local RS, RunS, UIS, SS = game:GetService("ReplicatedStorage"), game:GetService("RunService"), game:GetService("UserInputService"), game:GetService("SoundService")
 local Ink, V, R = require(RS:WaitForChild("XianInk")), require(RS:WaitForChild("XianInkViews")), require(RS:WaitForChild("XianVows"))
+local L, O = require(RS:WaitForChild("XianLoad")), require(RS:WaitForChild("XianOaths"))          -- part 63
 local C, new = Ink.C, Ink.new
 local M = {}
 local V2, UO, rgb = Vector2.new, UDim2.fromOffset, Color3.fromRGB
@@ -69,6 +70,13 @@ function M.build()
 			local e = math.floor(tonumber(G.body and G.body.endurance) or 1)
 			p(e > 1 and ("Endurance %d helps: a slip costs you %d%% less."):format(e, math.floor(R.B.help(G) * 40 + 0.5)) or "Train Endurance under Body, and slips cost you less.", C.dim, 3)
 			if s.best > 0 then p(("Your longest: %d seconds"):format(s.best), C.gold, 4) end
+		elseif mode == "load" then
+			local on, l = L.worn(G), L.get(G); p("Wear them while you cultivate. Your Qi comes in slower, and your Will grows.", C.grey, 1)
+			if on then p(l.got >= on.cap and "Today's Will from weights is all yours." or ("Today: Will +%d of %d"):format(l.got, on.cap), l.got >= on.cap and C.ember or JADE, 2); if l.got < on.cap then p(("%d more breaths to the next"):format(on.every - l.n), C.dim, 3) end end
+			if l.all > 0 then p(("Will from weights so far: %d"):format(l.all), C.gold, 4) end
+		elseif mode == "word" then
+			local o = O.get(G); p("Promises to other people, and the offers you've turned down.", C.grey, 1)
+			if o.kept + o.broke > 0 then p(("Kept %d, broken %d"):format(o.kept, o.broke), C.gold, 2) end; if o.no + o.took > 0 then p(("Easy power: refused %d, taken %d"):format(o.no, o.took), C.gold, 3) end
 		else
 			p(("One promise a day. Keep it: Will +%d. Break it: Will %d."):format(R.reward(G), R.BREAK), C.grey, 1)
 			p("Days in a row add up to 4 more.", C.dim, 2)
@@ -101,7 +109,7 @@ function M.build()
 	end)
 
 	-- ───── the vow
-	local asked
+	local asked, loads, word
 	local function vows(res)
 		V.clear(list); list.CanvasPosition = V2(); local w = math.floor(root.Size.X.Offset * (1 - EDGE)) - 120; local o = 0
 		local function p(t, z, col) o += 1; return V.para({ text = t, width = w, size = z, color = col, order = o, parent = list }) end
@@ -120,13 +128,34 @@ function M.build()
 			p("Second Thoughts takes back a choice. It doesn't mend a promise.", 17, C.dim)
 		else p("That was today's.", 26, C.pure); p("There'll be three new ones tomorrow. One a day is as many as most people can keep.", 19, C.dim) end
 	end
+	-- ───── part 63: training weights, and the promises you've made in the story
+	local function page() V.clear(list); list.CanvasPosition = V2(); local w = math.floor(root.Size.X.Offset * (1 - EDGE)) - 120; local o = 0
+		return function(t, z, col) o += 1; return V.para({ text = t, width = w, size = z, color = col, order = o, parent = list }) end, function(t, d, col, fn, dim) o += 1; V.bullet({ text = t, detail = d, size = 24, width = w, color = col, order = o, dim = dim, parent = list, onClick = fn }) end
+	end
+	local function changed() for _, f in ipairs({ ctx.recalcMult, ctx.updateArt }) do pcall(f) end; save(); side() end
+	function loads()
+		local p, b = page(); local on = L.worn(G); p(on and "You're wearing: " .. on.name or "You aren't wearing any.", 26, C.pure)
+		if on then b("Take them off", "Your Qi goes back to its full speed at once.", C.flame, function() L.wear(G, nil); changed(); loads() end) end
+		for _, x in ipairs(L.LIST) do local can = L.can(G, x); if x ~= on then
+			b(x.name, ("%s\nQi x%s.  Will +1 every %d breaths of cultivation, up to %d a day.%s"):format(x.what, tostring(x.qi), x.every, x.cap, can and "" or ("  Needs Endurance %d; yours is %d."):format(x.need, L.endurance(G))), C.flame, function() if L.wear(G, x.id) then ring(0.7); changed(); loads() elseif Shell.N and Shell.N.open(G, "body") then Shell.open("body") end end, not can)
+		end end
+	end
+	function word()
+		local p, b = page(); local s = O.get(G)
+		if s.open then local what, who = O.what(s.open.key); p("You promised " .. who:sub(1, 1):lower() .. who:sub(2) .. ":", 19, C.dim); p(what .. ".", 28, C.pure); p("It'll come back to you on the road, and it won't pick a good moment. What you do then is up to you.", 20, C.grey)
+		else p("You haven't promised anybody anything.", 26, C.pure); p("Now and then in the story, somebody will ask you to. You can always say no.", 20, C.grey) end
+		p(("Keep your word: Will +%d or +%d.  Break it: Will %d."):format(O.GAIN.keep, O.GAIN.best, O.GAIN.broke), 19, JADE)
+		p("Easy power", 26, C.pure); p("Somebody will offer you a great deal for very little, too. The power's real.", 20, C.grey); p(("Turn it down: Will +%d.  Find another way: Will +%d.  Take it: Will %d."):format(O.GAIN.refuse, O.GAIN.turn, O.GAIN.take), 19, JADE)
+	end
 	function show(k)
 		mode = k; sit, held, asked = nil, false, false; local br = k == "breath"
 		area.Visible, calmBack.Visible, say.Visible, list.Visible = br, br, br, not br
-		if br then draw(R.B.new()); idle() else vows() end; side()
+		if br then draw(R.B.new()); idle() elseif k == "load" then loads() elseif k == "word" then word() else vows() end; side()
 	end
 	M.show = show
 	words.breath = Ink.word({ name = "Breath", text = "Breath", size = 25, bullet = true, order = 1, h = 44, parent = kinds, onClick = function() show("breath") end })
+	words.load = Ink.word({ name = "Load", text = "Weights", size = 25, bullet = true, order = 3, h = 44, parent = kinds, onClick = function() show("load") end })
+	words.word = Ink.word({ name = "Word", text = "Your word", size = 25, bullet = true, order = 4, h = 44, parent = kinds, onClick = function() show("word") end })
 	words.vow = Ink.word({ name = "Vow", text = "Vow", size = 25, bullet = true, order = 2, h = 44, parent = kinds, onClick = function() show("vow") end })
 	Shell.addScene("steady", { root = root, show = function() show(M.want or mode); M.want = nil end })
 
@@ -136,10 +165,12 @@ function M.build()
 		local function go(k) return function() M.want = k; Shell.open("steady") end end
 		local a = Ink.word({ name = "BreathWay", text = "Hold a breath", value = "", size = 21, color = C.grey, valueColor = C.gold, order = -2, parent = act, onClick = go("breath") })
 		local v = Ink.word({ name = "VowWay", text = "Today's vow", value = "", size = 21, color = C.grey, valueColor = C.gold, order = -1, parent = act, onClick = go("vow") })
+		local ld = Ink.word({ name = "LoadWay", text = "Weights", value = "", size = 21, color = C.grey, valueColor = C.gold, order = 0, parent = act, onClick = go("load") })
 		local function fresh()
 			if not page.Visible then return end
 			local n = R.sitsLeft(G); a.set("Hold a breath", n > 0 and n .. " left" or "Done")
 			local cur, s = R.current(G); v.set("Today's vow", cur and s.left .. " to go" or R.canTake(G) and "None yet" or "Done")
+			local on = L.worn(G); ld.set("Weights", on and ("Qi x" .. on.qi) or "None")
 		end
 		page:GetPropertyChangedSignal("Visible"):Connect(fresh); fresh()
 	end)
