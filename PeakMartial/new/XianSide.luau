@@ -154,7 +154,7 @@ local NPCS = {
 		{ "Let her take the sect", "It was her master's. Now it is hers.", 8, "end", { npc = { adv = true, set = "sectlord" }, fx = { story = 0.03 } } },
 		{ "Take it yourself", "You did half the fighting.", -12, "end", { npc = { adv = true, bond = -3, set = "usurped" }, fx = { stones = 5 } } } } },
 	{ "s3", "Lan Qiu's Question", "Years and blood later, Lan Qiu finds you on a quiet road. She has a question she has rehearsed and keeps forgetting.", choices = {
-		{ "Become sworn siblings", "One bowl of wine, two names, one fate.", 10, "end", { npc = { done = true }, flag = "lan_sworn", fx = { story = 0.04, mastery = 8 } } },
+		{ "Become sworn siblings", "One bowl of tea, two names, one fate.", 10, "end", { npc = { done = true }, flag = "lan_sworn", fx = { story = 0.04, mastery = 8 } } },
 		{ "Become dao companions", "She finally gets the question out. You say yes.", 12, "end", { npc = { done = true }, flag = "lan_companion", fx = { story = 0.05, hp = 1 } } },
 		{ "Accept her challenge: one final duel", "Rivals until the end.", 0, "end", { npc = { done = true }, fx = { mastery = 15 } } },
 		{ "Refuse her and walk on", "Some roads run beside each other and never join.", -2, "end", { npc = { done = true } } },
@@ -242,7 +242,7 @@ local DARK = {
 		{ "Haggle for more", "He gives you luck and a little Qi.", -8, "2", { fx = { stones = 3, qi = 0.3 } } },
 		{ "Buy someone else's shadow instead", "The label says 'General Wu, very brave'.", -4, "3", {} },
 		{ "Refuse and leave", "He tips his hat. He'll be back.", 2, "end", {} } } },
-	{ "2", "No Shadow", "Without a shadow, dogs bark at you and mirrors take a moment to decide. Children notice. Ghosts nod at you as one of their own. And your luck is impossible: dice, arrows and roof tiles all fall your way.", choices = {
+	{ "2", "No Shadow", "Without a shadow, dogs bark at you and mirrors take a moment to decide. Children notice. Ghosts nod at you as one of their own. And your luck is impossible: coins, arrows and roof tiles all fall your way.", choices = {
 		{ "Use your luck to cultivate recklessly", "Nothing goes wrong. That is what frightens you.", -4, "4", { fx = { qi = 0.6 } } },
 		{ "Go and buy it back", "The peddler raises the price. Of course he does.", 4, "4", { fx = { stones = -3 } } },
 		{ "Make friends with the ghosts", "They have so much to tell someone who can hear.", 0, "4", { fx = { insight = 10 }, flag = "dk_ghostfriend" } } } },
@@ -282,10 +282,10 @@ local DARK = {
 	{ "3", "Rising", "You dig out into a spring morning. The farmer has died of old age, apparently, which means you were down there much longer than you counted. Your skin smells of soil, and grass leans towards you when you walk.", choices = {
 		{ "Visit the farmer's grave", "He was kind, in his way.", 6, "end", { fx = { story = 0.03 } } },
 		{ "Walk on", "Time went on without you. Catch up.", 0, "end", { fx = { story = 0.03 } } } } } } },
-{ id = "offering", title = "The Mountain God's Offering", hook = { "Eat the mountain god's offering", "On the shrine: a bowl of rice, a peach, a cup of wine. Untouched for a century. Hungry?" }, loc = "temple_peak", nodes = {
+{ id = "offering", title = "The Mountain God's Offering", hook = { "Eat the mountain god's offering", "On the shrine: a bowl of rice, a peach, a cup of tea. Untouched for a century. Hungry?" }, loc = "temple_peak", nodes = {
 	{ "1", "One Peach", "The offering has not rotted in a hundred years, which tells you everything. You eat the peach. It tastes like a summer you never had. Then the mountain clears its throat.", choices = {
 		{ "Apologise to the mountain", "It is very large. You are very small.", 4, "2", {} },
-		{ "Eat the rice and the wine too", "In for a peach, in for a feast.", -8, "3", { fx = { qi = 0.8 } } },
+		{ "Have the rice and the tea too", "In for a peach, in for a feast.", -8, "3", { fx = { qi = 0.8 } } },
 		{ "Run", "Mountains are slow. Mostly.", 0, "end", { fx = { qi = 0.3 } } } } },
 	{ "2", "The Mountain's Errand", "The mountain god is not angry, exactly. It is lonely. Nobody has visited in a century. It wants you to carry a message to the river god on the plain, its old friend, who stopped writing.", choices = {
 		{ "Carry the message", "A long walk, and two gods owe you.", 10, "4", { fx = { story = 0.03 } } },
@@ -350,7 +350,7 @@ local FILL = {
 	{ "Cultivate through the night first", "The Qi is thin here. You take it anyway.", 0, { qi = 0.06 } },
 	{ "Swear a vow to the sky", "Out loud, so the sky has no excuse.", 3, { story = 0.005 }, "f_vow" },
 	{ "Settle an old grudge on the way", "Someone here wronged you once. Not again.", -6, { mastery = 3 }, "f_grudge" },
-	{ "Gamble everything first", "Three dice. You walk away richer, or wiser.", -2, { stones = 0.9 } },
+	{ "Carry sacks at the market first", "A morning's work. You walk away richer, and an inch shorter.", -2, { stones = 0.9 } },
 	{ "Give your coin to the poor", "Empty pockets are lighter.", 7, { stones = -0.3, insight = 2 } },
 	{ "Listen to an old soldier's stories", "Half of it is lies. The other half saves your life later.", 2, { insight = 3 } },
 	{ "Steal a manual on the way out", "Badly guarded, badly written, still useful.", -5, { insight = 4 }, "f_thief" },
@@ -409,7 +409,7 @@ local AFILL = {
 -- the road brings your marks back
 local ECHO = {
 	{ "npc_pebble_dead", "town road", "An Empty Place at the Gate", "A child begs at this gate. Not the one you remember. That one you will never see again.", { insight = 2 } },
-	{ "npc_huo_dead", "wild cave road", "Cold Ash", "Someone sells smudged copies of an alchemy manual. You know whose it was.", { herbs = 1 } },
+	{ "npc_huo_dead", "town", "Cold Ash", "Someone sells smudged copies of an alchemy manual. You know whose it was.", { herbs = 1 } },
 	{ "npc_lan_dead", "road war", "A Torn Badge", "A ballad about a swordswoman who died a traitor. You know the last verse is a lie.", { mastery = 2 } },
 	{ "npc_zhou_dead", "town archive", "Paid Eyes", "A man in Zhou colours notes your face, and hurries off to tell someone.", { stones = -0.3 } },
 	{ "npc_monk_dead", "temple ruin throne", "Something Laughing in the North", "Travellers speak of a laughing thing in the north that asks people to describe the sky, and eats the ones who say blue.", { qi = 0.1 } },
@@ -424,7 +424,7 @@ local ECHO = {
 	{ "f_carried", "any", "The One You Carried", "The stranger you carried brings friends. They fight on your side, this time.", { qi = 0.08 } },
 	{ "dk_ledger", "any", "The Ledger Is Heavier Today", "You feel the red book in your pack. One more page has filled in by itself.", { qi = 0.15 } },
 	{ "dk_pig", "any", "Your Pig Is Hungry", "The spirit pig glares at a field of turnips with naked ambition.", { hp = 1 } },
-	{ "killed_someone", "any", "Whispers", "People here lower their voices when you pass. Word of what you did travels faster than you.", { insight = 1 } },
+	{ "killed_someone", "town temple war", "Whispers", "People here lower their voices when you pass. Word of what you did travels faster than you.", { insight = 1 } },
 }
 
 -- ─────────────────────────────── build
@@ -513,7 +513,8 @@ local function hookNpc(p, ret)
 	local meet = { title = p.meet[1], desc = p.meet[2] .. "  A person who can change your road.", karma = 0, leadsTo = "sd_" .. p.id, ret = ret, side = true, hidden = true,
 		gate = function(G) local n = S.npc(G, p.id); return not (n and n.met) end }
 	local again = { title = p.again[1], desc = p.again[2], karma = 0, leadsTo = "sd_" .. p.id, ret = ret, side = true, hidden = true,
-		gate = function(G) local n = S.npc(G, p.id); return n and n.met and not n.dead or false end,
+		gate = function(G) local n = S.npc(G, p.id); local ch = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[ret]          -- part 71: you've only just come from there
+			return n and n.met and not n.dead and not (type(ch) == "table" and ch.leadsTo == "sd_" .. p.id) or false end,
 		gateWhy = function(G) local n = S.npc(G, p.id); return n and n.dead and p.dead or nil end }
 	return meet, again
 end
@@ -543,6 +544,7 @@ function S.ten(STEPS)
 				s.tenDone = true; steps += 1
 				local h = hash(id)
 				local ret = nil; for _, t in ipairs(live) do if t ~= "__return" then ret = t break end end
+				do local on = 0; for t, c in pairs(sibOf) do if t ~= "__return" then on += 1; if c.major or c.lockFlag then on += 1 end end end; if ret and on > 1 then ret = s.isHub and id or nil end end          -- part 71: nobody wanders off in the middle of a decision (coming back used to make the first choice for you); from a hub you come back to the hub
 				local main = not s.arcTitle and not s.side and ret
 				local far = false; pcall(function() far = require(game:GetService("ReplicatedStorage").XianStoryX).APART[s.location or ""] == true end); if far then main = nil end          -- part 51: no child by the gate where there is no gate
 				do local an = tonumber(id:match("^a(%d%d)_")); if (an and an >= 16 and not s.isHub and not id:match("_entry$") and not id:match("_exit$")) or id:match("^pm_rest_.*_scene$") then main = nil end end          -- part 68: nobody sells you a pig in the middle of a talk; those roads leave from the hubs and the open road

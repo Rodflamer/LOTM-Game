@@ -468,7 +468,7 @@ local FOES = {          -- v28: everyone on the road has a move of their own, an
 	{ "an arrogant young master", "Silk, jade, and a retinue that keeps a careful distance. 'Kneel,' he says, 'and I will forget your face.'", { name = "Family Treasure", m = 2.2, tell = "He pulls out a treasure he did not earn. It breaks guards.", fx = "shatter" } },
 	{ "a tomb guardian", "Stone and old orders. It does not know the dynasty it guards has been gone for four hundred years.", { name = "Seal of the Dead", m = 1.6, tell = "It raises the seal. Your Focus will slip.", fx = "rend" } },
 	{ "a bounty hunter with your face on a poster", "The likeness is poor. The price is good. He folds the poster neatly before he starts.", { name = "Net and Hook", m = 1.5, tell = "The net is coming. Your Focus will slip.", fx = "rend" } },
-	{ "a drunk who used to be famous", "Forty years ago they sang about him. He still knows every word, and the fists that went with them.", { name = "Drunken Old Song", m = 2.0, tell = "He starts to sing. Nothing you hold up will stop this.", fx = "shatter" } },
+	{ "a street singer who used to be famous", "Forty years ago they sang about him. He still knows every word, and the fists that went with them.", { name = "The Old Song", m = 2.0, tell = "He starts to sing. Nothing you hold up will stop this.", fx = "shatter" } },
 }
 function B.seek()
 	local RS = game:GetService("ReplicatedStorage")

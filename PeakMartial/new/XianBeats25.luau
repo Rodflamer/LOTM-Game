@@ -71,7 +71,7 @@ B.a21_riv_lines = [["Sit down," says Riv, "and I'll draw it."
 
 She does it in the dirt with an arrowhead. There's the ridge, and there's the camp behind it. There's a line for each street. They've got streets.
 
-"I lay in a ditch and I watched them all night. No one's drunk. No one's playing dice. I threw a stone, and two of them came and looked, and one stayed where he was and looked the other way, in case it was a trick." She sits back on her heels. "I've been trying to be cross about it. There isn't a soft place. I went all the way round. If there'd been one, I'd have found it, and you know that I don't say that to be clever."
+"I lay in a ditch and I watched them all night. No one's asleep. No one's singing. I threw a stone, and two of them came and looked, and one stayed where he was and looked the other way, in case it was a trick." She sits back on her heels. "I've been trying to be cross about it. There isn't a soft place. I went all the way round. If there'd been one, I'd have found it, and you know that I don't say that to be clever."
 
 She puts in one more mark. It's all by itself, out in front.
 

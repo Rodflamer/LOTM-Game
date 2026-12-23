@@ -330,7 +330,7 @@ function D.openPlace(G, step, body)
 	if id == "gen_scene" then id = "gen_scene" .. hash(tostring(step.title) .. tostring(step.logText or ""):sub(-90)) end          -- part 51: every unwritten scene is its own chapter
 	local parts = {}
 	-- the place: only on chapters that do not already set their own scene at length
-	if (#body < 700 or step.arcTitle) and not id:match("_wake$") and id ~= "enter_world" and not step.noPlace and not step.again and not rawget(step, "deep") then          -- a saga describes its own places          -- part 40: a waking (a new life) is not a walk somewhere
+	if (#body < 700 or step.arcTitle) and not id:match("_wake$") and not id:match("^hz_") and id ~= "enter_world" and not step.noPlace and not step.again and not rawget(step, "deep") then          -- a saga describes its own places          -- part 40: a waking (a new life) is not a walk somewhere
 		local X = require(RS:WaitForChild("XianStoryX"))
 		local kind = X.place(step.location)
 		do local l = tostring(step.location or ""); kind = l == "sealed_throne_gate" and "tgate" or l:find("^sealed_throne_int") and "thall" or (l == "black_water_basin" or l == "stilt_salvage_camp") and "water" or l == "sunken_architect_city" and "under" or kind end

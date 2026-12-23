@@ -130,7 +130,7 @@ R.LADDER = {
 	life = "none", world = "Laws that were never written start to apply where you have been." },
 [26] = { how = "You step into what was there before the Dao: chaos, not as disorder but as everything not yet chosen.",
 	means = "Chaos Realm: you hold the un-chosen. Anything that could have been, can still be, near you.",
-	life = "none", world = "Near you, dice land on their edges." },
+	life = "none", world = "Near you, coins land on their edges." },
 [27] = { how = "You rule the void between all worlds: the dark that every star swims in.",
 	means = "Void Emperor: the empty places answer to you.",
 	life = "none", world = "Ships between stars carry offerings for you, and leave them in the dark." },
@@ -325,17 +325,17 @@ end
 -- part 44: realm choices on the main road and in the hand-written arcs, not only in the sagas. One in three chapters gets one,
 -- a little above the realm the story expects there (XianPower tiers, or the act). Same card rules: shown, locked until you get there.
 R.GEN = {
-	[1] = { "Feel which way the Qi in the air is leaning", "Your awakened body tastes it before anyone speaks: the room is leaning one way. You lean with it, and things go a little easier." },
-	[2] = { "Let them see a few of your stars", "You let the lamps along your meridians show for a breath. People who were about to argue decide not to." },
-	[3] = { "Stand on your foundation and do not move", "Your foundation star holds you like a nail holds a board. Whatever pushes, you stay where you are, and in the end it is the push that gives." },
+	[1] = { "Feel which way the Qi in the air is leaning", "It's like walking into a kitchen and knowing that there's been a row. The whole place is leaning, a little, to one side. You lean the same way, and things stop sliding." },
+	[2] = { "Let them see a few of your stars", "You let the lamps along your arm show, for one breath. If anybody was going to be difficult, they find that they've got something in their eye." },
+	[3] = { "Stand on your foundation and do not move", "Something in you goes straight down, like a nail into a board. There's always something pushing. You stay where you are, and after a while it goes and pushes somebody else." },
 	[4] = { "Read the place by the star-map in your body", "The Twenty-Eight Mansions in you line up with something old in this place, and for a moment you know where everything is." },
-	[5] = { "Settle it with the Turned Elements", "A little ice, a little wind, a little lightning, used carefully. It is over sooner than anyone expected, and quieter." },
-	[6] = { "Let your Golden Core's pressure out, slowly", "Like heat from a stove. Nobody is hurt. Everybody sits down." },
+	[5] = { "Turn the elements, a very little", "There's a bit of warmth for whoever's cold, and a cool breath on the neck for whoever's cross. You're the only one who knows where it came from." },
+	[6] = { "Let your Golden Core's warmth out, slowly", "It's like a stove with its door open. Your shoulders come down. You hadn't noticed how far up they'd got." },
 	[7] = { "Send your Nascent Soul ahead to look", "Your moon-soul steps out and walks ahead of you. When it comes back, you already know how this goes." },
 	[8] = { "Read the Ledger behind everyone's faces", "With a refined spirit you see faint red and gold over every head here: who is in debt, who is owed. You speak to the debts, not the faces." },
-	[9] = { "Speak in the lightning you survived", "You let one thread of tribulation lightning out. Everyone present suddenly remembers they are mortal." },
-	[10] = { "Fold the distance and be there already", "You fold the space between here and there like cloth, and step across. Problems are much smaller when you arrive before them." },
-	[11] = { "Let your weight settle on the room", "You let your True Immortal weight out. Spells sag. Blades droop. The argument stops being an argument." },
+	[9] = { "Speak with the lightning you survived", "You let one thread of it run through your voice. It's only a small word. It goes a long way off before it stops." },
+	[10] = { "Fold the distance and be there already", "You take the next hour by its two corners, like a tablecloth, and fold it, and step over the dull part. You're there before you've finished putting your foot down." },
+	[11] = { "Let your whole weight down", "You've been holding yourself up on purpose, for months, so as not to crack things. You stop. The ground notices. Every loose thing for a mile round stops rattling, and so, after a moment, do you." },
 	[12] = { "Slow the moment and look at it", "You stand in the instant before it happens and look at it from every side. Then you let time go on, and you know exactly what to do." },
 	[13] = { "Pull the thread that ties this knot", "You can see the cords of cause and effect. One of them holds the whole thing up. You pull it, gently." },
 	[14] = { "Let your Will decide it", "You stop deciding and let your Will do it. The fire, the water and the people near you lean toward what you meant." },
@@ -387,7 +387,7 @@ function R.installGeneral(STEPS)
 		if type(id) == "string" and type(s) == "table" and not rawget(s, "deep") and (hsh(id) % 3 == 0 or id:match("^a%d%d_")) then
 			local ch = rawget(s, "choices")
 			if type(ch) == "table" and not s.ending and not s.badEnding and not s.crossroads and not s.isHub and not id:match("_hub$") and not s.route and not s.hard and not BADLOC[s.location or ""]
-				and not id:match("^hard_") and not id:match("^pm_") and not id:match("^bx_") and not id:match("^cx_") and not id:match("^fx_") then
+				and not id:match("^hard_") and not id:match("^pm_") and not id:match("^bx_") and not id:match("^cx_") and not id:match("^fx_") and id ~= "temple_test" and not id:match("^hz_") then
 				local have, cnt, best, plain = false, {}, nil, 0
 				for _, c in ipairs(ch) do
 					if c.realmLore then have = true end

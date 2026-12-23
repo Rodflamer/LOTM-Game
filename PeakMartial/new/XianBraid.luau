@@ -99,7 +99,7 @@ B.OFF = { "Leave the road for a while", "Follow a side road instead", "Turn asid
 local function skip(st, id)
 	if type(st) ~= "table" or type(st.choices) ~= "table" or #st.choices < 2 then return true end
 	if st.location == "void" or st.location == "real_world" then return true end
-	if st.ending or st.badEnding or st.route or st.router or st.crossroads or st.braid then return true end
+	if st.ending or st.badEnding or st.route or st.router or st.crossroads or st.braid or st.fate then return true end
 	if id:match("_b[gmd][12]$") or id:match("^cxw_blood") then return true end          -- part 61: nobody asks you to dinner after the waystone
 	if rawget(st, "deep") then return true end          -- v28 part 30: sagas are written by hand, never braided
 	for _, c in ipairs(st.choices) do

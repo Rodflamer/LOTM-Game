@@ -357,7 +357,7 @@ They ask you nineteen questions before breakfast, and you've got a big grey slat
 		"Wick is taller than you. He's very good at it, and he never asks you questions now. Sometimes he stops on the stair, and looks at you as though you were something stuck in the mud." } },
 
 { "rival", "Two Wills", "The Long Game", { "stonegate_inn", "star_nest_peak", "sealed_throne_interior" }, {
-	{ "The Dice Land on Their Edge", [[It's a friendly game, for matches. You'd like a six. You're not going to cheat. You'd just like one.
+	{ "The Dice Land on Their Edge", [[It's a friendly game, for nothing. You'd like a six. You're not going to cheat. You'd just like one.
 
 The die spins, and slows, and stops, on its corner. It stands there. Everyone at the table leans in.
 

@@ -121,7 +121,7 @@ Near midnight, without looking up, he says: "You're the one, aren't you. From th
 You wait for more. There is no more. He lies down, pulls the cloak over his head and goes to sleep, or pretends to.
 
 In the morning he is gone. There are tracks leading away from the fire, clear in the frost. They go a little way towards the hills, and then they stop.]]
-P.S["Word Gets Around"] = [[What you did has got here before you. It is already being told in the next town, at the well, in the market, over the counter of the wine shop, and it is being told better than it happened.
+P.S["Word Gets Around"] = [[What you did has got here before you. It is already being told in the next town, at the well, in the market, over the counter of the tea shop, and it is being told better than it happened.
 
 In this version you are taller. In this version there was more blood, and you did not hesitate, and at the end of it, you smiled. You hear it from a boy selling chestnuts who has no idea who you are, and the way he tells it, with relish, makes something turn over in your stomach.
 

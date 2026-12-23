@@ -172,7 +172,7 @@ B.cameo_monk_1 = [[A village well at dusk, the sky going violet over the rooftop
 Brother Nothing. He has left his temple. Whatever he was keeping sealed under it all those years, he gave to someone else to keep; you can see the difference in him, a lightness in the shoulders, as if he has put down a weight he carried so long he forgot it was there. Now he walks from village to village, fixing roofs and mending fences and asking children to describe the sky to him.
 
 "Ah," he says, without turning round. He sets the bucket down. "You. I'd know that step anywhere." He tilts his face up toward the dusk. "Tell me what colour it is tonight."]]
-B.cameo_pebble_1 = [[A tavern at a crossroads, too loud and too warm, smelling of wet wool and cheap wine. You have just sat down when someone sets a small grey stone on your table, smooth as an egg, and sits down opposite you without asking.
+B.cameo_pebble_1 = [[A tea house at a crossroads, too loud and too warm, smelling of wet wool and fried onions. You have just sat down when someone sets a small grey stone on your table, smooth as an egg, and sits down opposite you without asking.
 
 Pebble. Older now, and harder around the eyes, in a courier's plain brown coat with a sect seal sewn inside the collar where only the right people would think to look. They have the stillness of someone who has learned to sit with their back to a wall.
 
@@ -209,7 +209,7 @@ You learn it quickly: the cruelty that must be public and the mercy that must be
 It works so well that a year goes by. Then another. One night you sit at the long table alone and try to remember the last thing anyone said to you that was true, and you cannot. Your courtiers smile. Your servants bow. Your enemies flatter. And you realise you have no idea any more what your own voice sounds like when it is not giving an order.]]
 B.dx_crown_servant = [[You do not sit in the chair. You take off your coat, pick up the bronze serving dish, and begin to serve the dinner.
 
-They do not know what to do with that. Nobody has served them in three hundred years without poison in it. They watch you go round the table, ladling soup, pouring wine, and nobody speaks, and nobody eats.
+They do not know what to do with that. Nobody has served them in three hundred years without poison in it. They watch you go round the table, ladling soup, pouring tea, and nobody speaks, and nobody eats.
 
 Then one of them does. By the second course they are talking to each other, stiffly, about the weather and the price of souls. By the third, one of them is weeping, great ugly sobs, over something that happened in a city that is now a lake. Another puts an awkward clawed hand on its shoulder. A table of monsters discovers, over roast duck, that it was lonely.
 

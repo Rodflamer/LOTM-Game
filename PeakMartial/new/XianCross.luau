@@ -14,30 +14,30 @@ LIST = {
 	{
 		id = "cx_winds", title = "The Knife at the Three Winds", location = "shattered_waystone",
 		at = { "crossroads_meeting", "crossroads_meeting_good", "crossroads_meeting_evil" }, from = { "crossroads", "crossroads_morning_decision" },
-		text = "Night at the shattered waystone. Three strangers sit around your fire: a sect heir in good silk, a monk who has not blinked since sunset, a hunter who sleeps with one hand on her bow. All four of you felt the same pull towards the Sealed Throne." .. NL2 .. "Then the waystone cracks, and for one heartbeat every one of you sees the same thing: a single figure walking through the Throne's gate. Only one."
+		text = "Night at the shattered waystone. Three strangers sit around your fire: a sect heir in good silk, a monk who has not opened his eyes since sunset, a hunter who sleeps with one hand on her bow. All four of you felt the same pull towards the Sealed Throne." .. NL2 .. "Then the waystone cracks, and for one heartbeat every one of you sees the same thing: a single figure walking through the Throne's gate. Only one."
 			.. NL2 .. "Nobody speaks. The heir's hand is already on her sword. So is yours.",
-		freeze = { title = "Freeze", desc = "Your hand stays on the hilt and goes no further.", recap = "You froze. The moment passed, and the four of you agreed, without a word, to pretend it never happened." },
+		freeze = { title = "Freeze", desc = "Leave your hand where it is, and hope that they all do the same.", recap = "Nobody moves. After a while the girl picks her cup up again, and it rattles. In the morning you find that all four of you have agreed, without anyone saying a word, that it never happened." },
 		choices = {
 			{ key = "blood", title = "Strike first. Cut all three down before they stand.", karma = -40, tag = "ruthless", flag = "fate_winds_blood", skips = "the road to the Throne (5 chapters)",
-				desc = "They live, barely. They will reach the Throne after you, and they will never stop hating you.", recap = "You drew first. Three cultivators bled into the waystone's dust, and you walked to the Throne alone.",
+				desc = "They live, barely. They will reach the Throne after you, and they will never stop hating you.", recap = "You were first. You'd often wondered if you would be.",
 				echo = { line = "Someone here has heard of the Three Winds. They look at your hands before they look at your face.", title = "Answer for the waystone", text = "You do not apologise. You simply let them see you could do it again." },
 				road = {
-					{ id = "cxw_blood1", title = "Blood on the Waystone", text = "It is over in four breaths. The heir's sword lies in two pieces. The monk sits where he fell, still not blinking, a red line across his chest. The hunter is gone into the dark, dragging one leg." .. NL2 .. "You could finish it. The waystone hums, satisfied either way.",
+					{ id = "cxw_blood1", title = "Blood on the Waystone", text = "It is over in four breaths. The heir's sword lies in two pieces. The monk sits where he fell, his eyes still shut, one hand flat to his chest. The hunter is gone into the dark, dragging one leg." .. NL2 .. "You could finish it. The waystone hums, satisfied either way.",
 						choices = { { title = "Take the heir's sect token and go", desc = "Proof that you won. Also proof of what you did.", karma = -5, flag = "winds_took_token" }, { title = "Bind the monk's wound before you leave", desc = "You cut him. You can at least stop him dying of it.", karma = 6 } } },
-					{ id = "cxw_blood2", title = "The Road of One", text = "Word walks faster than you do. By the second village the story has grown: a demon at the Three Winds, a killer bound for the Throne. Doors shut. Children are called inside." .. NL2 .. "Nobody slows you down. Nobody helps you either. When the Throne's gate finally rises out of the mist, there is no one beside you to see it.",
+					{ id = "cxw_blood2", title = "The Road of One", location = "sealed_throne_road", text = "Word walks faster than you do. By the second village the story has grown: a demon at the Three Winds, a killer bound for the Throne. Doors shut. Children are called inside." .. NL2 .. "Nobody slows you down. Nobody helps you either. When the Throne's gate finally rises out of the mist, there is no one beside you to see it.",
 						choices = { { title = "Walk through the gate", desc = "Whatever is waiting, it will meet you alone." } } },
 				}, rejoin = "throne_gate" },
 			{ key = "kin", title = "Cut your palm and swear them kin.", karma = 25, tag = "bond", flag = "fate_winds_kin", skips = "every argument about trust (2 chapters)",
-				desc = "Blood for blood. If one of you reaches the Throne, all four do.", recap = "You cut your own palm and held it out. One by one, the other three took it. Four strangers became sworn kin.",
+				desc = "Blood for blood. If one of you reaches the Throne, all four do.", recap = "You take the knife out, and everybody watches it, and you cut your own hand with it and hold that out over the fire instead.",
 				echo = { line = "A scar across your palm aches here. Somewhere, three others feel it too.", title = "Call on your sworn kin", text = "You press the scar. Far away, someone presses back." },
 				road = {
-					{ id = "cxw_kin1", title = "Four Cuts, One Blood", text = "The heir laughs first, then cuts her palm deeper than yours, to prove he can. The monk cuts his without looking. The hunter takes the longest, and when she finally gives you her hand it is shaking." .. NL2 .. "The waystone's vision does not change. One figure, one gate. But now it could be any of you, and that is a different kind of fear.",
+					{ id = "cxw_kin1", title = "Four Cuts, One Blood", text = "The heir laughs first, then cuts her palm deeper than yours, to prove she can. The monk cuts his without looking. The hunter takes the longest, and when she finally gives you her hand it is shaking." .. NL2 .. "The waystone's vision does not change. One figure, one gate. But now it could be any of you, and that is a different kind of fear.",
 						choices = { { title = "Share everything you know about the Throne", desc = "Kin keep no secrets.", karma = 4 }, { title = "Keep one thing back", desc = "Kin, yes. Fools, no.", karma = -2, flag = "kin_kept_secret" } } },
-					{ id = "cxw_kin2", title = "Sworn Kin on the Road", text = "You travel as one body. The heir pays for the inns. The monk wakes first and keeps watch. The hunter feeds all four of you off land that would starve one." .. NL2 .. "By the time the Throne's mist rises, the four of you have stopped arguing about who will sit in it. That may be the most dangerous thing of all.",
-						choices = { { title = "Go on to the Throne together", desc = "Four cuts, one road." } } },
+					{ id = "cxw_kin2", title = "Sworn Kin on the Road", location = "sealed_throne_road", text = "You travel as one body. The heir pays for the inns. The monk wakes first and keeps watch. The hunter feeds all four of you off land that would starve one." .. NL2 .. "By the time the Throne's mist rises, the four of you have stopped arguing about who will sit in it. That may be the most dangerous thing of all.",
+						choices = { { title = "Go on to the Throne together", desc = "It's the girl who picks her bag up first." } } },
 				}, rejoin = "throne_road_alliance" },
 			{ key = "away", title = "Walk away from the Throne for ever.", karma = 0, tag = "truth", flag = "fate_winds_away", skips = "the whole Sealed Throne saga (about 15 chapters)",
-				desc = "Let them fight over it. You were not born to kneel or to be knelt to.", recap = "You stood up from the fire, nodded to the three of them, and walked away from the Throne. You did not look back.",
+				desc = "Let them fight over it. You were not born to kneel or to be knelt to.", recap = "You get up slowly, with both hands where they can see them. You say goodnight. It seems only polite. Then you walk down the other side of the hill, and nobody shoots you.",
 				echo = { line = "People here talk about the Throne as if you were never part of it. In a way, you were not.", title = "Remember the year you walked away", text = "A year of quiet. It still steadies you." },
 				road = {
 					{ id = "cxw_away1", title = "The Road Not Taken", location = "river_village", text = "It takes a season to get to a river village that has never heard of the Throne. You mend nets. You learn the names of the ferryman's children. You cultivate at dawn, slowly, for nobody." .. NL2 .. "Seasons pass. Twice you dream of a gate in the mist and wake with your hand closed on nothing. You do not go.",
@@ -180,18 +180,18 @@ function Cx.install(STEPS, A)
 		for _, c in ipairs(cx.choices) do
 			local first = c.road[1].id
 			local rj = STEPS[c.rejoin] and (STEPS[c.rejoin].branchName or STEPS[c.rejoin].title) or c.rejoin
-			table.insert(ch, { title = c.title, desc = c.desc .. "   Skips " .. c.skips .. " and rejoins at " .. rj .. ".", leadsTo = first, karma = c.karma, tag = c.tag, flag = c.flag, major = true, cross = true, recap = c.recap })
+			table.insert(ch, { title = c.title, desc = c.desc .. "   Skips " .. c.skips .. " and rejoins at " .. rj .. ".", leadsTo = first, karma = c.karma, tag = c.tag, flag = c.flag, major = true, cross = true, told = true, recap = c.recap })
 			for i, r in ipairs(c.road) do
 				local nextId = c.road[i + 1] and c.road[i + 1].id or c.rejoin
 				local rc = {}
 				for _, o in ipairs(r.choices) do table.insert(rc, { title = o.title, desc = o.desc, leadsTo = nextId, karma = o.karma or 0, flag = o.flag, recap = o.recap or o.desc }) end
-				STEPS[r.id] = { id = r.id, title = r.title, branchName = r.title, location = r.location or cx.location, act = anchor and anchor.act, fate = true, fateOf = cx.id, fateKey = c.key, loopCount = 3, gateLoops = 1,
+				STEPS[r.id] = { id = r.id, title = r.title, branchName = r.title, location = r.location or cx.location, act = anchor and anchor.act, fate = true, noPlace = true, ownRoads = true, tenDone = true, fateOf = cx.id, fateKey = c.key, loopCount = 3, gateLoops = 1,
 					desc = r.text, logTitle = r.title, logText = r.text, choices = rc }
 				n += 1
 			end
-			if A and A.echoes and c.echo then table.insert(A.echoes, { id = "e_" .. c.flag, flag = c.flag, places = "any", line = c.echo.line, title = c.echo.title, text = c.echo.text, fx = { insight = 4, qi = 0.1 }, tag = c.tag }) end
+			if A and A.echoes and c.echo then table.insert(A.echoes, { id = "e_" .. c.flag, flag = c.flag, places = c.key == "blood" and "town temple war" or "any", line = c.echo.line, title = c.echo.title, text = c.echo.text, fx = { insight = 4, qi = 0.1 }, tag = c.tag }) end
 		end
-		table.insert(ch, { title = cx.freeze.title, desc = cx.freeze.desc, leadsTo = "__return", karma = 0, cross = true, timeout = true, recap = cx.freeze.recap })
+		table.insert(ch, { title = cx.freeze.title, desc = cx.freeze.desc, leadsTo = "__return", karma = 0, cross = true, timeout = true, told = true, recap = cx.freeze.recap })
 		STEPS[cx.id] = { id = cx.id, title = cx.title, branchName = cx.title, location = cx.location, act = anchor and anchor.act, crossroads = true, crossAt = cx.at[1], qte = { seconds = Cx.SECONDS },
 			noLoops = true, noInstants = true, desc = cx.text, logTitle = cx.title, logText = cx.text, choices = ch }
 		for _, f in ipairs(cx.from) do local s = STEPS[f]; if s then s.crossOut = s.crossOut or {}; if not table.find(s.crossOut, cx.id) then table.insert(s.crossOut, cx.id) end end end

@@ -129,7 +129,7 @@ A woman opens the door. She is your age, grey at the temples, with flour on her 
 "I kept it lit," she says, rather crossly, looking you up and down. "You were a long time."]]
 B.rd_human_lampa = [[You stay. You meant to stay a week. The week becomes a season and the season becomes years, and you stop counting.
 
-You mend the roof. You plant beans and persimmons. You fix the gate and then the next gate along, for the neighbours. You lose at dice to children, every evening, very badly, and they shriek with delight and take your copper coins. You argue with her about the chickens.
+You mend the roof. You plant beans and persimmons. You fix the gate and then the next gate along, for the neighbours. You lose at marbles to children, every evening, very badly, and they shriek with delight and keep your best one. You argue with her about the chickens.
 
 You do not cultivate. You simply forget to, most days. There is too much to do.
 
@@ -353,7 +353,7 @@ It is a proper stone. Someone paid for it. They spelled your name right, too, wh
 
 There is a bowl of rice on the step in front of it. This morning's. Still a little warm.
 
-The epitaph is one line, cut deep. It is a thing you said once, drunk, at a feast, to nobody in particular, laughing. You had forgotten saying it. Somebody did not.]]
+The epitaph is one line, cut deep. It is a thing you said once, with your mouth full, at a feast, to nobody in particular, laughing. You had forgotten saying it. Somebody did not.]]
 B.re_grave_wait = [[You wait for whoever brings the rice. You sit behind the pine all night.
 
 She comes at dawn, up the path with a covered basket, slowly, one step at a time. She is very old. Bent nearly double. It takes you a moment to know her: she was the cook, at the sect, all those years ago. You spoke to her perhaps four times.

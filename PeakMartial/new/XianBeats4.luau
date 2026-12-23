@@ -177,7 +177,7 @@ It takes nine years. Nine years of work, all over the province, night and day. H
 
 When it is done his armchair is the still point of the world. The exact centre. Everything turns around it, wars and harvests and the flight of geese, and holds.
 
-He has never once been told. He sits in his armchair by the window with his pipe, grumbling about the price of tobacco.]]
+He has never once been told. He sits in his armchair by the window with his tea, grumbling about the price of coal.]]
 B.rl_mend_endb = [[You move him. You do it kindly, with money, with a better house, with a whole year of patient persuasion, and in the end without his agreement.
 
 He dies of it. Not of anything you did; of being moved, the way old trees die when you dig them up, however carefully. In a much better house, with a garden, two streets over.

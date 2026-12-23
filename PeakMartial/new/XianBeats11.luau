@@ -169,7 +169,7 @@ By midnight the hunters' compound is burning. Every cage is open. Ash-Eye is fre
 And the town itself waits behind its last gate, a thousand people in the dark, holding their breath. A thousand animal eyes are on the gate. And on you. Waiting for the word.]]
 B.bt_p_moon = [[Every full moon you take human shape. And every full moon you do nothing with it.
 
-You climb the hill above Ironveil and sit in the grass and watch the town's lights. Lanterns in windows. A tavern door opening and closing. Children being called in. You never go down.
+You climb the hill above Ironveil and sit in the grass and watch the town's lights. Lanterns in windows. An inn door opening and closing. Children being called in. You never go down.
 
 Once a year, on the longest night, a girl with a bow climbs the hill too. She sits a little way off from you, in the grass, and watches the lights with you. Neither of you speaks. Year after year.
 

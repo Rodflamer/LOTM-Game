@@ -102,14 +102,14 @@ B.hx_master_lie = [[The temple keeps eight forms of the Plum Blossom Fist, carve
 
 You have practised it every night for a year. Your hands have bled from it.
 
-Tonight he is drunk. He has been drinking since the funeral of his own old teacher, three days ago, and he sits on the well-head with the jar in his lap and tears on his face, and he tells you.
+Tonight he has not slept. He has not slept since the funeral of his own old teacher, three days ago, and he sits on the well-head with a cold teapot in his lap and tears on his face, and he tells you.
 
 He made it up. There is no ninth form. There never was. He made it up a year ago, on the spot, because you were so unhappy, and so lost, and you needed somewhere to be going.]]
 B.hx_master_ninth = [[You do not shout at him. You go to the middle of the yard, in the moonlight, and you perform the ninth form for him, all of it, the whole year of it, every bleeding night.
 
-He stops you halfway through. He has gone very still on the well-head, and the jar has slipped out of his lap unnoticed and is rolling across the flagstones.
+He stops you halfway through. He has gone very still on the well-head, and the teapot has slipped out of his lap unnoticed and is rolling across the flagstones.
 
-He is sober now. Completely.
+He is wide awake now. Completely.
 
 "Do that again," he says. "Slower." And he takes paper from his sleeve, and a stub of ink, and his hands are shaking.
 
@@ -225,7 +225,7 @@ B.lx_rich_rob = [[You agree to everything, and smile, and shake her hand, and th
 
 All of it, once. The strongroom, the ledgers, the seed money for the boats. It is a great deal of money. More than you have ever held. You are three provinces away by the time she opens the strongroom door.
 
-You live well, for a while. Good inns. Good wine. A sword with a silver hilt.
+You live well, for a while. Good inns. Good soup. A sword with a silver hilt.
 
 You never find anyone else who turns up. That is the strange thing. You keep looking, for partners, for friends, for anyone you can trust to be where they said they would be when they said they would be there. You never find them. After a while you understand that the only person who ever did was her.]]
 B.lx_rich_poor = [[You will work, you tell her, for nothing. But only until the poor on the wharf are fed. The dockers, the rope-children, the old women who pick over the fish heads. Feed them first, and then we will talk about halves.
@@ -288,7 +288,7 @@ She has missed you. That much is obvious. She puts her nose in your hand, and it
 She cannot be patted, exactly. You try, and your hand goes into cool grey nothing. She does not seem to have noticed. She leans against your leg, and you feel it, or something like it, and she sighs the long sigh of a dog who is home.]]
 B.nv_keeper_what = [[You ask him what he does with it all. He looks embarrassed, as if you have asked something slightly indecent. Then he takes you through to the back.
 
-There is a kiln. A great round brick kiln, old and black and humming with heat, and a potter's wheel beside it, and shelves and shelves of cups. Plain cups, tea cups, wine cups, every shape.
+There is a kiln. A great round brick kiln, old and black and humming with heat, and a potter's wheel beside it, and shelves and shelves of cups. Plain cups, tea cups, egg cups, every shape.
 
 "It has to go somewhere," he says, apologetically.
 

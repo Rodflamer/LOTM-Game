@@ -254,7 +254,7 @@ B.hz_beast_demon_reckon = [[On the champion's night the pit sets you against the
 
 They drag it out in chains: a full-blooded demon, huge, starving, its skin cracked like burned earth. It has been kept in the dark for years. You can smell its hunger from across the sand, and you know that smell. It is yours.
 
-The crowd is mad for it. The benches are packed to the rafters. Pitmaster Ku has bet everything he owns on you.
+The crowd is mad for it. The benches are packed to the rafters. Pitmaster Ku has put everything he owns into tonight, and into you.
 
 The demon in the chains raises its head and looks at you across the sand. And it says, very quietly, so only you can hear it over the roar:
 

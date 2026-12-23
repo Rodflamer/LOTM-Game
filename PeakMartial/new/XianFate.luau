@@ -63,7 +63,7 @@ That night there's a knock. The kid is in the doorway in pyjamas, holding the la
 
 It doesn't splash so much as get swallowed. The river closes over it and carries on like a river.
 
-At home you open the fridge for a beer you don't have. The laptop is on the middle shelf, cold, dripping river water, and on. The fan is running. On the screen a small loading wheel turns, as if it's been waiting for you to get back.]] },
+At home you open the fridge for a sandwich you don't have. The laptop is on the middle shelf, cold, dripping river water, and on. The fan is running. On the screen a small loading wheel turns, as if it's been waiting for you to get back.]] },
 	{ "Burn it. Nobody comes back from fire.", "Ash",
 [[There's an oil drum in the lot behind the building. You build a fire in it with the free newspapers and the box your desk things came in, and you put the laptop in last, and you stand back.
 
@@ -347,7 +347,7 @@ end
 
 -- ══════════════════════════════════════════════ 3. key people come back in other roles
 local CAMEO = {
-	{ "pebble", "A Stone on the Tavern Table", "tavern", [[A tavern at a crossroads, too loud and too warm. Someone sets a small stone down on your table and sits opposite you without asking.
+	{ "pebble", "A Stone on the Table", "tavern", [[A tea house at a crossroads, too loud and too warm. Someone sets a small stone down on your table and sits opposite you without asking.
 
 Pebble. Older, harder, in a courier's plain coat with a sect seal sewn inside the collar where only the right people would look. "Don't say my name," they say quietly. "I'm carrying something to someone, and three people in this room want it."
 

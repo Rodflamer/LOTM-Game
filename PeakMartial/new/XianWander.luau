@@ -100,16 +100,16 @@ place { "bog", "wild", "halfblood_wild_valley", "The Bog of Lost Names",
 		{ "Let her frogs go", "They looked unhappy.", -1, "end" },
 		{ "Ask about the voice in the mist", "She must hear it every day.", 0, "end", { fx = { insight = 2 } } } } } }
 -- ══════════════════════ TOWNS
-place { "gamble", "town", "gambling_den_town", "The Den of Ninety Dice",
-	"The gambling den is built on stilts over a river so that losers can be thrown out the back door. Inside, ninety dice tables run at once, and the air is thick with incense and despair.",
-	look = "Sit down at a table", deep = { "The Table at the Back", "The quiet table at the back has only one player: an old man in a stained robe who never loses. Everyone who sits across from him leaves with empty pockets. He smiles at you and rattles the cup. 'One throw,' he says. 'Your luck against mine. Loser owes the winner one favour.'", {
-		{ "Throw against him", "Your luck against his.", 0, "sp_om", { recap = "You gambled a favour against the old man who never loses." } },
-		{ "Watch him for an hour first", "Nobody never loses. Find out how.", 0, "end", { fx = { insight = 4 } } },
-		{ "Accuse him of cheating, loudly", "In a den like this, an accusation is a fight.", -2, "end", { fight = { name = "The old man who never loses" } } } } },
+place { "gamble", "town", "gambling_den_town", "The House of Ninety Drawers",
+	"The pawnshop is built on stilts over a river, so that people who shout can be put out by the back door. Ninety clerks sit at ninety counters, and there are things in the drawers behind them that nobody ought to be able to leave: a singing voice, somebody's good knee, a Tuesday.",
+	look = "Go up to a counter", deep = { "The Counter at the Back", "The quiet counter at the back has only one clerk: an old man in a stained robe who has never been known to give a fair price. He looks you over, boots first. 'One favour,' he says. 'I'll give you one of mine for one of yours. You won't know what it is until I ask for it. Nor will I.'", {
+		{ "Swap him a favour for a favour", "His hand is very dry.", 0, "sp_om", { recap = "You swapped a favour for a favour with the old clerk at the back of the pawnshop." } },
+		{ "Watch him for an hour first", "Everyone comes away worse off, and thanks him. Find out how.", 0, "end", { fx = { insight = 4 } } },
+		{ "Accuse him of cheating, loudly", "In a shop like this, an accusation is a fight.", -2, "end", { fight = { name = "The old clerk at the back" } } } } },
 	npc = { "the debtor", "Fan the Unlucky", "A young man is being held upside down off the back balcony by two very large people. 'I'll pay!' he keeps shouting. 'I'll pay by Thursday!' It is, someone helpfully tells you, already Friday.", {
 		{ "Pay his debt", "Twelve stones. Ouch.", 6, "end", { fx = { stones = -12 }, flag = "ex_fan_saved" } },
 		{ "Fight the two very large people", "They look slow.", 2, "end", { fight = { name = "Two very large debt collectors" } } },
-		{ "Place a bet on whether they drop him", "Everyone else is.", -4, "end", { fx = { stones = 3 } } } } } }
+		{ "Go through his pockets while he's upside down", "It's mostly falling out anyway.", -4, "end", { fx = { stones = 3 } } } } } }
 place { "mend", "town", "mending_shop_town", "The Shop That Mends Anything",
 	"A sign over a narrow door: WE MEND ANYTHING. Inside, shelves of things waiting to be collected: a cracked sword, a torn kite, a jar labelled 'one marriage, broken', a cage with a sleeping shadow in it.",
 	look = "Read the labels on the shelves", deep = { "Things Left Unclaimed", "Most of the things here were mended and never collected. A doll with a child's name on it. A sword labelled 'for when he comes home from the war'. A letter of apology, sealed, addressed to a person who died forty years ago. The shopkeeper says you can take one, if you promise to deliver it.", {
@@ -255,11 +255,11 @@ place { "north", "road", "northern_road", "The North Road in Snow",
 		{ "Read one of the frozen letters", "Hold it up to the fire.", -2, "end", { fx = { insight = 3 } } },
 		{ "Ask who the letters are for", "Couriers know everyone's business.", 0, "lx_rich_offer" } } } }
 place { "arena", "war", "blood_pit_arena_war", "The Blood Pit",
-	"Soldiers between wars come to the Blood Pit to fight for money. The sand is red. The crowd is drunk. On the board tonight is a name everyone is betting against: 'The Old Drunk'. He is asleep in the corner, snoring.",
-	look = "Go down into the pit", deep = { "Your Name on the Board", "The pit-master looks you over and writes your name on the board, opposite the Old Drunk. The odds are thirty to one against him. He wakes up, scratches, finds his bottle empty, and looks at you with eyes that are not drunk at all.", {
-		{ "Fight the Old Drunk", "Thirty to one. Easy money.", 0, "end", { fight = { name = "The Old Drunk" }, fx = { stones = 8 } } },
-		{ "Bet on the Old Drunk, then throw the fight", "Thirty to one.", -4, "end", { fx = { stones = 12, hp = -15 } } },
-		{ "Buy him a drink instead", "Some fights aren't worth winning.", 2, "sp_om", { recap = "You bought the Old Drunk of the Blood Pit a drink instead of fighting him." } } } },
+	"Soldiers between wars come to the Blood Pit to fight for money. The sand is black. The crowd is hoarse. On the board tonight is a name that makes everyone laugh: 'Old Sleepy'. He is asleep in the corner, snoring.",
+	look = "Go down into the pit", deep = { "Your Name on the Board", "The pit-master looks you over and writes your name on the board, opposite Old Sleepy. Nobody has bothered to stay for it. He wakes up, scratches, finds his soup's gone cold, and looks at you with eyes that are not sleepy at all.", {
+		{ "Fight Old Sleepy", "Easy money.", 0, "end", { fight = { name = "Old Sleepy" }, fx = { stones = 8 } } },
+		{ "Lie down in the first minute, and split the purse with him", "He's thought of it too. He winks.", -4, "end", { fx = { stones = 12, hp = -15 } } },
+		{ "Buy him some hot soup instead", "Some fights aren't worth winning.", 2, "sp_om", { recap = "You bought Old Sleepy of the Blood Pit a bowl of hot soup instead of fighting him." } } } },
 	npc = { "the pit medic", "Doctor Chen of the Pit", "Doctor Chen stitches up losers for free and charges winners double. 'Losers learned something,' she says. 'Winners just got lucky.' She is very good at her job, and very tired of it.", {
 		{ "Let her teach you field stitching", "Useful anywhere.", 2, "end", { fx = { herbs = 2, insight = 1 } } },
 		{ "Ask about Mother Gu", "Healers know healers.", 0, "cs_gu" },

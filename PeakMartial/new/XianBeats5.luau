@@ -40,7 +40,7 @@ B.sd_lan_s1k = [[You hand her over. She does not fight you; she looks at you wit
 
 Her sect pays the bounty without asking any questions. A heavy purse, in an inn yard, from a smiling elder who does not want to know your name. That should bother you. It does not, much, at the time.
 
-Later it will. Much later, in another town, you will hear the true story over a cup of wine: the poisoned master, the elder who did it, the disciple who found out and was hunted for it. You will put down the cup, and not pick it up again.]]
+Later it will. Much later, in another town, you will hear the true story over a cup of tea: the poisoned master, the elder who did it, the disciple who found out and was hunted for it. You will put down the cup, and not pick it up again.]]
 B.sd_lan_s2 = [[Lan Qiu has her proof. She lays it on the table between you at the inn, flattened under her palm: a letter, the paper yellow, the ink brown, in a hand that shakes a little. Her dead master's hand. Written the night he died.
 
 It names the elder who poisoned him. By name, and by the poison, and by the reason.
@@ -176,7 +176,7 @@ You try to explain. You are not him. You never met him. You just took his name.
 They do not care. You can see it in their faces. Forty years they have waited for this. You have his name. You will do.]]
 
 -- The Mountain God's Offering
-B.sd_offering_1 = [[The shrine at the top of the peak is tiny, a stone box no higher than your waist, with a carved face on the front so worn that it is just a suggestion of a face. In front of it, on a stone dish, there is an offering: a peach, a bowl of rice, a cup of wine.
+B.sd_offering_1 = [[The shrine at the top of the peak is tiny, a stone box no higher than your waist, with a carved face on the front so worn that it is just a suggestion of a face. In front of it, on a stone dish, there is an offering: a peach, a bowl of rice, a cup of tea.
 
 The offering has not rotted in a hundred years. The peach is perfect, golden and blushing, still with the bloom on its skin. That tells you everything you need to know.
 
@@ -334,7 +334,7 @@ B.sd_shadow_2 = [[Without a shadow, the world treats you differently, in small w
 
 Dogs bark at you. Mirrors take a moment to decide what to show. Children notice, and stare, and point, and are hushed. Ghosts, on the roads at night, nod at you as one of their own, politely, and you find yourself nodding back.
 
-And your luck is impossible. Dice fall your way every time. Arrows miss. A roof tile that should have split your skull lands a hand's width to the left. You find coins in the street. Doors you need are unlocked.
+And your luck is impossible. Coins land your way up every time. Arrows miss. A roof tile that should have split your skull lands a hand's width to the left. You find coins in the street. Doors you need are unlocked.
 
 You have never been so lucky, or so lonely.]]
 B.sd_shadow_3 = [[You buy someone else's shadow instead. The peddler offers you a choice, and you pick one labelled General Wu, very good condition, one careful owner.
@@ -443,14 +443,14 @@ B.sq_gate_a = [[They built it round you. The doorway where you stood, nine days,
 
 Houses grew up on both sides of it. Then a market. Then an inn, right in the middle, on the spot where you stood, called the Nine Days. Both old armies drink there, the grandsons and granddaughters, and argue about history, and sometimes fight, and mostly just drink.
 
-Tonight, when you come in out of the rain, somebody has drawn a line down the middle of the bar. In chalk, carefully, all the way along. One army's people on one side, the other's on the other.
+Tonight, when you come in out of the rain, somebody has drawn a line down the middle of the room. In chalk, carefully, all the way along. One army's people on one side, the other's on the other.
 
 The room has gone quiet. Everyone is looking at the line, and then at you.]]
-B.sq_gate_o1 = [[You sit on the line. You take a stool and put it right on the chalk, in the middle of the bar, and order a drink.
+B.sq_gate_o1 = [[You sit on the line. You take a stool and put it right on the chalk, in the middle of the room, and order soup.
 
 Nobody says anything. Nobody moves.
 
-You do it again the next evening. And the next. Every evening, for a month, the same stool, the same drink, right on the line.
+You do it again the next evening. And the next. Every evening, for a month, the same stool, the same soup, right on the line.
 
 Until it is simply where you sit. Nobody remembers what the line was for. People say, meet me by the stranger. People say, the seat on the line.]]
 B.sq_gate_o2 = [[You rub it out. You lick your thumb and lean over and rub out a length of the chalk, a hand's width, and sit down in the gap.
@@ -460,7 +460,7 @@ Someone draws it again, the next night. Someone else, from the other side, rubs 
 By the end of the week it is a game. There are rules. There is scoring: points for a clean line, points for a clean rub. By the end of the month there is a league, and a trophy, and the two old armies are playing each other on Tuesdays.]]
 B.sq_gate_o3 = [[You draw a second line. You take the chalk and draw another one, across the first, from the door to the fireplace.
 
-Now there are four sides. The bar is cut into quarters.
+Now there are four sides. The room is cut into quarters.
 
 Nobody can remember which side they were on. People stand up and sit down and look at the lines and argue about which quarter is whose. Friends find they are in different quarters. Old enemies find themselves sharing one.
 

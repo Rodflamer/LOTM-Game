@@ -229,12 +229,12 @@ arc { id = "cs_qing", title = "The Ferryman Who Drowned", loc = "ninefold_ferry_
 arc { id = "cs_mo", title = "The Exiled Prince", loc = "hungry_keep_war", nodes = {
 	{ "start", "The Exiled Prince", "", desc = "A demon prince exiled by his brother, who laughs at everything, including his own death.",
 		route = function(G) if dead(G, "mo") then return nil end; if G.path == "demon" then return "cs_mo_envoy" end; return "cs_mo_wall" end },
-	{ "wall", "Bread Over the Wall", "The Exiled Prince of the Hungry Keep throws bread over his own walls to the children of the army besieging him. His brother's army. 'They're hungry,' says Mo Han, shrugging, when you ask. 'I'm hungry too. But I'm a prince. I'm used to disappointment.'\n\nHe offers you some bread. Then wine. Then, by the end of the evening, a job.",
+	{ "wall", "Bread Over the Wall", "The Exiled Prince of the Hungry Keep throws bread over his own walls to the children of the army besieging him. His brother's army. 'They're hungry,' says Mo Han, shrugging, when you ask. 'I'm hungry too. But I'm a prince. I'm used to disappointment.'\n\nHe offers you some bread. Then tea. Then, by the end of the evening, a job.",
 		choices = {
 			{ "Take his job: get him out of here alive", "A prince who feeds the enemy's children is worth saving.", 6, "brother", { flag = "cs_mo_friend", recap = "You took a job from Mo Han, the exiled prince of the Hungry Keep." } },
 			{ "Sell him to his brother", "The besiegers will pay a fortune for him.", -10, "end", { flag = "cs_mo_sold", fx = { stones = 20 }, recap = "You sold the exiled prince Mo Han to his brother." } },
 			{ "Kill him and take his signet", "A dead prince's ring opens many doors.", -12, "dead", { fight = { name = "Mo Han, the exiled prince", realm = 1 } } } } },
-	{ "envoy", "A Prince Begs Sanctuary", "A demon in a ragged prince's coat comes down your catacomb steps with his hands up and a bottle of wine in each. 'Mo Han,' he says. 'Exiled. Hunted. Sober, unfortunately. I've heard your cult takes in strays. I'm the strayest thing you'll ever see.'",
+	{ "envoy", "A Prince Begs Sanctuary", "A demon in a ragged prince's coat comes down your catacomb steps with his hands up and a peach in each. 'Mo Han,' he says. 'Exiled. Hunted. Down to my last two peaches. I've heard your cult takes in strays. I'm the strayest thing you'll ever see.'",
 		choices = {
 			{ "Shelter him", "Strays are welcome here.", 6, "brother", { flag = "cs_mo_friend", recap = "You gave sanctuary to Mo Han, the exiled demon prince." } },
 			{ "Make him swear to your cult first", "Nothing is free. Not even sanctuary.", -2, "brother", { flag = "cs_mo_sworn" } },

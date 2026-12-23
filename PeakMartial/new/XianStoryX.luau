@@ -36,7 +36,7 @@ local L = {
 	cave = { { "Breathe the deep Qi", "Cold, thick, very old.", "qi", 7 }, { "Mine the spirit vein", "It pulses when you hit it.", "stones", 6 }, { "Go without light", "Your skin learns to see.", "insight", 5 }, { "Fight what crawls", "Something always crawls.", "mastery", 6 }, { "Endure the cold springs", "Count to a thousand. Again.", "hp", 5 } },
 }
 local PLACE = {}
-for kind, words in pairs({ town = "town inn market shop outpost village city docks ferry waystation wayhouse camp lanqiao court_ mortal_world", temple = "temple peak shrine monast bell_ cairn", wild = "outskirts valley wild forest territor basin", ruin = "ruin abandoned cursed formation waystone", war = "war battle siege border", throne = "throne", archive = "archive archivist library reliquary vault observatory kept_voices", road = "road caravan pilgrim dune desert", cave = "cave shaft ravine abyss", between = "_between summoning seam_of veil_of unspent echo_sanctum stilled_hours world_spanning memory_deeps" }) do          -- part 41: between = the gray place
+for kind, words in pairs({ town = "town inn market shop outpost village city docks ferry waystation wayhouse camp lanqiao court_ mortal_world", temple = "temple peak shrine monast bell_ cairn", wild = "outskirts valley wild forest territor basin", ruin = "ruin abandoned cursed formation", war = "war battle siege border", throne = "throne", archive = "archive archivist library reliquary vault observatory kept_voices", road = "road caravan pilgrim dune desert waystone throne_road", cave = "cave shaft ravine abyss", between = "_between summoning seam_of veil_of unspent echo_sanctum stilled_hours world_spanning memory_deeps" }) do          -- part 41: between = the gray place
 	for w in words:gmatch("%S+") do table.insert(PLACE, { w, kind }) end
 end
 table.sort(PLACE, function(a, b) if #a[1] ~= #b[1] then return #a[1] > #b[1] end return a[1] < b[1] end)          -- part 41: longest word first, so the match never depends on table order
@@ -153,13 +153,13 @@ function X.instants(G, step)
 	local have = #out
 	if step.way and not step.road and not tostring(step.id):match("^fd_") and step.id ~= "rd_go" then pcall(function() for _, i in ipairs(require(RS:WaitForChild("XianSpots", 10)).onTheWay(G, step)) do add(i) end end) end          -- part 61: on a journey there is time to think
 	if step.noInstants or step.id == "pregame" or step.location == "void" or step.location == "real_world" then return out end
-	do local sok, here = pcall(function() return require(RS:WaitForChild("XianSense", 10)).here(G, step, X.kind(G), tostring(step.id):match("^pm_rest_") and "quiet" or X.herePlace(step.location)) end)          -- part 57: things that belong in this place, each once in a life
+	do local sok, here = pcall(function() return require(RS:WaitForChild("XianSense", 10)).here(G, step, X.kind(G), (tostring(step.id):match("^pm_rest_") or tostring(step.id):match("^hz_")) and "quiet" or X.herePlace(step.location)) end)          -- part 57: things that belong in this place, each once in a life
 		if sok then for _, i in ipairs(here) do add(i) end else warn("XianSense.here: " .. tostring(here)) end end
 	return out
 end
 -- echoes: up to two of your earlier deeds notice you in this chapter (each once per life)
 function X.echoesOf(G, step)
-	if step.arcTitle or step.location == "void" or step.location == "real_world" or not X.arcs then return {} end
+	if step.arcTitle or step.fate or step.location == "void" or step.location == "real_world" or not X.arcs then return {} end
 	G.echoSeen = G.echoSeen or {}
 	local kind, out = X.place(step.location), {}
 	for _, e in ipairs(X.arcs.echoes or {}) do if G.echoSeen[e.id] == step.id then table.insert(out, e) end end
@@ -347,8 +347,8 @@ end
 --     addLog,addLogEntry,saveG,recalcMult,recalcHp,updateArt,updateSidebar,doBreakthrough,getXianRevealText,corner,stroke,lbl,tw,MAJOR_REALMS
 -- part 51: the five beats of a saga's act, and what it cost, are read in one go
 -- part 61: under the hill, from the first level to the last ring, nothing cuts in
-local TIGHT = {}; for w in ("northern_level_one northern_camp_notes northern_camp_investigation northern_threat_response northern_level_two northern_amplification northern_level_three_entrance northern_shuren_dialogue northern_shuren_counter northern_shuren_alternative northern_standoff northern_confrontation northern_resolution mechanism_chamber mechanism_last_moment mechanism_deactivation ninth_thread_activation unified_field_moment after_the_ninth shuren_after"):gmatch("%S+") do TIGHT[w] = true end
-function X.midAct(id) return TIGHT[id] == true or tostring(id):match("^dp_%w+_%d+[abcx]%d?$") ~= nil end
+local TIGHT = {}; for w in ("crossroads_meeting crossroads_meeting_good crossroads_meeting_evil throne_road_decision throne_road_alliance throne_road_solo throne_road_neutral throne_gate throne_gate_vision throne_interior warden_speaks warden_questions throne_revelation throne_repair_path throne_council_path throne_deliberation northern_level_one northern_camp_notes northern_camp_investigation northern_threat_response northern_level_two northern_amplification northern_level_three_entrance northern_shuren_dialogue northern_shuren_counter northern_shuren_alternative northern_standoff northern_confrontation northern_resolution mechanism_chamber mechanism_last_moment mechanism_deactivation ninth_thread_activation unified_field_moment after_the_ninth shuren_after"):gmatch("%S+") do TIGHT[w] = true end
+function X.midAct(id) return TIGHT[id] == true or tostring(id):match("^cx[wtfx]_") ~= nil or tostring(id):match("^dp_%w+_%d+[abcx]%d?$") ~= nil end
 local running
 local function txt(par, s, size, col, font)
 	local t = Instance.new("TextLabel"); t.BackgroundTransparency = 1; t.Size = UDim2.new(1, 0, 0, 0); t.AutomaticSize = Enum.AutomaticSize.Y; t.TextWrapped = true

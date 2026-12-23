@@ -250,9 +250,9 @@ General Hao is fighting because his mother's village was burned. General Ren is 
 		"Make them read each other's lists aloud", "Hao gets as far as the ninth name. It is a cousin. It is on both papers.",
 		"Tell them that whoever attacks first answers to you", "They bow. The war goes on, politely, in places you are not looking.",
 		"Take the hate out, and leave the grief", "It is delicate work, like drawing a barb. They sit there with only the sadness left, and find it is the same one." },
-	{ "What Soldiers Do After", [[Peace is not popular in the taverns. You had not thought of that. There are eleven thousand people with one trade and no work.
+	{ "What Soldiers Do After", [[Peace is not popular in the eating houses. You had not thought of that. There are eleven thousand people with one trade and no work.
 
-A one-eared sergeant buys you a drink. She has trained boys to die since she was nineteen. "I'm not complaining," she says. "But I wake up at the fourth bell and stand by the bed, and there's nothing to be brave about."
+A one-eared sergeant buys you a bowl of noodles. She has trained boys to die since she was nineteen. "I'm not complaining," she says. "But I wake up at the fourth bell and stand by the bed, and there's nothing to be brave about."
 
 Outside, some of her men have started robbing carts.]],
 		"Give her something to build", "A bridge, to start with. By spring she is shouting at masons, and sleeping until the sixth bell.",

@@ -342,7 +342,7 @@ function M.tree(t, id, tag) return build(t, id, tag or "bond") end
 
 local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i)) % 2147483647 end return h end
 -- what this chapter shows: its own written spots, or one place to walk to (two in a hub), and now and then a thought. Each belongs to the chapter where you first saw it.
-M.MOVED = { ironveil_elder = true, shaft_descent = true, crossroads = true, crossroads_meeting = true, throne_road_alliance = true, throne_road_solo = true, throne_road_neutral = true, world_aftermath_1 = true, world_aftermath_2 = true, world_crisis_1 = true, council_assembly = true, council_assembly_2 = true, unknown_cultivator = true, unknown_cultivator_2 = true }
+M.MOVED = { demon_market_interaction = true, demon_market_result = true, physique_demon_core = true, world_crisis_1 = true, ironveil_elder = true, shaft_descent = true, crossroads = true, crossroads_meeting = true, throne_road_alliance = true, throne_road_solo = true, throne_road_neutral = true, world_aftermath_1 = true, world_aftermath_2 = true, world_crisis_1 = true, council_assembly = true, council_assembly_2 = true, unknown_cultivator = true, unknown_cultivator_2 = true }
 function M.here(G, step, place, calm)
 	local seen = G.flags.hereSeen
 	local out = {}
@@ -355,7 +355,7 @@ function M.here(G, step, place, calm)
 	local function take(l) for j = 0, #l - 1 do local x = l[(h + j) % #l + 1]; if not seen[x.id] and (not x.when or x.when(G)) then seen[x.id] = step.id; table.insert(out, x); return true end end return false end
 	if M.MOVED[tostring(step.id)] or tostring(step.id):match("^dp_") then if h % 2 == 0 then take(thoughts) end; return out end          -- part 61: the scene has gone somewhere else than the place it is filed under
 	if own then if h % 2 == 0 then take(thoughts) end; return out end
-	if tostring(step.id):match("^bt_") then take(thoughts); return out end          -- a wolf's own chapters: nobody sells a wolf a sword
+	if tostring(step.id):match("^bt_") or tostring(step.id):match("^hz_") or step.fate then take(thoughts); return out end          -- a wolf's own chapters: nobody sells a wolf a sword
 	if step.isHub then take(places); take(places); take(thoughts)
 	elseif h % 3 == 0 then take(thoughts)
 	else take(places) end

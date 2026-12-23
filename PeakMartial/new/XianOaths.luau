@@ -82,7 +82,7 @@ He hasn't noticed. He's looking at faces.]],
 	{ "Hold your breath, and go and tell him about the ditch", "He looks at you as if you were mad. Then he looks at the mist, and puts down the lantern, and runs. You walk off the field with your lungs bursting. The wind gets up at about noon. You stop to watch it go over.", 8 },
 	{ "Open your hands, and walk it all down to the river", "It comes along with you like geese. It takes the whole morning. At the river it goes out over the water by itself, and it's a long time going, and all the reeds bow. You've still got your own spoonful. You had been a bit worried about it.", 7, { insight = 3 } },
 	{ "Breathe in", "There's such a lot of it. It's nine hundred breakfasts, and songs, and somebody's bad knee. You're full to the brim. Down by the ditch the boy has stopped, and is turning round and round on the spot with his lantern, as if somebody had just stopped calling him.", -20, { qi = 1, story = 0.015 } } },
-{ "chair", { "throne" }, "Three Names", [[The minister has soft shoes and a list. She's giving you the good tea.
+{ "chair", { "throne", "town" }, "Three Names", [[The minister has soft shoes and a list. She's giving you the good tea.
 
 "The Treasury," she says, "has pills that it doesn't know what to do with. They were made for an emperor who died before he could be fed them. They'd put a sect elder on her back for a week. I'd think that you could manage them." There are nine, in a box with a silk lining, and even with the lid on they make your teeth hum.
 
@@ -230,7 +230,7 @@ He smells worse than you remembered. It's started to rain. There's only room und
 	{ "Cut the pie in half", "He eats his half in one go, and then he eats some of yours. He takes the whole of the dry place. You sleep sitting up with your feet out in the wet, and his chin on your knee. In the morning he's gone. There's a dent in the leaves. You find that you're quite sure he knows where he is.", 8, { body = 1 } },
 	{ "Give him all of it, and tell him about her", "He's deaf, of course. You tell him anyway: about the hut, and the cough, and how she'd asked everybody. He watches your mouth. About halfway through he lies down across your feet with a groan, and he's heavy, and warm, and the smell's something you could get used to.", 10, { hp = 1, insight = 2 } },
 	{ "Shout until he goes away", "He's deaf, so it takes a while. It's the arms he understands in the end. He goes off a little way, and looks back, in case he'd had it wrong. It's a very good pie.", -10, { hp = 1 } } } },
-{ "stone", { "ruin" }, "The caretaker who isn't alive", "Plant a peach stone where there's water, and somebody to look at it", { "He Has Swept Here for Six Hundred Years", [[The caretaker's sweeping the courtyard. The leaves blow straight through him, and he sweeps them anyway.
+{ "stone", { "ruin", "temple" }, "The caretaker who isn't alive", "Plant a peach stone where there's water, and somebody to look at it", { "He Has Swept Here for Six Hundred Years", [[The caretaker's sweeping the courtyard. The leaves blow straight through him, and he sweeps them anyway.
 
 "There was a peach tree," he says. "Just there. You'd have liked it. It wasn't special. It was only that people would stop." He leans his broom on nothing. "I saved the last stone. I've been trying to plant it for six hundred years, and I can't pick up a spade."
 
@@ -293,7 +293,7 @@ It's in your hand. You've got your thumb in it. The ferryman has just turned rou
 	{ "Take out your thumb, and shut it, and give it to him", "It's one of the worst things you've ever done. The boy looks at the book, and then up at you, with real awe. \"Nobody's *ever*,\" he says. He's half a mile off when he turns round. He cups his hands. \"IT WAS THE AUNT!\" shouts the boy.", 7, { insight = 5 } },
 	{ "Give it to him, and walk back with him to put it on the shelf", "It's four days. You don't ask, and he doesn't tell you, though you can see that it's killing him. She's on the desk. She unwraps the scarf, and runs a finger along to the empty place, and in it goes. \"Well!\" says the night librarian. Then she looks down the corridor both ways, and takes it out again. \"Two pages,\" she says. \"I'll hold the lamp.\"", 10, { insight = 4, story = 0.003 } },
 	{ "\"I'll just finish the chapter\"", "It was the aunt. You close it with a sigh, and hold it out, and there's no boy. There's a slip of paper on the wall, with a stone on it, and a stamp. He's got four other places to be. You find that it's just as good a book the second time, and that you don't enjoy it.", -4, { insight = 2 } } } },
-{ "birthday", { "throne" }, "The Ninth Prince, aged seven", "Come to his birthday", { "The Ninth Prince Has a List", [[Somebody's under the table. You find out because he ties your boots together.
+{ "birthday", { "throne", "town" }, "The Ninth Prince, aged seven", "Come to his birthday", { "The Ninth Prince Has a List", [[Somebody's under the table. You find out because he ties your boots together.
 
 He's seven, and he's wearing more gold than a temple, and he's the Ninth Prince. "You're supposed to fall over," he says, crossly. "They all fall over on purpose. It isn't the same."
 
@@ -380,7 +380,7 @@ end
 local function kindOf(loc) local ok, k = pcall(function() return require(RS.XianScene).kind(loc) end); return ok and k or nil end
 local function fits(G, st)
 	if type(st) ~= "table" or st.opening or st.way or st.ending or st.arcTitle or st.crossroads or st.isHub or st.npc or st.life or st.skipDetour or st.arrival or st.returning or st.wound or st.gateAct or st.isVariantNode or st.badEnding or st.wlTrain then return false end
-	for _, x in ipairs({ st.location or "void", F(G).storyLocation or st.location }) do local l = tostring(x); if l == "void" or l == "real_world" or l == "within" or l == "white_room" or l:find("sealed_throne_int", 1, true) or l:find("memory", 1, true) or l:find("prison", 1, true) then return false end end
+	for _, x in ipairs({ st.location or "void", F(G).storyLocation or st.location }) do local l = tostring(x); if l == "void" or l == "real_world" or l == "within" or l == "white_room" or l:find("sealed_throne", 1, true) or l:find("memory", 1, true) or l:find("prison", 1, true) then return false end end
 	return true
 end
 local function first(G, list, kind) for _, t in ipairs(list) do if not F(G)["oa_" .. t[1]] and table.find(t[2], kind) then return t[1] end end end

@@ -13,7 +13,7 @@ Then, one winter morning, Elder Qing stops in front of your broom. The Master of
 "You," he says. "You've been very good, all these years. Come with me to the well."]]
 B.hm_trial = [[Once a year, servants may test for the outer sect. One chance. You stand in the great hall and ring the Azure Bell with your Qi: a pure note means talent, and a robe, and a future. A cracked note means the kitchens, forever.
 
-The inner disciples watch from the gallery above, in blue silk, eating sweets. They bet on the servants like dogs at a fight.
+The inner disciples watch from the gallery above, in blue silk, eating sweets. They have given the servants numbers, so as not to have to learn the names.
 
 The night before your trial, someone knocks on the servants' hall door. A young lord of the inner sect, handsome, bored, with jade at his belt. Gu Han.
 
@@ -292,7 +292,7 @@ The Loom shudders, the whole hall of it. And then another thread slips. And anot
 
 Fate is coming undone.
 
-In the town below, a fortune-teller screams and throws her cards in the river. A gambler wins nine times in a row, and then loses everything, and laughs. A man who was always going to be a coward runs into a burning house, and comes out carrying a child, and does not know why.
+In the town below, a fortune-teller screams and throws her cards in the river. A woman finds nine coins in a row, and then a hole in her pocket, and laughs. A man who was always going to be a coward runs into a burning house, and comes out carrying a child, and does not know why.
 
 Sang Yu, on her bed in the corner, dying, laughs too.
 

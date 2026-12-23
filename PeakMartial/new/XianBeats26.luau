@@ -293,7 +293,7 @@ They're kind to each other. They're rather brisk about it. If somebody starts to
 
 Kessen's mended four of the chairs. He did it on the first night, and he hasn't looked at one since. He goes from the door to the window, and he comes back. He'll answer, if you speak to him. You've only got to say it twice.
 
-You've some time. It isn't a lot. There's a man at the end of the bar with a slate, and he's taking bets on nothing at all; he's only counting how often Kessen goes to the window.]]
+You've some time. It isn't a lot. There's a man at the end of the counter with a slate, and he isn't adding anything up; he's only counting how often Kessen goes to the window.]]
 
 B.a24_baifeng_read = [[She's got herself into the corner behind the stove. She's put a cushion against each ear.
 

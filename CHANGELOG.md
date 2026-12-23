@@ -22,6 +22,34 @@ Rules:
 
 ---
 
+## 2026-12-23  v28 part 71: mixed-blood endings, plot holes, choices that fit (place v950)
+
+### Added
+- The 52 mixed-blood endings are real last chapters now, each with its own final choice that belongs to that road (new XianEndsC, XianEndsC2).
+
+### Bugs
+- Coming back from a side road could make a decision for you (the demon seed was swallowed by itself). Nobody pulls you away in the middle of a decision any more (XianSide).
+- The demon market story ran out of order: you left, then were still there. It now happens in one night, and nothing says "if you bought" (new XianBeats37, XianStory).
+- "Alone on the road" scenes, rumours in empty places and side roads cut into the walk to the Throne with your companions. They stay out until you are through the gate (XianStoryX, XianBraid, XianCross).
+- A choice at a crossroads no longer tells you the scene before you read it (XianCross).
+- The Throne road is a road again, not a palace room (XianStoryX, XianSpots).
+
+### Polish
+- The mixed-road crossroads chapters (three winds, blood, sworn kin) are rewritten (XianBeats37).
+- General realm choices fit any scene now instead of always ending a quarrel (XianRealms).
+- Alcohol, gambling and execution wording is out of the story text I swept (several scripts).
+- Two temptations that wanted a palace, and one promise that wanted a ruin, can turn up in more places, because the walk to the Throne is closed to them now (XianOaths).
+
+### Checked
+- All offline suites and dead_check pass. The promise suite failed after the Throne road change and passes after the fix.
+- Live on test saves: 52 of 52 mixed-blood endings opened, and 25 bot lives of 12 to 28 chapters with no faults. Seven of those lives were read through in full, one more in part.
+- The last promise fix (the peach stone) was made while the final lives were running, so it is checked offline only.
+
+### Watch out
+- Old saves are not touched. No save data changed.
+
+---
+
 ## 2026-12-23  v28 part 70: 49 endings as real last chapters (place v944)
 
 ### Polish

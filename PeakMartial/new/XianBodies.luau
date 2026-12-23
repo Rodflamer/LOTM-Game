@@ -78,7 +78,7 @@ It is the distilled venom of every snake that ever bowed to that king. One drop 
 			{ "relic", "Forty Nights in the Weeping Marsh", [[The Weeping Marsh breathes out a yellow fog at dusk that kills birds in flight. The old poison masters used to send their best student to sleep in it for forty nights. Most came back. Some came back changed.
 
 There is a ring of stones at the marsh's heart where they slept. The fog is already rising.]], "forty nights of the marsh's breath" },
-			{ "insight", "Nothing Tastes Bitter Any More", [[You have been bitten, cut with green-edged knives, served wine that was not wine, and walked through the rot of three plagues. Your body kept a note of every one.
+			{ "insight", "Nothing Tastes Bitter Any More", [[You have been bitten, cut with green-edged knives, served tea that was not tea, and walked through the rot of three plagues. Your body kept a note of every one.
 
 Tonight, when a snake strikes you on the road, you feel the venom go in and you are not afraid of it. You are curious. You could let it in all the way. You could let all of them in.]] },
 		} },

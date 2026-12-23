@@ -3021,10 +3021,10 @@ S.demon_market_interaction = {
 	nextStep="demon_market_result",
 	location="demon_market", loops={},
 	choices={
-		{title="Buy the Demon Core Seed — pay the karma price.",desc="Massive power, at a cost.",major=true,karma=-25,leadsTo="demon_market_result",flag="dm_bought_seed"},
-		{title="Decline the seed. Browse for other wares.",desc="Safer.",karma=0,leadsTo="demon_market_result",flag="dm_declined_seed"},
-		{title="Attempt to steal it.",desc="High risk. They will know.",major=true,karma=-20,leadsTo="demon_market_result",flag="dm_stole_seed"},
-		{title="Leave the market immediately.",desc="This was a mistake.",karma=8,leadsTo="crossroads",flag="dm_left"},
+		{title="Swallow the seed, and be a slightly worse person.",desc="You were listening to the second bit. You do it anyway.",major=true,karma=-25,leadsTo="demon_market_result",flag="dm_bought_seed"},
+		{title="Shut the box, and give it him back.",desc="\"Very wise,\" he says. He doesn't seem at all put out. You'd have liked it better if he had.",karma=0,leadsTo="demon_market_result",flag="dm_declined_seed"},
+		{title="Palm the seed, and hand him back an empty box.",desc="He doesn't open it. He weighs it in his hand, and looks at you, and puts it on the shelf. All the way to the stairs you can feel the thing knocking about in your sleeve. By the top step there's a hole in the sleeve, and nothing in it.",major=true,karma=-20,leadsTo="demon_market_result",flag="dm_stole_seed"},
+		{title="Turn round, and go straight back up the stairs.",desc="You don't run. You take them two at a time, that's all, and you don't touch the wall.",karma=8,leadsTo="crossroads",flag="dm_left"},
 	}
 }
 
@@ -3036,8 +3036,8 @@ S.demon_market_result = {
 	nextStep="crossroads",
 	location="demon_market", loops={},
 	choices={
-		{title="'That was either the best or worst decision I have made.'",desc="Honest.",karma=0,leadsTo="crossroads",flag="dm_honest_exit"},
-		{title="'I should not have gone there.'",desc="Regret.",karma=5,leadsTo="crossroads",flag="dm_regret"},
+		{title="Say it to the well: \"That was the best thing I've ever done, or the worst.\"",desc="The well doesn't say which. It says WORST, a bit, but that's only the echo.",karma=0,leadsTo="crossroads",flag="dm_honest_exit"},
+		{title="Drop the card down the well, and go",desc="You don't hear it land. When you put your hand in your pocket, an hour later, it's there.",karma=5,leadsTo="crossroads",flag="dm_regret"},
 	}
 }
 
@@ -3175,8 +3175,8 @@ S.physique_demon_core = {
 	nextStep="demon_market_result",
 	location="demon_market", loops={},
 	choices={
-		{title="Accept this. Adapt your cultivation approach accordingly.",karma=-3,desc="Play to the advantage.",major=true,leadsTo="demon_market_result",flag="pdc_accepted"},
-		{title="Try to expel the seed before it integrates further.",desc="It resists. Painful.",karma=2,leadsTo="demon_market_result",flag="pdc_rejected"},
+		{title="Let it stay.",karma=-3,desc="You breathe out, and it breathes in. You'll do your training after dark from now on, and keep away from bells.",major=true,leadsTo="demon_market_result",flag="pdc_accepted"},
+		{title="Cough it up, quickly.",desc="It does bite. You get most of it out, into a bucket that he seems to keep for that. The root doesn't come.",karma=2,leadsTo="demon_market_result",flag="pdc_rejected"},
 	}
 }
 

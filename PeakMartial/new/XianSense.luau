@@ -117,7 +117,7 @@ none = {
 	i("pn3", "Sit down and breathe, root or no root", "They all said that you couldn't.", "In for eight. It comes in thin, and it comes in from nowhere special, and it stays. You don't tell anybody. You just do it again tomorrow.", { qi = 0.4 }, "control") },
 }
 -- scenes in which nobody stops for a bun
-local TENSE = { "chained", "in a cage", "the cage", "bound to", "blade at", "sword at your", "arrow", "ambush", "is dying", "are dying", "screams", "screaming", "you run", "is on fire", "burning", "attacks", "lunges", "charges at", "your blood", "funeral", "is dead", "are dead", "corpse", "body lies" }
+local TENSE = { "chained", "in a cage", "the cage", "bound to", "blade at", "sword at your", "arrow", "ambush", "is dying", "are dying", "screams", "screaming", "you run", "is on fire", "burning", "attacks", "lunges", "charges at", "your blood", "funeral", "is dead", "are dead", "corpse", "body lies", "what do you do?", "its side is torn" }
 local SEALED = { archivists_threshold = true, threshold_between = false }
 function M.calm(step)
 	if step._calm == nil then
@@ -161,6 +161,11 @@ M.HOW = {          -- how you walk a road, when there is only the one. True in a
 	{ { "Go gently", "There's no hurry in the world that is worth treading on somebody.", 3 }, { "Go on, and keep your word", "You said that you would. It turns out that is most of it.", 3 }, { "Go on, and look after whoever is with you", "Even if, just now, that is only you.", 4 }, { "Go on, and hope for the best of people", "You've been wrong before. You'd rather be wrong this way.", 4 }, { "Stop, and say thank you to somebody first", "It takes a moment. It changes the next hour.", 4 }, { "Go on, and leave things better than you found them", "By an inch, if that's all there is.", 3 } },
 	{ { "Take a breath, and think it through", "In for eight. Then you know what to do. You did before, as well.", 0 }, { "Go on, and keep your eyes open", "Whatever this is, you mean to see it coming.", 0 }, { "Say nothing, and go on", "You will know what you think when you've finished thinking it.", 0 }, { "Go slowly", "You have rushed at enough things in two lives.", 0 }, { "Get it over with", "It won't look any better from here tomorrow.", 0 }, { "Go on, and trust your hands", "They have learned more than you have.", 0 } },
 	{ { "Go on, and trust nobody", "It's lonely. It's worked so far.", -2 }, { "Go on, and remember who owes you", "You've a good memory for that kind of thing.", -3 }, { "Go on, and let them be afraid of you", "It saves such a lot of talking.", -4 }, { "Go on, whatever it costs", "And whoever it costs. You notice that you thought that.", -4 }, { "Go on, and let nobody see what you feel", "They would only use it.", -1 }, { "Go on, thinking of yourself first", "Somebody has to. Nobody else has offered.", -3 } },
+}
+M.SAY = {          -- part 71: the same, when somebody is waiting for an answer
+	{ { "Say that you don't know, because you don't", "It's out before you can make it sound better. Oddly enough, it helps.", 3 }, { "Let somebody else have the last word", "It doesn't cost you anything. It looks as though they needed it.", 4 }, { "Say something kind, and leave it there", "It isn't an answer. It gets a better look than an answer would have.", 4 } },
+	{ { "Say nothing, and see what fills the gap", "Something always does. It's usually the true thing.", 0 }, { "Think about it for longer than is polite", "You get there in the end. The silence has a cough in it by then.", 0 }, { "Only nod", "It can mean almost anything. You leave it to do that.", 0 } },
+	{ { "Say as little as you can get away with", "It comes to three words. Two of them were spare.", -1 }, { "Answer a different question", "You do it so smoothly that you nearly miss it yourself.", -2 }, { "Smile, and keep it to yourself", "It'll be worth more later. Things that you haven't said generally are.", -2 } },
 }
 local TONEFX = { { insight = 1 }, { insight = 2 }, { qi = 0.05 } }
 local function padded(c) return c.filler or c.added or c.mixed or c.woven end
@@ -208,7 +213,7 @@ function M.sweep(STEPS)
 					local h, sib = hash(tostring(id)), real[1]
 					local start = n == 1 and 0 or 1
 					for t = n + 1, 3 do
-						local tone = ((h + t) % 3) + 1; local l = M.HOW[tone]; local e = l[(h // 3 + t) % #l + 1]
+						local tone = ((h + t) % 3) + 1; local l = (tostring(sib.title):match("^[\"']") and M.SAY or M.HOW)[tone]; local e = l[(h // 3 + t) % #l + 1]
 						table.insert(keep, { title = e[1], desc = e[2], recap = e[2], karma = e[3], fx = table.clone(TONEFX[tone]), leadsTo = to, how = true, flag = sib.flag, req = sib.req, lockFlag = sib.lockFlag, locksOut = sib.locksOut, major = sib.major, fight = sib.fight, npc = sib.npc })
 						put += 1
 					end

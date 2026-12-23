@@ -107,7 +107,7 @@ You put on real shoes and walk to the corner store, because adults buy groceries
 It's dark by the time you come back up the stairs with the bag.]],
 choices = {
 	{ title = "Rice, eggs, and a bag of oranges. Adult food.", desc = "Vitamins. You are turning your life around.", karma = 0, leadsTo = "pm_pro_doorway", flag = "pro_groceries" },
-	{ title = "Rice, eggs, and one lottery ticket. Balance.", desc = "It's not gambling if it's only two dollars. That's the rule.", karma = 0, leadsTo = "pm_pro_doorway", flag = "pro_lottery" },
+	{ title = "Rice, eggs, and one very fancy chocolate bar. Balance.", desc = "It's not a waste if it's only two dollars. That's the rule.", karma = 0, leadsTo = "pm_pro_doorway", flag = "pro_lottery" },
 	{ title = "Nothing. Walk the long way home to think.", desc = "Being responsible is easier when you don't go into shops.", karma = 0, leadsTo = "pm_pro_doorway", flag = "pro_long_walk" },
 } },
 pm_pro_doorway = { title = "Someone Is Home", desc = "You open your door. Someone is already inside.", location = "real_world",
@@ -143,7 +143,7 @@ choices = {
 	{ title = "\"Am I dead?\"", desc = "\"Yes,\" says the voice. \"Quite thoroughly. I am sorry.\"", karma = 0, leadsTo = "meet_xian", flag = "pro_asked_dead" },
 	{ title = "\"You were IN MY APARTMENT.\"", desc = "\"I was. The doorknob was not my idea. But I accept the blame.\"", karma = 0, leadsTo = "meet_xian", flag = "pro_blamed" },
 	{ title = "\"I got the refund. I was being responsible.\"", desc = "\"I know,\" it says. \"That is partly why I came.\"", karma = 0, leadsTo = "meet_xian", flag = "pro_was_responsible" },
-	{ title = "Check whether you still have the lottery ticket.", desc = "You don't. It was probably a winner. It definitely wasn't.", karma = 0, leadsTo = "meet_xian", flag = "pro_ticket" },
+	{ title = "Check whether you still have the chocolate bar.", desc = "You don't. You've still got the wrapper. You must have eaten it on the stairs.", karma = 0, leadsTo = "meet_xian", flag = "pro_ticket" },
 } },
 pm_pro_unplug = { title = "Pull the Plug", desc = "The screen goes black. The voice does not.", location = "real_world",
 logText = [[You close the game. Alt-F4. Nothing. You hold the power button. Nothing. So you crawl under the desk and yank the plug out of the wall, and the fan dies, and the screen goes black, and the apartment is dark and quiet and normal.

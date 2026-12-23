@@ -244,7 +244,7 @@ human = {
 			c("Ask why servants keep falling into that well", "Little Tan goes pale.", "hm_secret", 2, "o_hm_well"),
 			c("Leave the sect and protect the town below", "The sect has plenty of guards. The town has none.", "hm_town", 6, "o_hm_town", true) } },
 	{ "hm_trial", "The Outer Disciple Trial", "azure_bell_temple",
-		"Once a year servants may test for the outer sect. You ring the Azure Bell with your Qi: a pure note means talent, a cracked note means the kitchens forever. The inner disciples watch from the gallery and bet on the servants like dogs.\n\nThe night before, a young lord of the inner sect, Gu Han, offers you a pill that will make any note ring pure. The price is that you will owe him.",
+		"Once a year servants may test for the outer sect. You ring the Azure Bell with your Qi: a pure note means talent, a cracked note means the kitchens forever. The inner disciples watch from the gallery, and have given the servants numbers so as not to learn their names.\n\nThe night before, a young lord of the inner sect, Gu Han, offers you a pill that will make any note ring pure. The price is that you will owe him.",
 		{ c("Take the pill", "Owe him. Debts can be repaid later, on your terms.", "hm_rise", -6, "o_hm_pill"),
 			c("Refuse and ring with what you have", "Whatever note comes out, it is yours.", "hm_rise", 5, "o_hm_honest"),
 			c("Report Gu Han to the elders", "And watch which elder covers for him.", "hm_secret", 3, "o_hm_report") } },

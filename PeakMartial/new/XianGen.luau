@@ -176,7 +176,7 @@ end
 SH.dispute = function(r, G, w)
 	local bully, KB = person(r, G, w, "a", { "youngmaster", "disciple", "bandit" })
 	local vic, KV = person(r, G, w, "b", { "farmer", "widow", "orphan", "herbalist", "physician" })
-	local v = { name = bully.name, label = KB.label, look = bully.look, vname = vic.name, vlabel = KV.label, place = pick(r, PLACES), time = pick(r, TIMES), what = pick(r, { "a debt that was paid twice already", "a look, held a second too long", "a field that happens to sit on a spirit vein", "a daughter", "a spilled cup of wine" }) }
+	local v = { name = bully.name, label = KB.label, look = bully.look, vname = vic.name, vlabel = KV.label, place = pick(r, PLACES), time = pick(r, TIMES), what = pick(r, { "a debt that was paid twice already", "a look, held a second too long", "a field that happens to sit on a spirit vein", "a daughter", "a spilled cup of tea" }) }
 	local pw = bully.pow + 0.3
 	return { v = v, title = pick(r, { "A Quarrel", "The Strong and the Weak", "Not Your Business" }),
 		text = fill("{time}, {place}, a crowd has made a ring and is pretending not to watch. In the middle, {label}, {look}, has {vname}, {vlabel}, by the collar." .. NL .. NL .. "It is about {what}. It is not really about anything.", v),
@@ -236,7 +236,7 @@ SH.again = function(r, G, w, p)
 		local fol = w.follower == p.id
 		return { v = v, title = fol and (p.name .. ", Beside You") or ("Again, " .. p.name), text = fill(fol and "{time}, {place}. {name} has been walking at your side long enough that you have stopped noticing. Today they have something to say." or "{time}, {place}, a voice calls your name. {name}, {label}. They remember you, and they look glad about it.", v),
 			list = {
-				C("Share a meal", "Talk about nothing for an evening.", 2, { who = p, att = 1, fx = { hp = 1 }, out = "Rice, salt fish, bad wine and good talk. You sleep better than you have in a month." }),
+				C("Share a meal", "Talk about nothing for an evening.", 2, { who = p, att = 1, fx = { hp = 1 }, out = "Rice, salt fish, weak tea and good talk. You sleep better than you have in a month." }),
 				C("Train together", "Two cultivators sharpen each other.", 1, { who = p, att = 1, fx = { qi = 0.12, mastery = 1 }, out = "You spar until your arms shake. {name} is better than you remembered. So are you." }),
 				C("Ask {name} for a favour", "They did say to ask.", 0, { who = p, att = -1, fx = { stones = 0.5 }, out = "{name} helps without asking why. You notice that they did not ask." }),
 				C("Give {name} a gift", "Something to remember you by.", 3, { cost = 0.2, who = p, att = 2, out = "They turn it over in their hands like it might break. It is the first gift anyone has given them in years." }),

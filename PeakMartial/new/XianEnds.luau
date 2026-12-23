@@ -5,9 +5,9 @@
 local RS = game:GetService("ReplicatedStorage")
 local M = { END = {} }
 local NL = "\n"
-for _, n in ipairs({ "XianEndsA", "XianEndsA2", "XianEndsB" }) do
+for _, n in ipairs({ "XianEndsA", "XianEndsA2", "XianEndsB", "XianEndsC", "XianEndsC2" }) do
 	local ok, t = pcall(function() return require(RS:WaitForChild(n, 10)) end)
-	if ok and type(t) == "table" then for id, e in pairs(t) do M.END[id] = e end else warn("XianEnds, " .. n .. ": " .. tostring(t)) end
+	if ok and type(t) == "table" then for id, e in pairs(t) do if id == "DECIDE" then M.DECIDE = e else M.END[id] = e end end else warn("XianEnds, " .. n .. ": " .. tostring(t)) end
 end
 -- "o_flag", "v:chapter you were in", "good" / "bad" (karma), "r:9" (major realm at least 9); a leading "!" turns it round
 function M.holds(G, cond)
@@ -52,6 +52,21 @@ function M.install(STEPS)
 				end
 			end
 			n += 1
+		end
+	end
+	for key, d in pairs(M.DECIDE or {}) do          -- part 71: the deciding night of a mixed-blood road offers what you would really do there
+		local f = "o_hz_" .. key .. "_"
+		local say = { [f .. "uni"] = { d[1], d[2] }, [f .. "pow"] = { d[3], d[4] }, [f .. "let"] = { nil, d[5] },
+			[f .. "ruled"] = { nil, "You tell the others in you to be quiet, and they are. So when the trouble comes, there's only the one of you there to meet it." } }
+		for _, sid in ipairs({ "reckon", "rise" }) do
+			local s = STEPS["hz_" .. key .. "_" .. sid]
+			if s then
+				local all = { s.wait }; for _, c in ipairs(s.choices or {}) do table.insert(all, c) end
+				for _, c in pairs(all) do local w = type(c) == "table" and c.flag and say[c.flag]; if w then
+					if w[1] then c.title = w[1]; c.desc = ""; c.rulesDesc = true end
+					c.recap = w[2]; c.told = true
+				end end
+			end
 		end
 	end
 	M.count = n

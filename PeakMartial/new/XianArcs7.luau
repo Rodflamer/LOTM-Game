@@ -103,7 +103,7 @@ arc { id = "cs_yue", title = "The Runaway Princess", loc = "refugee_road", nodes
 		loc = "red_court_throne",
 		choices = {
 			{ "Read Wen Sheng's stolen proof aloud", "The scholar found the poisoner's ledger.", 8, "crown", { req = { flag = "cs_wen_proof" }, fx = { insight = 6 }, recap = "You read the Regent's poison ledger aloud in the Red Court." } },
-			{ "Execute the Regent before he can answer", "Proof is for people who have time.", -6, "crown", { fight = { name = "Regent Shao and his guard", realm = 3 }, flag = "cs_regent_dead", recap = "You killed Regent Shao on the throne steps." } },
+			{ "Strike the Regent down before he can answer", "Proof is for people who have time.", -6, "crown", { fight = { name = "Regent Shao and his guard", realm = 3 }, flag = "cs_regent_dead", recap = "You killed Regent Shao on the throne steps." } },
 			{ "Let her argue it, and protect her while she does", "It is her throne. Her fight.", 6, "crown", { flag = "cs_regent_exiled", recap = "Yue Lian won the court with words while you guarded her." } },
 			{ "Kill the princess and take the throne yourself", "The Regent showed you how it's done.", -20, "usurp", { fight = { name = "Princess Yue Lian and Captain Huo Ren", realm = 3 }, tag = "dominion" } } } },
 	{ "crown", "Sworn to the Throne", "Queen Yue Lian is crowned on a grey morning, in a hall that still smells of smoke. She looks tired. She looks like she might be good at this.\n\nAfterwards she finds you on the palace steps. 'I have a title for you,' she says. 'Sworn sibling of the throne. It means the dynasty owes you, forever. It also means the dynasty's enemies are yours, forever.' She smiles a little. 'I'd understand if you said no.'",
@@ -140,9 +140,9 @@ arc { id = "cs_huo", title = "The Sworn Guard", loc = "stonegate_town", nodes = 
 			{ "Promise to look for her on the refugee road", "Somebody should.", 6, "cs_yue", { recap = "You promised Captain Huo Ren you would look for his princess." } },
 			{ "Tell him to give up. She's dead", "You don't know that. You say it anyway.", -4, "drink", { recap = "You told Captain Huo Ren his princess was dead." } },
 			{ "Offer to sell him information you don't have", "A desperate man is a rich man, for a while.", -8, "drink", { fx = { stones = 3 }, tag = "guile" } } } },
-	{ "drink", "The Captain Drinks", "He drinks, finally, all of it, and then another, and by midnight his forty men have quietly left one by one, and he is alone. He tells you about her: the time she climbed the palace roof, the time she bit a duke. He laughs at the stories, and then he stops laughing.",
+	{ "drink", "The Captain's Cup", "He drinks his tea, finally, all of it, stone cold, and pours another, and by midnight his forty men have quietly left one by one, and he is alone. He tells you about her: the time she climbed the palace roof, the time she bit a duke. He laughs at the stories, and then he stops laughing.",
 		choices = {
-			{ "Sit with him until morning", "Grief shouldn't drink alone.", 4, "end", { flag = "cs_huo_friend", tag = "bond", recap = "You sat with Captain Huo Ren through the worst night of his life." } },
+			{ "Sit with him until morning", "Grief shouldn't sit alone.", 4, "end", { flag = "cs_huo_friend", tag = "bond", recap = "You sat with Captain Huo Ren through the worst night of his life." } },
 			{ "Leave him to it", "His grief is not yours.", 0, "end" } } },
 	{ "oath", "A Soldier's Thanks", "Captain Huo Ren finds you before dawn, in full armour, and kneels on the wet stones of the courtyard. It takes a long time. His knees are old.\n\n'You brought her back to me,' he says. 'I swore my life to the princess when she was six. I have nothing else to swear. So I will swear you this instead: whatever comes for you, I will stand in front of it once. Just once. Choose when well.'",
 		choices = {
@@ -174,7 +174,7 @@ arc { id = "cs_mei", title = "The Fox of the Night Market", loc = "demon_market"
 			if G.path == "demon" then return "cs_mei_patron" end
 			return "cs_mei_debt"
 		end },
-	{ "debt", "A Year You Didn't Spend", "You wake in the Demon Market with no memory of arriving, a taste of plum wine in your mouth, and a receipt in your hand. It is beautifully written. It says that you, of your own free will, have sold one year of your life to Lady Mei, to be collected at her convenience.\n\nShe is waiting at her stall, the fox head smiling, as always. 'You were very charming last night,' she says. 'Don't look so worried. I almost never collect. Unless you do me a favour, of course, and then I tear it up.' She leans closer. 'There is a little thief in Stonegate who took something of mine. A girl called Sparrow. Bring her to me.'",
+	{ "debt", "A Year You Didn't Spend", "You wake in the Demon Market with no memory of arriving, a taste of plums in your mouth, and a receipt in your hand. It is beautifully written. It says that you, of your own free will, have sold one year of your life to Lady Mei, to be collected at her convenience.\n\nShe is waiting at her stall, the fox head smiling, as always. 'You were very charming last night,' she says. 'Don't look so worried. I almost never collect. Unless you do me a favour, of course, and then I tear it up.' She leans closer. 'There is a little thief in Stonegate who took something of mine. A girl called Sparrow. Bring her to me.'",
 		choices = {
 			{ "Agree to find Sparrow", "A girl for a year. It's only business.", -4, "hunt", { flag = "cs_mei_deal" } },
 			{ "Refuse. Let her collect", "You won't buy back your life with someone else's.", 6, "collect", { tag = "sacrifice" } },
@@ -279,11 +279,11 @@ arc { id = "cs_kang", title = "The Hunter's Bargain", loc = "deep_wild_forest", 
 		choices = {
 			{ "Go, and leave him in peace", "One hunter fewer in the forest.", 6, "end", { flag = "cs_kang_friend", recap = "Hunter Kang let you go, and swore off hunting your kind." } },
 			{ "Stay, and hunt with him once", "Wolves and hunters both know the forest.", 4, "end", { flag = "cs_kang_friend", fx = { qi = 0.2 }, recap = "You hunted once beside Hunter Kang." } } } },
-	{ "jailer", "The Old Man Who Holds the Keys", "Of all the halfblood hunters, Hunter Kang is the oldest and the only one who looks at you as if you were alive. He brings the water himself. He doesn't laugh with the others.\n\nOne night he sits outside your cage with a jug of wine and says, 'They pay me well for this. Too well. My sister won't take the money.' He drinks. 'Tell me what you are. I keep catching you and I don't even know.'",
+	{ "jailer", "The Old Man Who Holds the Keys", "Of all the halfblood hunters, Hunter Kang is the oldest and the only one who looks at you as if you were alive. He brings the water himself. He doesn't laugh with the others.\n\nOne night he sits outside your cage with two bowls of soup and says, 'They pay me well for this. Too well. My sister won't take the money.' He pushes one of the bowls through the bars. 'Tell me what you are. I keep catching you and I don't even know.'",
 		loc = "border_fort_outpost",
 		choices = {
 			{ "Tell him. All of it", "Somebody here should know.", 6, "talk", { tag = "truth" } },
-			{ "Steal his keys while he drinks", "He's old and he's drunk.", -2, "end", { flag = "cs_kang_robbed", recap = "You stole Hunter Kang's keys and escaped." } },
+			{ "Steal his keys while he eats", "He's old, and he's looking at his soup.", -2, "end", { flag = "cs_kang_robbed", recap = "You stole Hunter Kang's keys and escaped." } },
 			{ "Kill him when he comes close", "He holds the keys. He's the enemy.", -8, "dead", { fight = { name = "Hunter Kang", realm = 1 } } } } },
 	{ "mentor", "One of Everything", "There is an old hunter on the forest road skinning something you can't identify. He doesn't look up when you pass, but he says, 'You walk like a city person. Everything in this forest can hear you coming. Half of it is laughing. The other half is hungry.'\n\nHunter Kang has killed, he tells you, one of everything in this forest. He is very proud of it and also, you think, very tired of it. 'Sit,' he says. 'I'll teach you to walk. Then maybe you won't be one of the things I find later.'",
 		choices = {
