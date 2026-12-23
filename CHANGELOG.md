@@ -22,6 +22,31 @@ Rules:
 
 ---
 
+## 2026-12-23  v28 part 74: arrivals, the first act, and no more side stories cutting in (place v965)
+
+### Added
+- New scenes for the first arrival at 14 great places, and for 16 first-act chapters, with a written result for their choices (new XianBeats46).
+- The buried-alive side story, the ruins scholar, and two council detours (the long way to the palace, the stranger at the fire) are rewritten (XianBeats46).
+
+### Bugs
+- Side stories no longer start between a choice and the scene it leads to, and long ones wait until after the crossroads (XianStoryX).
+- The toll-house below the Shattered Waystone now appears before the crossroads (XianStoryX).
+- The "easy power" scenes no longer interrupt a conversation in the same place (XianStoryX).
+- The buried-alive story no longer skips years, which broke the two-year clock (XianBeats46).
+- "Look for the story under this place" no longer shows on arrival pages, where the Will choice kept picking it (XianDeep, XianBeats46).
+- Smiths and artifact sellers no longer turn up in the palace, the council cave or the sage's scene (XianBeats46).
+
+### Checked
+- Offline: the suites pass, with no dead ends.
+- Live on test saves: 14 arrival pages opened, then lives of 7, 10 and 14 chapters ran. The only faults were four repeated wolf paragraphs, caused by the test resetting flags. Parts of the lives were read through, with the toll-house in place.
+- The last patch (74B: conversation guard, hidden arrival choice, council detours) passed the offline checks but has NOT been played live.
+
+### Watch out
+- Old saves are not touched. No save data changed.
+- About 500 main-road choices still have thin one-line results, many of them shared fillers such as "Go on, and trust nobody" (XianSense). `test/thin.luau` lists them. This is part 75.
+
+---
+
 ## 2026-12-23  v28 part 73: every mixed-blood road gets its own story (place v962)
 
 ### Added
