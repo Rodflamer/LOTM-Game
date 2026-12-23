@@ -22,6 +22,30 @@ Rules:
 
 ---
 
+## 2026-12-23  v28 part 67: Act 18 rewritten, and the lake gets its own scenery (place v923)
+
+### Added
+- The lake at Mire's Rest and the drowned city have their own scenery, their own sounds and people, and their own ways of getting there (XianDepth, XianScene). They used to borrow bamboo, grassy ridges and mountain streams.
+
+### Bugs
+- Walking between two parts of the same place was told as a long journey ("You leave the paths behind") when it was only down the steps. Places next door to each other no longer get a travel line, in Act 18 and in five other sets of places in Acts 16 to 23 (XianScene).
+- The drowned city, at the bottom of a lake, could have weather.
+
+### Polish
+- Act 18 rewritten, all 14 chapters and 28 choice results: the salt, the town on legs, and four ways down to the drowned city (new XianBeats23). It says why Kessen is there. Eight of its places have their own words for coming back.
+
+### Checked
+- All offline suites and dead_check pass. story_check has a new check for places next door to each other.
+- Live on test saves with the bot: 17 short lives on human, demon, beast and no path. Every Act 18 chapter and all four ways down were reached, with no errors.
+- One life was marked stuck. That was the bot: it was wandering off the road, where every scene shares one id. 42 wandering scenes in a row all offered the way back, and it worked.
+- The bot jumped straight to Act 18 with a made-up history. Hard mode was not replayed for this part.
+
+### Watch out
+- Acts 19 and later are still in the old, heavier style.
+- No save data changes.
+
+---
+
 ## 2026-12-23  v28 part 66: Act 17 rewritten, and coming back to a place (place v921)
 
 ### Added

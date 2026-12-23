@@ -52,7 +52,7 @@ local KINDW = { town = "town inn market shop outpost village city docks ferry de
 	war = "war arena keep", throne = "throne court palace", archive = "archive library tower", road = "road caravan pilgrim crossroads", cave = "cave shaft ravine abyss warren catacomb" }
 -- part 65: always read in this order, so a place is the same kind of place every time ("abandoned_village" is a ruin, not a town on some days)
 local KINDO = { "archive", "ruin", "cave", "war", "temple", "road", "throne", "town", "wild" }
-local KINDAT = { mortal_world = "town", wardens_memory_deeps = "archive", four_gate_throne_city = "town", all_roads_crossroads_town = "town", river_bridge_town = "town" }
+local KINDAT = { black_water_basin = "water", stilt_salvage_camp = "water", sunken_architect_city = "under", mortal_world = "town", wardens_memory_deeps = "archive", four_gate_throne_city = "town", all_roads_crossroads_town = "town", river_bridge_town = "town" }
 function M.kind(loc)
 	loc = tostring(loc or ""):lower()
 	if KINDAT[loc] then return KINDAT[loc] end
@@ -280,6 +280,8 @@ local TRAVEL = {
 	war = { "You smell {to} before you hear it, and you hear it long before you want to.", "Burned fields, then empty villages, then soldiers who look at you too long.", "Everyone on the road is going the other way, with their beds on their backs. They don't try to stop you. They just move over.", "You sleep in a house with a table laid for five. In the morning you wash up the bowls, and go on.", "The crows are fat here, and in no hurry." },
 	throne = { "Every gate on the way is taller than the last, and every guard is a little more polite.", "The roads here are paved and empty. Nobody walks to {to} unless they have to.", "You notice that you've begun to walk more quietly. Nothing has asked you to.", "There's no wind for the last mile. Your clothes hang straight down, as if they were listening.", "The way to {to} has got shorter. It isn't you. It's stopped pretending to be far.", "Four days, and the note gets no louder, only nearer, until you can't tell it from your own teeth.", "You know this road by now: which stone tips, and where the wind stops, and the place where you always look back." },
 	archive = { "The way to {to} is not marked. You have to ask, and the people who know do not like being asked.", "Paper smell, dust and silence, long before you see the doors.", "The last person you ask for the way writes it down for you, and then asks for the paper back.", "You find {to} on the third try. The first two times you'd walked past it, and it had let you.", "The nearer you get to {to}, the lower people talk.", "You've begun to know the way to {to} by the smell of glue.", "There is a lamp in one window of {to}. There always is. You've never seen who lights it.", "You go up to {to} with your hands clean. You'd washed them at the last stream, without thinking about it." },
+	water = { "You can smell the water a long time before there is any. It's old iron, and tea.", "The ground gets softer, and then it gets wet, and then it's planks.", "There's a line of posts, with a lamp on every third one, and you follow them out.", "A man in a flat boat takes you the last mile. He doesn't look over the side, and you see why.", "You take your boots off for the last bit. Everybody does. There's a row of them.", "The reeds stop, and there's the black water, and nothing at all on the other side of it." },
+	under = { "You take a breath, and you go down the steps, and the steps go on.", "Somebody ties a rope round you, and pulls it twice, and that means goodbye.", "It's green, and then it's dark green, and then there's a street.", "You go down past the weathercock, and then past the bell, and then past the clock.", "The water closes over your hat. It's quite warm. After a while there are front doors." },
 	road = { "You sleep under a cart one night and in a temple porch the next.", "The milestones count down to somewhere you aren't going.", "Two days of dust, one of rain, and then a morning so clear it feels like an apology.",
 		"You walk. Days go by the way they do on a road: weather, blisters and other people's stories.", "The road does what roads do. It takes you on." },
 	cave = { "You go in while it is still day. It stops being day almost at once.", "The way in is narrow, and it was not made for anyone your size.", "Behind you the mouth of it shrinks to a coin, then a star, then nothing.",
@@ -349,6 +351,12 @@ function M.recap(G, st, STEPS, fromId)
 	p = p:sub(1, 1):upper() .. p:sub(2)
 	return (turn(G, OPENED, hash(tostring(st.id))):gsub("{P}", function() return p end))
 end
+-- part 67: places you can walk between before your tea goes cold. Going from one to the other is not a journey, and nobody tells you about the road
+local GROUND = {}
+for i, l in ipairs({ "black_water_basin stilt_salvage_camp sunken_architect_city", "sunken_architect_city archivists_threshold", "lanqiao_river_town ninefold_ferry_docks", "heshan_gate_city contested_border_marches mortal_war_camp", "reliquary_terraces archive_outer_seals second_archive_interior archivists_threshold ironwood_siege_lines pilgrim_encampment", "monastery_of_nine_names forbidden_sutra_vault bell_terraces" }) do
+	for w in l:gmatch("%S+") do GROUND[w] = GROUND[w] or {}; GROUND[w][i] = true end
+end
+function M.nextDoor(a, b) for i in pairs(GROUND[a] or {}) do if GROUND[b] and GROUND[b][i] then return true end end return false end
 function M.bridge(G, fromStep, st, how, near)
 	if type(st) ~= "table" or type(fromStep) ~= "table" then return nil end
 	if tostring(fromStep.id):match("^rd_") and fromStep.road and not st.road and not st.way then return require(game:GetService("ReplicatedStorage").XianDays).on(G, st) end          -- part 61: a story on the road puts you back on your own way
@@ -356,6 +364,7 @@ function M.bridge(G, fromStep, st, how, near)
 	local a, b = fromStep.location, st.location
 	if not a or not b or a == b or b == "void" or a == "void" or a == "real_world" or b == "real_world" or b == "within" or st.skipDetour then return nil end
 	if M.placeName(a) == M.placeName(b) or area(a) == area(b) then return nil end          -- the same place, or another corner of it
+	if not how and M.nextDoor(a, b) then near = true end
 	local told = near or explained(st)
 	local h = hash(tostring(fromStep.id) .. ">" .. tostring(st.id))
 	local from, to = M.placeName(a), M.placeName(b)

@@ -81,6 +81,16 @@ local P = {
 			"A camp follower is selling soup out of a helmet, and doing well." },
 	},
 	-- part 61: the Sealed Throne has nobody in it, and its gate is out of doors
+	water = {          -- part 67: Mire's Rest, and the lake it stands in
+		see = { "The water's black and flat, and it goes all the way to the sky.", "A tower leans up out of the lake with somebody's washing on it.", "There are lamps along the planks, burning green, and every one of them has another one underneath it.", "A bell-boat goes by, with nobody in it, on the end of its rope.", "Down between the boards you can see a chimney.", "Nets hang along the rail, and they've been mended so often that they're all mends." },
+		sense = { "It smells of old iron and fish-oil.", "Everything creaks. You stop hearing it after a day, and then you hear it again.", "The planks give a little under you, like a bed.", "The air's as warm as breath.", "Somebody's coughing, two roofs away." },
+		who = { "Divers sit in a row with their feet hanging over, passing one mug along and back.", "An old woman lets down a basket on a string, and waits, and pulls it up again.", "Two children are fishing through a hole in the floor.", "A man paints a number on a post, and looks at it, and doesn't like it.", "Someone's asleep in a coil of rope." },
+	},
+	under = {          -- part 67: the drowned city
+		see = { "There's a street, and there are doors along it, and every door's shut.", "A sign hangs over a shop. It still says OPEN.", "Weed has grown up the lamp-posts, and it all leans the same way.", "There's a flight of steps with a groove worn in the middle by people going to work.", "Light comes down in one long stripe, a very great way, and stops before it gets to you.", "A cart stands at the kerb, with its shafts down, waiting for a horse." },
+		sense = { "You can hear your own heart, and something else's.", "It's very quiet, and it isn't empty.", "It tastes of pennies.", "The cold comes in patches, like rooms.", "There's one low note, and you feel it more in your teeth than your ears." },
+		who = { "Something goes by at the end of the street, as long as a barn, and turns the corner.", "A fish looks out of an upstairs window.", "Nobody. There are a great many shoes.", "An otter passes you, going somewhere, with a look of being late.", "Small pale things hang in a doorway like coats." },
+	},
 	tgate = {
 		see = { "The plateau is as flat as a table, and swept, and there isn't anything on it to do the sweeping.", "The white stone goes up and up, and the clouds go round it.", "There are four sets of footprints in the frost in front of the gate, and none of them goes back." },
 		sense = { "The humming is so low that you get it through your knees.", "The wind stops ten feet from the stone, as if it had been told.", "It's cold, and it smells of nothing at all. You hadn't known that places could." },
@@ -322,10 +332,10 @@ function D.openPlace(G, step, body)
 	if (#body < 700 or step.arcTitle) and not id:match("_wake$") and id ~= "enter_world" and not step.noPlace and not rawget(step, "deep") then          -- a saga describes its own places          -- part 40: a waking (a new life) is not a walk somewhere
 		local X = require(RS:WaitForChild("XianStoryX"))
 		local kind = X.place(step.location)
-		do local l = tostring(step.location or ""); kind = l == "sealed_throne_gate" and "tgate" or l:find("^sealed_throne_int") and "thall" or kind end
+		do local l = tostring(step.location or ""); kind = l == "sealed_throne_gate" and "tgate" or l:find("^sealed_throne_int") and "thall" or (l == "black_water_basin" or l == "stilt_salvage_camp") and "water" or l == "sunken_architect_city" and "under" or kind end
 		local p = P[kind] or P.wild
 		local t = tone(G)
-		local sky = not (kind == "cave" or kind == "archive" or kind == "throne" or kind == "thall" or kind == "between")          -- no weather indoors
+		local sky = not (kind == "cave" or kind == "under" or kind == "archive" or kind == "throne" or kind == "thall" or kind == "between")          -- no weather indoors
 		G.flags = G.flags or {}
 		local last = type(G.flags.depthLast) == "table" and G.flags.depthLast or {}
 		if last.id ~= id or type(last.text) ~= "string" then          -- part 51: arriving is described; staying gets one new line now and then

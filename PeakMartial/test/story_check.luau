@@ -61,4 +61,8 @@ do local n = 0; for id, s in STEPS do if type(s) == "table" and s.again then n +
 do local G = { flags = { againN = 3 } }; X.STEPS = STEPS; local st = STEPS.a17_hub; local seen = {}          -- the lines come in turn, then a plain welcome, and a place without its own words is cut short as before
 	for i = 1, #st.again do X.cameBack(G, "a17_hub"); local t = X.backText(G, st, st.logText); assert(t == st.again[i], "turn " .. i); seen[t] = true end
 	X.cameBack(G, "a17_hub"); local t = X.backText(G, st, st.logText); assert(#t > 5 and not seen[t] and #t < 200, t)
-	X.cameBack(G, "a18_hub"); assert(#X.backText(G, STEPS.a18_hub, STEPS.a18_hub.logText) < #STEPS.a18_hub.logText); print("PASS 5 coming back") end
+	X.cameBack(G, "a22_hub"); assert(not STEPS.a22_hub.again and #X.backText(G, STEPS.a22_hub, STEPS.a22_hub.logText) < #STEPS.a22_hub.logText); print("PASS 5 coming back") end
+do local Sc = env.require(inst("XianScene")); local G = { flags = {}, storyFlow = { choices = {} } }          -- part 67: next door is not a journey, and the drowned city isn't reached by road
+	assert(Sc.nextDoor("stilt_salvage_camp", "black_water_basin") and Sc.nextDoor("black_water_basin", "sunken_architect_city") and not Sc.nextDoor("stilt_salvage_camp", "lanqiao_river_town"))
+	assert(Sc.bridge(G, STEPS.a18_hub, STEPS.a18_bai_reading) == nil, "next door"); assert(Sc.bridge(G, STEPS.a17_exit, STEPS.a18_hub) ~= nil, "far")
+	local t = Sc.bridge(G, STEPS.a17_hub, STEPS.a18_exit, "return"); assert(Sc.kind("sunken_architect_city") == "under" and type(t) == "string" and not t:find("stream uphill"), tostring(t)); print("PASS 6 next door") end
