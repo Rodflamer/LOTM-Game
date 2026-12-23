@@ -21,6 +21,7 @@ do local ok, e = pcall(function() require(RS:WaitForChild("XianWounds")).build(c
 pcall(function() game:GetService("GuiService").TouchControlsEnabled = false end)          -- part 56: nobody walks here; on a phone the stick lay over Continue
 pcall(function() require(RS:WaitForChild("XianNow")).start() end)          -- part 57
 do local ok, e = pcall(function() require(RS:WaitForChild("XianMarket")).start(ctx) end); if not ok then warn("XianGame3 market: " .. tostring(e)) end end          -- part 58
+do local ok, e = pcall(function() require(RS:WaitForChild("XianVowPage")).start(ctx) end); if not ok then warn("XianGame3 vows: " .. tostring(e)) end end          -- part 62
 do local ok, e = pcall(function() require(RS:WaitForChild("XianMusic")).start(ctx, Shared) end); if not ok then warn("XianGame3 music: " .. tostring(e)) end end          -- part 54
 for n, f in pairs({ tabs = function() T.build(ctx, Shared); Home.build(ctx, Shared); Forest.build(ctx, Shared) end, flow = function() Flow.build(ctx, Shared) end, nav = function() Nav.build(ctx, Shared) end }) do if n ~= "nav" then local ok, e = pcall(f); if not ok then warn("XianGame3 " .. n .. ": " .. tostring(e)) end end end
 do local ok, e = pcall(Nav.build, ctx, Shared); if not ok then warn("XianGame3 nav: " .. tostring(e)) end end

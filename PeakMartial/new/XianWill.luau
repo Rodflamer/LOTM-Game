@@ -119,6 +119,7 @@ function W.try(G, c, step, S)          -- false = it broke, and you pay for havi
 end
 function W.onChoice(G, c, step, S)
 	W.sync(G, S)
+	do local vok, ve = pcall(function() require(RS.XianVows).onChoice(G, c, step, S) end); if not vok then warn("XianVows: " .. tostring(ve)) end end          -- part 62: the vow you made today
 	local f = F(G); local w = W.get(G)
 	local M = mind(); local id = M.type(G); local dark = id and DARK[id]
 	local sid = tostring(step and step.id)
@@ -586,7 +587,7 @@ function W.card(p, ctx)
 		local o = {}; for i = 1, math.min(5, #w.marks) do local m = w.marks[i]; table.insert(o, "You " .. (VERB[m.k] or "pushed at") .. " \"" .. tostring(m.at) .. "\"") end
 		t("Where you bent it:" .. NL .. table.concat(o, NL), 13, DIM)
 	end
-	t("Will grows when you act like yourself, face old wounds, come back from madness (or follow it, if that is who you are), and when you use it.", 12, DIM)
+	t("Will grows when you act like yourself, face old wounds, come back from madness (or follow it, if that is who you are), and when you use it. You can also train it every day under Cultivate, in Breath & Vow.", 12, DIM)
 	return f
 end
 return W

@@ -22,6 +22,26 @@ Rules:
 
 ---
 
+## 2026-12-22  v28 part 62: breath and vows (place v902)
+
+### Added
+- Breath & Vow, a new page under Cultivate, with two ways to build Will without picking a Will choice (XianVows: the rules, XianVowPage: the page, new). It opens from the menu and from two new lines on the Cultivate page (XianNav, XianGame3).
+- Breath: press and hold to breathe in, let go to breathe out, and stay inside the moving circle. 10, 25, 45 or 60 seconds give Will +1, +2, +3 or +4. Three sittings a day count, then it is practice. Sittings under 10 seconds don't use one up. Endurance makes slips cost less, and a counted sitting eases a little Strain.
+- The daily vow: three small promises on offer each day, eight in all, kept over your next 8 to 20 choices in the story. Kept: Will +6, up to +10 with days in a row. Broken: Will -4. Let go of on purpose: Will -2.
+- A choice that would break your vow says so before you press it (XianNow). Here-and-now actions count too (XianStoryX). The Will card mentions the page (XianWill), and What's New has an entry (XianUpdates).
+
+### Checked
+- test/vow_check.luau (new): every vow kept, broken, run out and let go; days in a row; three sittings a day; and simulated players. Attentive ones hold for about 45 to 60 seconds, while holding the button down or mashing it fails within 8.
+- All other offline checks pass.
+- Live on test saves with real presses, PC and phone size: two counted sittings (11 and 16 seconds), choosing a vow and letting one go, the warning on a choice, a vow broken in the story, and all eight vows run through the story by the test bot. Nobody has held the full 60 seconds by hand yet; that is only simulated.
+
+### Watch out
+- **Save data: one new small table, `flags.steady` (today's vow, days in a row, sittings, best time). Old saves work without it. It belongs to the life, like Will, so a rebirth clears it.**
+- Days change at midnight UTC, like the daily duties.
+- Second Thoughts takes back a choice but doesn't mend a broken vow. The page says so.
+
+---
+
 ## 2026-12-22  v28 part 61: the first days, instants with their own scenes, and no more dead ends (place v900)
 
 ### Added

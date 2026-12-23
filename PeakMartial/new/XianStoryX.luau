@@ -893,6 +893,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 						if cost then G.spiritStones = math.max(0, (G.spiritStones or 0) - cost) end
 						for _, t in ipairs(shut) do prog.closed[t] = i.title end
 						X.deed(G, i.tag)
+						do local vok, ve = pcall(function() require(RS.XianVows).onChoice(G, i, step, S, true) end); if not vok then warn("XianVows: " .. tostring(ve)) end end          -- part 62
 						remember(G, i.fx and i.fx.flag, i.title)
 						pcall(function() local wn = require(RS.XianMenace).after(G, i); if wn and #wn > 0 then S.addLog("Warning: your " .. table.concat(wn, " and ") .. " is close to breaking loose.") end end)
 						local res = X.apply(G, i.fx or {}, S)

@@ -19,6 +19,7 @@ function M.read(G, step, cards, insts, speech)
 		if not i.leadsTo and not (prog and prog.inst[i.id or i.title]) then
 			local t = Sense and Sense.gives(i) or nil
 			if i.cost then local n = math.floor(i.cost * 120 * 2.2 ^ math.min(G.majorRealm or 0, 20)); t = "costs " .. tostring(n) .. " Spirit Stones" .. (t and (", " .. t) or "") end
+			do local vok, vw = pcall(function() return require(RS.XianVows).warn(G, i) end); if vok and vw then t = t and (t .. ", " .. vw) or vw end end          -- part 62
 			M.now[speech(tostring(i.title))] = { t = t, more = i.opens ~= nil }
 		end
 	end
@@ -31,6 +32,7 @@ function M.read(G, step, cards, insts, speech)
 			elseif c.will and hard and Will and Will.odds then local p = Will.odds(G, c, step); if p then t, col = ("%d%% to hold"):format(math.floor(p * 100 + 0.5)), p >= 0.6 and JADE or p >= 0.4 and AMBER or RED end end
 			if Gates and Gates.warn and not t then local w = Gates.warn(G, c.leadsTo); if w then t, col = w, AMBER end end
 		end
+		if d.st == "open" then local vok, vw = pcall(function() return require(RS.XianVows).warn(G, c) end); if vok and vw then t, col = t and (t .. ", and " .. vw) or vw, col or AMBER end end          -- part 62
 		if t then M.notes[speech(tostring(c.title))] = { t = t, col = col } end
 	end
 	M.ahead = Gates and Gates.ahead and Gates.ahead(G, step) or nil

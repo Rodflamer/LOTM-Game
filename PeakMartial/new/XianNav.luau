@@ -9,7 +9,7 @@ local BOLD, REG = Enum.Font.GothamBold, Enum.Font.Gotham
 local GOLD, GREEN, RED, DIM, INK = C3(255, 205, 90), C3(110, 230, 150), C3(235, 95, 90), C3(150, 142, 170), C3(232, 226, 242)
 local BG1, BG2 = C3(12, 11, 18), C3(17, 15, 25)
 N.GROUPS = {
-	{ "Cultivate", C3(150, 120, 255), { { "cultivate", "Cultivate" }, { "realms", "Realms" }, { "body", "Body" }, { "abode", "Abode" }, { "forest", "Forest" }, { "alchemy", "Alchemy" }, { "incomeugrade", "Meridians" } } },
+	{ "Cultivate", C3(150, 120, 255), { { "cultivate", "Cultivate" }, { "steady", "Breath & Vow" }, { "realms", "Realms" }, { "body", "Body" }, { "abode", "Abode" }, { "forest", "Forest" }, { "alchemy", "Alchemy" }, { "incomeugrade", "Meridians" } } },
 	{ "Story", C3(255, 190, 90), { { "story", "Journey" }, { "chronicle", "Chronicle" }, { "storyflow", "Story map" }, { "library", "Secrets" } } },
 	{ "Quests", C3(110, 220, 150), { { "quest", "Quests" }, { "sect", "Sect" }, { "wounds", "Old wounds" }, { "jobs", "Work" } } },
 	{ "Fortune", C3(255, 130, 150), { { "gacha", "Rolls" }, { "market", "Merchant" }, { "artifact", "Arsenal" } } },
