@@ -85,7 +85,7 @@ S.stonegate_hub = {
 		{title="Visit the library — Shan is already there.",karma=3,desc="What is he looking for?",leadsTo="stonegate_library",flag="sg_visited_library"},
 		{title="Find Riv at the market.",karma=2,desc="She has been talking to merchants about what lies east.",leadsTo="stonegate_market",flag="sg_visited_market"},
 		{title="Visit the sect outpost.",karma=0,desc="Two bored disciples. Maybe they know something useful.",leadsTo="stonegate_sect_outpost",flag="sg_visited_outpost"},
-		{title="Talk to the innkeeper — locals know more than they say.",karma=3,desc="She has lived here forty years.",leadsTo="stonegate_innkeeper",flag="sg_visited_inn"},
+		{title="Talk to the innkeeper — locals know more than they say.",karma=3,desc="He came for one night, thirty years ago.",leadsTo="stonegate_innkeeper",flag="sg_visited_inn"},
 		{title="LEAVE STONEGATE — continue east toward the mountain.",karma=0,desc="The road calls. You have learned enough.",major=true,leadsTo="stonegate_departure",flag="stonegate_left",locks=true},
 	}
 }
@@ -241,7 +241,7 @@ S.stonegate_supply_lone_return = {
 	location="stonegate_supply_shop",
 	loops={},
 	choices={
-		{title="'I know about the Warden. Tell me everything you remember about him.'",karma=8,desc="He sits down. This will take a moment.",leadsTo="stonegate_supply_shop",flag="sslr_knew_warden"},
+		{title="'I know about the Warden. Tell me everything he said about it.'",karma=8,desc="He sits down. This will take a moment.",leadsTo="stonegate_supply_shop",flag="sslr_knew_warden"},
 		{title="'The Warden sent him back to tell people. That means it wanted help.'",karma=5,desc="This reframes everything.",leadsTo="stonegate_supply_shop",flag="sslr_warden_wanted_help"},
 		{title="'Thank you. This matters more than you know.'",karma=10,desc="He nods.",leadsTo="stonegate_supply_shop",flag="sslr_thanked"},
 	}

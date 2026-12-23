@@ -1126,12 +1126,12 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					G.storyFlow.choices[step.id] = { title = c.title, leadsTo = c.leadsTo, karma = c.karma or 0, npc = step.npc, recap = c.recap or c.desc or "", branchName = step.branchName or step.title, lockedOut = out }
 					if (c.karma or 0) ~= 0 then G.karma = math.clamp((G.karma or 0) + c.karma, -250, 250) end
 					local res = c.fx and X.apply(G, c.fx, S) or ""
-					if ((c.desc or "") ~= "" or (c.recap or "") ~= "") and not (c.noNote or c.goOn or c.web) then local cd = X.plainDesc(c.desc); G._storyNote = { title = "YOU CHOSE:  " .. c.title, text = step.gateAct and (tonumber(G.flags.gateN) or 0) > 1 and c.leadsTo ~= "a" .. step.gateAct .. "_entry" and "" or ((c.realmLore or c.rulesDesc) and (c.recap or "") ~= "") and c.recap or (step.act and (c.recap or "") ~= "") and c.recap or cd .. (((c.recap or "") ~= "" and c.recap ~= cd) and (NL .. NL .. c.recap) or ""), col = Color3.fromRGB(205, 145, 255) }; G._storyNote.text = X.once(G, G._storyNote.text); if G._storyNote.text == "" then G._storyNote = nil end end          -- v26: what happens is told in the story, not on the card
+					if ((c.desc or "") ~= "" or (c.recap or "") ~= "") and not (c.noNote or c.goOn or c.web) then local cd = X.plainDesc(c.desc); G._storyNote = { title = "YOU CHOSE:  " .. c.title, text = step.gateAct and (tonumber(G.flags.gateN) or 0) > 1 and c.leadsTo ~= "a" .. step.gateAct .. "_entry" and "" or ((c.realmLore or c.rulesDesc) and (c.recap or "") ~= "") and c.recap or ((step.act or c.told) and (c.recap or "") ~= "") and c.recap or cd .. (((c.recap or "") ~= "" and c.recap ~= cd) and (NL .. NL .. c.recap) or ""), col = Color3.fromRGB(205, 145, 255) }; G._storyNote.text = X.once(G, G._storyNote.text); if G._storyNote.text == "" then G._storyNote = nil end end          -- v26: what happens is told in the story, not on the card
 					S.addLog("Choice: " .. c.title); S.addLogEntry("You chose:", c.title .. NL .. NL .. (c.recap or "") .. (res ~= "" and NL .. res or "") .. NL .. "Karma " .. math.floor(G.karma or 0) .. "  (" .. core().align(G.karma).name .. ")")
 					if c.web then pcall(function() require(RS.XianWeb).take(G, c) end) end          -- v28: the web
 					local to = c.leadsTo
 					if to and to ~= "__return" and not c.ret and not c.side and not c.web then to = X.forward(G, S.STEPS, step, to) end          -- part 54
-					if c.sagaExit then local N = tonumber(G.flags.lifeN) or 0; if N - (tonumber(G.flags.sagaAt) or -99) < 10 then to = "__return" else G.flags.sagaAt = N end end          -- part 54: not every small story turns into a long one straight away
+					if c.sagaExit then local N = tonumber(G.flags.lifeN) or 0; if N - (tonumber(G.flags.sagaAt) or 0) < 30 then to = "__return" else G.flags.sagaAt = N end end          -- part 54: not every small story turns into a long one straight away
 					if to and to ~= "__return" and not step.way and not step.opening and not (S.STEPS[to] and S.STEPS[to].way) and not step.arcTitle and not c.ret and not c.major and not step.crossroads then local arc = X.nextArc(G, to); if arc then to = arc end end
 					do local sk = {}          -- v28 part 26: what you walked past here may follow you
 						for _, i in ipairs(X.instants(G, step)) do if not prog.inst[i.id or i.title] and not i.mindQuiz and not i.echo and not i.fu and not i.scene then table.insert(sk, i) end end
@@ -1280,7 +1280,7 @@ function X.install(STEPS)
 		if m:IsA("ModuleScript") and m.Name:match("^XianBeats%d+$") then
 			local okB, B = pcall(require, m)
 			if okB and type(B) == "table" then for id, l in pairs(type(B._again) == "table" and B._again or {}) do if STEPS[id] then STEPS[id].again = l end end; for id, t in pairs(B) do local s = STEPS[id]; if s and type(t) == "string" then s.logText = t; s.novel = true
-					if type(B._recaps) == "table" then for _, c in ipairs(s.choices or {}) do if type(c) == "table" and c.flag and B._recaps[c.flag] then c.recap = B._recaps[c.flag] end end end end end          -- part 65: and what each choice led to
+					if type(B._recaps) == "table" then for _, c in ipairs(s.choices or {}) do if type(c) == "table" and c.flag and not c.filler and B._recaps[c.flag] then c.recap, c.told = B._recaps[c.flag], true end end end end end          -- part 65: and what each choice led to
 			else warn("XianStoryX: " .. m.Name .. ": " .. tostring(B)) end
 		end
 	end

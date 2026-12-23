@@ -22,6 +22,30 @@ Rules:
 
 ---
 
+## 2026-12-23  v28 part 69: the old side chapters rewritten (place v940)
+
+### Polish
+- The old side chapters rewritten: 89 chapters around Stonegate, the mortal world, the eastern valley, the secrets of Riv, Shan and Bai Feng, the First Archive, the clan bloodlines, the council, the good, neutral and evil formation roads, the Warden's last secret and the eighth holder (new XianBeats33, XianBeats34, XianBeats35). Each has a line for what each choice led to and words for coming back.
+
+### Bugs
+- A choice in a rewritten chapter told its result twice, in two slightly different ways (XianStoryX).
+- Scenes about walking a road could play in the middle of a talk indoors. They now play only when you really travel from one open place to another (XianExpand, XianBraid).
+- You could go off to raise a pig, or eat the elders, while somebody was waiting for your answer. Side roads no longer start from a conversation (XianExpand).
+- After being told to look for the eighth holder, the story could jump to an unrelated tale. The search now follows directly.
+- Long rumour sagas started too early in a life. The first one now waits until chapter 30, and there are 30 chapters between them (XianStoryX).
+- Bai Feng's name was used where the Returned was meant, the innkeeper's thirty years were told two ways, and the Archivist was given legs it doesn't have (XianStory, XianStory3, XianRoads).
+
+### Checked
+- All offline suites and dead_check pass on the final code.
+- Live on test saves: all 89 chapters opened one by one with the right text and choices. 22 bot lives of 25 to 28 chapters from different starting points, no faults.
+- The last fix (no side roads from a conversation) was checked offline only, after those lives.
+
+### Watch out
+- Old saves are not touched.
+- The new chapters have no paintings of their own yet. Codex is back on 26 December.
+
+---
+
 ## 2026-12-23  v28 part 68: Acts 19 to 33 rewritten, and twelve new visits (place v935)
 
 ### Added

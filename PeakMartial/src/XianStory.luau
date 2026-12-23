@@ -2122,7 +2122,7 @@ step{id="good_opens",
 		{id="l_good_open_teach", title="Teach the restoration techniques to Greymantle's students", desc="What you learned must not be lost again.", reward="+Insight every 3s", interval=3, onTick=insightLoop(7)},
 	},
 	choices={
-		{title="'Speak to the Abyss. Tell Bai Feng to open that conversation.'", desc="A deliberate choice to engage rather than defend. The world will be different for it.", major=true, karma=15, leadsTo=nil, flag="good_open_abyss_converse"},
+		{title="'Speak to the Abyss. Ask the Returned to open that conversation.'", desc="A deliberate choice to engage rather than defend. The world will be different for it.", major=true, karma=15, leadsTo=nil, flag="good_open_abyss_converse"},
 		{title="'The Collapse happened once. It can happen again if we stop paying attention. Begin building permanent structures.'", desc="Greymantle: 'I have been thinking about this for sixty years. I have some designs.'", major=true, karma=18, leadsTo=nil, flag="good_open_permanent_structures"},
 		{title="'The murals describe a civilization that did not end in the Collapse. What happened to them?'", desc="The Warden looks at the murals. 'That is the question I have been waiting ten thousand years for someone to ask.'", major=true, karma=12, leadsTo=nil, flag="good_open_civilization_question"},
 	}
@@ -2200,7 +2200,7 @@ step{id="evil_crossroads",
 		 desc="It takes three days to rebuild. The formation is slower. It is also, for the first time, actually balanced.",
 		 major=true, karma=25, leadsTo=nil, flag="evil_cross_restarted_equal"},
 		{title="Push to completion. Fifteen more percent. Two more weeks. The Monk will hold.",
-		 desc="Bai Feng, from their corner: 'You should know that if the Monk's thread fails, I leave. The others will follow.'",
+		 desc="The Returned, from their corner: 'You should know that if the Monk's thread fails, I leave. The others will follow.'",
 		 karma=-20, leadsTo=nil, flag="evil_cross_final_push"},
 	}
 }
@@ -2290,11 +2290,11 @@ step{id="warden_last_secret_2",
 		{title="'The fourth force. Not Heaven, not Abyss, not Mortal — something before all three.'",
 		 desc="'Before the differentiation,' the Warden says. 'Before the forces became distinct. The state the universe was in before creation had names for itself.'",
 		 major=true, karma=8, leadsTo=nil, flag="warden_sec2_fourth_force"},
-		{title="'The original holder caused the Collapse trying to help it. Are we doing the same thing in reverse — holding it away from the world — and also failing it?'",
+		{title="'Somebody let go of the rope to help it, and everything came down. We're holding on, and keeping it out. Are we failing it as well?'",
 		 desc="The Warden is silent for a very long time. 'That question,' it says finally, 'is the most important question anyone has asked in ten thousand years.'",
 		 major=true, karma=15, leadsTo=nil, flag="warden_sec2_deepest_question"},
-		{title="Tell Bai Feng first. They came from the Abyss and may have encountered it.",
-		 desc="Bai Feng: 'I know what you are describing. I called it the Quiet. I thought it was just a name for the deepest part of the Abyss. I was wrong.'",
+		{title="Tell the Returned first. They lived in the Abyss. They may have met it.",
+		 desc="The Returned: 'I know what you are describing. I called it the Quiet. I thought it was just a name for the deepest part of the Abyss. I was wrong.'",
 		 major=true, karma=10, leadsTo=nil, flag="warden_sec2_told_bai_feng"},
 		{title="'Does the formation — the council — serve this fourth force? Or does it trap it?'",
 		 desc="The Warden looks at the Throne for the first time in months. 'Both. Simultaneously. The formation was designed by people who knew the Quiet existed. They could not agree on the answer to your question. The Throne holds all three positions open.'",
@@ -2586,7 +2586,7 @@ S.good_dialogue_abyss = {
 	choices={
 		{title="'What do you know about the eastern door?'",desc="The most important question.",major=true,karma=5,leadsTo="ongoing_world",flag="gda_asked_door"},
 		{title="'Why did the original formation not include you as a partner?'",desc="Historical question.",karma=3,leadsTo="ongoing_world",flag="gda_asked_history"},
-		{title="Tell the Abyss about the eighth cultivator and the Unwritten thread.",desc="Information exchange.",karma=5,leadsTo="ongoing_world",flag="gda_shared_info"},
+		{title="Tell the Abyss that there's a fourth thread, and an empty place beside it.",desc="Information exchange.",karma=5,leadsTo="ongoing_world",flag="gda_shared_info"},
 	}
 }
 
@@ -2642,7 +2642,7 @@ S.neutral_collapse_study = {
 	loops={{id="l_ncs_study",title="Study the Collapse mechanics",desc="Understanding prevents repetition.",reward="+Insight every 3s",interval=3,onTick=function() G.insight=math.min((G.insight or 1)+5,G.insightMax or 50) end}},
 	choices={
 		{title="'Build safeguards into the formation against this happening again.'",desc="Structural prevention.",major=true,karma=5,leadsTo="ongoing_world",flag="ncs_built_safeguards"},
-		{title="'Ensure all eight understand this mechanism.'",desc="Distributed knowledge prevents distributed failure.",karma=8,leadsTo="ongoing_world",flag="ncs_educated_eight"},
+		{title="'Everyone who holds a thread has to understand this.'",desc="Distributed knowledge prevents distributed failure.",karma=8,leadsTo="ongoing_world",flag="ncs_educated_eight"},
 		{title="'Ask what the eastern door has to do with the Collapse.'",desc="They seem connected.",karma=5,leadsTo="ongoing_world",flag="ncs_asked_door_connection"},
 	}
 }

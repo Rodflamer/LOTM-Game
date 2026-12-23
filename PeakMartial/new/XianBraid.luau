@@ -176,10 +176,12 @@ end
 function B.step(G, id, STEPS)
 	local st = STEPS[id]; if not (st and st.braid) then return id end
 	G.flags = G.flags or {}; local seen = type(G.flags.brT) == "table" and G.flags.brT or {}; G.flags.brT = seen
-	for _ = 1, 3 do
+	local okE, E = pcall(function() return require(game:GetService("ReplicatedStorage"):WaitForChild("XianExpand")) end)
+	for _ = 1, 4 do
 		if not (st and st.braid) then return id end
 		local o = seen[st.title]
-		if not o or o == id then seen[st.title] = id; return id end
+		local fits = not okE or not E.travels or (E.isOpen(st.location) and E.travels(STEPS, st))          -- part 69: nobody meets a woman by a ford in the middle of a talk indoors
+		if fits and (not o or o == id) then seen[st.title] = id; return id end
 		id = st.nextOn; st = STEPS[id]
 	end
 	return id

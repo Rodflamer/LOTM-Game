@@ -448,22 +448,36 @@ function E.isOpen(loc)
 	return true
 end
 -- the people of the road, and the road itself, are met on the road. Nobody cooks pills over a fire in the middle of a rite
+-- part 69: when somebody is in front of you waiting for an answer, nobody offers you a pig
+local function talk(s)
+	for _, c in ipairs(s.choices) do if type(c) == "table" and not c.gate and tostring(c.title):find("^[\"']") then return true end end
+	return false
+end
 function E.sweep(STEPS)
 	local n = 0
 	for id, s in pairs(STEPS) do
-		if type(s) == "table" and not s.arcTitle and not s.gateAct and type(s.choices) == "table" and s.location and not E.isOpen(s.location) then
+		if type(s) == "table" and not s.arcTitle and not s.gateAct and type(s.choices) == "table" and s.location and not s.isHub and (not E.isOpen(s.location) or talk(s)) then
 			local keep, main = {}, 0
-			for _, c in ipairs(s.choices) do if c.genEntry or tostring(c.leadsTo):match("^sd_") then else table.insert(keep, c); if not c.gate and c.leadsTo then main += 1 end end end
+			for _, c in ipairs(s.choices) do if c.genEntry or tostring(c.leadsTo):match("^sd_") or (c.gate and tostring(c.title):match("^Eat the ")) then else table.insert(keep, c); if not c.gate and c.leadsTo then main += 1 end end end
 			if main >= 1 and #keep < #s.choices then n += #s.choices - #keep; s.choices = keep end
 		end
 	end
 	return n
 end
+-- part 69: a page about the road is only read when the road is really walked: from one open place to another one
+function E.travels(STEPS, s)
+	local x = s
+	for _ = 1, 6 do
+		if not (x and (x.sideOf or x.braid)) then break end
+		local to = x.nextOn or (x.choices and x.choices[1] and x.choices[1].leadsTo); x = to and STEPS[to] or nil
+	end
+	return x ~= nil and x ~= s and tostring(x.location) ~= tostring(s.location)
+end
 function E.step(G, id, STEPS)
 	G.flags = G.flags or {}
 	for _ = 1, 3 do
 		local s = STEPS[id]; if not s or not s.sideOf then return id end
-		local open = E.isOpen(s.location)
+		local open = E.isOpen(s.location) and E.travels(STEPS, s)
 		G.flags.wayT = type(G.flags.wayT) == "table" and G.flags.wayT or {}
 		local was = G.flags.wayT[s.sideOf]
 		if open and (not was or was == id) then G.flags.wayT[s.sideOf] = id; return id end
