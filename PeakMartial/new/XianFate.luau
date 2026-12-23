@@ -185,7 +185,7 @@ local function installRid(STEPS)
 		STEPS.pm_pro_ask_hard = { id = "pm_pro_ask_hard", title = "Nobody Asks for That", branchName = "Nobody Asks for That", desc = "The white figure isn't sure that it heard you.", location = "void", noLoops = true, noInstants = true, loops = {}, bespoke = true,
 			logTitle = "Nobody Asks for That", logText = ASK_HARD .. "\n\n" .. F.hardList() .. "\n\n" .. ASK_HARD2,
 			choices = {
-				{ title = "\"Tell it I said please.\"", desc = "HARD MODE, for this whole story. Only starting the story again takes it back.", recap = "\"It heard you,\" says the figure. A long way off, very slowly, something sits up.", rulesDesc = true, karma = 0, leadsTo = "meet_xian", flag = "pro_asked_hard", fx = { flag = "hard" } },
+				{ title = "\"Tell it I said please.\"", desc = "HARD MODE, for this whole story, and for the lives after it. Only the world can take it back.", recap = "\"It heard you,\" says the figure. A long way off, very slowly, something sits up.", rulesDesc = true, karma = 0, leadsTo = "meet_xian", flag = "pro_asked_hard", fx = { flag = "hard" } },
 				{ title = "\"...The ordinary amount of trouble, then.\"", desc = "\"Oh, good,\" it says, and its shoulders come down. \"There's plenty of that.\"", karma = 0, leadsTo = "meet_xian", flag = "pro_not_hard" },
 			} }
 	end

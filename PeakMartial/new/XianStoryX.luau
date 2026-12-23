@@ -464,6 +464,7 @@ local function go(S, id, why)
 	local talking = asked ~= "__return" and S.STEPS[id].novel and X.here(S.STEPS[fromId], S.STEPS[id])          -- part 74: somebody is in the middle of a sentence
 	if id == beforeCut and not calm and not talking and (asked == "__return" or (G.flags.cutN or 9) >= X.CUT) then local ook, oid = pcall(function() return require(RS.XianOaths).due(G, id, S.STEPS) end); if not ook then warn("XianOaths.due: " .. tostring(oid)) elseif oid and S.STEPS[oid] then G.flags.arcReturn = id; id = oid; pcall(S.STEPS[oid].route, G) end end          -- part 63: easy power, and your word. It happens where you are, so you don't have to be travelling
 	if id == beforeCut and asked == "__return" and not calm then local tok, tid = pcall(function() return require(RS.XianThreads).due(G, id, S.STEPS, fromId, true) end); if not tok then warn("XianThreads.due: " .. tostring(tid)) elseif tid and S.STEPS[tid] then id = tid end end          -- part 75: a night on the road, with the people you walk with
+	if id == beforeCut and (asked == "__return" and not calm or asked ~= "__return" and (not calm and not quiet or tostring(fromId):match("_exit$") and tostring(id):match("_entry$"))) then local pok, pid = pcall(function() return require(RS.XianPast).due(G, id, S.STEPS, fromId, asked == "__return") end); if not pok then warn("XianPast.due: " .. tostring(pid)) elseif pid and S.STEPS[pid] then id = pid end end          -- part 76: the world remembers your last life
 	if id == beforeCut and not calm and (not quiet or asked == "__return") then local dok, did = pcall(function() return require(RS.XianDays).due(G, id, S.STEPS, fromId, asked == "__return") end); if not dok then warn("XianDays.due: " .. tostring(did)) elseif did and S.STEPS[did] then id = did end end          -- part 61: something on the road
 	if id ~= beforeCut then G.flags.cutN = 0 end
 	do local rok, rt = pcall(function() return isMain(S.STEPS[id]) and require(RS.XianScene).recap(G, S.STEPS[id], S.STEPS, fromId) end); G.flags.actRecap = rok and type(rt) == "string" and { to = id, text = rt } or nil end          -- part 54
@@ -479,6 +480,7 @@ local function go(S, id, why)
 		G.flags.bridge = (sok and type(btxt) == "string") and { to = id, text = btxt } or nil
 	end
 	do local tok, te = pcall(function() return require(RS.XianThreads).step(G, fromId, id, S.STEPS) end); if not tok then G.flags.thread = nil; warn("XianThreads.step: " .. tostring(te)) end end          -- part 75: what you carry, and what you've been doing
+	if not G.flags.thread and G.flags.bridge then pcall(function() local l = require(RS.XianPast).line(G); if l then G.flags.thread = { to = id, text = l } end end) end          -- part 76: a world that's afraid of you
 	if fromId == id and S.STEPS[id].gateAct then G.flags.bridge = nil end          -- part 56: you sat down, you did not travel
 	if id == "gen_scene" and fromId ~= id and not how then pcall(function()          -- part 54: a wandering scene you walked away from is gone; the road does not deal you the same one again
 		local Gen = require(RS.XianGen); local w = Gen.world(G)
@@ -512,6 +514,7 @@ local AGAIN = { "You are back. Nothing here has moved without you.", "You know t
 	"You pick up the thread exactly where you put it down.", "Nobody asks where you went.", "The same place, a little later in the day.", "You come back to it with fresh eyes. It hasn't got any simpler.",
 	"The light has moved round. Nothing else has.", "Somebody has kept your place for you.", "You half hoped that it would have sorted itself out.", "So. Where were you?", "It's all still going on. You're only a little late.", "You find that you'd been thinking about it the whole time.", "It was easier to leave than it is to come back.",
 	"They look up when you come in, and go on.", "You stand where you stood before. There's nearly a mark.", "And here it is again, with its arms folded.", "You have had time to think. It hasn't helped as much as you'd like.", "Not much has changed. You have, a bit." }
+local HOME = { "The flat hasn't changed. The cactus has its back to you.", "Same chair, same crumbs. The fridge hums to itself.", "You're back at the desk. It's still not half past anything." }          -- part 76: at home, before any of it
 local WHITE = { "The white has not changed. It doesn't know how.", "Xian has not moved. Xian may not know that people do.", "You are still in the White Room, and it is still very white." }
 -- part 66: a place with its own words for coming back (st.again, from B._again in an XianBeats) says each of them once, in turn
 function X.cameBack(G, id)
@@ -535,7 +538,7 @@ function X.short(t, id, n)
 		ps[#ps] = keep:gsub("^%s+", ""):gsub("%s+$", ""); if #ps == 1 then table.insert(ps, 1, "") end; if ps[#ps] == "" then table.remove(ps) end
 	end
 	for i = #ps, 2, -1 do if len >= 140 or (len > 0 and len + #ps[i] > 420) then break end; table.insert(out, 1, ps[i]); len += #ps[i] end
-	local st = X.STEPS and X.STEPS[id]; local list = st and (st.location == "void" or st.location == "real_world") and WHITE or AGAIN
+	local st = X.STEPS and X.STEPS[id]; local list = st and (st.location == "void" and WHITE or st.location == "real_world" and HOME) or AGAIN
 	return list[n % #list + 1] .. (#out > 0 and NL .. NL .. table.concat(out, NL .. NL) or "")
 end
 -- part 61: what comes of a choice is told once in a life. A saying that comes round again is left out, and so is a bare stage note ("Incremental.")
@@ -570,6 +573,7 @@ end
 function X.text(G, st)
 	local t = st.logText or st.desc or ""
 	do local ok, r = pcall(function() local Th = require(RS.XianThreads); return st.night and Th.text(G, st) or Th.PUT[st.id] and Th.put(G, st.id, t) end); if ok and type(r) == "string" then t = r end end          -- part 75
+	do local ok, r = pcall(function() return require(RS.XianPast).text(G, st, t) end); if ok and type(r) == "string" then t = r elseif not ok then warn("XianPast.text: " .. tostring(r)) end end          -- part 76
 	if G.flags and G.flags.again == st.id and type(t) == "string" then t = X.backText(G, st, t)          -- part 53
 	elseif st.fall and G.flags then local ok, r = pcall(function() return require(RS.XianProse).fall(G, st) end); if ok and type(r) == "string" then t = r end end
 	if st.gateAct and G.flags then local ok, r = pcall(function() return require(RS.XianGates).text(G, st, t) end); if ok and type(r) == "string" then t = r end end          -- part 61
@@ -1309,6 +1313,7 @@ function X.install(STEPS)
 	do local dok, de = pcall(function() return require(RS:WaitForChild("XianDeep", 10)).install(STEPS) end); if not dok then warn("XianDeep: " .. tostring(de)) end end          -- v28 part 30: short arcs grow sagas (last, so no padder touches them)
 	do local ook, oe = pcall(function() return require(RS:WaitForChild("XianOpening", 10)).install(STEPS) end); if not ook then warn("XianOpening: " .. tostring(oe)) end end          -- part 57: the drop, the landing, the way there
 	do local dok, de = pcall(function() return require(RS:WaitForChild("XianDays", 10)).install(STEPS) end); if not dok then warn("XianDays: " .. tostring(de)) end end          -- part 61: the first days, stories on the road, what a mortal can't do
+	do local pok, pe = pcall(function() return require(RS:WaitForChild("XianPast", 10)).install(STEPS) end); if not pok then warn("XianPast: " .. tostring(pe)) end end          -- part 76: past lives, and the end of the world
 	do local tok, te = pcall(function() return require(RS:WaitForChild("XianThreads", 10)).install(STEPS) end); if not tok then warn("XianThreads: " .. tostring(te)) end end          -- part 75: nights on the road, keepsakes, daily life
 	do local ook, oe = pcall(function() return require(RS:WaitForChild("XianOaths", 10)).install(STEPS) end); if not ook then warn("XianOaths: " .. tostring(oe)) end end          -- part 63: easy power, and your word
 	do local gok, ge = pcall(function() return require(RS:WaitForChild("XianGates", 10)).install(STEPS) end); if not gok then warn("XianGates: " .. tostring(ge)) end end          -- part 56

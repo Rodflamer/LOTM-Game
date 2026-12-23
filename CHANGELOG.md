@@ -22,6 +22,36 @@ Rules:
 
 ---
 
+## 2026-12-23  v28 part 76: past lives remembered, the end of the world, and a new way to begin (place v976)
+
+### Added
+- Xian remembers your past lives (new XianPast, XianPastT, XianPastR). It greets you as a friend, someone it knows, someone it can't look at, or someone it's afraid of. That depends on your karma, who you killed, how you treated people and how your last life ended. It also mentions your last ending, a person you killed, and whether you picked the same path.
+- Reincarnation and Nirvana have different words. After a rebirth the people don't remember you, but they bolt the door or save you a seat and can't say why. After a Nirvana only Xian remembers.
+- The fall into the world changes with how the world sees you, and there are 20 new road scenes, four for each kind of life. They come between acts and on the way back from a side story.
+- You can end the world, with a very dark name: "Move your thumb" at the formation, and "undo the last knot" in Act 33. It comes back, and it is afraid of you.
+- Hard mode can be lifted inside the story. A world that's afraid of you, or that owes you a kindness, offers to stop. You can refuse.
+- A new way to begin: "Look it up first", where the game turns out to have nothing written about it anywhere (XianOpening).
+
+### Bugs
+- After asking for a refund, or once the game has answered you, no choice acts surprised that something is odd (XianOpening).
+- Coming back to your flat no longer uses the White Room's words (XianStoryX).
+- The game inside the story has one name all through the opening, set in one line: M.GAME in XianOpening.
+
+### Checked
+- Offline: all suites pass, no dead ends, plus new `test/past.luau` (lives, tones, both ways to end the world, hard mode kept and lifted) and `test/lookup.luau` (every way through the opening).
+- Live on test saves (PMTEST156 to 159), through the game's own rebirth and Nirvana functions: all five kinds of greeting, both ways to end the world, hard mode refused and lifted, and the test save keeping past lives and hard mode.
+- Live lives of 45 chapters met road scenes after a kind life, a cruel life and a Nirvana. The scenes for an ordinary life and a frightened world did not come up in those runs and are checked offline only.
+- The rebirth and Nirvana buttons were not clicked by hand.
+
+### Watch out
+- **Save data: new keys inside G.flags (lives, wrecked, rbAt, rbN, rbL, rb_*). The last five lives are kept.** Nothing old is changed or removed.
+- **Hard mode now carries over into the next life. Before, a rebirth quietly turned it off.**
+- XianSystems was changed in Studio only (newLife and doNirvana call XianPast). The copy in src/ is older.
+- The menus and title screen say "Path of Xian" and the story says "Peak Martial". Menus were left alone.
+- No UI was changed. The new chapters have no paintings of their own yet.
+
+---
+
 ## 2026-12-23  v28 part 75: nights on the road, keepsakes, daily life, and the road east (place v971)
 
 ### Added

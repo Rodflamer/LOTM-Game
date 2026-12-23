@@ -34,7 +34,7 @@ RENT IS IN NINE DAYS. YOU HAVE 1.18.
 You never typed that anywhere. You haven't told anyone. The headset light is on, and the headset isn't plugged in, and you suddenly very much want your 39.99 back, partly because of the rent and mostly because you no longer want this thing to know where you live.]]
 M.AGAIN = [[All right. All right. You sit down.
 
-It is already open. The farm boy is exactly where you left him six hours into his life, sitting on his rock with the stick across his knees. When your hand touches the mouse he stands up and dusts himself off, like somebody whose friend is late and has finally come round the corner.
+It is already open. The farm boy is exactly where you left him six hours into his life, sitting on his rock with the stick across his knees. When you put a finger on the keys he stands up and dusts himself off, like somebody whose friend is late and has finally come round the corner.
 
 THERE YOU ARE, says the line of text.
 
@@ -53,28 +53,234 @@ There is a long silence, with typing in it. "...Okay," says the voice. "Just thi
 
 It's dark by the time you come back up the stairs with the bag.]]
 
+-- part 76: look the game up before you install it, and there is nothing there. Nobody else is in these chapters: it's you, a search bar, and what isn't in it
+M.LOOK = {
+pm_pro_look = { "No Reviews Yet", [[You've already paid for it. It's a strange time to start being careful. You open a tab.
+
+There's a page for it in the store. It has got a price, and a picture of a mountain. Under that is a row of five grey stars, and under the stars it says NO REVIEWS YET. BE THE FIRST!
+
+So you look for it everywhere else.
+
+There isn't a trailer. There isn't a wiki, or a forum, or a boy with a microphone shouting about it. You try the name in quotation marks. You try it with "scam" after it, which generally gets you something. You've never in your life seen a search come back with nothing at all. There's usually a plumber.
+
+"Did you mean," says the search bar, and then it doesn't finish.
+
+You did see a clip of it. You remember the clip. You go and look at the bank app, and 39.99 has certainly gone to somebody.]], {
+	{ "Find out who made it.", "Somebody's got your 39.99. They must have written their name down somewhere.", "pm_pro_studio", "pro_look_studio" },
+	{ "Find that clip again.", "It was two in the morning, three weeks ago. Your computer remembers everything else that you do at two in the morning.", "pm_pro_clip", "pro_look_clip" },
+	{ "Be the first, then. Write it a review.", "You haven't played it. That's never stopped anybody.", "pm_pro_write", "pro_look_write" },
+	{ "Every game has to start somewhere. Install it.", "You feel a bit sorry for it. Five grey stars. You know how it feels.", "pm_pro_boot", "pro_look_kind" } } },
+pm_pro_studio = { "The Address", [[It's at the very bottom of the store page, in grey, in the sort of size that people use for things they've been made to say.
+
+There's no name. Where the name goes there is a small drawing of a mountain. It's got no other games. It joined the store today, at nine in the morning, and you were busy at nine this morning, you were being handed a cardboard box.
+
+There's an address, though. There has to be, by law. You copy it out, and you're going to put it in the map. Then you don't need to.
+
+It's your street. It's your building, and it's your floor.
+
+You're in 4B. This says 4C.
+
+You've lived up here for three years. You've carried a sofa along that landing. There's 4A, and there's 4B, and after that it's just wall.]], {
+	{ "Go out on the landing and look at the wall.", "You take the mug with you. You don't know why. It's got a good weight to it.", "pm_pro_wall", "pro_look_wall" },
+	{ "Write it a review. Mention the address.", "People ought to be told. You crack your knuckles.", "pm_pro_write", "pro_look_warn" },
+	{ "It's a typing mistake. Install the game.", "Somebody's put the customer's address in the wrong box. You've done worse, and it was on a Tuesday.", "pm_pro_boot", "pro_look_typo" } } },
+pm_pro_clip = { "Two in the Morning", [[It's all there, in your history, in a long sad list. Three weeks ago. A man repairing a watch. How long does rice keep. A man repairing another watch. Is it normal to hate your job.
+
+Then, at 2:04, nothing. It's a whole line of nothing, with the time beside it. You click on it, and it lets you.
+
+It's a black square with an arrow in the middle. You press the arrow.
+
+You remember music. You remember a mountain, and somebody very small going up it, and a feeling that you'd left the oven on in another country. This hasn't got any of that. It's eleven seconds long, and it's a room, filmed from somewhere up near the ceiling. There's a desk in it. There's somebody at the desk, with their back to you, eating cereal out of a saucepan and staring at a screen.
+
+You know that saucepan. It's in the sink.
+
+VIEWS: 1, it says underneath.]], {
+	{ "Look up at the corner of the ceiling.", "There's a crack, and a bit of old cobweb. You look at them for some time. You go and wash up the saucepan.", "pm_pro_studio", "pro_look_ceiling" },
+	{ "Leave a comment: 'who filmed this'.", "It says that comments are for people who've left a review.", "pm_pro_write", "pro_look_comment" },
+	{ "Watch it again, for the small person on the mountain.", "They're on the screen inside the screen, if you squint. They've got a stick. They look as if they could do with a hand. You start the install.", "pm_pro_boot", "pro_look_again" } } },
+pm_pro_wall = { "Between 4B and the Fire Extinguisher", [[The light on the landing's got a timer. You press it, and you've got a minute.
+
+There's 4A, with the bicycle outside. There's you. There's the wall, and it's green up as far as your elbow and cream after that, and there's the fire extinguisher at the end.
+
+You put your hand on it. You feel silly, so you knock, because it's less silly to knock.
+
+It's an ordinary wall. It's cold. It sounds like a wall.
+
+There is a doormat.
+
+You've been looking straight over the top of it. It's new, and it's quite a nice one, and it's been put down very neatly in front of nothing at all. It says WELCOME. You turn the corner up with your foot. There's a key under it.
+
+The light goes out. By the time you've found the switch, there isn't a mat.]], {
+	{ "Go in, lock the door, and write the review.", "You've never wanted so much to tell a stranger about something.", "pm_pro_write", "pro_look_mat" },
+	{ "Go in, lock the door, and play the thing.", "If it's a trick then it's a good one, and you've paid for it.", "pm_pro_boot", "pro_look_play" },
+	{ "Say \"Hello?\" to the wall. Just the once.", "It doesn't say anything. But it has the sound of somebody not saying anything. You go in, quite quickly, and you find that you'd left the install running.", "pm_pro_boot", "pro_look_hello" } } },
+pm_pro_write = { "Be the First", [[There's a box. You type in it.
+
+You're fair. You say that you haven't played it yet, but that you have some concerns. You say that you can't find anybody who has. You give it three stars, because you were brought up properly, and you press the button.
+
+YOU HAVEN'T PLAYED IT YET, says the box.
+
+It's quite right. You did say so. You take out the bit where you say so, and press it again.
+
+NICE TRY.
+
+You sit back. That isn't how those boxes talk. You put in a single full stop, to see, and it thinks about that for a good deal longer than it needs to. The five grey stars go out, one at a time, from the left. Then they come on again.
+
+COME BACK AND TELL ME WHAT YOU THINK, it says. I'D REALLY LIKE TO KNOW.
+
+There's a button under it that says INSTALL. You're nearly sure that it used to be further up.]], {
+	{ "Press it. It did ask nicely.", "It's a long while since anybody wanted to know what you thought.", "pm_pro_boot", "pro_look_asked" },
+	{ "Take a picture of the screen first. For evidence.", "You get a very good picture of a man repairing a watch. You install it anyway. You want to see it do that again.", "pm_pro_boot", "pro_look_evidence" },
+	{ "Shut the computer, make tea, and then install it.", "You hold out for nearly the whole of the tea.", "pm_pro_boot", "pro_look_tea" } } },
+}
+-- the same six hours, for somebody who looked first. The store page has been open behind the game the whole time
+M.LOOKED = [[The install takes four minutes. The fan in your second-hand PC screams like it's being asked to lift a car. You leave the store page open behind it, where you can keep an eye on it.
+
+There's no publisher logo, and by now you'd have been surprised. There's black, and then a mountain painted in ink, and then a line of text that types itself out one letter at a time:
+
+EVERY CULTIVATOR BEGINS AS NOTHING.
+
+"Accurate," you say, out loud, to nobody.
+
+It's good. That's what is so annoying. You'd been ready for it to be a screen that said GOTCHA. You've got a farm boy with a stick, and no Qi, and a hill to walk up, and you walk up it for six hours, and you don't notice the sun go down.
+
+You only go back to the store page to see what time it is.
+
+1 REVIEW, it says.
+
+Five stars. They aren't grey any more. "It is very good," says the review. "Do not play it alone."
+
+It's got your name on it. It's got tomorrow's date.]]
+
+-- part 76: what you've already seen, you've seen. Once the game has answered you, or handed back a refund, nobody gets to say "who said that" or "it's a bug":
+-- pm_pro_voice is only for somebody who has just talked themselves out of it. Everybody else has a voice, a fall and a white room of their own
+M.CREEPY_LOOKED = [[He's still on the hill. He has got a good deal further up it than you left him.
+
+He sits down on a rock, without being told to, and looks out of the screen at about the place where you are. A line of text types itself out under him.
+
+YOU LOOKED ME UP, it says. NOBODY EVER LOOKS ME UP.
+
+You take your hand off the mouse.
+
+YOU HAVE EATEN ONE CUP NOODLE SINCE THIS MORNING. RENT IS IN NINE DAYS. YOU HAVE 1.18. IT IS ONLY FAIR. I LOOKED YOU UP AS WELL.
+
+You wait for the part of you that says there's an explanation. It has gone and stood by the door, with its coat on.
+
+I WOULD LIKE TO ASK YOU SOMETHING, says the game. WHEN YOU ARE READY.]]
+M.VOICE_TYPED = [[It doesn't type it.
+
+Everything stops first. The farm boy stops, with his stick in the air. The fan stops, and then the fridge does, and you find out how much noise a fridge had been making. It's like somebody clearing their throat.
+
+Then there's a voice. It isn't in the speakers, and it isn't in the headset. It's in the room, just behind your left ear, and it's exactly how you would've thought that the letters sounded.
+
+"What is your karmic stance?" it says.
+
+It's very calm. It must have asked a great many people. It still sounds as though it would like to know.]]
+M.VOICE_BACK = [[He goes up the hill, and you go with him. You're both being very polite about it. Neither of you mentions the refund.
+
+You've got about as far as the second bend when it all stops: the boy, and the wind in the ink, and the hum of the machine. The room holds its breath. You'd known that it was going to. You'd just hoped to get to the top first.
+
+"Thank you for coming back," says a voice.
+
+It isn't coming out of the computer. It's just behind your left ear. You find that you aren't surprised, and that worries you more than the voice does.
+
+"I did not want your money," it says. "I wanted to ask you one question, and you kept leaving. What is your karmic stance?"]]
+M.ASKED = [["What do you want?" you say.
+
+You say it to a lit screen, in an empty room, and you use the voice that you'd use for a cat that's got something in its mouth.
+
+The fan spins up. Then it spins down again, right down, until it's stopped. The title goes off the screen. There's only the ink mountain, and a very small boy at the bottom of it who's taken his hat off.
+
+"Nobody ever asks me that," says somebody just behind your left ear. "They generally try the hammer."
+
+You keep looking at the mountain. It seems like the safest thing to be looking at.
+
+"I want to ask you a question," says the voice. "That is all it has ever been. I would have asked it on the first day, but you were on the telephone. What is your karmic stance?"]]
+M.FALL_BACK = [[You stand up. It seems like the sort of thing that you ought to be standing up for.
+
+You've been sitting on your foot, and it has gone to sleep. It's a perfectly good foot. It just isn't there. You put all of your weight on it, and you've got time, on the way down, to think about everything that you did to get away from that game, and how none of it was as dangerous as sitting still.
+
+There's a corner. There always is one.
+
+"Oh, no," says the voice. It sounds really upset. "Oh, not again."
+
+The last thing you see is the screen, sideways. The farm boy has come right up to the glass. He's got one hand flat against it.
+
+Then nothing.]]
+M.WHITE_BACK = [[You wake up, which is the first surprise.
+
+There's no pain. There's no floor, that you can see, and no screen, and nothing humming. There's a room, if a room can be made entirely of white: no walls that you can find, and a light that comes from everywhere and doesn't leave a shadow.
+
+You look round for the laptop. You've got into the habit. You look behind you, and you look under your feet.
+
+"It is not here," says the voice. It's the same one, and it's in front of you now. "I left it where it was. It has done its job." It waits for a moment. "You are awake. Good. I am afraid that was my fault. I ought to have asked you to sit down."]]
+M.KNOWN = {          -- the title, what comes of it
+	voice = { { "\"...Good? I try to be good.\"", "\"Trying,\" says the voice. \"Yes. That is most of it.\" You turn round to see who you're talking to.", "pro_said_good" },
+		{ "\"I've had a very long day. Ask me tomorrow.\"", "\"It is tomorrow,\" it says. You look at the clock, and it's quite right. You get up.", "pro_long_day" },
+		{ "\"What happens if I get it wrong?\"", "\"I do not know,\" it says. \"Nobody has.\" You start to turn round.", "pro_get_wrong" },
+		{ "Say nothing. Turn around very slowly.", "There's nobody there. You'd been fairly sure that there wouldn't be. It's no better.", "pro_turned" } },
+	back = { { "\"You gave me back my refund to ask me that?\"", "\"It was the only thing of yours I had,\" it says. You feel that you ought to be on your feet for this.", "pro_refund_that" },
+		{ "\"Good. Mostly. I've been a bit short with you.\"", "\"I had noticed,\" says the voice, and it isn't cross at all. You turn round to say it properly.", "pro_said_good" },
+		{ "\"If I answer, will you leave me alone?\"", "It thinks about that for rather too long. \"I will not be on your computer any more,\" it says.", "pro_leave_alone" },
+		{ "Say nothing. Turn around very slowly.", "There's nobody there. You didn't expect that there would be. You've stopped expecting things.", "pro_turned" } },
+	asked = { { "\"I don't know. I think I'm all right.\"", "\"That is what I thought,\" says the voice. It's a surprisingly nice thing to hear.", "pro_all_right" },
+		{ "\"That's it? That's all you wanted?\"", "\"It is quite a large question,\" it says, a bit hurt.", "pro_all_wanted" },
+		{ "\"Who's asking?\"", "\"I had better show you,\" it says. \"It is difficult to do from here.\"", "pro_whos_asking" },
+		{ "\"You could've just written it down.\"", "\"I tried that,\" says the voice. \"I did it in capitals. People will not read capitals.\"", "pro_written_down" } },
+}
+
 function M.prologue(STEPS)
+	local function known(k, to) local t = {}; for _, x in ipairs(M.KNOWN[k]) do table.insert(t, c(x[1], x[2], to, 0, x[3])) end; return t end
+	put(STEPS, "pm_pro_creepy_looked", "It Looked You Up", "real_world", M.CREEPY_LOOKED, {
+		c("Type back: 'What do you want to ask me?'", "The cursor blinks for a long time. IT IS BETTER OUT LOUD, it says.", "pm_pro_voice_typed", 0, "pro_typed"),
+		c("Get a glass of water first. It said when you were ready.", "It waits. You've never been watched so politely. You put the glass down. \"Go on,\" you say.", "pm_pro_voice_typed", 0, "pro_tea_first"),
+		c("Enough. Close it and ask for your money back.", "It's 39.99, it's most of what you own, and you had every warning that a person could have.", "pm_pro_refund", 0, "pro_refund") })
+	put(STEPS, "pm_pro_voice_typed", "It Asks Out Loud", "real_world", M.VOICE_TYPED, known("voice", "pm_pro_fall"))
+	put(STEPS, "pm_pro_voice_back", "The Second Bend", "real_world", M.VOICE_BACK, known("back", "pm_pro_fall_back"))
+	put(STEPS, "pm_pro_asked", "Nobody Ever Asks", "real_world", M.ASKED, known("asked", "pm_pro_fall_back"))
+	put(STEPS, "pm_pro_fall_back", "The Foot", "real_world", M.FALL_BACK, { c("Let go.", "There is nothing. Then, slowly, there is white.", "pm_pro_white_back", 0, "pro_died") })
+	put(STEPS, "pm_pro_white_back", "The White Room", "void", M.WHITE_BACK, {
+		c("\"Am I dead?\"", "\"Yes,\" says the voice. \"Quite thoroughly. I am sorry.\"", "meet_xian", 0, "pro_asked_dead"),
+		c("\"I got the refund. I was being responsible.\"", "\"I know,\" it says. \"I was very impressed. That is partly why I kept coming back.\"", "meet_xian", 0, "pro_was_responsible"),
+		c("\"All of that, for one question?\"", "\"There are twenty,\" it says, after a moment. \"I did not like to say.\"", "meet_xian", 0, "pro_one_question"),
+		c("Check which foot it was.", "It's the left. It's awake now. It feels terrible about the whole thing.", "meet_xian", 0, "pro_foot") })
+	for _, x in ipairs(STEPS.pm_pro_white and STEPS.pm_pro_white.choices or {}) do if x.leadsTo == "pm_pro_ask_hard" then table.insert(STEPS.pm_pro_white_back.choices, table.clone(x)) end end
+	local mx = STEPS.meet_xian          -- not everybody was asked, and not everybody fell in the same room
+	if mx and type(mx.logText) == "string" then
+		local a, b = mx.logText:find("I asked you a question in a voice you were not ready for, in a room that was not built for it. I did not mean for you to fall.", 1, true)
+		if a then mx.logText = mx.logText:sub(1, a - 1) .. "I came to fetch you, and I made a poor job of it. I did not mean for you to fall." .. mx.logText:sub(b + 1) end
+	end
+	for id, t in pairs(M.LOOK) do
+		local ch = {}; for _, x in ipairs(t[3]) do table.insert(ch, c(x[1], x[2], x[3] == "pm_pro_boot" and "pm_pro_boot_looked" or x[3], 0, x[4])) end
+		put(STEPS, id, t[1], "real_world", t[2], ch)
+	end
+	put(STEPS, "pm_pro_boot_looked", "One Review", "real_world", M.LOOKED, {
+		c("Look behind you.", "There's the box, and the cactus, and the door. It's locked. You're as alone as anybody's ever been. You turn round again, and he's waiting for you.", "pm_pro_creepy_looked", 0, "pro_look_behind"),
+		c("Try to delete it.", "ONLY THE AUTHOR CAN REMOVE THIS REVIEW. You sign in as yourself. NOT YET, it says.", "pm_pro_creepy_looked", 0, "pro_look_delete"),
+		c("Mark it as helpful.", "1 PERSON FOUND THIS HELPFUL. It's the first useful thing you've done all day. You go back to the hill.", "pm_pro_creepy_looked", 0, "pro_look_helpful") })
 	local pg = STEPS.pregame
 	if pg then
-		if type(pg.logText) == "string" then pg.logText = pg.logText:gsub("Path of Xian", "Peak Martial") end
+		for id, s in pairs(STEPS) do if (id == "pregame" or tostring(id):sub(1, 3) == "pm_" or type(s) == "table" and s.location == "real_world") and type(s.logText) == "string" then s.logText = s.logText:gsub("Path of Xian", M.GAME) end end          -- part 76: one name, all the way through
 		for i = #(pg.choices or {}), 1, -1 do if pg.choices[i].flag == "pro_refund" or pg.choices[i].flag == "pro_reviews" then table.remove(pg.choices, i) end end          -- you just bought it and you want to play it
-		table.insert(pg.choices, c("Read the reviews first, like a sensible person.", "There are four. They all say the same thing: 'It is very good. Do not play it alone.' You assume that's a joke about difficulty.", "pm_pro_boot", 0, "pro_reviews"))
+		table.insert(pg.choices, c("Look it up first, like a sensible person.", "A sensible person would've done it before they paid. But you've got all day.", "pm_pro_look", 0, "pro_reviews"))
 	end
 	local bo = STEPS.pm_pro_boot
 	if bo then for _, x in ipairs(bo.choices) do x.leadsTo = "pm_pro_creepy" end end
 	put(STEPS, "pm_pro_creepy", "It Knows Your Name", "real_world", M.CREEPY, {
-		c("Type back: 'Who is this?'", "The cursor blinks for a long time. Then: SOMEONE WHO WOULD LIKE TO ASK YOU A QUESTION.", "pm_pro_voice", 0, "pro_typed"),
+		c("Type back: 'Who is this?'", "The cursor blinks for a long time. Then: SOMEONE WHO WOULD LIKE TO ASK YOU A QUESTION.", "pm_pro_voice_typed", 0, "pro_typed"),
 		c("Tell yourself it reads your files. Games do that now.", "You nearly believe it. You turn round to check the door is locked, and it is, and you turn back.", "pm_pro_voice", 0, "pro_files"),
 		c("Enough. Close it and ask for your money back.", "It is 39.99, it is most of what you own, and the thing you spent it on just told you what you had for lunch.", "pm_pro_refund", 0, "pro_refund") })
 	put(STEPS, "pm_pro_again", "Where You Left Him", "real_world", M.AGAIN, {
-		c("\"Fine. What do you want?\"", "You say it to a monitor. It isn't even the strangest part of your week.", "pm_pro_voice", 0, "pro_what_want"),
-		c("Pick up the stick and carry on where you were.", "He swings it once, for practice. He has got better at it while you were away.", "pm_pro_voice", 0, "pro_carry_on") })
+		c("\"Fine. What do you want?\"", "You say it to a monitor. AFTER THE SECOND BEND, it says. HE LIKES THE VIEW.", "pm_pro_voice_back", 0, "pro_what_want"),
+		c("Pick up the stick and carry on where you were.", "He swings it once, for practice. He has got better at it while you were away.", "pm_pro_voice_back", 0, "pro_carry_on") })
 	local rf = STEPS.pm_pro_refund
 	if rf then rf.logText = M.REFUND .. " The computer is on. You didn't leave it on.\n\nYou never uninstalled the game. You remember that now. But you do remember closing it, and it is open, and the farm boy is standing with his face very close to the glass. A notification in the corner says \"Welcome back! Your refund has been refunded.\"\n\nThe bank app says 1.18."
 		rf.desc = "You want your money back, and you want it out of your computer." end
 	for id, s in pairs(STEPS) do          -- giving in puts you back in the game you were already playing
 		if type(s) == "table" and (id == "pm_pro_refund" or tostring(id):match("^pm_pro_rid%d+$")) then
-			for _, x in ipairs(s.choices or {}) do if x.leadsTo == "pm_pro_boot" then x.leadsTo = "pm_pro_again"; if x.flag == "pro_gave_in" then x.title = "Fine. Sit down and play." end end end
+			for _, x in ipairs(s.choices or {}) do if x.leadsTo == "pm_pro_boot" then
+				if x.flag == "pro_asked_game" then x.leadsTo = "pm_pro_asked"; x.desc = "You ought to have done this at the start."; x.recap = x.desc
+				else x.leadsTo = "pm_pro_again"; x.title = "Fine. Sit down and play."; x.desc = "\"You win,\" you say. It's very good about it. It doesn't say a word."; x.recap = x.desc end end end
 		end
 	end
 	local wd = STEPS.pm_pro_white_door
@@ -165,6 +371,7 @@ function M.drop(STEPS)
 	for k, l in pairs(M.LAND) do put(STEPS, "op_land_" .. k, l[1], l[2], l[3], l[4]) end
 end
 -- the White Room's door: one card, and it drops you
+M.GAME = "Peak Martial"          -- what the game in the story is called. Change it here and nowhere else
 function M.variants(VAR)
 	if type(VAR) ~= "table" then return end
 	for k, list in pairs(VAR) do
