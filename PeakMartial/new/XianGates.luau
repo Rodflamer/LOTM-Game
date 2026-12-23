@@ -82,6 +82,26 @@ local T = {
 		"Go in", "Your heart beats once. The chamber lets it pass." },
 }
 M.T = T
+-- part 61: a gate reads you its whole story once. After that it's somewhere that you're living, and what you get is a day of it
+local DAYS = {
+	"You try it again, first thing, before you're properly awake, in case it was only being strict about the evenings.\n\nIt wasn't. You go and see to breakfast.",
+	"Somebody else has come up the road to try. You watch them put out a hand, and stop, and look at the hand. You move over on the log. Neither of you says anything for a while.\n\n\"How long have you been here?\" they ask.\n\nYou tell them. They sit down.",
+	"You're a little nearer. You can tell, because it's begun to hurt in a different place.\n\nIt's an odd thing to be pleased about. You're pleased about it all morning.",
+	"You breathe in for eight and hold it, and let it go for eight. Around the four hundredth you stop counting. Around the thousandth there's a bird on your knee.\n\nYou don't get any stronger that day, that you can see. The bird seems to think it went well.",
+	"\"You could just not,\" says Xian. \"Nobody would mind. There's a very nice valley, two days back.\"\n\nYou think about the valley. You ask if Xian's trying to help.\n\n\"I'm trying to find out,\" says Xian, \"if you'd go.\"",
+	"It rains for three days. You've built a sort of roof. It's your fourth, and it's the first one that has understood what's wanted of it.\n\nYou sit under it with your legs crossed, and what's in front of you waits, and so do you. You're getting to be better at it than it is.",
+	"You dream that you're through. You're on the other side, and everyone's there, and there's soup.\n\nWhen you wake up you lie still for a bit. Then you do your breathing. You're surprised at how little you mind.",
+	"There's a mark on the ground where you stood the first time. You go and stand on it. You remember being angry.\n\nYou'd thought that it was a wall. It's more of a height. You've been growing up beside it, like a child against a door.",
+	"A pedlar comes by with needles and news. The needles are good. According to the news it's all happening without you, a long way off, to people that you know.\n\nYou buy two needles. You mend your coat with very small stitches, and then you sit down, and go on.",
+	"You forget to try. It's evening before you think of it.\n\nYou'd been splitting wood, and there was the sound of it, and the smell, and nothing else that you wanted. You stand there with the axe. Something in your chest has moved over, and made room.",
+}
+function M.text(G, st, t)
+	local n = tonumber(G.flags.gateN) or 1; local k = "gateS" .. st.gateAct
+	if not G.flags[k] then G.flags[k] = n end
+	if M.open(G, st.gateAct) then return n == G.flags[k] and t or "You put out your hand, the way that you do every morning. And it's different.\n\nYou take it back, and look at it. Then you go and pack your things, not very tidily. You find that you've got to say goodbye to a log." end
+	if n == G.flags[k] then return t end
+	return DAYS[n % #DAYS + 1]
+end
 local function word(G) local r = G.majorRealm or 0; return M.NAMES[r] or "beyond names" end
 function M.install(STEPS)
 	for a, t in pairs(T) do

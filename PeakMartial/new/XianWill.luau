@@ -225,6 +225,8 @@ local function roads(G, step)
 	local r = {}
 	local X = require(RS.XianStoryX)
 	for _, c in ipairs(step.choices or {}) do if plain(c) and gateOk(G, c) and not (X.isSpent and X.isSpent(G, step, c)) and W.STEPS and W.STEPS[c.leadsTo] and not mind().deadIn(G, W.STEPS[c.leadsTo].logText) then table.insert(r, c) end end
+	local may = {}; for _, c in ipairs(r) do local ok, y = pcall(X.allowed, G, c, step); if ok and y == true then table.insert(may, c) end end          -- part 61: holding your ground doesn't open what your realm keeps shut (forcing it is another thing)
+	if #may > 0 then return may end
 	return r
 end
 -- walk the road ahead: where you come out, and the titles you never live through
@@ -248,6 +250,49 @@ local function mk(kind, h, to, extra)
 	for k, v in pairs(extra or {}) do c[k] = v end
 	return c
 end
+-- part 61: a Will choice is about this chapter. It drives one of the choices in front of you, so it says which, and what your Will did to it
+local Say = require(RS:WaitForChild("XianWillS", 10))
+local function up(s) return (s:gsub("^%l", string.upper)) end
+local function peopled(t, step)
+	local ok, who, one = pcall(function() return require(RS.XianScene).who(step) end); if not ok or not who then who, one = "the people here", "one of them" end
+	local pok, place = pcall(function() return require(RS.XianScene).placeName(step.location) end); if not pok or not place then place = "that place" end
+	local m = { who = who, one = one, Who = up(who), One = up(one), place = place }
+	return (t:gsub("{(%a+)}", m))
+end
+local function sayLine(c, step, h)          -- the line heard longest ago; the same one for as long as the chapter is open
+	W._ln = W._ln or { at = {}, l = {} }
+	local k = tostring(step.id) .. "|" .. tostring(c.title); local n = W._ln.at[k]
+	if n and Say.LINE[n] then return n end
+	local best, at; for i = 0, #Say.LINE - 1 do local x = (h // 11 + i) % #Say.LINE + 1; local p = table.find(W._ln.l, x) or 0; if not best or p < at then best, at = x, p end; if p == 0 then break end end
+	if at > 0 then table.remove(W._ln.l, at) end; table.insert(W._ln.l, best); W._ln.at[k] = best
+	return best
+end
+function W.voice(main, c, step, h, lead)
+	local t = tostring(c.title or ""):gsub("%s+$", "")
+	local q = t:sub(1, 1); local speech = (q == "'" or q == '"') and #t > 2
+	if lead then main.title = "WILL: " .. lead .. t
+	else
+		local set = Say.SPEAK
+		if not speech then local kok, kind = pcall(function() return tostring(step.location):find("_between", 1, true) and "between" or require(RS.XianScene).kind(step.location) end); set = table.clone(Say.DEED); if kok and step.location and not step.arcTitle and Say.DEEDAT and Say.DEEDAT[kind] then for i, x in ipairs(Say.DEEDAT[kind]) do table.insert(set, i, x) end end end          -- part 61: a saga moves about, so its place is not named
+		W._vo = W._vo or { k = {}, l = {} }          -- and the wording heard longest ago comes first
+		local vk = tostring(step.id) .. "|" .. t; local f = W._vo.k[vk]
+		if not f then
+			local at; for i = 0, #set - 1 do local x = set[(h // 5 + i) % #set + 1]; local p = table.find(W._vo.l, x) or 0; if not f or p < at then f, at = x, p end end
+			if at > 0 then table.remove(W._vo.l, at) end; table.insert(W._vo.l, f); W._vo.k[vk] = f
+		end
+		if not speech then t = t:gsub("[%.!,]+$", ""); if t:find("[%.%?;:]") or #t > 60 then f = "{t}. Let nothing turn you" end; if t:find("%?$") then f = "{t}  Don't let go of it until you know" end end
+		main.title = "WILL: " .. f:gsub("{t}", function() return t end)
+	end
+	local base = (c.recap or "") ~= "" and c.recap or c.desc or ""
+	main.recap = (base ~= "" and (base .. NL .. NL) or "") .. peopled(Say.LINE[sayLine(c, step, h)], step)
+	return main
+end
+-- the chapters that have their own
+function W.said(G, step, list)
+	local e = Say.SAY[tostring(step.id)]; if not e then return nil end
+	for _, c in ipairs(list) do if c.leadsTo and gateOk(G, c) and tostring(c.title):gsub("^'", '"'):sub(1, #e[1]) == e[1] then return c, e end end
+	return nil
+end
 local REQ_OK = { realm = true, align = true, loops = true, karma = true, loop = true }
 local function forceable(G, c, step)
 	if not plain(c) or not gateOk(G, c) or not (W.STEPS and W.STEPS[c.leadsTo]) then return nil end
@@ -268,7 +313,7 @@ function W.trainAt(G, step)
 	return kind
 end
 function W.choices(G, step)
-	if type(step) ~= "table" or #(step.choices or {}) == 0 or step.id == "pregame" then return {} end
+	if type(step) ~= "table" or #(step.choices or {}) == 0 or step.id == "pregame" or step.location == "void" or step.location == "real_world" then return {} end          -- there is no world yet to force anything on
 	for _, c in ipairs(step.choices) do if c.setPath then return {} end end          -- the path is not chosen by force
 	local out = {}
 	local f = F(G); local st = W.stage(G); local sid = tostring(step.id); local h = hash(sid)
@@ -280,6 +325,16 @@ function W.choices(G, step)
 	local away = f.arcReturn ~= nil or step.arcTitle ~= nil
 	local quiet = step.location == "void" or step.location == "white_room" or step.location == "real_world" or step.location == "within"
 	local main
+	do          -- part 61: written for this chapter
+		local X = require(RS.XianStoryX)
+		local open = {}; for _, c in ipairs(step.choices) do if not c.will and not (X.isSpent and X.isSpent(G, step, c)) and X.allowed(G, c, step) == true then table.insert(open, c) end end
+		local c, e = W.said(G, step, open)
+		if c then
+			main = mk("hold", h, c.leadsTo, { flag = c.flag, lockFlag = c.lockFlag, fx = c.fx, karma = c.karma, ret = c.ret, npc = c.npc, major = c.major, own = true })
+			main.title = "WILL: " .. e[2]; main.recap = e[3]
+			table.insert(out, main); return out
+		end
+	end
 	if step.ending or step.crossroads or step.isHub or step.isVariantNode or quiet or step.mustChoose then
 		local r = roads(G, step)[1]
 		if not r then for _, c in ipairs(step.choices) do if c.leadsTo and gateOk(G, c) and not c.genEntry and not c.cross then r = c; break end end end          -- at a crossroads: hold still, never an extreme road
@@ -301,7 +356,7 @@ function W.choices(G, step)
 				r = nil
 			end
 		end
-		if r and not main then main = mk("hold", h, r.leadsTo, { ret = r.ret, cross = r.cross, flag = (step.crossroads or step.ending) and r.flag or nil, major = false }) end
+		if r and not main then main = W.voice(mk("hold", h, r.leadsTo, { ret = r.ret, cross = r.cross, flag = (step.crossroads or step.ending) and r.flag or nil, major = false }), r, step, h) end
 	else
 		-- 1. a road that is shut to you
 		if st >= 2 then
@@ -319,7 +374,7 @@ function W.choices(G, step)
 		end
 		local r = roads(G, step)
 		-- 2. a side story you have had enough of
-		if not main and away and st >= 3 and h % 2 == 0 and not step.life and f.arcReturn then main = mk("stop", h // 7, "__return") end
+		if not main and away and st >= 3 and h % 2 == 0 and not step.life and f.arcReturn then main = mk("stop", h // 7, "__return"); if step.arcTitle then main.title = "WILL: Walk out of \"" .. tostring(step.arcTitle) .. "\", now, and don't come back" end end
 		-- 3. the road ahead
 		if not main and not away and st >= 2 and #r > 0 and h % 3 ~= 0 then
 			local free; for _, c in ipairs(r) do if not c.major and not c.lockFlag and not c.fight then free = c; break end end
@@ -327,19 +382,22 @@ function W.choices(G, step)
 				local to, lost = W.ahead(G, free.leadsTo, W.SKIP[st])
 				if #lost > 0 then
 					main = mk("skip", h // 7, to)
+					local far = W.STEPS[to]; local name = far and tostring(far.branchName or far.title or "") or ""
+					local t = tostring(free.title):gsub("[%.!,]+$", ""); if t:find("^['\"]") then t = "Say it" end
+					main.title = "WILL: " .. t .. ", and don't stop for what comes of it"
 					main.recap = main.recap .. NL .. NL .. "What would have happened next now never will: " .. table.concat(lost, "; ") .. "."
 				end
 			end
 		end
 		if not main and st >= 2 and #r > 1 then          -- 4. the road that leads somewhere else
 			local a = r[1]
-			for i = #r, 2, -1 do if r[i].leadsTo ~= a.leadsTo and not r[i].major and not r[i].lockFlag and not r[i].fight then main = mk("turn", h // 7, r[i].leadsTo, { flag = r[i].flag, npc = r[i].npc }); break end end
+			for i = #r, 2, -1 do if r[i].leadsTo ~= a.leadsTo and not r[i].major and not r[i].lockFlag and not r[i].fight then main = mk("turn", h // 7, r[i].leadsTo, { flag = r[i].flag, npc = r[i].npc }); W.voice(main, r[i], step, h, "It was going the other way. Turn it:  "); break end end
 		end
 		if not main then
 			local pick; for _, c in ipairs(r) do if not c.major and not c.lockFlag and not c.fight then pick = c; break end end
 			pick = pick or r[1]
 			if not pick then for _, c in ipairs(step.choices) do if c.leadsTo == "__return" and gateOk(G, c) and not (type(c.npc) == "table" and c.npc.kill) then pick = c; break end end end
-			if pick then main = mk("hold", h, pick.leadsTo, { flag = pick.flag, lockFlag = pick.lockFlag, fx = pick.fx, karma = pick.karma, ret = pick.ret, fight = pick.fight, npc = pick.npc }) end          -- part 55: npc, or a person's story never moved on and they introduced themselves again
+			if pick then main = mk("hold", h, pick.leadsTo, { flag = pick.flag, lockFlag = pick.lockFlag, fx = pick.fx, karma = pick.karma, ret = pick.ret, fight = pick.fight, npc = pick.npc }); W.voice(main, pick, step, h) end          -- part 55: npc, or a person's story never moved on and they introduced themselves again
 		end
 	end
 	if main then
@@ -453,7 +511,8 @@ function W.install(STEPS)
 			local id = ("wl_train_%s_%d"):format(kind, i); local g = W.TRAIN.GROW[i]; local to = i < 3 and ("wl_train_%s_%d"):format(kind, i + 1) or "__return"
 			step(STEPS, id, b[1], "within", b[2], K[1], {
 				{ title = b[3], desc = ("Your Will grows by %d."):format(g[1]), recap = b[4], rulesDesc = true, leadsTo = to, karma = 0, wlFree = true, wlTrain = g[1] },
-				{ title = b[5], desc = ("Your Will grows by %d. It costs you blood, and Strain. If your Strain is 60 or more, it will go wrong."):format(g[2]), recap = b[6], rulesDesc = true, leadsTo = to, karma = 0, wlFree = true, wlTrain = g[2], wlHard = true, fx = { hp = -8 } },
+				{ title = b[5], desc = ("Your Will grows by %d. It costs you blood, and Strain. If your Strain is 60 or more, it will go wrong."):format(g[2]), recap = b[6], rulesDesc = true, leadsTo = to, karma = 0, wlFree = true, wlTrain = g[2], wlHard = true, fx = { hp = -8 },
+					gate = b.realm and function(G) return (G.majorRealm or 0) >= b.realm end or nil, gateWhy = b.realm and function(G) return b.why .. " You are at stage " .. ((G.minorRealm or 0) + 1) .. " of 10." end or nil },          -- part 61: some things a mortal's body can't do, however much they want to
 				{ title = "Stop here", desc = "", recap = W.TRAIN.STOP[(hash(kind) + i) % #W.TRAIN.STOP + 1], rulesDesc = true, leadsTo = "__return", side = true, karma = 0, wlFree = true, wlTrain = 1 },
 			}, { wlTrain = kind, route = function(G)
 				local f = F(G); STEPS[id].location = f.storyLocation or "road"          -- you train where you stand

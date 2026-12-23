@@ -69,7 +69,7 @@ local function wrapStory()
 		for _, t in ipairs(notes) do cap(t) end
 		if M.ahead then cap(M.ahead, 16, AMBER) end
 		if #now > 0 then
-			cap("HERE AND NOW.  These don't move the story on. Do any of them first.", 15, JADE)
+			cap("HERE AND NOW.  Look round, talk, think. The story waits for you.", 15, JADE)
 			for _, e in ipairs(now) do n += 1; self:bullet(e, n); table.insert(sig, tostring(e.label) .. tostring(e.note)) end
 			if #go > 0 then cap("YOUR CHOICE.  The story goes on from here.", 15, Color3.fromRGB(200, 196, 214)) end
 		end

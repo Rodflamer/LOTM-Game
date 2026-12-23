@@ -340,8 +340,10 @@ local function arcFor(STEPS_, A, c, si, src)
 		local ch = { { "Take " .. src[4], "Whatever it costs to carry.", 0, "2" } }
 		if src.rival then table.insert(ch, { "Take it from " .. src.rival, "They got here first. That does not make it theirs.", -3, "2", { fight = { name = src.rival } } }) end
 		table.insert(ch, { "Leave it where it is", "Some things are better found by someone else.", 1, "later" })
-		table.insert(nodes, { "1", src[2], src[3] .. NL .. NL .. ("Those who know call it the way of the %s: '%s' It is %s. Some who try it die."):format(name, line, RW[rar] or "a hard road"), choices = ch })
-		table.insert(nodes, { "2", "What You Are Holding", ("You hold %s, and it knows you are holding it.\n\nYou could put it in your body tonight. You could prepare for a season and give yourself a better chance. Or you could let someone else have it, and live."):format(src[4]),
+		table.insert(nodes, { "1", src[2], src[3] .. NL .. NL .. (({ "Those who know call it the way of the %s: '%s' It is %s. Some who try it die.", "There is an old name for what it does to people: the %s. '%s' It is %s, and there are graves along it.", "You've heard what it makes of you, if it doesn't kill you. The %s. '%s' It is %s." })[(si - 1) % 3 + 1]):format(name, line, RW[rar] or "a hard road"), choices = ch })
+		table.insert(nodes, { "2", "What You Are Holding", (({ "You hold %s, and it knows you are holding it.\n\nYou could put it in your body tonight. You could prepare for a season and give yourself a better chance. Or you could let someone else have it, and live.",
+			"You put %s down on the table, and it seems to you that the table minds.\n\nIt could be tonight. It could be in the autumn, when you've got ready for it. Or it could be somebody else's trouble, for a price or for nothing.",
+			"You've wrapped %s in your other shirt. You can still tell exactly where it is, with your back turned.\n\nThere's a quick way to do this, and there's a careful way. There's also getting up, and giving it to the next person who needs it more than you." })[(si - 1) % 3 + 1]):format(src[4]),
 			route = fuseRoute("2"),
 			choices = {
 				{ fuseT, "No going back from here. It can kill you.", 0, "roll", { major = true } },
@@ -356,7 +358,8 @@ local function arcFor(STEPS_, A, c, si, src)
 				{ "Prepare for a season, then try", "Fewer people die who come ready.", 2, "3", { fx = { insight = 2, flag = prepF } } },
 				{ "Let it pass", "It will come again when you are ready.", 0, "later" } } })
 	end
-	table.insert(nodes, { "3", "Ready", "A season of breathing, fasting and listening. It is still there, waiting. You are steadier than you were.",
+	table.insert(nodes, { "3", "Ready", ({ "A season of breathing, fasting and listening. It is still there, waiting. You are steadier than you were.", "You eat plain rice for ninety days, and sleep on a board, and learn how to let a breath go without watching it leave. On the ninety-first morning you can't think of anything else to do first.",
+		"By the end of the season you can sit through a whole thunderstorm without moving. You're not less frightened. You've only got better at sitting next to it." })[(si - 1) % 3 + 1],
 		route = fuseRoute("3"),
 		choices = { { fuseT, "Now.", 0, "roll", { major = true } }, { "Not yet", "It will wait.", 0, "later" } } })
 	table.insert(nodes, { "roll", "The Change", "...", quiet = true, choices = {}, route = function(G)
@@ -367,7 +370,7 @@ local function arcFor(STEPS_, A, c, si, src)
 	table.insert(nodes, { "dead", "BAD ENDING: The Body Refused You", "The change starts, and then it stops halfway, and you understand very clearly that it is not going to finish.\n\nWhite.\n\n\"Not that one,\" Xian says gently. \"Not yet.\" And sends you back, with something broken that does not quite heal.", quiet = true, bad = true,
 		fx = { story = -0.01, karma = -2, flag = aid .. "_died" },
 		choices = { { "Wake on the road", "Xian sends you back. Something stays broken.", 0, "end", { flag = "died_once" } } } })
-	table.insert(nodes, { "later", "Not Yet", "You walk away from it. You will know where to find it when you are stronger.", quiet = true,
+	table.insert(nodes, { "later", "Not Yet", ({ "You walk away from it. You will know where to find it when you are stronger.", "Not tonight. You say it out loud, so that you'll both have heard.", "You leave it where it is, and go and have some soup. You're almost sure that was the right thing." })[(si - 1) % 3 + 1], quiet = true,
 		choices = { { "Walk on", "It will wait.", 0, "end" } } })
 	local r1 = nodes[1].route
 	nodes[1].route = function(G) F(G).bx_last = lived(G); return r1 and r1(G) or nil end

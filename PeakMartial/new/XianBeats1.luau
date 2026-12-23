@@ -447,9 +447,30 @@ No sect holds you. No lord. No vow, no road, no wall. You have slept in more pla
 
 And now, at the end of everything, in this vast still hall, something wants to fence you in a single word. The brush hangs in the air, waiting, and you feel your feet already itching for the door.]] },
 }
+local NOS = { NO, [["No," you say. "Thank you."
+
+The brush stays exactly where it is. You get the feeling that it's checking whether it heard you. It must have come a long way, and got the ink ready.
+
+You find that you're explaining. You tell it that it's a good word, and that you can see why it thought of you. It's only that you'd have to go on being it, afterwards, at breakfast. The brush seems to take this quite well. It turns over once in the air, like something getting comfortable. It'll be here.]],
+	[[It's very nearly yes. Your mouth has already got into the shape for it.
+
+And then you think of someone calling you by it, somebody who knew you before, trying it out and getting it wrong and being sorry. You take a step back. The brush comes forward, the same distance. You take another.
+
+You'd remember it as a sort of dance, if you ever told anyone. At the door you look round. It's gone back to the middle of the hall. It has put a small neat dot on the page, so as not to lose the place.]] }
+local YESS = { YES, [[It's a very small sound. You'd expected thunder, or a gong. It's one hair on one brush, going down and across, and then lifting off.
+
+"{n}."
+
+Nobody has said it. It has just started being the case. You try it, under your breath, and it fits like a shoe that somebody else has already walked in. All at once you're quite sure that you left a lamp burning somewhere, years ago, and that it's all right, somebody has been in and seen to it.]],
+	[[You nod. That turns out to be enough.
+
+The ink goes on, and it's cold, and it isn't on the page at all, it's somewhere just behind your breastbone. "{n}." You can feel the wet of it, and then you can feel it dry.
+
+Outside, a long way off, a dog that has been barking all evening leaves off. When you come to walk back down the hall your footsteps have changed. They're not louder. They've only got somebody in them.]] }
+local fk = {}; for key in pairs(FATES) do table.insert(fk, key) end; table.sort(fk)
 for key, f in pairs(FATES) do
 	B["ft_" .. key .. "_a"] = f[2]
-	B["ft_" .. key .. "_yes"] = named(YES, f[1])
-	B["ft_" .. key .. "_no"] = NO
+	B["ft_" .. key .. "_yes"] = named(YESS[table.find(fk, key) % 3 + 1], f[1])          -- part 61: three ways to be named, and three to be let go
+	B["ft_" .. key .. "_no"] = NOS[table.find(fk, key) % 3 + 1]
 end
 return B

@@ -192,7 +192,7 @@ function M.act(G, men, S)
 	m.n[k] = (m.n[k] or 0) + 1
 	local kind = M.KINDS[k]
 	local text = o.out .. (#res > 0 and (NL .. NL .. table.concat(res, "   ")) or "") .. NL .. NL .. ("%s is now %d / %d."):format(kind.name, math.floor(m[k]), M.MAX)
-	G._storyNote = { title = kind.name:upper() .. (win and "" or "   (it went badly)"), text = text, col = kind.col }
+	G._storyNote = { title = kind.name:upper() .. (win and "" or "   (it went badly)"), text = o.out, col = kind.col }          -- part 61: the numbers are in the log, not in the story
 	if S then S.addLogEntry(kind.name, text, kind.col); pcall(S.recalcHp); pcall(S.updateSidebar) end
 	if type(w.facts) == "table" and win then table.insert(w.facts, 1, ({ heart = "You faced your Heart Demon.", dev = "You survived a Qi deviation.", noto = "You were hunted, and lived." })[k]); while #w.facts > 30 do table.remove(w.facts) end end
 end

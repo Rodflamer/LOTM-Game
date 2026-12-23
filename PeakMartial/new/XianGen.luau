@@ -448,6 +448,9 @@ function Gen.advance(G)
 	w.cur = cur; w.lastShape = cur.shape
 end
 
+-- part 61: what takes cultivation says so. 1 = Awakened Body, 2 = Qi Condensed
+local LOCK = { ["Heal them with your own Qi"] = { 1, "You have no Qi of your own to give yet." }, ["Drink what is left of their Qi"] = { 1, "You wouldn't know what to do with it." }, ["Let your aura fall on them"] = { 2, "You haven't got an aura. You'd only be standing there." },
+	["Exorcise it"] = { 1, "It would take more than words." }, ["Pay it with Qi"] = { 1, "You have no Qi of your own to pay with." }, ["Break the seals and go deeper"] = { 1, "The seals don't notice a mortal's hands." }, ["Take it into yourself"] = { 1, "There is nowhere in you yet to put it." } }
 local function finish(G, list, v)
 	local out = {}
 	for _, c in ipairs(list) do if c then
@@ -461,6 +464,12 @@ local function finish(G, list, v)
 		if need or ins then
 			c.gate = function(G2) return (not need or (G2.spiritStones or 0) >= need) and (not ins or (G2.insight or 0) >= ins) end
 			c.gateWhy = function(G2) if need and (G2.spiritStones or 0) < need then return "Needs " .. core().fmt(need) .. " Spirit Stones" end; return "Needs " .. ins .. " Insight" end
+		end
+		local lk = LOCK[c.title]
+		if lk then
+			local g0, w0 = c.gate, c.gateWhy
+			c.gate = function(G2) return (G2.majorRealm or 0) >= lk[1] and (not g0 or g0(G2)) end
+			c.gateWhy = function(G2) if (G2.majorRealm or 0) < lk[1] then return lk[2] .. " Reach " .. (lk[1] == 1 and "Awakened Body (the second realm)" or "Qi Condensed (the third realm)") .. " first." end; return w0 and w0(G2) or "" end
 		end
 		table.insert(out, c)
 	end end
@@ -484,7 +493,7 @@ function Gen.build(G, st)
 	st.logText = pre .. body
 	st.genRaw = { title = sc.title, text = sc.text, seed = cur.seed }
 	local list = finish(G, sc.list, sc.v)
-	table.insert(list, { title = "Return to your road", desc = "The unwritten road will still be here. So will everyone on it.", karma = 0, leadsTo = "__return", side = true, recap = "You went back to your road." })
+	table.insert(list, { noNote = true, title = "Return to your road", desc = "The unwritten road will still be here. So will everyone on it.", karma = 0, leadsTo = "__return", side = true, recap = "You went back to your road." })
 	st.choices = list
 	-- optional AI rewrite of the prose only (XianGenAI). Off by default; when off the remote says so and nothing is sent
 	local rf = RS:FindFirstChild("XianGenAI")

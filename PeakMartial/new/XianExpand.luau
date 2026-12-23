@@ -287,7 +287,7 @@ function E.arcs(STEPS, A)
 						local ch = {}
 						for _, x in ipairs(E.FALLC[h % 2 + 1]) do table.insert(ch, { title = x[1], desc = x[2], karma = x[3], fx = x[4], leadsTo = "__return", flag = a.id .. "_after_" .. x[5], recap = x[2] }) end
 						STEPS[fid] = { id = fid, title = "After: " .. (a.title or "the road"), branchName = "After: " .. (a.title or "the road"), arcTitle = a.title, desc = "What it leaves behind.", logTitle = "After: " .. (a.title or ""),
-							logText = ((PR.FALL and #PR.FALL > 0) and PR.FALL[h % #PR.FALL + 1] or E.FALL[h % #E.FALL + 1]) .. "\n\nWhat happened in " .. (a.title or "that place") .. " stays with you. What you do with it is the last thing it asks of you.",
+							logText = ((PR.FALL and #PR.FALL > 0) and PR.FALL[h % #PR.FALL + 1] or E.FALL[h % #E.FALL + 1]) .. "\n\nIt stays with you. What you do with it is the last thing it asks of you.", fall = h,
 							location = start.location, bespoke = true, noInstants = true, loopCount = 2, choices = ch }
 					end
 				end
@@ -423,7 +423,7 @@ local function skipSafe(STEPS, N)          -- may a detour walk past N without l
 	local to = only(t); if not STEPS[to] or STEPS[to].badEnding then return nil end
 	return to
 end
-local TAILS = { "This way gets there too, in its own time.", "It is the longer way round. You find you don't mind.", "You will get there. The road has only bent a little.", "This path joins it again further on, or so the signpost says.", "Nobody is waiting there yet. You can afford the hour." }          -- part 53
+local TAILS = { "Your own road can have you back in an hour. It isn't going anywhere.", "You had somewhere to be. You find you don't mind.", "You will get there. The road has only bent a little.", "The other road joins this one again further on, or so the signpost says.", "Nobody is waiting there yet. You can afford the hour." }          -- part 53
 local function scene(STEPS, did, s, sc, to, toTitle, skipTo)
 	local ch = {}
 	local K, F = { 4, 0, -4 }, { { insight = 2 }, { qi = 0.08 }, { stones = 0.5 } }
@@ -432,11 +432,44 @@ local function scene(STEPS, did, s, sc, to, toTitle, skipTo)
 		table.insert(ch, { title = x[1], desc = x[2], karma = K[i], fx = F[i], leadsTo = to, recap = x[2], added = true })
 	end
 	if skipTo and STEPS[skipTo] then
-		local c = ch[3]; c.leadsTo = skipTo; c.desc = c.desc .. "  You cut past \"" .. tostring(toTitle) .. "\" entirely."
+		local c = ch[3]; c.leadsTo = skipTo; c.desc = c.desc .. "  You cut a corner, and miss whatever was round it."
 	end
 	STEPS[did] = { id = did, title = sc[1], branchName = "Detour: " .. sc[1], arcTitle = s.arcTitle, location = s.location, desc = "A side road off " .. tostring(s.title or "the road") .. ".",
-		logTitle = sc[1], logText = ((PR.DETOUR and PR.DETOUR[sc[1]]) or sc[2]) .. "\n\nThe road you left leads on to " .. (tostring(toTitle) == "What Came After" and "whatever comes next" or (tostring(toTitle):gsub("^After:%s*", ""))) .. ". " .. TAILS[(function() local h = 7; for i = 1, #did do h = (h * 31 + did:byte(i)) % 1000003 end; return h end)() % #TAILS + 1],
-		loops = {}, noLoops = true, noInstants = true, bespoke = true, detour = true, choices = ch }
+		logTitle = sc[1], logText = ((PR.DETOUR and PR.DETOUR[sc[1]]) or sc[2]) .. "\n\n" .. TAILS[(function() local h = 7; for i = 1, #did do h = (h * 31 + did:byte(i)) % 1000003 end; return h end)() % #TAILS + 1],
+		loops = {}, noLoops = true, noInstants = true, bespoke = true, detour = true, sideOf = sc[1], choices = ch }
+end
+-- part 61: you can only wander off where there is somewhere to wander to (not in a throne room, a cave or the middle of a rite), and nobody meets the same stranger twice
+local OPEN = { road = true, town = true, wild = true, ruin = true }
+local SHUT = { "hall", "sanctum", "convergence", "siege", "observatory", "marches", "perimeter", "falling", "sunken", "library", "within" }
+function E.isOpen(loc)
+	loc = tostring(loc); local ok, k = pcall(function() return require(RS.XianScene).kind(loc) end)
+	if not (ok and OPEN[k]) then return false end
+	for _, w in ipairs(SHUT) do if loc:find(w, 1, true) then return false end end
+	return true
+end
+-- the people of the road, and the road itself, are met on the road. Nobody cooks pills over a fire in the middle of a rite
+function E.sweep(STEPS)
+	local n = 0
+	for id, s in pairs(STEPS) do
+		if type(s) == "table" and not s.arcTitle and not s.gateAct and type(s.choices) == "table" and s.location and not E.isOpen(s.location) then
+			local keep, main = {}, 0
+			for _, c in ipairs(s.choices) do if c.genEntry or tostring(c.leadsTo):match("^sd_") then else table.insert(keep, c); if not c.gate and c.leadsTo then main += 1 end end end
+			if main >= 1 and #keep < #s.choices then n += #s.choices - #keep; s.choices = keep end
+		end
+	end
+	return n
+end
+function E.step(G, id, STEPS)
+	G.flags = G.flags or {}
+	for _ = 1, 3 do
+		local s = STEPS[id]; if not s or not s.sideOf then return id end
+		local open = E.isOpen(s.location)
+		G.flags.wayT = type(G.flags.wayT) == "table" and G.flags.wayT or {}
+		local was = G.flags.wayT[s.sideOf]
+		if open and (not was or was == id) then G.flags.wayT[s.sideOf] = id; return id end
+		id = s.choices[1].leadsTo
+	end
+	return id
 end
 function E.branch(STEPS)
 	local made, ids = 0, {}

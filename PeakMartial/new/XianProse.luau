@@ -199,7 +199,7 @@ P.S["Thanks You Did Not Ask For"] = [[A parcel catches up with you at a crossroa
 
 Inside, wrapped in a clean cloth: dried fruit, apricots and dates, more than you could buy with a week's coin. A pair of good sandals, new, exactly your size, which means someone looked at your feet when you were not paying attention. And a note.
 
-The note says only THANK YOU. It says it three times, in three different hands: one careful and grown-up, one large and wobbly, one hardly more than a child's drawing of the characters.
+The note says only FOR THE ROAD. It says it three times, in three different hands: one careful and grown-up, one large and wobbly, one hardly more than a child's drawing of the characters. You don't know any of them. You go back over the last month, village by village, and still can't think what it was that you did.
 
 You stand at the crossroads for a while holding it. Then you put on the sandals. {to} is not far now.]]
 P.S["Good Company"] = [[For a stretch of road you are not alone, and it is a good stretch.
@@ -355,6 +355,39 @@ It is strange how the body keeps its own accounts. Your mind had moved on alread
 Then it goes cold, and the real version comes back, and you lie under the stars and wait for morning and think about the difference between them, which is you.]],
 }
 
+for _, t in ipairs({
+[[You go on walking for some time before it occurs to you that you've left your hat. It was a good hat. You stand in the road and think about going back for it.
+
+You find that you can't. It isn't far. It's only that if you went back you'd have to see how ordinary it looks by now: somebody sweeping, somebody's washing out. You go on, bareheaded, and the sun's quite warm.]],
+[[A woman gives you a lift on her cart. She doesn't ask. She's got eleven cabbages, and a dog who sits between you like a chaperone.
+
+After about a mile she says, "Was it bad?" and you say that you don't know yet. She nods, as if that was an answer that she'd had before. At the fork she gives you a cabbage.]],
+[[You wash your hands in a stream. They weren't dirty. You wash them again, a bit further on.
+
+There's a boy fishing there, who watches you do it. "It doesn't come off if you scrub," he tells you. He means fish. He shows you how to do it with sand.]],
+[[You try telling it to yourself in order. First this happened, and so then that did. By the third time through you've got it so smooth that you hardly recognise it. There's a you in it who always knew what to do.
+
+You unpick it again. You put back the part where you stood there with your mouth open. It isn't as good a story, but you'd know it anywhere.]],
+[[You sleep for fourteen hours, in a barn, in your boots. When you wake up there's a blanket on you that you don't own, and an egg beside your head, still warm.
+
+Nobody comes to be thanked. You leave a coin in the nest. The hen looks at it, and then at you.]],
+[[It rains, and you don't notice until you're wet through. When you do, you laugh, and it comes out wrong, and you have to sit down on a wall until it has finished.
+
+Then you get up and wring out your sleeves. That was that, then. You'd been wondering when it would arrive.]],
+}) do table.insert(P.FALL, t) end
+P.FALLEND = { "It stays with you. What you do with it is the last thing it asks of you.", "So there it is. You can put it down, or you can put it to use. It'll be there either way.", "You think that you had better decide what it was, before it decides for you.", "It hasn't finished with you. There's one small thing left to do about it.", "You could leave it at that. People do.", "It wants to be put somewhere. You look about for a place." }
+-- part 61: no two endings feel the same from the inside: each one takes an afterwards that you haven't had yet
+function P.fall(G, st)
+	G.flags.fallN = type(G.flags.fallN) == "table" and G.flags.fallN or {}
+	local f = G.flags.fallN; local mine, used, n = f[st.id], {}, 0
+	if not mine then
+		for _, v in pairs(f) do used[v] = true; n += 1 end
+		for i = 0, #P.FALL - 1 do local x = (st.fall + i) % #P.FALL + 1; if not used[x] then mine = x; break end end
+		mine = mine or st.fall % #P.FALL + 1; f[st.id] = mine
+	end
+	return P.FALL[mine] .. (P.FALLEND[mine] and ("\n\n" .. P.FALLEND[mine]) or "")
+end
+
 -- ════════════════════════════════════════════════════ P.wrap: the novel layer for short story beats
 local LEAD = {
 	first = {
@@ -372,18 +405,18 @@ local LEAD = {
 		"You have the odd feeling of having been expected. Nobody says so. Everybody's eyes say so.",
 	},
 	mid = {
-		"Time moves strangely here. You could not say how long you have been at this; an hour, a day. Your body knows. It is tired in the way of long things.",
+		"You have been at this longer than you thought. Your body knows. It is tired in the way of long things.",
 		"You stop for a moment and take stock: your breath, your Qi, the weight of your feet on the ground. All of it is still yours. Good.",
 		"It is the middle of things now, and the middle is always the hardest part to hold. The beginning carries you. The end pulls you. The middle you have to walk.",
-		"The others around you are watching what you do next. You feel the attention like warmth on the side of your face.",
+		"You go over it once more in your head, from the start. It comes out the same.",
 		"Somewhere in the back of your mind, a small cold voice is keeping count of what this is costing. You let it count.",
 		"The light has changed since you came. Shadows have moved. You have moved too, in ways you will only notice later.",
-		"You wipe your face with the back of your hand and find it wet, though you do not remember the rain.",
+		"You drink some water. It helps more than it should, and you feel a little foolish, and a little better.",
 		"Your breath is loud in your own ears. You slow it, the old way, four counts in and six out, until the world stops ringing.",
 		"Every choice so far has narrowed the road a little. You can feel the walls of it now, close on either side.",
 		"For a moment nobody moves. It is the kind of moment you will remember long after you have forgotten what came before it.",
 		"You catch sight of your own hands, and they seem to belong to someone more certain than you feel.",
-		"Somewhere close by, a dog is barking at nothing, on and on, the way dogs do when they know something you do not.",
+		"You could still walk away. You think about it honestly, for about as long as it takes to breathe out.",
 	},
 	last = {
 		"And then it is here: the end of it, or the thing that will become the end once you have chosen. You can feel the weight of it settle on your shoulders.",
@@ -512,7 +545,7 @@ local function take(G, t, seed, salt)
 end
 local memo = {}          -- the same chapter reads the same every time it is drawn this session
 function P.wrap(G, step, body)
-	if type(body) ~= "string" or #body >= 650 or not step or not step.arcTitle or step.braid or step.detour or step.badEnding or step.novel then return body end
+	if type(body) ~= "string" or #body >= 650 or not step or not step.arcTitle or step.people or step.braid or step.detour or step.badEnding or step.novel then return body end
 	local id = tostring(step.id or "")
 	local mk = id .. "|" .. #body .. "|" .. tostring(G.majorRealm or 0) .. tostring(G.path)          -- part 54: a new realm, a new line
 	if memo[mk] then return memo[mk] end

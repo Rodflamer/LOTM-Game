@@ -6,7 +6,9 @@ local okPR, PR = pcall(function() return require(game:GetService("ReplicatedStor
 
 local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + string.byte(s, i)) % 2147483647 end; return h end
 -- part 36: "Tomorrow, After: X" read badly, so the After: prefix is dropped
-local function fill(t, from, to) to = (tostring(to):gsub("^After:%s*", "")); from = (tostring(from):gsub("^After:%s*", "")); if to == "What Came After" then to = "whatever comes next"; t = t:gsub("^{to}", "Whatever comes next"):gsub("\n{to}", "\nWhatever comes next"):gsub("([%.!?] ){to}", "%1Whatever comes next") end return (t:gsub("{from}", (from:gsub("%%", "%%%%"))):gsub("{to}", (to:gsub("%%", "%%%%")))) end
+-- part 61: the road used to lead "to" the title of a chapter ("Gods Remember is not far now")
+local NEXT = { "whatever comes next", "the next part of it", "the rest of it" }
+local function fill(t, from, to) to = NEXT[hash(tostring(from) .. tostring(to)) % #NEXT + 1]; from = (tostring(from):gsub("^After:%s*", "")); do local cap = to:sub(1, 1):upper() .. to:sub(2); t = t:gsub("^{to}", cap):gsub("\n{to}", "\n" .. cap):gsub("([%.!?] ){to}", "%1" .. cap) end return (t:gsub("{from}", (from:gsub("%%", "%%%%"))):gsub("{to}", (to:gsub("%%", "%%%%")))) end
 
 -- stage 1: what the choice leads to at once. Each scene's three choices point at the second stage of a road: g, m or d.
 B.S1 = {
@@ -71,7 +73,7 @@ B.S2 = {
 	g = {
 		{ "What Kindness Bought", "It was not much, what you did. But the road is easier now, in small ways: a ferryman who waives the fee, a dog that walks with you to the boundary stone and then sits down as if it has done its job.\n\nAhead lies {to}." },
 		{ "A Lighter Heart", "Your Qi moves cleaner than it did. Some cultivators would call that superstition. Your meridians do not care what they call it.\n\nThe road goes on to {to}." },
-		{ "Thanks You Did Not Ask For", "A parcel catches up with you at a crossroads: dried fruit, a pair of good sandals, and a note that says only THANK YOU in three different hands.\n\n{to} is not far now." },
+		{ "Thanks You Did Not Ask For", "A parcel catches up with you at a crossroads: dried fruit, a pair of good sandals, and a note in three different hands that says only FOR THE ROAD. You don't know any of the writing.\n\n{to} is not far now." },
 		{ "Good Company", "For a stretch of road you are not alone, and it is a good stretch. When your companion turns off, they press your hand and say, 'Come back this way.'\n\nYou walk on toward {to}." },
 	},
 	m = {
@@ -98,7 +100,7 @@ local function skip(st, id)
 	if type(st) ~= "table" or type(st.choices) ~= "table" or #st.choices < 2 then return true end
 	if st.location == "void" or st.location == "real_world" then return true end
 	if st.ending or st.badEnding or st.route or st.router or st.crossroads or st.braid then return true end
-	if id:match("_b[gmd][12]$") then return true end
+	if id:match("_b[gmd][12]$") or id:match("^cxw_blood") then return true end          -- part 61: nobody asks you to dinner after the waystone
 	if rawget(st, "deep") then return true end          -- v28 part 30: sagas are written by hand, never braided
 	for _, c in ipairs(st.choices) do
 		if type(c) ~= "table" or c.ret or c.reopen or c.setPath or c.npc or c.leadsTo == "__return" then return true end
@@ -154,13 +156,14 @@ function B.install(STEPS)
 					local ch2 = {}
 					for _, e in ipairs(B.END[t]) do table.insert(ch2, { title = e[1], desc = e[2], karma = e[3], leadsTo = N }) end
 					if #roads > 0 then
-						table.insert(ch2, { title = B.OFF[h % #B.OFF + 1], desc = "A detour. " .. (toTitle == "What Came After" and "Your own road" or (tostring(toTitle):gsub("^After:%s*", ""))) .. " will still be there.", karma = 0, leadsTo = roads[(h + #t) % #roads + 1], ret = N, side = true, recap = "You left the road for a while." })
+						table.insert(ch2, { title = B.OFF[h % #B.OFF + 1], desc = "A detour. Your own road can wait.", karma = 0, leadsTo = roads[(h + #t) % #roads + 1], ret = N, side = true, recap = "You left the road for a while." })
 					end
 					local base = { arcTitle = st.arcTitle, location = st.location, loops = {}, noLoops = true, noInstants = true, bespoke = true, detour = true, braid = true }
 					local a = table.clone(base); a.id = id1; a.title = s1[1]; a.branchName = s1[1]; a.logTitle = s1[1]
 					a.desc = "Where your choice at " .. fromTitle .. " led."; a.logText = fill((PR.S and PR.S[s1[1]]) or s1[2], fromTitle, toTitle); a.choices = ch1
 					local b = table.clone(base); b.id = id2; b.title = s2[1]; b.branchName = s2[1]; b.logTitle = s2[1]
 					b.desc = "On toward " .. toTitle .. "."; b.logText = fill((PR.S and PR.S[s2[1]]) or s2[2], fromTitle, toTitle); b.choices = ch2
+					a.nextOn = id2; b.nextOn = N          -- part 61: where to go when you've read this one somewhere else
 					STEPS[id1] = a; STEPS[id2] = b
 					for _, c in ipairs(groups[t]) do c.leadsTo = id1 end
 					made += 1
@@ -169,5 +172,16 @@ function B.install(STEPS)
 		end
 	end
 	return #fans, made
+end
+function B.step(G, id, STEPS)
+	local st = STEPS[id]; if not (st and st.braid) then return id end
+	G.flags = G.flags or {}; local seen = type(G.flags.brT) == "table" and G.flags.brT or {}; G.flags.brT = seen
+	for _ = 1, 3 do
+		if not (st and st.braid) then return id end
+		local o = seen[st.title]
+		if not o or o == id then seen[st.title] = id; return id end
+		id = st.nextOn; st = STEPS[id]
+	end
+	return id
 end
 return B

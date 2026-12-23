@@ -335,6 +335,7 @@ function M.voice1(G, c, step)
 	if id == "gentle" and not st then local l = t:lower(); for _, w in ipairs({ "fight", "storm", "shatter", "burn", "strength", "demand", "kill", "destroy", "gentl", "kind", "quiet", "silen", "nothing", "blow", "force" }) do if l:find(w, 1, true) then return t end end end          -- v28 part 48: deeds no gentle word fits
 	if c.major then return t end          -- part 49: a decision that shapes the story is said plainly
 	if id == "scholar" and not st then local l = " " .. t:lower(); local fit = false; for _, w in ipairs({ " read", " study", " ask", " look", " watch", " listen", " hear", " search", " examine", " question", " visit", " walk", " follow", " map", " trace", " learn" }) do if l:find(w, 1, true) then fit = true break end end if not fit then return t end end          -- only deeds you could take notes on
+	if not st or #t > 40 or t:find("[%.,:;]") then return t end          -- part 61: a deed is said plainly. Only a mind that has tipped colours it, and only a short one
 	local a = pool.a[((h // 13) % #pool.a) + 1]
 	return (t:gsub("[%.!]+$", "")) .. a
 end
@@ -367,6 +368,44 @@ function M.deadIn(G, text)          -- v28 part 25: the story person you killed,
 	local k = F(G).voiceKilled; if type(k) ~= "table" or type(text) ~= "string" then return nil end
 	for who in pairs(k) do if text:find("%f[%a]" .. who .. "%f[%A]") then return who end end
 	return nil
+end
+-- part 61: the same chapter, with the dead left out of it. What stands in their place is the place
+local GONE = {
+	"There's a gap where {w} would have been standing. Everybody walks round it.",
+	"Somebody has set out a cup too many. Nobody says whose. It gets put away again, quite carefully.",
+	"This was {w}'s part. You do it yourself, and not very well, and nobody tells you so.",
+	"One of the others starts to say, \"{w} would have,\" and then finds something to do with a strap.",
+	"You turn round to say something. You've actually got your mouth open.",
+	"They've stopped asking you about {w}. You notice when it stops. It was easier when they asked.",
+	"Somebody's carrying {w}'s things. You know the knot. You look somewhere else.",
+	"It takes longer than it ought to, with one fewer. They all know how much longer. They don't look at you while they work it out.",
+	"There's a silence of about the length of a joke, just where {w} would have made one.",
+	"Your hands remember what you did to {w}. The rest of you has been told about it.",
+	"At night they keep one more watch than they used to. It faces inwards.",
+	"You hear {w}'s step behind you. It's a loose stone. You go back and move it off the path.",
+	"Nobody says the name. They go a long way round to not say it, and that's how you know where it is.",
+	"Somebody has cut a small mark in the doorpost, down low. You don't need to be told what it's for.",
+}
+local ALONE = {
+	"You get there. There's a good deal that somebody should be saying, and nobody is.\n\nWhat's to be done is plain enough. You had thought that it would be harder to see, by yourself. It's only quieter.",
+	"There had been a plan for this, and the plan had {w} in it.\n\nYou look at what's left of it. It'll do. It has got a hole in the middle, the shape of a person, and you go through that.",
+	"It ought to have gone another way. You can nearly hear how: the voice, and what you'd have answered.\n\nYou answer anyway. The others pretend to be looking at the weather.",
+	"You wait a moment longer than you have to. You're not sure what for.\n\nThen you go on, because it's what there is to do, and because standing still has begun to feel like company.",
+}
+function M.without(G, st, t)
+	local who = M.deadIn(G, t); if not who then return nil end
+	local f = F(G); f.goneL = type(f.goneL) == "table" and f.goneL or {}
+	local id = tostring(st.id)
+	if not f.goneL[id] then f.goneN = (tonumber(f.goneN) or 0) + 1; f.goneL[id] = f.goneN end
+	local n = f.goneL[id]; local keep, at, cut = {}, nil, false
+	for _, p in ipairs(string.split(t, "\n\n")) do
+		if M.deadIn(G, p) then at = at or #keep + 1; cut = true
+		elseif cut and p:find("^[\"\u{201C}]") and (p:find("[\"\u{201D}] s?he %a+") or p:find("[\"\u{201D}] they %a+")) then          -- still them, talking on
+		else table.insert(keep, p); cut = false end
+	end
+	if #keep == 0 then return (ALONE[n % #ALONE + 1]:gsub("{w}", who)) end
+	table.insert(keep, math.max(at or 1, 1), (GONE[n % #GONE + 1]:gsub("{w}", who)))
+	return table.concat(keep, "\n\n")
 end
 function M.insane(G)
 	if M.state(G) == "unhinged" then return true end
@@ -445,6 +484,10 @@ local function screen(name)
 	local old = pg:FindFirstChild(name); if old then old:Destroy() end
 	return mk("ScreenGui", pg, { Name = name, DisplayOrder = 200, IgnoreGuiInset = true, ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling })
 end
+local function fitLine(root, scale, line)          -- part 61: on a phone the page is narrower than the line was, and the ends of it fell off
+	local function fit() local w = root.AbsoluteSize.X / math.max(0.01, scale.Scale); if w > 200 then line.Size = UDim2.new(0, math.min(1000, w - 90), line.Size.Y.Scale, line.Size.Y.Offset) end end
+	root:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit); fit()
+end
 function M.score(answers)
 	local sc = {}; for _, id in ipairs(M.ORDER) do sc[id] = math.random() * 0.1 end
 	for _, a in ipairs(answers) do local i = 0; for id in a:gmatch("%a+") do i += 1; if sc[id] then sc[id] += (i == 1 and 2 or 1) end end end
@@ -473,6 +516,7 @@ function M.quizInk(S, onDone)
 	Ink.every(img, function(T) img.Position = UDim2.fromScale(0.5 + 0.008 * math.sin(T * 0.08), 0.5 + 0.006 * math.sin(T * 0.06 + 1)) end)
 	local shade = Ink.bottomShade(root); shade.ZIndex = 2; shade.Size = UDim2.fromScale(1, 0.62)
 	local line = V.para({ name = "Question", text = "", rich = true, width = 1000, size = 28, anchor = V2(0.5, 1), pos = UDim2.new(0.5, 0, 1, -46), alignX = Enum.TextXAlignment.Center, z = 4, parent = root })
+	fitLine(root, scale, line)
 	local left = V.box("Answers", { AnchorPoint = V2(0, 1), ZIndex = 4, Parent = root }, { V.list(nil, 0) })
 	local function place() left.Position = UDim2.new(0, 40, 1, -(46 + math.max(34, line.AbsoluteSize.Y / math.max(0.01, scale.Scale)) + 24)) end
 	line:GetPropertyChangedSignal("AbsoluteSize"):Connect(place); place()
@@ -668,6 +712,7 @@ local function sceneInk(titleTxt, body, col, buttons, pic)
 	V.setPainting(img, pic or require(RS:WaitForChild("XianArt")).id("none") or "", 2.2)
 	local shade = Ink.bottomShade(root); shade.ZIndex = 2; shade.Size = UDim2.fromScale(1, 0.62)
 	local line = V.para({ name = "Line", text = "", width = 1000, size = 28, anchor = V2(0.5, 1), pos = UDim2.new(0.5, 0, 1, -46), alignX = Enum.TextXAlignment.Center, z = 4, parent = root })
+	fitLine(root, scale, line)
 	local left = V.box("Answers", { AnchorPoint = V2(0, 1), ZIndex = 4, Parent = root }, { V.list(nil, 0) })
 	local function place() left.Position = UDim2.new(0, 40, 1, -(46 + math.max(34, line.AbsoluteSize.Y / math.max(0.01, scale.Scale)) + 24)) end
 	line:GetPropertyChangedSignal("AbsoluteSize"):Connect(place); place()

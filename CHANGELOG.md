@@ -22,6 +22,37 @@ Rules:
 
 ---
 
+## 2026-12-22  v28 part 61: the first days, instants with their own scenes, and no more dead ends (place v900)
+
+### Added
+- The first days: chapters between landing and the first story for every path, stories met on the road between places, and eight more places (XianDays, XianSpots, XianOpening, new and changed).
+- Instant actions belong to the place you are in and have their own scene. You think, talk to somebody there, or walk to another part of it (in a market: the smith, the artifact stall, the well). They never leave the chapter (XianSpots, XianNow).
+- Will choices are written for the chapter they stand in (XianWillS, XianWill).
+- Act one, the First Archive, the Northern Depths and the road people's waiting, resting and parting chapters rewritten at full length (XianBeats17, 18, 19).
+- At a realm gate the full text is told once. After that each visit is another day of waiting there (XianGates).
+
+### Bugs
+- Killing a companion because of the other voice could lock every way on and end the story for good (Riv's death did it in the northern caves; Shan's in over 600 chapters). The story now goes on without them: they no longer speak, they can't be talked to, and stories about them don't begin (XianMind, XianStoryX).
+- A mortal could catch an arrow, and use Qi or an aura on the Unwritten Road. Those choices now need the right realm and say why (XianDays, XianGen).
+- Older chapter texts could replace newer ones, depending on load order. The newest now always wins (XianStoryX).
+- Phone: long lines ran off both sides of the screen in the mind scenes and the questionnaire (XianMind).
+- Detours no longer light campfires in throne rooms and caves, and road people no longer turn up in the middle of a rite (XianExpand).
+
+### Polish
+- Far less repeated text: results, scenery, travel lines, aftermaths, constitution trials and the hall's namings all take a telling you haven't had yet (XianStoryX, XianScene, XianDepth, XianProse, XianFate, XianBeats1).
+
+### Checked
+- Live on test saves: long lives (up to 260 chapters) on every opening path, two hybrids, later realms, and the hard flag. The last five lives had no repeated line. One flag came from the test bot.
+- Instants tried by hand in two scenes: the chapter stayed where it was. Locked arrow and mind scene seen on phone size.
+- All offline checks pass. New: test/days_test.luau, test/dead_check.luau. story_check now reads the XianBeats texts too.
+
+### Watch out
+- **Save data: new small entries inside `flags`: rdL, wayT, saidL, dpT, dpL, dpE, dpEn, brT, trN, bridgeSeen, fallN, gateN, gateS<act>, againN, goneL, goneN, dp_<id>_hurtS. Old saves work without them.**
+- A new XianBeats<number> module replaces the text of any lower number.
+- The new chapters and places have no paintings of their own yet.
+
+---
+
 ## 2026-12-22  v28 part 60: how to play, for every market game (place v885)
 
 ### Added

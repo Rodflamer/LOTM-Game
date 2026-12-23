@@ -98,7 +98,11 @@ function M.trauma(G, kind, why, foe)          -- part 54: foe = { name, realm },
 	f.trauma[kind] = { why = tostring(why or ""), at = f.lifeN or 0, foe = foe and foe.name or nil, realm = foe and foe.realm or nil }
 	f["tr_" .. kind] = true
 	f.mindStrain = math.clamp((f.mindStrain or 0) + 15, 0, 100)
-	G._storyNote = { title = "A WOUND THAT STAYS:  " .. T[1], text = T[3] .. NL .. NL .. "Until you face it, some choices that touch it will be beyond you. It is waiting under Quests, in Old wounds." }
+	f.trN = (tonumber(f.trN) or 0) + 1
+	f.trSaid = type(f.trSaid) == "table" and f.trSaid or {}; f.trSaid[kind] = { id = f.storyStep, n = tonumber(f.lifeN) or 0 }          -- part 61: you've just been told. The chapters needn't say it again for a while
+	G._storyNote = { title = "A WOUND THAT STAYS:  " .. T[1], text = T[3] .. NL .. NL .. ({ "It isn't the sort of thing that gets better by itself. Until you go back and face it, there'll be things that you can't make yourself do.",
+		"You put it with the other one. They don't take up much room, until you try to lift something.", "You're getting to know the feeling. It's like a stair that isn't there. You'll have to go back for this one as well.", "You tell no one. It shows anyway, in what you've stopped offering to do.",
+		"There's a day for facing these. It isn't today, and you both know it, you and the wound.", "You used to count them. This one, you only nod to." })[(f.trN - 1) % 6 + 1] }
 end
 function M.heal(G, kind) local f = F(G); if type(f.trauma) == "table" then f.trauma[kind] = nil end; f["tr_" .. kind] = nil; f["tr_healed_" .. kind] = true end
 -- X.allowed: a wound can make a minor choice impossible
@@ -498,9 +502,10 @@ function M.text(G, st, t)
 		t = t:gsub("{lovers}", function() return lov end):gsub("{scorned}", function() return sc end):gsub("{why}", function() return why end):gsub("{nth}", function() return f.nemNth or "next" end)
 	end
 	if f.skipLead and st.cast then t = f.skipLead .. NL .. NL .. t; f.skipLead = nil end
-	if type(f.trauma) == "table" and next(f.trauma) and not st.life and hash(tostring(st.id)) % 4 == 0 then
+	if type(f.trauma) == "table" and next(f.trauma) and not st.life and not st.opening and hash(tostring(st.id)) % 4 == 0 then
+		f.trSaid = type(f.trSaid) == "table" and f.trSaid or {}; local N = tonumber(f.lifeN) or 0
 		local low = t:lower()
-		for k in pairs(f.trauma) do local T = M.TRAUMA[k]; if T then for _, w in ipairs(T[2]) do if low:find(w, 1, true) then return "(" .. T[3] .. ")" .. NL .. NL .. t end end end end
+		for k in pairs(f.trauma) do local T = M.TRAUMA[k]; if T then local sd = f.trSaid[k]; if not sd or sd.id == st.id or N - (tonumber(sd.n) or 0) > 400 then for _, w in ipairs(T[2]) do if low:find(w, 1, true) then f.trSaid[k] = { id = st.id, n = N }; return T[3] .. NL .. NL .. t end end end end end          -- part 61: an old wound speaks up now and then, not on every page, and once each
 	end
 	return t
 end

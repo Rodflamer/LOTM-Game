@@ -18,7 +18,9 @@ local function fillS(t, d)          -- part 51: the same, with a capital where a
 	t = t:gsub("^(){(%a+)}", function(_, k) return cap("", k) end):gsub("(\n){(%a+)}", cap):gsub("([%.%?!] ){(%a+)}", cap)
 	return fill(t, d)
 end
-local function nice(s)          -- part 51: "the caravan road", not "caravan road"
+local function nice(s)
+	if tostring(s):find("^sealed_throne_[gi]") then return "the last village before the Throne" end          -- part 61: nobody keeps an inn at the gate itself
+	-- part 51: "the caravan road", not "caravan road"
 	if s == nil or s == "" then return "the road" end
 	local ok, n = pcall(function() return require(RS.XianScene).placeName(s) end)
 	return ok and type(n) == "string" and n or "the " .. tostring(s):gsub("_", " ")
@@ -32,7 +34,7 @@ local ALLY = { "a disciple named {n} who failed every exam but this one", "a hir
 	"a disgraced guard named {n} who still salutes out of habit", "a beggar boy who calls himself {n} and lies about everything except loyalty", "a one-armed swordswoman named {n}",
 	"a runaway scholar named {n} with ink on every finger", "a quiet mountain girl named {n} who can track a bird by its shadow", "an old servant named {n} who used to be someone important" }
 local WHO = { "an old man selling roasted chestnuts", "a blind woman with a zither", "a beggar who never begs", "a monk with a cracked bowl", "a child who knows too many names", "an old sweeper at the gate", "a drunk who is never quite drunk", "a fisherman with no river" }
-local MINION = { "{foeS}'s guards", "hired swords from {faction}", "{faction} enforcers", "masked men in grey", "{foeS}'s sworn brothers", "a pack of cultivators who work for coin",
+local MINION = { "{foeS}'s guards", "hired swords from {faction}", "enforcers from {faction}", "masked men in grey", "{foeS}'s sworn brothers", "a pack of cultivators who work for coin",
 	"three brothers who share one sword style", "deserters with good armour and no pay", "{foeS}'s old students", "a line of silent archers", "river fighters with hooked poles", "{faction}'s debt collectors", "swordsmen from the losing side of an old war", "bounty hunters who have never met {foeS}" }
 local ADJ = { "Nine-Dragon", "Withered", "Azure", "Blood-Moon", "Silent", "Thousand-Year", "Starfall", "Hollow", "Burning", "Frost-Lotus", "Black Tortoise", "Heaven-Swallowing", "Ninth-Bell", "Ash-Crane" }
 local NOUN = { "Pearl", "Sword Embryo", "Scripture", "Core", "Seal", "Lamp", "Bell", "Root", "Mirror", "Pill", "Bone", "Map" }
@@ -42,7 +44,7 @@ local function cast(title, loc)
 	local h = hash(title)
 	local function nm(k) return SUR[(h // k) % #SUR + 1] .. " " .. GIV[(h // (k + 7)) % #GIV + 1] end
 	local foeS = nm(3)
-	local E = { arc = title, place = nice(loc), foeS = foeS, foe = FOET[(h // 11) % #FOET + 1] .. " " .. foeS, faction = FAC[(h // 13) % #FAC + 1],
+	local E = { arc = title, place = nice(loc) == "the road" and "the last village" or nice(loc), foeS = foeS, foe = FOET[(h // 11) % #FOET + 1] .. " " .. foeS, faction = FAC[(h // 13) % #FAC + 1],
 		item = "the " .. ADJ[(h // 17) % #ADJ + 1] .. " " .. NOUN[(h // 19) % #NOUN + 1], who = WHO[(h // 23) % #WHO + 1] }
 	local an = nm(29); if an == foeS then an = nm(31) end
 	E.allyN = an; E.ally = fill(ALLY[(h // 37) % #ALLY + 1], { n = an })
@@ -172,6 +174,7 @@ local function words(st)
 	local look = SENSE[E.reg] or SENSE.road; local h0 = hash(tostring(d.k)); local a = math.max(d.a, 1)
 	if d.s == 0 or d.s == 3 then table.insert(out, look[(h0 + a * 2 + (d.s == 3 and 1 or 0)) % #look + 1]) end
 	if d.s >= 1 and d.s <= 5 then local how = STYLE[STYLES[d.b]].how[d.s]; table.insert(out, how[(h0 + a) % #how + 1]) end
+	local x = {}; for i = 2, #out do table.insert(x, (fillS(out[i], E):gsub("Wandering: ", ""))) end; rawset(st, "extra", x)          -- the lines that other sagas own as well
 	return (fillS(table.concat(out, NL .. NL), E):gsub("Wandering: ", ""))
 end
 
@@ -188,7 +191,7 @@ local function choices(st)
 	local function cross(xk, why)          -- v28 part 32: the web. Step sideways into a story that is tangled with this one
 		local X = xk and M.ARCS[xk]; if not X then return end
 		add(ch("Go with " .. X.allyN .. " into their story", why or ("Their story, " .. X.arc .. ", is tied up with yours. Follow it a while."), 1, sid(xk, 1, 0),
-			{ flag = "dpx_" .. k .. "_" .. xk, gate = function(G) return not F(G)["dp_" .. xk .. "_done"] and not F(G)["dpx_" .. k .. "_" .. xk] end, recap = "You followed " .. X.allyN .. " into " .. X.arc .. "." }))
+			{ flag = "dpx_" .. k .. "_" .. xk, gate = function(G) return M.fresh(G, xk) and not F(G)["dp_" .. xk .. "_done"] and not F(G)["dpx_" .. k .. "_" .. xk] end, recap = "You followed " .. X.allyN .. " into " .. X.arc .. "." }))
 	end
 	if s == -1 and a > 0 then          -- the second book's way in
 		add(ch("Follow it to the end this time", "It was never finished. You both know it.", 0, sid(k, a, 0), { flag = "dp_" .. k .. "_in2" }))
@@ -197,8 +200,8 @@ local function choices(st)
 		return L
 	end
 	if s == -1 then
-		add(ch("Follow the story", "It isn't finished with you. You might as well find out how it ends.", 0, sid(k, 1, 0), { flag = "dp_" .. k .. "_in" }))
-		add(ch("Take " .. E.allyN .. " with you", "Two people hunted by the same enemy might as well walk the same road.", 2, sid(k, 1, 0), { flag = "dp_" .. k .. "_ally", tag = "bond" }))
+		add(ch("Follow the story", ({ "It isn't finished with you. You might as well find out how it ends.", "You'd only lie awake.", "You've been called worse things than curious.", "It's on your way, more or less. Most things are, if you squint.", "You say that you'll give it a day. You know what that means, by now." })[hash(k .. "f") % 5 + 1], 0, sid(k, 1, 0), { flag = "dp_" .. k .. "_in" }))
+		add(ch("Take " .. E.allyN .. " with you", ({ "Two people hunted by the same enemy might as well walk the same road.", "They've already packed. You hadn't asked yet.", "It's quieter with two. You can't explain that, but it is.", "\"I walk fast,\" they say. They don't, as it turns out.", "You could use somebody to watch the other direction." })[hash(k .. "w") % 5 + 1], 2, sid(k, 1, 0), { flag = "dp_" .. k .. "_ally", tag = "bond" }))
 		add(ch("Let it go", pick(LETGO, hash(tostring(k) .. "no")), 0, "__return", { flag = "dp_" .. k .. "_left" }))
 		return L
 	end
@@ -213,7 +216,7 @@ local function choices(st)
 		local last = a == #E.acts or (B and a == 7)
 		local two = a >= 8
 		if not last then
-			add(ch("Press on", "There is more of this story, and it is coming whether you are ready or not.", 0, sid(k, a + 1, 0)))
+			add(ch("Press on", ({ "You don't so much decide to as find that you've already started walking.", "You've come this far. That isn't a reason, but it's what you've got.", "There's more of this, and it's coming whether you are ready or not.", "You tighten the strap that you always tighten, and go.", "It would be easy to stop. You notice that, and go on.", "Nobody's making you. That's rather the point." })[(a - 1) % 6 + 1], 0, sid(k, a + 1, 0)))
 			add(ch("Rest first, and tend your wounds", "One night of sleep. Maybe two.", 1, sid(k, a + 1, 0), { fx = { hp = 20 } }))
 			add(ch("Walk away now", "You have done enough. Let someone else carry the rest.", 0, "__return", { flag = "dp_" .. k .. "_left" }))
 			if T.ph == 7 then cross(E.xk) end
@@ -247,10 +250,12 @@ local function choices(st)
 	if s == 4 then alt.flag = "dpq_tr_" .. T.tr .. "_" .. k .. a; alt.desc ..= " It will cost you something that doesn't heal." end
 	add(ch(gw[1], gw[2], sty.k, nxt, { tag = sty.tag, fx = sty.fx }))
 	add(alt)
-	add(ch("Try another way: " .. fill(T.br[other], E):lower(), ({ "You stop, think it over, and start again from the other side.", "The first way was the obvious one. You leave it, and try this.", "It isn't too late to do this differently. Not yet.", "You change your mind halfway through a step.", "Something about it feels wrong. You go round.", "Everyone expects you to go on as you began. So you don't." })[(hash(k) + a * 5 + s) % 6 + 1], 0, s < 5 and sid(k, a, s + 1, other) or nxt))
+	add(ch("Try another way: " .. fill(T.br[other], E):lower(), ({ "You stop, think it over, and start again from the other side.", "The first way was the obvious one. You leave it, and try this.", "It isn't too late to do this differently. Not yet.", "You change your mind halfway through a step.", "Something about it feels wrong. You go round.", "Everyone expects you to go on as you began. So you don't.",
+		"You have a hand on the door when you think of the window.", "It would have worked. You'd just have had to be somebody else afterwards.", "You sleep on it. In the morning you've got a different plan, and cold feet.", "Somebody says, \"Or you could,\" and then thinks better of it. But you'd heard.", "You put that idea down, and pick up the one that was underneath it.",
+		"That's how you'd have done it a year ago.", "You take three steps, and stop, and take them back again.", "There's a quicker way than that. There's a better one, too, and they aren't the same.", "You look at it from the other side of the table. It's a different shape from there." })[(hash(k) // 7 + a * 5 + s) % 15 + 1], 0, s < 5 and sid(k, a, s + 1, other) or nxt))
 	if s == 2 then
 		local foeName = T.key == "master" and E.who:gsub("^%l", string.upper) or E.minion:gsub("^%l", string.upper)
-		add(ch("Fight " .. foeName, "Nobody tells you how strong they are. You'll find out.", -1, nxt, { fight = { name = foeName }, flag = "dp_" .. k .. "_fought" .. a }))
+		add(ch("Fight " .. (T.key == "master" and E.who or E.minion), "Nobody tells you how strong they are. You'll find out.", -1, nxt, { fight = { name = foeName }, flag = "dp_" .. k .. "_fought" .. a }))
 	elseif s == 3 and So and So.GROUPS and So.groupGate then
 		local g = So.GROUPS[h % #So.GROUPS + 1]
 		add(ch(fill(g.t, { who = E.foeS }), g.d, g.k, nxt, { tag = g.tag, fx = g.fx, pers = g.key, gate = So.groupGate(g), hidden = true, flag = g.flag and (g.flag .. "_dp" .. k .. a) or nil }))
@@ -261,6 +266,26 @@ local function choices(st)
 		if So and So.eatGate then add(ch("Eat one of " .. E.minion, "They caught one. Nobody is watching. You are so hungry.", -15, nxt, { fight = { name = "A captive from " .. E.faction }, gate = So.eatGate, pers = "eat", hidden = true, tag = "hunger", flag = "lx_ate_dp" .. k .. a })) end
 	end
 	return L
+end
+
+-- part 61: an act is told once in a life. A saga that would tell one again goes on to its next act, and a saga with too little left to tell isn't begun
+local function acts1(E) return math.min(#E.acts, 7) end
+function M.fresh(G, k)
+	local E = M.ARCS[k]; if not E then return true end
+	local seen = F(G).dpT; if type(seen) ~= "table" then return true end
+	local n, last = 0, acts1(E)
+	for a = 1, last do local o = seen["t" .. E.acts[a]]; if not o or o:match("^(.-):") == k then n += 1 elseif a == last then return false end end
+	return n >= 3
+end
+function M.step(G, id)
+	local k = id:match("^dp_(%x+)$")
+	if k then return M.fresh(G, k) and id or "__return" end
+	local ks, as = id:match("^dp_(%x+)_(%d+)o$"); local E = ks and M.ARCS[ks]; if not E then return id end
+	local a = tonumber(as); if a >= 8 then return id end
+	local f = F(G); f.dpT = type(f.dpT) == "table" and f.dpT or {}
+	while a < acts1(E) do local o = f.dpT["t" .. E.acts[a]]; if not o or o == ks .. ":" .. a then break end; a += 1 end
+	f.dpT["t" .. E.acts[a]] = f.dpT["t" .. E.acts[a]] or ks .. ":" .. a
+	return sid(ks, a, 0)
 end
 
 local MT = { __index = function(st, key)
@@ -275,7 +300,7 @@ local function mk(STEPS, E, k, a, s, b)
 	local V = env(E, a)
 	local H = a > 0 and hand(V, a)
 	local nm = T and fill(H and H[1] or T.name, V)
-	local title = s == -1 and (a > 0 and (E.arc .. ", Book Two") or "What Came After") or s == 0 and ("Act " .. ROMAN[a] .. ": " .. nm) or s == 6 and (nm .. ": What It Cost") or fillS((beat(V, a, s)) or T.t[s], V)
+	local title = s == -1 and (a > 0 and (E.arc .. ", Book Two") or "What Came After") or s == 0 and nm or s == 6 and (nm .. ": What It Cost") or fillS((beat(V, a, s)) or T.t[s], V)
 	local st = setmetatable({ id = id, title = title, branchName = title, road = s >= 1 and s <= 5 and fill(T.br[b], V) or nil, logTitle = title, location = E.loc, arcTitle = E.arc,
 		noInstants = true, noLoops = true, bespoke = true, tenDone = true, deep = { k = k, a = a, s = s, b = b } }, MT)          -- every chapter gets its own painting (by id), none shared
 	STEPS[id] = st
@@ -424,7 +449,7 @@ function M.install(STEPS)
 				elseif G0.lover then t, dsc = "Ask " .. G0.lover .. " what they're afraid of", "Love means knowing the worst of each other."
 				elseif G0.arrival then t, dsc = "Look for the story under this place", "Every town has one. This one is still being written." end
 				table.insert(st.choices, ch(t, dsc, 0, sid(k, 0, -1),
-					{ flag = flag, gate = function(G) return not F(G)[flag] end, recap = "You followed the story of " .. title .. " further than anyone expected." }))
+					{ flag = flag, gate = function(G) return not F(G)[flag] and M.fresh(G, k) end, recap = "You followed the story of " .. title .. " further than anyone expected." }))
 			end
 		end
 	end
@@ -492,6 +517,18 @@ function M.text(G, st, t)
 	local f = F(G); local E = M.ARCS[d.k]; if not E then return t end
 	local k = d.k
 	local mem = {}
+	f.dpL = type(f.dpL) == "table" and f.dpL or {}
+	for _, l in ipairs(rawget(st, "extra") or {}) do          -- part 61: and a line that you've read in another chapter is left out of this one
+		local key = "h" .. hash(l); local o = f.dpL[key]
+		if not o then f.dpL[key] = st.id elseif o ~= st.id then local i, j = t:find(NL .. NL .. l, 1, true); if i then t = t:sub(1, i - 1) .. t:sub(j + 1) end end
+	end
+	if d.s == -1 and d.a == 0 and not E.entry then          -- part 61: trouble doesn't find you the same way twice
+		f.dpE = type(f.dpE) == "table" and f.dpE or {}
+		local was = hash(tostring(k) .. "way") % #ENTRIES + 1; local n = table.find(f.dpE, k)
+		if not n then local w = was; for i = 0, #ENTRIES - 1 do local c = (was + i - 1) % #ENTRIES + 1; local used = false; for _, x in ipairs(f.dpEn or {}) do if x == c then used = true end end; if not used then w = c; break end end; f.dpEn = f.dpEn or {}; table.insert(f.dpE, k); table.insert(f.dpEn, w); n = #f.dpE end
+		local w = f.dpEn[n]
+		if w and w ~= was and ENTRIES[w] and pick(ENTRIES, hash(tostring(k) .. "way")) == ENTRIES[was] then local a, b = fillS(ENTRIES[was], env(E, 0)), fillS(ENTRIES[w], env(E, 0)); local i, j = t:find(a, 1, true); if i then t = t:sub(1, i - 1) .. b .. t:sub(j + 1) end end
+	end
 	-- part 54: a fight you won stays won, and the next page knows it
 	local took = G.storyFlow and G.storyFlow.choices
 	local function won(s, pre) if took then for b = 1, 3 do local c = took[sid(k, d.a, s, b)]; if type(c) == "table" and tostring(c.title):sub(1, #pre) == pre then return true end end end return false end
@@ -499,14 +536,14 @@ function M.text(G, st, t)
 		local mn = env(E, d.a).minion
 		table.insert(mem, (mn:gsub("^%l", string.upper)) .. ({ " are behind you now, on the ground or on the run. Nobody else gets up to stop you.", " will not try that again. The way on is open, and very quiet.", " are finished. One of them held the door for you afterwards, with the hand that still worked." })[(hash(k) + d.a) % 3 + 1])
 	elseif d.s == 5 and won(4, "Cut ") then
-		table.insert(mem, env(E, d.a).foeS .. " is bleeding, and has stopped smiling. You did that. They will be more careful from here on, and so will everyone who works for them.")
+		table.insert(mem, env(E, d.a).foeS .. ({ " is bleeding, and has stopped smiling. You did that. They will be more careful from here on, and so will everyone who works for them.", " got away, holding one arm with the other. They looked back once. It was more like somebody learning a face than somebody afraid of it.", " went out through the wall, and not on purpose. There's a sleeve on the floor, a good one, with a cut in it. You'd felt that one land.", " has been carried off by two people who won't look at you. For the first time, they had to be." })[hash(k .. "cut") % 4 + 1])
 	end
 	if d.s == 0 and d.a >= 9 and f["dp_" .. k .. "_hurt2"] and E.B then table.insert(mem, E.B.foeS .. " still carries the wound you gave them.") end
 	if d.s == 0 and d.a >= 2 and d.a <= 7 then
-		if f["dp_" .. k .. "_hurt"] then table.insert(mem, E.foeS .. " still carries the wound you gave them. They have not forgiven it, and they have not forgotten your face.") end
+		if f["dp_" .. k .. "_hurt"] and (not f["dp_" .. k .. "_hurtS"] or f["dp_" .. k .. "_hurtS"] == d.a) then f["dp_" .. k .. "_hurtS"] = d.a; table.insert(mem, E.foeS .. " still carries the wound you gave them. They have not forgiven it, and they have not forgotten your face.") end
 		if f["dp_" .. k .. "_ally"] then table.insert(mem, E.allyN .. ({ " is still beside you, as they have been since the inn on the road out of " .. E.place .. ".", " walks half a step behind you now, where a friend walks, or a bodyguard.", " has stopped asking whether you are sure.", " has mended your coat without being asked, badly.", " knows your bad side by now, and stays on it." })[(d.a - 2) % 5 + 1]) end
 		for ai = 1, d.a - 1 do if f["lx_ate_dp" .. k .. ai] then table.insert(mem, "People have started whispering about what you ate. They step aside when you pass, and do not look at your mouth."); break end end
-		for ai = 1, d.a - 1 do if f["dp_" .. k .. "_fought" .. ai] then table.insert(mem, "Word of the fight has spread. Some people want to test you now. Some just want to stay out of your way."); break end end
+		for ai = 1, d.a - 1 do if f["dp_" .. k .. "_fought" .. ai] then table.insert(mem, ({ "Word of the fight has spread. Some people want to test you now. Some just want to stay out of your way.", "Somebody has made a song about the fight. You're taller in it.", "You're still stiff from the fight. You go down stairs sideways, when nobody's looking.", "A boy asks if you're the one from the fight. You say no. He doesn't believe you.", "Your knuckles have healed crooked. It'll do for a souvenir." })[(hash(k) // 3 + d.a) % 5 + 1]); break end end
 	end
 	if d.s == -1 and d.a > 0 then
 		if f["dp_" .. k .. "_power"] then table.insert(mem, "You kept " .. E.item .. ". Some nights you can feel it pulling at you, like a tide.")

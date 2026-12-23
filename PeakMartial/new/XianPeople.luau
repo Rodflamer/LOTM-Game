@@ -215,6 +215,28 @@ local function again(id, k, nm, look, n)
 	else return end
 	st.logText = l[(h + n - 1) % #l + 1]
 end
+-- part 61: what came of meeting them, told as a thing that happened
+local CAME = {
+	f = { "You find that you are making room for them at the fire. By morning {n} has told you two secrets and one lie, and you have agreed, somehow, to meet again.",
+		"You share what you have, which is not much. {n} eats their half and then, without asking, mends your strap. That seems to settle it.",
+		"It takes one bad joke. {n} laughs at it a moment too late, and then can't stop, and after that you are friends, because nobody can go back to being strangers after that.",
+		"You see {n} through the worst of it, and don't ask for anything. They go off down the road. Forty steps on they turn round and shout your name, only to check that they have it right." },
+	e = { "You say one thing too many, and you mean it. {n} goes quiet. They look at your face for some time, the way people look at a map that they are going to need.",
+		"You step over {n}'s trouble as if it were a puddle. Behind you, nobody shouts. You would have liked it better if they had.",
+		"You get the best of {n}, and you let them see that you enjoyed it. They nod slowly. It isn't a nod that means yes.",
+		"You leave {n} worse off than you found them. It takes no time at all. It will be a good deal longer before they forget it." },
+	merchant = { "{n} says that the price is robbery. You say that it's charity. You both walk away pleased, so it was probably fair.", "Everything {n} sells comes with a story, and you pay a little extra for the good ones." },
+	rogue = { "It goes wrong twice and right once, and the once is the time that counts. {n} splits the take down to the last coin, and watches you count it.", "You keep a lookout. {n} is in and out before you have finished being nervous." },
+	informant = { "{n} tells you three things. The first is false, to see if you would say so. You say so. The other two are worth every stone.", "You pay. {n} leans in, and talks for as long as the tea stays hot, and never once uses a name." },
+	rival = { "Neither of you wins, exactly. {n} helps you up, and shows you with one finger where you left yourself open. You show them two places.", "You go at it until the light is gone and somebody complains about the noise. {n} is limping. So are you. It was a very good evening." },
+	healer = { "{n} puts nine needles in you, and tells you a long story about a goat so that you won't watch. When the story ends the pain has too.", "The tea tastes of roof. {n} stands over you until the cup is empty. In the morning you can lift your arm." },
+	mentor = { "{n} watches you do it once, and moves your left foot the width of a thumb. That's the lesson. You go on finding out what it meant for a week.", "{n} has you do the simplest thing you know, slowly, until it is no longer simple. Then they nod, and ask what's for supper." },
+	enemy = { "You find out what {n} wants, and it's less than you had feared and more than you had hoped to pay. You pay it. For today, that is that.", "The two of you settle on a price, like people putting down something heavy at the same moment. {n} doesn't turn their back until you have turned yours." },
+	friend = { "You go the same way for two days. {n} talks, and then doesn't, and the second is the better half. At the fork you are both slow about it.", "{n} walks faster than you and stops to look at everything, so it comes out even." },
+	patron = { "The work is dull, and exactly as described. {n} pays on the day they said that they would. You had forgotten that people did that.", "{n} explains the job once, in very few words. You do it. The purse is heavier than was agreed, and nobody mentions it." },
+}
+local function came(kind, k, nm) local l = CAME[kind]; if not l then return nil end; local h = 0; for i = 1, #k do h = (h * 31 + k:byte(i)) % 65521 end; return (l[h % #l + 1]:gsub("{n}", nm)) end
+M.CAME = CAME
 local function build()
 	for _, p in ipairs(M.PEOPLE) do
 		local k, nm, role, loc, look = p[1], p[2], p[3], p[5], p[6]
@@ -224,9 +246,9 @@ local function build()
 		local base = "pp_" .. k
 		local first = role == "enemy"
 		node(base .. "_meet", nm, p[7], {
-			ch(first and "Win them over" or "Make a friend of them", first and "Hard. Not impossible." or "A face you'll be glad to see again.", 3, { flag = "pq_f_" .. k }),
-			ch(R[1], R[2], 0, { flag = "pq_n_" .. k, fx = R[3] }),
-			ch("Cross them", "Insult them, cheat them, or simply make clear you are not afraid of them. They will remember.", -3, { flag = "pq_e_" .. k, tag = "dominion" }),
+			ch(first and "Win them over" or "Make a friend of them", first and "Hard. Not impossible." or "A face you'll be glad to see again.", 3, { flag = "pq_f_" .. k, recap = came("f", k, nm), rulesDesc = true }),
+			ch(R[1], R[2], 0, { flag = "pq_n_" .. k, fx = R[3], recap = came(ROLE[role] and role or "friend", k, nm), rulesDesc = true }),
+			ch("Cross them", "Insult them, cheat them, or simply make clear you are not afraid of them. They will remember.", -3, { flag = "pq_e_" .. k, tag = "dominion", recap = came("e", k, nm), rulesDesc = true }),
 			ch("Eat " .. nm, "Nobody would ever know. Nobody but you.", -15, { flag = "pq_kill_" .. k, fight = { name = nm, realm = p.strong }, gate = eatGate, pers = "eat", tag = "hunger" }) },
 			loc, arc)
 		node(base .. "_ally", nm .. " Again", p[8], {

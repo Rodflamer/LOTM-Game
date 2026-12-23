@@ -3,6 +3,7 @@ local fs, luau = require("@lune/fs"), require("@lune/luau")
 local mods, children = {}, {}
 local function inst(n) return { Name = n, IsA = function(_, c) return c == "ModuleScript" end } end
 for _, n in { "XianCore", "XianArcs", "XianArcs2", "XianArcs3", "XianArcs7", "XianArcs8", "XianArcs9" } do table.insert(children, inst(n)) end
+for _, f in fs.readDir("new") do local n = f:match("^(XianBeats%d+)%.luau$"); if n then table.insert(children, inst(n)) end end          -- part 61: the rewritten texts are checked as well
 local RS = { GetChildren = function() return children end, WaitForChild = function(_, n) return inst(n) end }
 RS.XianPanels = inst("XianPanels")
 setmetatable(RS, { __index = function(_, k) if type(k) == "string" and k:match("^Xian") then return inst(k) end; if type(k) == "string" and k:match("^Input") then return { Connect = function() end } end end })

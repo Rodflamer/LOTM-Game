@@ -134,10 +134,13 @@ function M.here(G, step, kind, place)
 	local out = {}
 	local lists = { M.HERE[place] or M.HERE.wild, M.PATH[kind] or M.PATH.none }
 	for _, l in ipairs(lists) do for _, x in ipairs(l) do if seen[x.id] == step.id then table.insert(out, x) end end end
-	if #out > 0 then return out end
-	if not M.calm(step) then return out end
+	local spots = {}          -- part 61: places to walk to, people to talk to, things to think about
+	do local ok, r = pcall(function() return require(RS:WaitForChild("XianSpots", 10)).here(G, step, place, M.calm(step)) end); if ok then spots = r else warn("XianSpots: " .. tostring(r)) end end
+	local had = #out > 0
+	for i, x in ipairs(spots) do table.insert(out, i, x) end
+	if had or not M.calm(step) then return out end
 	local h = hash(tostring(step.id))
-	if not step.isHub and h % 5 >= 3 then return out end
+	if not step.isHub and (#spots > 1 or h % 5 >= (#spots > 0 and 1 or 3)) then return out end
 	local function take(l) for j = 0, #l - 1 do local x = l[(h + j) % #l + 1]; if not seen[x.id] then seen[x.id] = step.id; table.insert(out, x); return true end end end
 	if step.isHub then take(lists[1]); take(lists[2]) elseif (h // 5) % 3 == 0 then if not take(lists[2]) then take(lists[1]) end else take(lists[1]) end
 	return out
@@ -145,6 +148,7 @@ end
 -- the small line under a "here and now" card: what it gives, in the player's words
 function M.gives(x)
 	if x.gives then return x.gives end
+	if x.go then return nil end
 	local t, fx = {}, x.fx or {}
 	if (fx.stones or 0) > 0 then table.insert(t, "Spirit Stones") end; if fx.qi then table.insert(t, "Qi") end; if fx.herbs then table.insert(t, "herbs") end; if fx.insight then table.insert(t, "Insight") end
 	if fx.hp then table.insert(t, "heals you") end; if fx.body then table.insert(t, "a stronger body") end; if fx.mastery then table.insert(t, "weapon mastery") end; if fx.harmony then table.insert(t, "harmony") end; if fx.rolls then table.insert(t, "a free roll") end

@@ -444,6 +444,7 @@ local function build(STEPS, A, pre, title, loc, nodes, npcId)
 		STEPS[id] = s
 	end
 end
+S.WRONG = { sold = true, betrayed = true, robbed = true, swindled = true, turncoat = true, thief = true, enemy = true, usurped = true, foe = true, reported = true }
 local function stageOf(G, id) local n = S.npc(G, id); return n and n.stage or 1 end
 function S.install(STEPS, A)
 	A = A or {}; A.list = A.list or {}; A.echoes = A.echoes or {}
@@ -460,17 +461,29 @@ function S.install(STEPS, A)
 			{ title = "Leave them be", desc = "You will come back stronger.", karma = 0, leadsTo = "__return" } } }
 		STEPS[rest] = { id = rest, title = p.name .. ", Later", branchName = p.name .. ", later", arcTitle = p.name, location = p.loc, side = true, noInstants = true, loopCount = 2,
 			logTitle = p.name, logText = "Your story with " .. p.name .. " is told. You visit anyway. Some people stay part of your road after their chapter ends.", choices = {
-			{ title = "Share a meal", desc = "Old stories, retold.", karma = 2, leadsTo = "__return", fx = { hp = 1 } },
-			{ title = "Spar for old times' sake", desc = "Neither of you holds back.", karma = 0, leadsTo = "__return", fx = { mastery = 3 } },
-			{ title = "Ask their advice", desc = "They know you better than you would like.", karma = 1, leadsTo = "__return", fx = { insight = 3 } } } }
+			{ title = "Stay and eat", desc = "Old stories, and the good bowls.", karma = 2, leadsTo = "__return", fx = { hp = 1 } },
+			{ title = "Practise until it's dark", desc = "Everybody here has seen your worst side already.", karma = 0, leadsTo = "__return", fx = { mastery = 3 } },
+			{ title = "Say what's been on your mind", desc = "It sounds smaller, said out loud in this place.", karma = 1, leadsTo = "__return", fx = { insight = 3 } } } }
+		-- part 61: the dead are not visited as if they were alive, and somebody you wronged does not pour you tea
+		local gone, cold = rid .. "_gone", rid .. "_cold"
+		STEPS[gone] = { id = gone, title = "Where " .. p.name .. " Was", branchName = "Where " .. p.name .. " was", arcTitle = p.name, location = p.loc, side = true, noInstants = true, loopCount = 2,
+			logTitle = p.name, logText = "You go back to where " .. p.name .. " used to be. Nobody is there.", choices = {
+			{ title = "Stay for a while", desc = "Nobody's waiting. You stay anyway.", karma = 2, leadsTo = "__return", fx = { insight = 2 } },
+			{ title = "Put things straight before you go", desc = "It's small, and it's all that there is to do.", karma = 3, leadsTo = "__return" },
+			{ title = "Go, and don't look back", desc = "You look back.", karma = 0, leadsTo = "__return" } } }
+		STEPS[cold] = { id = cold, title = p.name .. " Has Not Forgotten", branchName = p.name .. " has not forgotten", arcTitle = p.name, location = p.loc, side = true, noInstants = true, loopCount = 2,
+			logTitle = p.name, logText = p.name .. " remembers what you did, and will not see you today.", choices = {
+			{ title = "Say that you were wrong", desc = "You say it to nobody in particular. It gets there.", karma = 5, leadsTo = "__return", fx = { insight = 3 }, npc = { id = p.id, bond = 1 } },
+			{ title = "Leave what you owe, and go", desc = "You put it down where it'll be found. You don't leave a note.", karma = 3, leadsTo = "__return", fx = { stones = -0.5 } },
+			{ title = "Shrug, and take the road", desc = "It goes on mattering for about a mile. Then for another mile.", karma = -3, leadsTo = "__return" } } }
 		local realms = p.realms
 		STEPS[rid] = { id = rid, title = p.name, branchName = p.name, arcTitle = p.name, location = p.loc, side = true, router = true, choices = {},
 			route = function(G)
 				local n = S.npc(G, p.id) or { stage = 1 }
-				if n.dead then return rest end
+				if n.dead then return gone end
 				local k = n.stage or 1
-				if k > 3 then return rest end
-				if k > 1 and (G.majorRealm or 0) < (realms[k] or 0) then return wait end          -- meeting someone is always open; later chapters wait for you to grow
+				if k > 3 then return S.WRONG[n.set or ""] and cold or rest end
+				if k > 1 and (G.majorRealm or 0) < (realms[k] or 0) then return S.WRONG[n.set or ""] and cold or wait end          -- meeting someone is always open; later chapters wait for you to grow
 				local v = nodeId(p.id, "s" .. k .. "_" .. tostring(n.set)); if STEPS[v] then return v end
 				return nodeId(p.id, "s" .. k)
 			end }

@@ -80,6 +80,17 @@ local P = {
 		who = { "The wounded call for their mothers in four dialects.", "Deserters in good boots, walking fast in the other direction.",
 			"A camp follower is selling soup out of a helmet, and doing well." },
 	},
+	-- part 61: the Sealed Throne has nobody in it, and its gate is out of doors
+	tgate = {
+		see = { "The plateau is as flat as a table, and swept, and there isn't anything on it to do the sweeping.", "The white stone goes up and up, and the clouds go round it.", "There are four sets of footprints in the frost in front of the gate, and none of them goes back." },
+		sense = { "The humming is so low that you get it through your knees.", "The wind stops ten feet from the stone, as if it had been told.", "It's cold, and it smells of nothing at all. You hadn't known that places could." },
+		who = { "Your own shadow points at the door, whatever the sun is doing.", "A long way off there's a hawk. It has come as near as it's going to." },
+	},
+	thall = {
+		see = { "The far end is so far away that it's a different colour.", "The floor's black, and so well polished that you're walking on the soles of your own feet.", "There are niches all along the walls, for lamps. No one has needed to light them." },
+		sense = { "Every footstep comes back to you twice, a little late, like a servant.", "The air tastes as if it has been kept in a box.", "It's so quiet that you can hear the others blink." },
+		who = { "The painted people on the walls have got very good at not looking at you.", "The Warden's dust has a clean ring in it, where it knelt." },
+	},
 	throne = {
 		see = { "The hall is so long the far end is blue with distance, and the throne at the end of it is small, as if it has been put down there and forgotten.",
 			"Pillars of red lacquer, each wrapped in a gold dragon with its eyes painted shut.", "The floor is black stone polished until you walk on your own reflection." },
@@ -252,9 +263,10 @@ function D.afterword(G, step)
 	local lines = {}
 	local vis = (G.storyFlow and G.storyFlow.visited) or {}
 	local road = {}
-	for _, r in ipairs(ROAD) do if vis[r[1]] then table.insert(road, r[2]) end end
+	local said = type(G.flags.afterSaid) == "table" and G.flags.afterSaid or {}; G.flags.afterSaid = said          -- part 61: an ending doesn't tell you what the last ending told you
+	for _, r in ipairs(ROAD) do if vis[r[1]] and (not said[r[1]] or said[r[1]] == id) then table.insert(road, r) end end
 	local h = hsh(id)
-	for i = 1, math.min(2, #road) do table.insert(lines, table.remove(road, ((h + i * 7) % #road) + 1)) end
+	for i = 1, math.min(2, #road) do local r = table.remove(road, ((h + i * 7) % #road) + 1); said[r[1]] = id; table.insert(lines, r[2]) end
 	local ok, Gen = pcall(function() return require(RS:WaitForChild("XianGen")) end)
 	local w = type(G.world) == "table" and G.world or {}
 	local fr, dd, fo, db = {}, {}, {}, {}
@@ -289,7 +301,7 @@ local function fresh(G, tb, salt, force)
 	end
 	if not line then return nil end
 	local keep = {}; for k in r:gmatch("[^|]+") do if k ~= tostring(hash(line) % 99991) then table.insert(keep, k) end end
-	table.insert(keep, tostring(hash(line) % 99991)); while #keep > 40 do table.remove(keep, 1) end
+	table.insert(keep, tostring(hash(line) % 99991)); while #keep > 400 do table.remove(keep, 1) end
 	G.flags.depthSeen = "|" .. table.concat(keep, "|") .. "|"
 	return line
 end
@@ -310,9 +322,10 @@ function D.openPlace(G, step, body)
 	if (#body < 700 or step.arcTitle) and not id:match("_wake$") and id ~= "enter_world" and not step.noPlace and not rawget(step, "deep") then          -- a saga describes its own places          -- part 40: a waking (a new life) is not a walk somewhere
 		local X = require(RS:WaitForChild("XianStoryX"))
 		local kind = X.place(step.location)
+		do local l = tostring(step.location or ""); kind = l == "sealed_throne_gate" and "tgate" or l:find("^sealed_throne_int") and "thall" or kind end
 		local p = P[kind] or P.wild
 		local t = tone(G)
-		local sky = not (kind == "cave" or kind == "archive" or kind == "throne" or kind == "between")          -- no weather indoors
+		local sky = not (kind == "cave" or kind == "archive" or kind == "throne" or kind == "thall" or kind == "between")          -- no weather indoors
 		G.flags = G.flags or {}
 		local last = type(G.flags.depthLast) == "table" and G.flags.depthLast or {}
 		if last.id ~= id or type(last.text) ~= "string" then          -- part 51: arriving is described; staying gets one new line now and then
@@ -320,7 +333,7 @@ function D.openPlace(G, step, body)
 			local function add(tb, salt, force) local l = fresh(G, tb, id .. salt, force); if l then table.insert(w, l) end return l end
 			local h = hash(id)
 			if last.loc ~= tostring(step.location or "") then
-				add(p.see, "s", true)
+				add(p.see, "s")          -- part 61: no line of scenery twice; when a kind of place has none left, the chapter speaks for itself
 				if t == "hard" then if sky then add(SKY.hard, "w", true) end
 				else
 					add(p.sense, "n")

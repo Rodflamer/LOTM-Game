@@ -154,6 +154,11 @@ function M.due(G, id, STEPS, quiet)          -- part 54: quiet = something cut i
 	local key = M.placeOf(st.location)
 	local here = M.placeOf(G.flags.storyLocation)
 	local a = M.BY[key]
+	if a and not G.flags.arrived[key] and key ~= here then          -- part 61: nobody arrives for the first time in a place they have already been, or twice over
+		local been = tostring(id):match("_arrive$") or tostring(id):match("_path$")
+		if not been then for v in pairs(G.storyFlow and G.storyFlow.visited or {}) do local s = v ~= id and STEPS[v]; if type(s) == "table" and s.location and not s.arcTitle and M.placeOf(s.location) == key then been = true; break end end end
+		if been then G.flags.arrived[key] = true; a = nil end
+	end
 	if a and not G.flags.arrived[key] and key ~= here then
 		G.flags.arrived[key] = true
 		return a.id
