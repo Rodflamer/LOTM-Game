@@ -4,6 +4,7 @@ local fs, luau = require("@lune/fs"), require("@lune/luau")
 local Random_ = { new = function(seed) local s = seed or 1; local R = {}; function R:NextNumber(a, b) s = (s * 1103515245 + 12345) % 2147483648; local x = (s // 8) / (2147483648 / 8); return a and a + (b - a) * x or x end; function R:NextInteger(a, b) return a + math.floor(self:NextNumber() * (b - a + 1)) end; return R end }
 local K = luau.load(fs.readFile("new/XianMarketRules.luau"), { debugName = "rules" })()
 local X, bad = K.X, 0
+local PART = require("@lune/process").args[1]          -- nil: everything. "duel", "duel4", "rest": the same checks, split so that they can run side by side
 local function ok(c, w) if not c then bad += 1; print("FAIL " .. w) end end
 local function G(lv) local b = {}; for s in K.STAT do b[s] = lv or 1 end; return { body = b, majorRealm = 3, spiritStones = 1e9, flags = {}, counters = { musicPct = 40 }, hpMax = 10, hp = 1 } end
 
@@ -20,7 +21,8 @@ local function game(dr, db, seed) local r, b = Random_.new(seed), X.new(); for p
 local w = 0; for i = 1, 6 do if game(0, 1, i) == -1 then w += 1 end end; ok(w >= 5, "depth 1 beats random " .. w); print("depth 1 beat random " .. w .. "/6")
 -- the four tables: each beats the one below it, and each pays more
 local function duel(a, c, seed) local r, b = Random_.new(seed), X.new(); for ply = 1, 200 do local s = ply % 2 == 1 and 1 or -1; local m = K.think(b, s, s == 1 and a or c, r); if not m then return -s end; ok(table.find(X.moves(b, s), m) ~= nil, "table move legal"); X.play(b, m) end; local v = X.eval(b); return v > 40 and 1 or v < -40 and -1 or 0 end
-for lv = 2, 4 do local sc = 0; for i = 1, lv == 4 and 2 or 4 do sc += duel(lv, lv - 1, i) - duel(lv - 1, lv, i + 50) end; print(("table %d against %d: %+d"):format(lv, lv - 1, sc)); ok(sc > 0, "table " .. lv .. " is stronger") end
+for lv = 2, 4 do if PART == nil or PART == (lv == 4 and "duel4" or "duel") then local sc = 0; for i = 1, lv == 4 and 2 or 4 do sc += duel(lv, lv - 1, i) - duel(lv - 1, lv, i + 50) end; print(("table %d against %d: %+d"):format(lv, lv - 1, sc)); ok(sc > 0, "table " .. lv .. " is stronger") end end
+if PART == "duel" or PART == "duel4" then print(bad == 0 and "market PASS" or ("market: " .. bad .. " failed")); if bad > 0 then require("@lune/process").exit(1) end; return end
 for lv = 2, 4 do ok(K.worth(G(), "chess", 1, 1, lv) > K.worth(G(), "chess", 3, 1, lv - 1) * 0.8 and K.CHESS[lv].jade > K.CHESS[lv - 1].jade, "harder pays more") end
 local t0 = os.clock(); local b = X.new(); X.play(b, X.at(8, 2) * 100 + X.at(8, 5)); local _, _, n = X.think(b, -1, 2, Random_.new(3)); print(("depth 2: %d nodes %.2fs"):format(n, os.clock() - t0))
 t0 = os.clock(); _, _, n = X.think(b, -1, 3, Random_.new(3)); print(("depth 3: %d nodes %.2fs"):format(n, os.clock() - t0))

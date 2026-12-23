@@ -57,10 +57,17 @@ end
 
 -- choices only a cultivator far above this chapter sees (built once per chapter, so closing and the log see the same table)
 local cache = {}
+-- part 65: these two come up in nearly every chapter once you are strong, so they are told in more than one way, and each names what it does
+local MERCY = { "Mercy of the strong", "Nobody here can hurry you", "With all your strength in plain sight, and none of it used", "You could end this, and you don't", "With your hands behind your back" }
+local MERCYD = { "There isn't anybody here who could make you do it the other way. They know it, and after a moment they stop trying.", "You let them see what you are, for about as long as it takes to blink. Then you do the gentle thing, and nobody says that it's weak.", "Somebody has a hand on a sword. You look at the hand. It goes away.",
+	"It would've been so easy. That's how you know that you chose it.", "They were all braced for something else. It takes them some time to put their shoulders down.", "You're the most dangerous thing for a hundred miles, and you say please.", "Nobody thanks you. One or two of them have started breathing again." }
+local FORCE = { "Overwhelming strength: end it in one breath", "Let them feel your realm, and be done", "Don't draw anything. Just stop holding it in" }
+local FORCED = { "It's over before anyone has finished standing up.", "You breathe out. The lamps go flat, and so does everything else.", "They'd prepared for a fight. This isn't one. It's more like weather.", "Afterwards there's a ring of clean floor around you, and nobody inside it.", "You did it with your voice down. That seems to have been the part that frightened them." }
 function P.extra(G, step)
 	local need = P.expected(step)
 	if not need or skip(step) or (G.majorRealm or 0) < math.max(2, need + P.FAR_ABOVE) then return {} end
 	if cache[step.id] then return cache[step.id] end
+	local h = 5381; for i = 1, #tostring(step.id) do h = (h * 33 + tostring(step.id):byte(i)) % 2147483647 end
 	local owed, strong, kind = owedOf(step), nil, nil
 	for _, c in ipairs(owed) do
 		if c.major or c.lockFlag or c.gate then continue end          -- part 49: a shortcut never makes a story-shaping decision for you (it skipped the locks)
@@ -68,10 +75,10 @@ function P.extra(G, step)
 		if (c.karma or 0) > 0 and (not kind or c.karma > kind.karma) then kind = c end
 	end
 	local out = {}
-	if strong then table.insert(out, { title = "Overwhelming strength: end it in one breath", leadsTo = strong.leadsTo, karma = strong.karma or 0, flag = "o_op_" .. step.id, op = true,
-		desc = "Nobody here can stand against a cultivator of your realm. \"" .. strong.title .. "\" is over before anyone can draw breath." }) end
-	if kind and kind ~= strong then table.insert(out, { title = "Mercy of the strong: nobody can force your hand", leadsTo = kind.leadsTo, karma = (kind.karma or 0) + 4, flag = "o_opm_" .. step.id, op = true,
-		desc = "You are strong enough that nobody here can make you fight. You choose \"" .. kind.title .. "\", and nobody dares argue." }) end
+	if strong then table.insert(out, { title = FORCE[h % #FORCE + 1], leadsTo = strong.leadsTo, karma = strong.karma or 0, flag = "o_op_" .. step.id, op = true,
+		desc = FORCED[h // 7 % #FORCED + 1] }) end
+	if strong and kind and kind ~= strong then table.insert(out, { title = MERCY[h % #MERCY + 1] .. ": " .. tostring(kind.title):gsub("^%s+", ""), leadsTo = kind.leadsTo, karma = (kind.karma or 0) + 4, flag = "o_opm_" .. step.id, op = true,
+		desc = MERCYD[h // 7 % #MERCYD + 1] }) end
 	cache[step.id] = out
 	return out
 end

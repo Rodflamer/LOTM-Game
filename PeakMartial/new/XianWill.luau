@@ -312,6 +312,11 @@ function W.trainAt(G, step)
 	if N < 4 or N - (tonumber(f.wlTrainAt) or -99) < W.TRAIN.EVERY or N - (tonumber(f.wlSideAt) or -99) < W.TRAIN.EVERY then return nil end
 	local ok, kind = pcall(function() return require(RS.XianScene).kind(step.location) end)
 	if not ok or not W.TRAIN.K[kind] or f["wltr_" .. kind] or not (W.STEPS and W.STEPS["wl_train_" .. kind .. "_1"]) then return nil end
+	local o = type(f.wlTrO) == "table" and f.wlTrO or { n = 0, at = N }; f.wlTrO = o          -- part 65: asked in two chapters running, and then it lets you be for a while
+	if o.id ~= tostring(step.id) then
+		if o.n >= 2 then if N - (tonumber(o.at) or 0) < 12 then return nil end; o.n = 0 end
+		o.n += 1; o.id = tostring(step.id); o.at = N
+	end
 	return kind
 end
 function W.choices(G, step)

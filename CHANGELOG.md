@@ -22,6 +22,35 @@ Rules:
 
 ---
 
+## 2026-12-22  v28 part 65: further into the story, and Act 16 rewritten (place v917)
+
+### Bugs
+- The countdown at a crossroads kept running after its screen was closed or opened twice, and then picked "Freeze" for you in a later chapter. The clock now stops with the screen and never acts on a chapter you have left (XianCinema).
+- The same Will training offer came up in every chapter for a whole stretch. It is asked twice, then rests for 12 chapters (XianWill).
+- Side stories no longer cross into hard mode, the hunt or guest scenes, and only start when what they need is true (XianWeb, XianFate, XianBodies, XianArcs, XianArcs2).
+- Auctions, tournaments, sieges and plagues happen in real towns instead of on empty roads (XianDeep).
+- Two stage notes ("if present") were showing as story text (XianStory).
+
+### Polish
+- 31 old chapters rewritten in the game's voice: the road to Stonegate, the village, the first ending, and everything after the ninth thread (new XianBeats20).
+- Act 16 rewritten, all 22 chapters and 42 choice results. Xian no longer confesses to an Archive the Warden already told you about, and Riv and Scholar Yuen are accounted for (new XianBeats21, XianRoads).
+- A new act used to open by reading your old choices back word for word. It now names the places you came through, in order (XianScene).
+- Crossing titles and "in / on / at" read properly, and "Mercy of the strong" only shows where there is a fight to be merciful in (XianWeb, XianScene, XianPower).
+- "The Return" now takes place at the palace gate, where it is written (XianStory2).
+
+### Checked
+- All offline suites and dead_check pass. market.luau is split in three (same checks), so everything takes 33 seconds.
+- Live on test saves with the bot: human, demon, beast, no path, human + demon and hard mode, 20 to 150 chapters each, realms 1 to 23. After the fixes, 0 faults. Read by me: the rewritten chapters, and Acts 16 to 18 in part.
+- Live: the crossroads screen closed (nothing 13 seconds later) and left to run out (it still picks "Freeze").
+- The bot jumped straight into the late story with a made-up history. Nobody has played one life from the fall to Act 16 on this version.
+
+### Watch out
+- Acts 17 and later are still in the old, heavier style. Only Act 16 is done.
+- A rewritten chapter can now also set what its choices led to: `B._recaps[flag]` in an XianBeats module (XianStoryX).
+- No save data changed except two small flags: `wlTrO`, and the list of travel lines already used.
+
+---
+
 ## 2026-12-22  v28 part 64: erase data and the anti-cheat (place v910)
 
 ### Added

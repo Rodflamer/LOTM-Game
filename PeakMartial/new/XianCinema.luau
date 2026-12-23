@@ -187,6 +187,9 @@ function Cin.play(S, step, o)
 	local bot = mk("Frame", root, { AnchorPoint = V2(0, 1), Position = U(0, 0, 1, 0), Size = U(1, 0, 0, 0), BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0, ZIndex = 5 })
 	tw(top, 0.6, { Size = U(1, 0, 0.1, 0) }); tw(bot, 0.6, { Size = U(1, 0, 0.1, 0) })
 	local alive, timerOn = true, false
+	sg.Destroying:Connect(function() alive = false end)          -- part 65: a screen that is taken away takes its clock with it
+	local born = S.G and S.G.flags and S.G.flags.storyStep
+	local function here() return (S.G and S.G.flags and S.G.flags.storyStep) == born end          -- and a clock never chooses for a chapter you have left
 	local function close(after)
 		if not alive then return end
 		alive = false
@@ -265,7 +268,7 @@ function Cin.play(S, step, o)
 			done = true
 			if late then S.G._storyNote = { title = "You hesitated", text = d.c.recap or "", col = RED } end
 			local w = mk("Frame", root, { Size = U(1, 0, 1, 0), BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.1, BorderSizePixel = 0, ZIndex = 9 }); tw(w, 0.6, { BackgroundTransparency = 1 })
-			task.delay(0.35, function() close(function() if d.act then d.act() end end) end)
+			task.delay(0.35, function() close(function() if d.act and here() then d.act() end end) end)
 		end
 		local i = 2
 		if not qte then barBg.Visible = false end
@@ -307,6 +310,7 @@ function Cin.play(S, step, o)
 			bar.BackgroundColor3 = f < 0.3 and RED or GOLD
 			clock.Text = ("CHOOSE   %d"):format(math.max(0, math.ceil(left)))
 			if f < 0.3 then clock.TextTransparency = 0.5 - 0.5 * math.cos(os.clock() * 12) * 0.6 end
+			if not here() then conn:Disconnect(); close(); return end
 			if left <= 0 then conn:Disconnect(); pick(timeout or qte.cards[1], true) end
 		end)
 	end

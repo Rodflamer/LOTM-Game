@@ -27,6 +27,20 @@ local VERBS = {
 	{ "Prove yourself where %s begins", "proud" },
 }
 
+-- part 65: a crossing is written as part of the sentence: "toward the Merchant's Price", never "toward Zhou the Third, Elsewhere"
+local function called(t, first)
+	t = tostring(t):gsub(", Elsewhere$", ""):gsub("^Trial: ", "the trial of ")
+	if first then return (t:gsub("^%l", string.upper)) end
+	return (t:gsub("^The ", "the "):gsub("^A ", "a "):gsub("^An ", "an "))
+end
+local function wording(v, t)
+	if v == VERBS[2] and t:find("^The Way of ") then v = VERBS[1] end          -- nobody "knows the way to the Way"
+	local at = v[1]:find("%s", 1, true)
+	return (v[1]:format(called(t, at > 2 and v[1]:sub(at - 2, at - 2) == ".")))
+end
+-- stories that only their own moment may open: hard mode's, the elders who hunt you, and an old friend met again years later
+local function shut(b) local id = tostring(b.id); return id:find("^hard_") or id == "fate_hunt" or id:find("^cameo_") end
+
 function W.install(STEPS, arcs)
 	if W.done or not arcs or not arcs.list then return W.stats end
 	local list, byId = {}, {}
@@ -52,7 +66,7 @@ function W.install(STEPS, arcs)
 		a._mids = mids
 		a._in = 0
 	end
-	local function fits(a, b) return b.who == "any" or b.who == a.who end
+	local function fits(a, b) return not shut(b) and (b.who == "any" or b.who == a.who) end
 	-- a crossing must be takeable when you stand at it: the other arc may not ask for a higher realm, or a story flag this arc does not already ask for
 	local function realm(x) return x.req and x.req.realm or 0 end
 	local function open(a, b)
@@ -84,7 +98,7 @@ function W.install(STEPS, arcs)
 			if hook ~= "" then hook = hook .. " " end
 			local tgt, ret = b, at
 			table.insert(s.choices, {
-				title = v[1]:format(b.title),
+				title = wording(v, b.title),
 				desc = "A crossing into another story. " .. hook .. "When it ends, you come back here.",
 				leadsTo = b.start, web = { arc = b.id, back = at, tone = v[2] }, hidden = true,
 				gate = function(G) return W.can(G, tgt) end,
@@ -110,6 +124,8 @@ function W.can(G, arc)
 	G.arcSeen = G.arcSeen or {}
 	if G.arcSeen[arc.id] then return false end
 	if #stack(G) >= MAXDEPTH then return false end
+	local own = arc.need or (arc.cast and arc.test)          -- part 65: a story with its own condition keeps it, whichever road you come by
+	if own then local ok, r = pcall(own, G); if not ok or not r then return false end end
 	local X = require(RS.XianStoryX)
 	local ok, r = pcall(X.check, G, arc.req)
 	return ok and r and true or false

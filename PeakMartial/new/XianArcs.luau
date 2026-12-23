@@ -60,7 +60,7 @@ arc { id = "bx_net", who = "beast", title = "Men with Nets", loc = "stonegate_ma
 	{ "refuge", "The price of the refuge", "Give up one shape. That is all it costs. Walk in as a person and never again be mistaken for an animal; walk in as an animal and never again be asked to explain.", loops = 2,
 		choices = { { "Give up the human face", "It was borrowed.", 0, "end", { tag = "wild", flag = "bx_true_beast", fx = { story = 0.06, hp = 1 }, major = true } }, { "Give up the beast", "You feel it go, like a coat.", 0, "end", { tag = "control", flag = "bx_tame", fx = { insight = 20, story = 0.04 }, major = true } }, { "Refuse both", "You came in as two things. You leave as two things.", 2, "end", { tag = "truth", fx = { qi = 0.5 } } } } },
 } }
-arc { id = "bx_moon", who = "beast", title = "The Moon That Hunts", loc = "northern_cave_l1", req = { realm = 3 }, nodes = {
+arc { id = "bx_moon", who = "beast", title = "The Moon That Hunts", loc = "silverpine_valley", req = { realm = 3 }, nodes = {
 	{ "rise", "It has been closer every night", "Not the moon. The thing that wears it. Your blood leans toward it like water toward a drain, and each dawn you wake further from where you lay down.", loops = 2, long = true, choices = {
 		{ "Let it take you, once", "Know the tide before you fight it.", -4, "tide", { tag = "wild" } }, { "Chain yourself", "Iron, stone, and a promise.", 3, "chain", { tag = "control" } }, { "Hunt it back", "Everything that hunts can be hunted.", 0, "hunt", { req = { mastery = 5 }, tag = "wild" } } } },
 	{ "tide", "What you did while you were not there", "Feathers. A door that used to be a door. A child's red shoe, with no child in it, and then, thank every god that has ever ignored you, a child, up a tree, very angry.", choices = {

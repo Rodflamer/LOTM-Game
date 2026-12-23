@@ -209,7 +209,7 @@ local function build(STEPS, A, a)
 		STEPS[id] = s
 	end
 	for _, x in ipairs(A.list) do if x.id == a.id then return first end end
-	table.insert(A.list, { id = a.id, who = a.who or "any", start = first, req = a.req, test = a.test, prio = a.prio or 0, title = a.title })
+	table.insert(A.list, { id = a.id, who = a.who or "any", start = first, req = a.req, test = a.test, need = a.need, prio = a.prio or 0, title = a.title })
 	return first
 end
 F.build = build
@@ -554,6 +554,7 @@ local function trial(STEPS, A, c, oldTest)
 	local roll = aid .. "_roll"
 	local function pct(G) return math.floor(F.deathChance(G, rar, G.flags and G.flags[aid .. "_prep"]) * 100 + 0.5) end
 	build(STEPS, A, { id = aid, title = "Trial: " .. name, loc = "cave", prio = 2,
+		need = function(G) if G.flags and G.flags["con_" .. id] then return false end local ok, v = pcall(oldTest, G); if ok and v == true then deal(G); return true end return false end,
 		test = function(G) if G.flags and G.flags["con_" .. id] then return false end local ok, v = pcall(oldTest, G); if ok and v == true then deal(G); return true end return false end,
 		nodes = {
 			{ "1", "A Body Calls", ((function(t) ASK = t; return t end)({ "A wandering elder stops you on the road and looks at you the way a smith looks at good iron.\n\n\"You have done it,\" they say. \"%s. Most never do. The body that follows is called %s: '%s' It is %s. Some who try it die.\"\n\nThey draw you a map on the back of your hand, in ink that will not wash off.",
@@ -596,6 +597,7 @@ local function installDragon(STEPS, A)
 	local function pct(G) return math.floor(F.deathChance(G, "Legendary", G.flags and G.flags.dragon_prep) * 100 + 0.5) end
 	build(STEPS, A, { id = aid, title = "The Dragon Graveyard", loc = "ruin", prio = 5,
 		test = function(G) return (G.majorRealm or 0) >= 3 and not (G.flags and G.flags.con_dragon_bone) end,
+		need = function(G) return (G.majorRealm or 0) >= 3 and not (G.flags and G.flags.con_dragon_bone) end,
 		nodes = {
 			{ "1", "The Graveyard Opens", [[Once a century the sky over the northern wastes tears like wet paper, and behind it is a valley of bones.
 

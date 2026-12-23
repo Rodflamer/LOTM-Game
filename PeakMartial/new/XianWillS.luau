@@ -131,7 +131,7 @@ S.DEEDAT = {
 	between = { "{t}, though there is nothing here to stand on", "{t}, and stay whole while you do it", "{t}, and make this place believe you" },
 }
 S.DEED = { "{t}, without looking round to see who's watching", "{t}, and stay with it to the end", "{t}, before you can think of a reason not to", "{t}, on your own two feet", "{t}, and don't ask anybody if you may", "{t}, once, properly", "{t}, and let them get used to it", "{t}, with a steady hand", "{t}, and let nothing turn you", "{t}, and don't do it by halves", "{t}. Nobody is going to talk you out of it", "{t}, because you say so", "{t}, whatever it costs you", "{t}, and mean it" }
-S.SPEAK = { "Say it so that nobody in the room can pretend they didn't hear:  {t}", "Say it, and don't look away until they answer:  {t}", "Say it as if it had already happened:  {t}", "Say it, and mean every word:  {t}" }
+S.SPEAK = { "Say it so that nobody in the room can pretend they didn't hear: {t}", "Say it, and don't look away until they answer: {t}", "Say it as if it had already happened: {t}", "Say it, and mean every word: {t}" }
 S.LINE = {          -- what your Will adds to it. {who} and {one} are the people who are here, {place} is where you are
 	"{One} had been about to say something. They looked at your face, and didn't.", "It wasn't what you did that made {who} go quiet. It was that you so plainly weren't going to stop.", "There was an easier way to do it. {Who} had been waiting for you to take it.",
 	"Your knees had their own opinion about it. You didn't ask them.", "For a moment everything in {place} leaned the same way that you were leaning.", "Nobody pushed you to it. You looked back afterwards, to be sure, and there was only you.",

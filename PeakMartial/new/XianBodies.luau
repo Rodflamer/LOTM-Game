@@ -376,6 +376,12 @@ local function arcFor(STEPS_, A, c, si, src)
 	nodes[1].route = function(G) F(G).bx_last = lived(G); return r1 and r1(G) or nil end
 	local minR = B.MINREALM[rar] or 0
 	local off = hash(aid) % 4
+	local need = function(G)          -- part 65: what a crossing asks: the same, without the waiting
+		if (G.flags and G.flags["con_" .. id]) or (G.majorRealm or 0) < minR then return false end
+		if kind == "insight" then return (B.cmp(G)[c.el] or 0) >= B.need(rar, c.el) end
+		if kind == "special" then local ok, v = pcall(src.cond, G); return ok and v == true end
+		return true
+	end
 	local test = function(G)
 		if G.flags and G.flags["con_" .. id] then return false end
 		if (G.majorRealm or 0) < minR then return false end
@@ -385,7 +391,7 @@ local function arcFor(STEPS_, A, c, si, src)
 		if kind == "special" then local ok, v = pcall(src.cond, G); return ok and v == true end
 		return (os.time() // 900 + off) % 4 == 0          -- a relic is only on your road some of the time
 	end
-	Fa.build(STEPS_, A, { id = aid, title = "The Way of the " .. name, loc = B.LOC[c.el] or "outskirts", prio = kind == "relic" and 1 or 3, test = test, nodes = nodes })
+	Fa.build(STEPS_, A, { id = aid, title = "The Way of the " .. name, loc = B.LOC[c.el] or "outskirts", prio = kind == "relic" and 1 or 3, test = test, need = need, nodes = nodes })
 	for _, k in ipairs({ "_later", "_dead" }) do local s = STEPS_[aid .. k]; if s then for _, chx in ipairs(s.choices) do chx.reopen = aid end end end
 	local SAY = { ["_roll"] = kind == "relic" and "You put it in your body, and hold on." or "You stop holding the door shut, and let it in.",
 		["_2"] = "You take it. It is heavier than it looks.", ["_3"] = "You wait a whole season, and make yourself ready.", ["_later"] = "You leave it for another day." }

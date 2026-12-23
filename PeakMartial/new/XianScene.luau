@@ -50,9 +50,13 @@ local NAMES = {
 function M.placeName(loc) loc = tostring(loc or ""); return NAMES[loc] or ("the " .. loc:gsub("_", " ")) end
 local KINDW = { town = "town inn market shop outpost village city docks ferry den", temple = "temple peak shrine", wild = "outskirts valley wild forest grove pasture hill", ruin = "ruin abandoned cursed formation waystone prison",
 	war = "war arena keep", throne = "throne court palace", archive = "archive library tower", road = "road caravan pilgrim crossroads", cave = "cave shaft ravine abyss warren catacomb" }
+-- part 65: always read in this order, so a place is the same kind of place every time ("abandoned_village" is a ruin, not a town on some days)
+local KINDO = { "archive", "ruin", "cave", "war", "temple", "road", "throne", "town", "wild" }
+local KINDAT = { mortal_world = "town", wardens_memory_deeps = "archive", four_gate_throne_city = "town", all_roads_crossroads_town = "town", river_bridge_town = "town" }
 function M.kind(loc)
 	loc = tostring(loc or ""):lower()
-	for k, ws in pairs(KINDW) do for w in ws:gmatch("%S+") do if loc:find(w, 1, true) then return k end end end
+	if KINDAT[loc] then return KINDAT[loc] end
+	for _, k in ipairs(KINDO) do for w in KINDW[k]:gmatch("%S+") do if loc:find(w, 1, true) then return k end end end
 	return "wild"
 end
 
@@ -308,31 +312,39 @@ local function explained(st)
 	return false
 end
 local function area(loc) return tostring(loc or ""):match("^([^_]+)") end
+-- part 65: on a road, at a gate, in a town
+local function prep(t, n)
+	local w = (n:find("^the road") or n:find("[Rr]oad$")) and "on" or (n:find("^the edge") or n:find("^the mouth") or n:find("^the gate") or n:find("^the crossroads") or n:find("[Ww]aystone$")) and "at"
+	if not w then return t end
+	local out, i = {}, 1
+	while true do
+		local a, b = t:find(" in " .. n, i, true); if not a then break end
+		table.insert(out, t:sub(i, a) .. w .. " " .. n); i = b + 1
+	end
+	return table.concat(out) .. t:sub(i)
+end
 -- called from go(): fromStep is where you were, st is where the story takes you; detour/returning explain themselves
 -- part 54: a new act opens by saying, in two or three lines, how you got here: your own main choices since the last one
-local OPENED = { "It has been a long road to this place.", "Before anything else, you stop, and look back the way you came.", "So much has happened that you have to lay it out in order, like cards on a table.", "On the way here you go over it once more." }
-local IRREG = { left = 1, gave = 1, took = 1, told = 1, went = 1, let = 1, chose = 1, kept = 1, held = 1, broke = 1, stood = 1, sent = 1, swore = 1, spoke = 1, fought = 1, made = 1, brought = 1, bound = 1, set = 1, sat = 1, rode = 1, stayed = 1, bore = 1, laid = 1, led = 1 }
+-- part 65: by the places you came through, in the order you came through them. It used to read your old choices back to you word for word.
+local OPENED = { "It has been a long road to this place. {P}: you could draw it with your eyes shut.", "You go over it in your head, the way you'd pat your pockets. {P}. It's all there.", "A man at the roadside asks you where you've come from, and you have to count it off on your fingers. {P}. He'd only been making conversation.",
+	"Your boots have got some of everywhere on them by now. {P}. You bang them on a gatepost, and most of it stays on.", "You used to be able to say where you'd been in one breath. You try it. {P}. You have to stop in the middle.", "At night you've taken to saying the names over, so that you won't lose any. {P}.",
+	"You turn round once, to look back. You can't see any of it from here. {P}. It's all behind that one hill.", "If you ever tell this to anybody, you'll have to start by drawing a map. {P}. You'd need a bigger table." }
 function M.recap(G, st, STEPS, fromId)
 	if not st.act or st.arcTitle or G.flags.actAt == st.act then return nil end
 	local first = G.flags.actAt == nil
 	G.flags.actAt = st.act
-	local ch = G.storyFlow and G.storyFlow.choices
-	if first or type(ch) ~= "table" then return nil end
-	local got = {}
-	for id, c in pairs(ch) do
-		local s = STEPS[id]
-		if id ~= fromId and s and s.act and s.act ~= st.act and tonumber(s.act) and tonumber(st.act) and tonumber(s.act) >= tonumber(st.act) - 2 and type(c) == "table" and type(c.recap) == "string" and #c.recap >= 45 and #c.recap <= 175 and not c.recap:find("[{\n]") then
-			local v = c.recap:match("^You (%a+)")
-			if v and (v:find("ed$") or IRREG[v]) and c.recap:find("%.$") then table.insert(got, { s = tonumber(s.act), id = id, t = c.recap, m = math.abs(c.karma or 0) }) end
-		end
+	if first or type(G.flags.lastIds) ~= "string" then return nil end
+	local here, from = M.placeName(st.location), STEPS[fromId] and M.placeName(STEPS[fromId].location)
+	local got, seen = {}, { [here] = true, [from or ""] = true }
+	local l = string.split(G.flags.lastIds, "|")
+	for i = #l, 1, -1 do
+		local loc = STEPS[l[i]] and STEPS[l[i]].location
+		if loc and NAMES[loc] and #got < 3 and loc ~= "void" and loc ~= "within" and loc ~= "white_room" and loc ~= "real_world" then local n = M.placeName(loc); if not seen[n] then seen[n] = true; table.insert(got, 1, n) end end
 	end
 	if #got < 2 then return nil end
-	table.sort(got, function(a, b) if a.s ~= b.s then return a.s > b.s end if a.m ~= b.m then return a.m > b.m end return a.id < b.id end)          -- the newest act first, then what weighed most
-	local use = { got[1], got[2], got[3] }
-	table.sort(use, function(a, b) if a.s ~= b.s then return a.s < b.s end return a.id < b.id end)
-	local out = { OPENED[hash(tostring(st.id)) % #OPENED + 1] }
-	for _, x in ipairs(use) do table.insert(out, x.t) end
-	return table.concat(out, " ")
+	local p = #got == 2 and got[1] .. ", and then " .. got[2] or got[1] .. ", " .. got[2] .. ", " .. got[3]
+	p = p:sub(1, 1):upper() .. p:sub(2)
+	return (turn(G, OPENED, hash(tostring(st.id))):gsub("{P}", function() return p end))
 end
 function M.bridge(G, fromStep, st, how, near)
 	if type(st) ~= "table" or type(fromStep) ~= "table" then return nil end
@@ -359,12 +371,12 @@ function M.bridge(G, fromStep, st, how, near)
 		table.insert(parts, turn(G, NOTHING, h // 3, from))
 	end
 	local named = false
-	if not told then local far = false; pcall(function() far = M.kind(b) == "wild" and require(game:GetService("ReplicatedStorage").XianStoryX).APART[b] == true end); local tl = turn(G, far and TRAVEL.apart or TRAVEL[M.kind(b)] or TRAVEL.road, h); named = tl:find("{to}", 1, true) ~= nil; table.insert(parts, (tl:gsub("{to}", function() return to end))) end
+	if not told then local far = false; pcall(function() far = M.kind(b) == "wild" and require(game:GetService("ReplicatedStorage").XianStoryX).APART[b] == true end); local tl = turn(G, far and TRAVEL.apart or b ~= "mortal_world" and TRAVEL[M.kind(b)] or TRAVEL.road, h); named = tl:find("{to}", 1, true) ~= nil; table.insert(parts, (tl:gsub("{to}", function() return to end))) end
 	local carry = G.flags and G.flags.sceneCarry
 	if carry and carry.from == fromStep.id and type(carry.text) == "string" then table.insert(parts, carry.text) end
 	if #parts == 0 then return nil end
-	if not told and not named then table.insert(parts, (M.kind(b) == "road" and "Then you are on " or "Then you are in ") .. to .. ".") end
-	return table.concat(parts, " ")
+	if not told and not named then table.insert(parts, "Then you are in " .. to .. ".") end
+	return prep(prep(table.concat(parts, " "), from), to)
 end
 
 return M

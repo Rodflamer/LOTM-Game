@@ -12,9 +12,10 @@ local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i))
 local function F(G) G.flags = G.flags or {}; return G.flags end
 local function pick(t, h) return t[h % #t + 1] end
 local function soul() local ok, S = pcall(function() return require(RS.XianSoul) end); return ok and S or nil end
-local function fill(t, d) return (t:gsub("{(%a+)}", function(k) local v = d[k]; return v ~= nil and tostring(v) or "{" .. k .. "}" end):gsub("(%l%l)s's%f[%A]", function(p) return (p == "nt" or p == "rn") and p .. "s'" or nil end)) end          -- "the Golden Scale Merchants' men"
+local function plain(d, k) local v = d[k]; if k == "arc" and v ~= nil then v = tostring(v):gsub(", Elsewhere$", "") end; return v end          -- part 65: "Zhou the Third", not "Zhou the Third, Elsewhere"
+local function fill(t, d) return (t:gsub("{(%a+)}", function(k) local v = plain(d, k); return v ~= nil and tostring(v) or "{" .. k .. "}" end):gsub("(%l%l)s's%f[%A]", function(p) return (p == "nt" or p == "rn") and p .. "s'" or nil end)) end          -- "the Golden Scale Merchants' men"
 local function fillS(t, d)          -- part 51: the same, with a capital where a sentence starts
-	local function cap(pre, k) local v = d[k]; if v == nil then return nil end; v = tostring(v); return pre .. v:sub(1, 1):upper() .. v:sub(2) end
+	local function cap(pre, k) local v = plain(d, k); if v == nil then return nil end; v = tostring(v); return pre .. v:sub(1, 1):upper() .. v:sub(2) end
 	t = t:gsub("^(){(%a+)}", function(_, k) return cap("", k) end):gsub("(\n){(%a+)}", cap):gsub("([%.%?!] ){(%a+)}", cap)
 	return fill(t, d)
 end
@@ -139,11 +140,22 @@ local function sid(k, a, s, b)
 	return ("dp_%s_%d%s%d"):format(k, a, ("abc"):sub(b, b), s)
 end
 local function region(loc) local W; pcall(function() W = require(RS.XianWander) end); return W and W.region(loc) or "road" end
+-- part 65: some acts can't be told in a cave. If a saga lives where such an act could not happen, you travel for it, and travel back
+local ACTAT = {
+	auction = { { town = true }, "spirit_market_town" }, tournament = { { town = true, war = true }, "riverbend_town", "lowland_town" }, plague = { { town = true }, "mudwater_village", "lowfield_village" },
+	siege = { { town = true, war = true, temple = true }, "river_bridge_town", "border_fort_outpost" }, court = { {}, "red_dynasty_city" },
+}
+local function actAt(E, a)
+	local T = M.TYPES[E.acts and E.acts[a] or 0]; local A = T and ACTAT[T.key]; if not A then return nil end
+	local ok, kind = pcall(function() return require(RS.XianScene).kind(E.loc) end)
+	if not ok or A[1][kind] then return nil end
+	return A[3] and hash(tostring(E.arc) .. a) % 2 == 1 and A[3] or A[2]
+end
 local function env(E, a)          -- the second book has its own foe, item and faction
 	local e = (a or 0) >= 8 and E.B or E
 	if (a or 0) < 1 or not e then return e end
 	local c = rawget(e, "_act"); if not c then c = {}; rawset(e, "_act", c) end          -- part 54: every act sends somebody new after you. The ones you beat stay beaten
-	if not c[a] then c[a] = setmetatable({ minion = fill(MINION[(hash(tostring(E.arc)) // 41 + a) % #MINION + 1], e) }, { __index = e }) end
+	if not c[a] then c[a] = setmetatable({ minion = fill(MINION[(hash(tostring(E.arc)) // 41 + a) % #MINION + 1], e) }, { __index = e }); local l = a < 8 and actAt(e, a); if l then c[a].loc = l; c[a].place = nice(l); c[a].reg = region(l) end end
 	return c[a]
 end
 local ENTRY2 = "Seasons pass. You tell yourself that {arc} is behind you now, a story you survived, and for a while it is true.\n\nThen {who} finds you on the road out of {place}, and says the name you hoped never to hear again: {oldfoeS}. Not because {oldfoeS} is back. Because of who came after. {foe}, of {faction}, has taken up everything {oldfoeS} left unfinished, and wants {item}, the thing {olditem} was only ever a piece of.\n\n{allyN} is already packing when you get back to the inn. 'I knew it,' they say. 'Stories like ours don't end. They just take a breath.'"
@@ -263,7 +275,7 @@ local function choices(st)
 		add(ch("Cut " .. E.foeS .. " down", "Not the end of them. But they will carry what you give them today.", -3, nxt, { fight = { name = E.foe }, flag = "dp_" .. k .. "_hurt" .. (a >= 8 and "2" or ""), tag = "courage", hidden = true,
 			gate = function(G) return not F(G)["dp_" .. k .. "_hurt" .. (a >= 8 and "2" or "")] end }))          -- part 54: you only cut them down once
 		do local okR, rc = pcall(function() return require(RS.XianRealms).deepChoice(E, h, nxt, sid(k, a, s, b)) end); if okR and rc then add(rc) end end          -- part 43: a choice for realms 17-30
-		if So and So.eatGate then add(ch("Eat one of " .. E.minion, "They caught one. Nobody is watching. You are so hungry.", -15, nxt, { fight = { name = "A captive from " .. E.faction }, gate = So.eatGate, pers = "eat", hidden = true, tag = "hunger", flag = "lx_ate_dp" .. k .. a })) end
+		if So and So.eatGate then add(ch("Eat one of them", "They caught one. Nobody is watching. You are so hungry.", -15, nxt, { fight = { name = "A captive from " .. E.faction }, gate = So.eatGate, pers = "eat", hidden = true, tag = "hunger", flag = "lx_ate_dp" .. k .. a })) end
 	end
 	return L
 end
@@ -301,7 +313,7 @@ local function mk(STEPS, E, k, a, s, b)
 	local H = a > 0 and hand(V, a)
 	local nm = T and fill(H and H[1] or T.name, V)
 	local title = s == -1 and (a > 0 and (E.arc .. ", Book Two") or "What Came After") or s == 0 and nm or s == 6 and (nm .. ": What It Cost") or fillS((beat(V, a, s)) or T.t[s], V)
-	local st = setmetatable({ id = id, title = title, branchName = title, road = s >= 1 and s <= 5 and fill(T.br[b], V) or nil, logTitle = title, location = E.loc, arcTitle = E.arc,
+	local st = setmetatable({ id = id, title = title, branchName = title, road = s >= 1 and s <= 5 and fill(T.br[b], V) or nil, logTitle = title, location = V.loc or E.loc, arcTitle = E.arc,
 		noInstants = true, noLoops = true, bespoke = true, tenDone = true, deep = { k = k, a = a, s = s, b = b } }, MT)          -- every chapter gets its own painting (by id), none shared
 	STEPS[id] = st
 	return 1

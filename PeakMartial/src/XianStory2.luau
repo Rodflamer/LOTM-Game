@@ -1011,7 +1011,7 @@ S.shuren_after = {
 
 S.return_to_world = {
 	id="return_to_world", title="The Return",
-	location="mortal_world",
+	location="sealed_throne_gate",
 	desc="Forty days back. The world looks the same. It is not the same.",
 	logTitle="Going Home",
 	logText="Forty days south. The distortion field is gone. Completely. The Qi in the northern territories is settling into something new — not normal exactly, but healthier. The spirit beasts that fled are filtering back. Riv watches this with visible satisfaction."..NL..NL.."'The Archivist,' Shan says, on the thirty-seventh day. 'I can feel it in the formation thread. It is different — not a separate presence, but something in the texture of the thread. Like ink in water. It is part of the formation now.'"..NL..NL.."'Is it still them?' you ask."..NL..NL.."'Yes,' he says. 'Different shape. Same essential thing.'"..NL..NL.."On the fortieth day, you see the palace from the ridge above the valley. The Warden is on the steps. It has been waiting."..NL..NL.."'Welcome back,' it says. 'You were seventeen minutes faster than projected.'",

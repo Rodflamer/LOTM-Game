@@ -1260,7 +1260,8 @@ function X.install(STEPS)
 	for _, m in ipairs(beats) do          -- v28 part 15: the story beats rewritten at novel length (XianBeats1, 2, ...: chapter id -> text)
 		if m:IsA("ModuleScript") and m.Name:match("^XianBeats%d+$") then
 			local okB, B = pcall(require, m)
-			if okB and type(B) == "table" then for id, t in pairs(B) do local s = STEPS[id]; if s and type(t) == "string" then s.logText = t; s.novel = true end end
+			if okB and type(B) == "table" then for id, t in pairs(B) do local s = STEPS[id]; if s and type(t) == "string" then s.logText = t; s.novel = true
+					if type(B._recaps) == "table" then for _, c in ipairs(s.choices or {}) do if type(c) == "table" and c.flag and B._recaps[c.flag] then c.recap = B._recaps[c.flag] end end end end end          -- part 65: and what each choice led to
 			else warn("XianStoryX: " .. m.Name .. ": " .. tostring(B)) end
 		end
 	end
