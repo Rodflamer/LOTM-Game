@@ -32,6 +32,7 @@ function M.text(G, id, step)
 	t = plain(t, "{m}" .. NL .. NL, #got > 0 and table.concat(got, NL .. NL) .. NL .. NL or "")
 	local af
 	if G and step and t:find("{a}", 1, true) then local ok, w = pcall(function() return require(RS:WaitForChild("XianDepth")).afterword(G, step, true) end); if ok and type(w) == "string" and w ~= "" then af = w end end
+	do local ok, w = pcall(function() return G and require(RS:WaitForChild("XianThreads")).last(G) end); if ok and type(w) == "string" then af = af and af .. NL .. NL .. w or w end end          -- part 75: what you carried, and who came along
 	t = plain(t, "{a}" .. NL .. NL, af and af .. NL .. NL or "")
 	return (t:gsub("^%s+", ""):gsub("%s+$", ""))
 end

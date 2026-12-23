@@ -22,6 +22,31 @@ Rules:
 
 ---
 
+## 2026-12-23  v28 part 75: nights on the road, keepsakes, daily life, and the road east (place v971)
+
+### Added
+- Nights on the road: 12 short campfire scenes with Shan, Riv and Bai Feng, three choices each. They bring up what you really did, and who you sit with is remembered (new XianThreads). They come at 7 set points in the main story, and on the way back from a side story to an act's hub. The last one is always the night before the Last Reliquary.
+- Keepsakes: 10 small things people give you or that you pick up (a thread, a spoon, a cup, a bucket and so on) turn up again on later roads and in your ending (XianThreads).
+- Daily life: a new house, weapon, pet, realm, sect, or enough work, pills or forging in the tabs gets a line in the story (XianThreads).
+- Endings add who you were closest to and up to two keepsakes (XianEnds, XianThreads).
+- The road east, the three ways to handle the Throne and Xian's thread are rewritten, with a written result for their choices (new XianBeats47).
+- More filler choices: 14 of each "how you go on" kind instead of 6, and 9 of each "what you say" kind instead of 3 (XianSense).
+
+### Bugs
+- A menace's odds ("Chance: about 50%") no longer show inside the story text (XianStoryX).
+
+### Checked
+- Offline: the suites pass, no dead ends, plus a new `test/threads.luau`.
+- Live on test saves (PMTEST152 to 155), driven by a bot: about 30 lives from chosen starting points. Every main-story night point fired live except the one before act 23. No story faults in the final code. The repeats the bot reported at realm gates came from the bot reading an old page while the Cultivate tab was open.
+- Checked offline only: the last wording fix ("the" before pet and weapon names), and a dead companion keeping the nights away.
+- The bot did not replay hard mode, nor one unbroken life from the fall to Act 33.
+
+### Watch out
+- **Save data: new keys inside G.flags (nt_*, ntAt, ntN, ntLead, ntSeam, thread, thN, thAt, thSaid, thHad, thLife).** Nothing old is changed or removed.
+- No UI was changed. The new scenes have no paintings of their own yet.
+
+---
+
 ## 2026-12-23  v28 part 74: arrivals, the first act, and no more side stories cutting in (place v965)
 
 ### Added

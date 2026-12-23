@@ -451,6 +451,7 @@ local function go(S, id, why)
 	do local cok, cid = pcall(function() return require(RS.XianCross).due(G, id) end); if cok and cid and S.STEPS[cid] then G.flags.arcReturn = id; id = cid end end          -- v19: a crossroads takes over the chapter it guards, once
 	local calm = asked == "__return" and tostring(fromId):match("^wl_") ~= nil or asked ~= "__return" and X.midAct(id)
 	do local a, b = S.STEPS[fromId], S.STEPS[id]; if (a and (a.opening or a.way)) or (b and b.opening) then calm = true end end          -- part 57: nothing cuts into the fall, the landing, or the end of a journey
+	if asked ~= "__return" and not G.flags.arcReturn then local tok, tid = pcall(function() local Th = require(RS.XianThreads); return Th.seam(fromId, id) and Th.due(G, id, S.STEPS, fromId, false) end); if not tok then warn("XianThreads.seam: " .. tostring(tid)) elseif tid and S.STEPS[tid] then id = tid; calm = true; G.flags.cutN = -1 end end          -- part 75: where the story leaves room for a night, the night comes first and nothing else cuts in
 	local beforeCut = id
 	if asked == "__return" then G.flags.cutN = 0 elseif not G.flags.arcReturn then G.flags.cutN = (G.flags.cutN or X.CUT) + 1 end
 	local quiet = not calm and ((G.flags.cutN or 9) < X.CUT or X.here(S.STEPS[fromId], S.STEPS[id]))          -- part 54: one clock for everything that cuts in. While it runs, time still passes for your wounds, enemies and loves
@@ -462,13 +463,14 @@ local function go(S, id, why)
 	if not calm and not quiet then local vok, vid = pcall(function() return require(RS.XianWill).due(G, id, S.STEPS) end); if vok and vid and S.STEPS[vid] then G.flags.arcReturn = id; id = vid; pcall(S.STEPS[vid].route, G) end end          -- v28 part 29: wandering, nemeses, love, wounds, the heavens
 	local talking = asked ~= "__return" and S.STEPS[id].novel and X.here(S.STEPS[fromId], S.STEPS[id])          -- part 74: somebody is in the middle of a sentence
 	if id == beforeCut and not calm and not talking and (asked == "__return" or (G.flags.cutN or 9) >= X.CUT) then local ook, oid = pcall(function() return require(RS.XianOaths).due(G, id, S.STEPS) end); if not ook then warn("XianOaths.due: " .. tostring(oid)) elseif oid and S.STEPS[oid] then G.flags.arcReturn = id; id = oid; pcall(S.STEPS[oid].route, G) end end          -- part 63: easy power, and your word. It happens where you are, so you don't have to be travelling
+	if id == beforeCut and asked == "__return" and not calm then local tok, tid = pcall(function() return require(RS.XianThreads).due(G, id, S.STEPS, fromId, true) end); if not tok then warn("XianThreads.due: " .. tostring(tid)) elseif tid and S.STEPS[tid] then id = tid end end          -- part 75: a night on the road, with the people you walk with
 	if id == beforeCut and not calm and (not quiet or asked == "__return") then local dok, did = pcall(function() return require(RS.XianDays).due(G, id, S.STEPS, fromId, asked == "__return") end); if not dok then warn("XianDays.due: " .. tostring(did)) elseif did and S.STEPS[did] then id = did end end          -- part 61: something on the road
 	if id ~= beforeCut then G.flags.cutN = 0 end
 	do local rok, rt = pcall(function() return isMain(S.STEPS[id]) and require(RS.XianScene).recap(G, S.STEPS[id], S.STEPS, fromId) end); G.flags.actRecap = rok and type(rt) == "string" and { to = id, text = rt } or nil end          -- part 54
 	do local sok, btxt = pcall(function()          -- v28 part 26: every journey is explained
 			local wasAsked = asked ~= "__return" and asked ~= id and not (S.STEPS[asked] and S.STEPS[asked].route)
 			local fs, ts = S.STEPS[fromId], S.STEPS[id]; local near = not how and not wasAsked and fs and ts and fs.act and fs.act == ts.act and X.APART[fs.location or ""] and X.APART[ts.location or ""]          -- part 49: next door, not a journey
-			if not how and not wasAsked and fs and ts and ts.novel then          -- part 72: what you chose has a written result that takes you there, and the next chapter opens where you are. Nobody needs the milestones as well
+			if not how and not wasAsked and fs and ts and ts.novel and not fs.night then          -- part 72: what you chose has a written result that takes you there, and the next chapter opens where you are. Nobody needs the milestones as well
 				local took = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[fromId]
 				if took and type(took.recap) == "string" and #took.recap > 30 then for _, c in ipairs(fs.choices or {}) do if c.told and c.recap == took.recap then return nil end end end
 			end
@@ -476,6 +478,7 @@ local function go(S, id, why)
 		end)
 		G.flags.bridge = (sok and type(btxt) == "string") and { to = id, text = btxt } or nil
 	end
+	do local tok, te = pcall(function() return require(RS.XianThreads).step(G, fromId, id, S.STEPS) end); if not tok then G.flags.thread = nil; warn("XianThreads.step: " .. tostring(te)) end end          -- part 75: what you carry, and what you've been doing
 	if fromId == id and S.STEPS[id].gateAct then G.flags.bridge = nil end          -- part 56: you sat down, you did not travel
 	if id == "gen_scene" and fromId ~= id and not how then pcall(function()          -- part 54: a wandering scene you walked away from is gone; the road does not deal you the same one again
 		local Gen = require(RS.XianGen); local w = Gen.world(G)
@@ -566,6 +569,7 @@ function X.shape(G, st)
 end
 function X.text(G, st)
 	local t = st.logText or st.desc or ""
+	do local ok, r = pcall(function() local Th = require(RS.XianThreads); return st.night and Th.text(G, st) or Th.PUT[st.id] and Th.put(G, st.id, t) end); if ok and type(r) == "string" then t = r end end          -- part 75
 	if G.flags and G.flags.again == st.id and type(t) == "string" then t = X.backText(G, st, t)          -- part 53
 	elseif st.fall and G.flags then local ok, r = pcall(function() return require(RS.XianProse).fall(G, st) end); if ok and type(r) == "string" then t = r end end
 	if st.gateAct and G.flags then local ok, r = pcall(function() return require(RS.XianGates).text(G, st, t) end); if ok and type(r) == "string" then t = r end end          -- part 61
@@ -575,6 +579,7 @@ function X.text(G, st)
 	do local ok, r = pcall(function() return require(RS.XianSoul).text(G, st, t) end); if ok and type(r) == "string" then t = r end end          -- v28 part 29
 	do local ok, r = pcall(function() return require(RS.XianMind).without(G, st, t) end); if ok and type(r) == "string" then t = r end end          -- part 61: nobody you killed speaks
 	do local ok, r = pcall(X.shape, G, st); if ok and type(r) == "string" then t = r .. NL .. NL .. t end end          -- part 61: how a wolf comes to have hands
+	do local r = G.flags and G.flags.thread; if type(r) == "table" and r.to == st.id and type(r.text) == "string" and G.flags.again ~= st.id then t = r.text .. NL .. NL .. t end end          -- part 75
 	do local b = G.flags and G.flags.bridge; if type(b) == "table" and b.to == st.id and type(b.text) == "string" then t = b.text .. NL .. NL .. t end end          -- v28 part 26: why you are here
 	do local r = G.flags and G.flags.actRecap; if type(r) == "table" and r.to == st.id and type(r.text) == "string" then t = r.text .. NL .. NL .. t end end          -- part 54: a new act remembers the last one
 	if t:find("{name}", 1, true) then local lp = game:GetService("Players").LocalPlayer; t = t:gsub("{name}", lp and lp.Name or "You") end
@@ -1129,10 +1134,10 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 					G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.choices = G.storyFlow.choices or {}
 					local out = {}; for _, o in ipairs(ch) do if o ~= c then table.insert(out, o.title) end end
 					if not c.will and not c.genEntry and not c.goOn then X.spend(G, step.id, c.title) end          -- part 54
-					G.storyFlow.choices[step.id] = { title = c.title, leadsTo = c.leadsTo, karma = c.karma or 0, npc = step.npc, recap = c.recap or c.desc or "", branchName = step.branchName or step.title, lockedOut = out }
+					G.storyFlow.choices[step.id] = { title = c.title, leadsTo = c.leadsTo, karma = c.karma or 0, npc = step.npc, recap = (tostring(c.recap or c.desc or ""):gsub("%s*Chance: about %d+%%%.", "")), branchName = step.branchName or step.title, lockedOut = out }
 					if (c.karma or 0) ~= 0 then G.karma = math.clamp((G.karma or 0) + c.karma, -250, 250) end
 					local res = c.fx and X.apply(G, c.fx, S) or ""
-					if ((c.desc or "") ~= "" or (c.recap or "") ~= "") and not (c.noNote or c.goOn or c.web) then local cd = X.plainDesc(c.desc); G._storyNote = { title = "YOU CHOSE:  " .. c.title, text = step.gateAct and (tonumber(G.flags.gateN) or 0) > 1 and c.leadsTo ~= "a" .. step.gateAct .. "_entry" and "" or ((c.realmLore or c.rulesDesc) and (c.recap or "") ~= "") and c.recap or ((step.act or c.told) and (c.recap or "") ~= "") and c.recap or cd .. (((c.recap or "") ~= "" and c.recap ~= cd) and (NL .. NL .. c.recap) or ""), col = Color3.fromRGB(205, 145, 255) }; G._storyNote.text = X.once(G, G._storyNote.text); if G._storyNote.text == "" then G._storyNote = nil end end          -- v26: what happens is told in the story, not on the card
+					if ((c.desc or "") ~= "" or (c.recap or "") ~= "") and not (c.noNote or c.goOn or c.web) then local cd = c.men and c.recap or X.plainDesc(c.desc); G._storyNote = { title = "YOU CHOSE:  " .. c.title, text = step.gateAct and (tonumber(G.flags.gateN) or 0) > 1 and c.leadsTo ~= "a" .. step.gateAct .. "_entry" and "" or ((c.realmLore or c.rulesDesc) and (c.recap or "") ~= "") and c.recap or ((step.act or c.told) and (c.recap or "") ~= "") and c.recap or cd .. (((c.recap or "") ~= "" and c.recap ~= cd) and (NL .. NL .. c.recap) or ""), col = Color3.fromRGB(205, 145, 255) }; G._storyNote.text = X.once(G, G._storyNote.text); if G._storyNote.text == "" then G._storyNote = nil end end          -- v26: what happens is told in the story, not on the card
 					S.addLog("Choice: " .. c.title); S.addLogEntry("You chose:", c.title .. NL .. NL .. (c.recap or "") .. (res ~= "" and NL .. res or "") .. NL .. "Karma " .. math.floor(G.karma or 0) .. "  (" .. core().align(G.karma).name .. ")")
 					if c.web then pcall(function() require(RS.XianWeb).take(G, c) end) end          -- v28: the web
 					local to = c.leadsTo
@@ -1291,6 +1296,7 @@ function X.install(STEPS)
 				for id, l in pairs(type(B._to) == "table" and B._to or {}) do for sid, s in pairs(STEPS) do if sid == id or sid:sub(1, #id + 4) == id .. "_way" then for _, c in ipairs(s.choices or {}) do if l[c.leadsTo] and STEPS[l[c.leadsTo]] then c.leadsTo = l[c.leadsTo] end end end end end          -- part 72: a road that used to go back on itself (and the side tracks that rejoin it)
 				for id, l in pairs(type(B._came) == "table" and B._came or {}) do local cs = {}; for _, c in ipairs(STEPS[id] and STEPS[id].choices or {}) do cs[#cs + 1] = c end; if STEPS[id] and type(STEPS[id].wait) == "table" then cs[#cs + 1] = STEPS[id].wait end; for _, c in ipairs(cs) do for _, w in ipairs(l) do if type(c.title) == "string" and not c.filler and c.title:find(w[1], 1, true) then c.recap, c.told = w[2], true; if w[3] then c.title = w[3] end; if w[4] and STEPS[w[4]] then c.leadsTo = w[4] end; break end end end end
 				for _, loc in ipairs(type(B._bareAt) == "table" and B._bareAt or {}) do for _, s in pairs(STEPS) do if type(s) == "table" and s.location == loc then s.noPlace = true end end end          -- part 72: a place that tells itself
+				for id, l in pairs(type(B._how) == "table" and B._how or {}) do if STEPS[id] then STEPS[id].howOwn = l end end          -- part 75: how you walk on from this one chapter
 				for id, l in pairs(type(B._at) == "table" and B._at or {}) do if STEPS[id] then STEPS[id].location = l end end          -- part 72: where a chapter is really told
 				for id, l in pairs(type(B._drop) == "table" and B._drop or {}) do local s = STEPS[id]; if s and type(s.choices) == "table" then local keep = {}; for _, c in ipairs(s.choices) do local out = false; for _, w in ipairs(l) do if tostring(c.title):find(w, 1, true) then out = true end end; if not out then table.insert(keep, c) end end; if #keep > 0 then s.choices = keep end end end          -- part 72: a choice that has no business in this place
 				for _, id in ipairs(type(B._bare) == "table" and B._bare or {}) do if STEPS[id] then STEPS[id].noPlace = true end end          -- part 72: a chapter that is not an ordinary day in town          -- part 72: and what each choice led to, by its title
@@ -1303,6 +1309,7 @@ function X.install(STEPS)
 	do local dok, de = pcall(function() return require(RS:WaitForChild("XianDeep", 10)).install(STEPS) end); if not dok then warn("XianDeep: " .. tostring(de)) end end          -- v28 part 30: short arcs grow sagas (last, so no padder touches them)
 	do local ook, oe = pcall(function() return require(RS:WaitForChild("XianOpening", 10)).install(STEPS) end); if not ook then warn("XianOpening: " .. tostring(oe)) end end          -- part 57: the drop, the landing, the way there
 	do local dok, de = pcall(function() return require(RS:WaitForChild("XianDays", 10)).install(STEPS) end); if not dok then warn("XianDays: " .. tostring(de)) end end          -- part 61: the first days, stories on the road, what a mortal can't do
+	do local tok, te = pcall(function() return require(RS:WaitForChild("XianThreads", 10)).install(STEPS) end); if not tok then warn("XianThreads: " .. tostring(te)) end end          -- part 75: nights on the road, keepsakes, daily life
 	do local ook, oe = pcall(function() return require(RS:WaitForChild("XianOaths", 10)).install(STEPS) end); if not ook then warn("XianOaths: " .. tostring(oe)) end end          -- part 63: easy power, and your word
 	do local gok, ge = pcall(function() return require(RS:WaitForChild("XianGates", 10)).install(STEPS) end); if not gok then warn("XianGates: " .. tostring(ge)) end end          -- part 56
 	do local eok, ee = pcall(function() return require(RS:WaitForChild("XianExpand", 10)).sweep(STEPS) end); if not eok then warn("XianExpand.sweep: " .. tostring(ee)) end end          -- part 61

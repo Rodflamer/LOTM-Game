@@ -167,6 +167,16 @@ M.SAY = {          -- part 71: the same, when somebody is waiting for an answer
 	{ { "Say nothing, and see what fills the gap", "Something always does. It's usually the true thing.", 0 }, { "Think about it for longer than is polite", "You get there in the end. The silence has a cough in it by then.", 0 }, { "Only nod", "It can mean almost anything. You leave it to do that.", 0 } },
 	{ { "Say as little as you can get away with", "It comes to three words. Two of them were spare.", -1 }, { "Answer a different question", "You do it so smoothly that you nearly miss it yourself.", -2 }, { "Smile, and keep it to yourself", "It'll be worth more later. Things that you haven't said generally are.", -2 } },
 }
+-- part 75: a good many more of both, so that you don't meet the same one every other week
+local MORE = {
+	{ { "Go on, and leave it as you found it", "You put something straight on the way out. You don't know who it's for.", 3 }, { "Go first, so that nobody else has to", "It isn't bravery. You'd only have to watch, otherwise.", 4 }, { "Go on, and let somebody lean on you", "They don't say thank you. They don't let go, either.", 4 }, { "Hold the way open for whoever's behind", "It might be nobody. Your arm gets tired. You hold it a bit longer.", 3 }, { "Go on, and don't make anybody ask twice", "It's surprising how much trouble that saves people.", 3 }, { "Go on, and share what's in your pockets", "It comes to a heel of bread and some string. It goes round.", 4 }, { "Go on, and forgive somebody on the way", "You don't tell them. It's just less to carry.", 4 }, { "Go quietly, so as not to frighten anyone", "You've got big, lately. You forget.", 3 } },
+	{ { "Tie your bootlace first", "It's come undone. If you're going to fall over, you'd like it to be something else's fault.", 0 }, { "Count to ten, and go", "You get to seven.", 0 }, { "Go on, and see for yourself", "You've been told a lot of things. You're keeping them all in a row until you've had a look.", 0 }, { "Eat something, and then go on", "It's never made anything worse. You've checked.", 0 }, { "Look back once, and go", "It's still there, all of it. You'd just wanted to know what it looked like from this side.", 0 }, { "Go on, one foot and then the other", "It's how you've done all of it, when you think about it.", 0 }, { "Go on, and don't expect anything", "That way it can only be interesting.", 0 }, { "Make up your mind on the way", "It's generally made up already. It only wants walking to.", 0 } },
+	{ { "Go on, and keep the best bit to yourself", "Nobody asks. You'd have liked it if somebody had asked.", -2 }, { "Go on, and count the ways out", "There are two. You stand near the better one.", -1 }, { "Go on, and don't thank anybody", "It'd only give them ideas.", -2 }, { "Go on, and let somebody else take the blame", "You don't say that it was them. You only look at them.", -4 }, { "Push past", "There's a noise behind you. You don't turn round to see what you knocked over.", -3 }, { "Go on, with a lie ready", "It's a good one. You're nearly sorry when you don't need it.", -3 }, { "Go on, and be first to whatever's there", "They can have what's left. There generally isn't any.", -3 }, { "Go on, as if you owned the place", "Give it time.", -2 } },
+	{ { "Tell them that they've been a help", "They'd been about to apologise. They have to think of something else to do with their face.", 4 }, { "Ask if they've eaten", "It isn't what you were talking about. It turns out to be what they were thinking about.", 4 }, { "Say sorry, whoever's fault it was", "It gets everybody out of the room with their coats on.", 3 }, { "Say that you'll do your share", "You say it before you know how much that is. You'd say it again.", 4 }, { "Thank them for telling you", "It can't have been easy. You see that it wasn't.", 3 }, { "Say it more gently than you'd meant to", "It means just the same. It goes in further.", 3 } },
+	{ { "Say \"Hm\"", "It's a good word. There's a lot of room in it.", 0 }, { "Ask them to say it again, slowly", "It's the same, the second time. But you hear what they'd left out.", 0 }, { "Say it back to them, to be sure", "\"Yes,\" they say. They look as if they hadn't known that it was so short.", 0 }, { "Shrug", "You do it with one shoulder. The other one's got the bag on it.", 0 }, { "Say that you'll sleep on it", "You won't sleep. It's just what one says.", 0 }, { "Say what you see, and nothing else", "It isn't very much. Nobody can argue with it.", 0 } },
+	{ { "Tell them what they'd like to hear", "It's quick. They go quite pink. You feel about as tall as a boot.", -2 }, { "Say \"If you say so\"", "It's perfectly polite. It lands like a wet cloth.", -1 }, { "Let them think that you've agreed", "You haven't said so. You'll remember that you haven't said so.", -3 }, { "Ask what's in it for you", "There's a short silence. You leave it lying there, where they can both see it.", -3 }, { "Say that it isn't your trouble", "It may be true. You notice that you've had to say it.", -3 }, { "Look bored", "It's harder work than it looks.", -1 } },
+}
+for i = 1, 3 do for _, e in ipairs(MORE[i]) do table.insert(M.HOW[i], e) end; for _, e in ipairs(MORE[i + 3]) do table.insert(M.SAY[i], e) end end
 local TONEFX = { { insight = 1 }, { insight = 2 }, { qi = 0.05 } }
 local function padded(c) return c.filler or c.added or c.mixed or c.woven end
 local ALWAYS_OUT = { "gambl", "toss a spirit stone", "wager", "bet " }
@@ -209,17 +219,18 @@ function M.sweep(STEPS)
 			if n >= 1 and not s.isHub and not s.ending then          -- one road only: choose how you walk it
 				local to, only = real[1].leadsTo, true
 				for _, c in ipairs(real) do if c.leadsTo ~= to then only = false end end
-				if only and n < 3 and dropped > 0 then
+				if only and n < 3 and (dropped > 0 or s.howOwn) then
 					local h, sib = hash(tostring(id)), real[1]
 					local start = n == 1 and 0 or 1
 					for t = n + 1, 3 do
-						local tone = ((h + t) % 3) + 1; local l = (tostring(sib.title):match("^[\"']") and M.SAY or M.HOW)[tone]; local e = l[(h // 3 + t) % #l + 1]
+						local tone = ((h + t) % 3) + 1; local l = (tostring(sib.title):match("^[\"']") and M.SAY or M.HOW)[tone]; local e = s.howOwn and s.howOwn[t - n] or l[(h // 3 + t) % #l + 1]
+						if s.howOwn and s.howOwn[t - n] then tone = 1; e = { e[1], e[2], e[3] or 2 } end
 						table.insert(keep, { title = e[1], desc = e[2], recap = e[2], karma = e[3], fx = table.clone(TONEFX[tone]), leadsTo = to, how = true, flag = sib.flag, req = sib.req, lockFlag = sib.lockFlag, locksOut = sib.locksOut, major = sib.major, fight = sib.fight, npc = sib.npc })
 						put += 1
 					end
 				end
 			end
-			if dropped > 0 then s.choices = keep; out += dropped; chapters += 1 end
+			if dropped > 0 or s.howOwn then s.choices = keep; out += dropped; chapters += 1 end
 		end
 	end
 	-- a side road nobody turns off onto any more is retired (it stays, so a save standing on it can still walk off it)

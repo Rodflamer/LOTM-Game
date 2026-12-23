@@ -9,7 +9,7 @@ local S = luau.load(src, { debugName = "peek", environment = genv, injectGlobals
 local n, l = 0, {}
 for id, s in S do if s.novel and not s.arcTitle then for _, c in s.choices or {} do local r = tostring(c.recap or c.desc or "")
 	if #r < 45 and c.leadsTo and c.leadsTo ~= "__return" and not c.goOn then n += 1; table.insert(l, id .. " | " .. tostring(c.title) .. " | " .. r) end end end end
-table.sort(l); print(n); for i, x in l do if i <= 90 then print(x:sub(1, 170)) end end
+table.sort(l); print(n); for i, x in l do if i <= 900 then print(x:sub(1, 170)) end end
 local g = {}
 for id, s in S do if s.novel and not s.arcTitle then for _, c in s.choices or {} do local r = tostring(c.recap or c.desc or ""); local k = tostring(c.title) .. " => " .. r; g[k] = (g[k] or 0) + 1 end end end
 local o = {} for k, v in g do if v >= 3 then table.insert(o, { v, k }) end end table.sort(o, function(a, b) return a[1] > b[1] end)
