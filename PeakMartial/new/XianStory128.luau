@@ -50,6 +50,7 @@ S.a28_hub = {
      recap="You and Riv studied the Veil of Unseeing, the edge where the Archive's evasion can be felt."},
     {title="Provision and steady yourself", desc="Trade for salt-lamps, mend gear, cultivate in the soft watch.", leadsTo="a28_provision", flag="a28_provisioned",
      recap="You took time at the Unfixed Camp to provision and cultivate before committing."},
+    {title="Help Hobb with the washing-up", desc="The cook used to draw maps. He's got ninety bowls to do.", leadsTo="a28_hobb", flag="a28_go_hobb"},
     {title="Convene the council and choose how to approach the Vault", desc="Commit to a way in. There may be no returning to undecided ground.", leadsTo="a28_approach_council", flag="a28_left", major=true,
      locksOut={"Outfitting The Chase"},
      recap="You left the indecision of the camp behind and convened the approach council."},

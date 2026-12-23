@@ -801,7 +801,7 @@ local function installWeb(STEPS)
 	if #roads == 0 then return 0 end
 	local n = 0
 	for id, st in pairs(STEPS) do
-		if type(st) == "table" and not st.arcTitle and not st.side and st.location ~= "void" and st.location ~= "real_world" and not st.ending and not st.badEnding and not st.route and not st.crossroads and type(st.choices) == "table" and #st.choices > 0 then
+		if type(st) == "table" and not st.arcTitle and not st.side and not st.onlyWritten and not id:match("^a33_e[nx]") and st.location ~= "void" and st.location ~= "real_world" and not st.ending and not st.badEnding and not st.route and not st.crossroads and type(st.choices) == "table" and #st.choices > 0 then
 			local k, d = exits(st)
 			if k == 1 and not st.webbed then
 				local dest = next(d)

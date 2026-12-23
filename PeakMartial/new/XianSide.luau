@@ -545,6 +545,7 @@ function S.ten(STEPS)
 				local ret = nil; for _, t in ipairs(live) do if t ~= "__return" then ret = t break end end
 				local main = not s.arcTitle and not s.side and ret
 				local far = false; pcall(function() far = require(game:GetService("ReplicatedStorage").XianStoryX).APART[s.location or ""] == true end); if far then main = nil end          -- part 51: no child by the gate where there is no gate
+				do local an = tonumber(id:match("^a(%d%d)_")); if (an and an >= 16 and not s.isHub and not id:match("_entry$") and not id:match("_exit$")) or id:match("^pm_rest_.*_scene$") then main = nil end end          -- part 68: nobody sells you a pig in the middle of a talk; those roads leave from the hubs and the open road
 				local titles = {}; for _, c in ipairs(ch) do titles[c.title] = true end
 				if main and #ch < 10 then          -- a person who can change your road
 					local pool = KIND[placeOf(s.location)] or KIND.road

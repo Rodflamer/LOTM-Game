@@ -59,6 +59,7 @@ S.a25_hub = {
      recap="You walked among the frozen seekers and read their unfinished ends."},
     {title="Ask the Warden how one may descend", desc="Learn the four ways down before choosing.", leadsTo="a25_warden_terms", flag="a25_asked_terms",
      recap="You asked the Warden to lay out the ways into its memory."},
+    {title="Go and look at the cup", desc="It's a hand's breadth off the floor. It has been for some time.", leadsTo="a25_cup", flag="a25_go_cup"},
     {title="Descend into the Warden's memory", desc="Leave the Vigil. There is no quick way back up.", leadsTo="a25_descend", flag="a25_began_descent", major=true, lockFlag="a25_left",
      recap="You left the Vigil of Stilled Hours and went down into the deeps."},
   },
@@ -119,7 +120,7 @@ S.a25_dawei_talk = {
   location="vigil_of_stilled_hours",
   npc="Dawei",
   choices={
-    {title="\"Is that why you left him?\"", desc="Ask about his break with Shuren.", leadsTo="a25_dawei_left", flag="a25_dawei_history",
+    {title="\"Is that why you left?\"", desc="Ask about his break with Shuren.", leadsTo="a25_dawei_left", flag="a25_dawei_history",
      recap="You asked Dawei why he finally left Shuren's side."},
     {title="\"What would you do, in my place?\"", desc="Ask the pragmatist for a recommendation.", leadsTo="a25_dawei_advice", flag="a25_dawei_asked_advice",
      recap="You asked Dawei which descent he would choose."},
@@ -130,7 +131,7 @@ S.a25_dawei_talk = {
 
 S.a25_dawei_left = {
   id="a25_dawei_left", act=25, seq=4, lane=5,
-  title="Why He Left",
+  title="Why They Left",
   branchName="The Cost Of A Cause",
   branchDesc="Dawei admits he left Shuren not over the great question of the Threads, but over the small cruelty of watching his friend decide other people's grief was an acceptable price.",
   desc="Dawei explains the small reason a great parting happened.",

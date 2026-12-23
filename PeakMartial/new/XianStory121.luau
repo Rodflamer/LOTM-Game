@@ -86,6 +86,7 @@ S.a21_hub = {
      recap="You walked the Archive's outer seals with Kessen to learn how the basin's defenses might be used — or undone."},
     {title="Hear Riv's read of the siege lines", desc="Scout intelligence on Ironwood", leadsTo="a21_riv_lines", flag="a21_excursion_riv",
      recap="You sought out Riv for a hunter's read of Ironwood's siege lines and their war-leader's habits."},
+    {title="Go down to the stream in the dark", desc="You can't sleep, and it's nobody's, that bit.", leadsTo="a21_kettle", flag="a21_go_kettle"},
     {title="Climb to the inner gate and decide the Archive's fate", desc="Leave the hub; commit to a course", leadsTo="a21_crossroads", flag="a21_excursion_decide", major=true, lockFlag="a21_left",
      recap="You stopped deliberating, left the inner court behind, and climbed to the inner gate to choose the Second Archive's fate."},
   },

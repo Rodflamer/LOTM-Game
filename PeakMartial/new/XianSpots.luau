@@ -162,6 +162,51 @@ M.THINK = {
 
 -- ═════════════════════════════════════ written for one chapter each: the first stories
 M.AT = {
+-- part 68: the middle of each act from 20 to 33
+a20_hub = {
+	{ "Have a knot tied", "She won't take money for it.", "She's got string of every colour, and she's cross-eyed from looking at it. \"Who's it for?\" she says. You hadn't thought that you'd say it out loud. You say it. She nods, and she picks out a brown one, without asking; and it's the right brown.", nil, {
+		{ "Ask her to show you how", "She's got a queue.", "You're terrible at it. She undoes it, and you do it again, and she undoes that. \"It's got to have a bit of slack in,\" she says. \"They're only gone. They're not being told off.\" By the sixth it holds. The queue claps.", { insight = 4 } },
+		{ "Hang it with the others", "There's a rail. It goes all the way round the hill.", "It's a long time before you find a gap. There's a green one on one side, and a very old one on the other that's gone the same grey as the stone. You put yours between. They all move together, when the wind gets up.", { karma = 3, hp = 1 } } } } },
+a21_hub = {
+	{ "Take your turn on the wall", "It's made of altars, and somebody's bath.", "You get the bit with the bath. There's a scholar on your left who's never held a spear. He's holding it like a pen. \"Which end is it?\" he says, and you both laugh a good deal more than it's worth.", nil, {
+		{ "Show him how to stand", "Feet first. Then everything else.", "You move his feet. You move them again. After an hour he's stopped leaning, and he says that it's rather like punctuation. You think about that for the rest of the watch, and your own feet are better for it.", { body = 1, karma = 2 } },
+		{ "Eat your doughnut, and listen", "They're still warm.", "You can hear nine thousand people. Somebody up there has a cough. Somebody's playing the same four notes on a pipe, and getting the fourth one wrong. You catch yourself hoping that he'll get it.", { hp = 1, insight = 2 } } } } },
+a23_hub = {
+	{ "Stop between two arguing clerks", "They've got hold of an end each.", "It's about a well. One's got it here, and one's got it there, and it's a difference of about a thumb. They've been at it since their fathers. \"You've been outside,\" says one. \"You tell us.\"", nil, {
+		{ "Tell them that you drank from it", "It was nice.", "They stop. Neither of them has ever had any. \"What's it like?\" says the older one, after a time. You tell them: it's cold, and it tastes a bit of the bucket. They write that down. They both write down the same thing.", { insight = 4 } },
+		{ "Say that they're both a bit out", "You did see it.", "You put your finger on the paper. It's a thumb's breadth the other way. There's a terrible silence. And then they turn on you, both at once, shoulder to shoulder, and you can see that they haven't been so happy in years.", { karma = 2, insight = 2 } } } } },
+a25_hub = {
+	{ "Wait for one of them to blink", "You've got the time. It's all that there is, in here.", "It's a girl with a satchel. You sit down in front of her. You think about your dinner, and about your knees; and you're thinking about nothing at all when you see her eyelid start.", nil, {
+		{ "Stay until it's come down", "It would be rude to go now.", "It takes what must be the whole of an afternoon. It comes down like the sun going. And just before it shuts, she sees you. It's the smallest thing. You think that she was pleased to have somebody there.", { insight = 5 } },
+		{ "Do up her satchel", "It's been coming undone for three hundred years.", "It's one buckle. You do it up, and you give it a pat. There's an apple in there, still green. When you look back at her from the end of the row you'd say that she was standing a bit easier.", { karma = 3 } } } } },
+a26_hub = {
+	{ "Help to carry the soup", "They're having an argument, but they've stopped for it.", "It's a big pan, and there's a pole through the handles. You've got one end. The monk who's got the other wants to burn the vault. He tells you so, very politely, all the way across the court. \"Mind the step,\" he says.", nil, {
+		{ "Ask him what he's afraid of", "He's quite a small man.", "\"That it'll be sad,\" he says, at last. \"That's all. I've been looking after it for thirty-one years. I couldn't bear it if it was only sad.\" You go the rest of the way in step. You don't spill any.", { insight = 4 } },
+		{ "Ask to be shown the knots in his cord", "He keeps on touching the fourth.", "It's one for each name, he says, and you're to think of somebody who'd go with it. You're not told what the names are for. The fourth one's Patience. He thinks about his sister. She taught him to whistle, and it took two years.", { hp = 1, insight = 2 } } } } },
+a28_hub = {
+	{ "Turn the sand-glass", "It's on a string. Somebody's got to, and they're all looking at you.", "It's nine hours, near enough. You turn it over. It isn't up to you when they move; but everyone in the camp has heard the string creak, and a rope goes tight somewhere, and an ox gets to its feet.", nil, {
+		{ "Feed the ox", "It's the one with the crooked horn.", "It takes the salt off your palm with a tongue like a doormat. It's looking over your shoulder. It's looking right at the thing that nobody looks at, and chewing. It's not bothered. It's seen it before; it's only a house.", { hp = 1, insight = 3 } },
+		{ "Help to coil the ropes", "There's a way to do it. There would be.", "It's over the elbow, and under, and you're not to look out across the white while you do it. A woman with no front teeth counts for you. After the tenth you can do it with your mind somewhere else, and that's what it's for.", { body = 1, insight = 2 } } } } },
+a29_hub = {
+	{ "Have a drink of water", "There's a jug on the table. It's had somebody's thumb round the rim.", "It tastes of the kitchen where you were small. You'd forgotten the tap. It had a bit of string on it. You look into the glass, and it's only a glass, and there's a ring under it on the table from all the others.", nil, {
+		{ "Wipe the table", "It's what you'd have been told to do.", "You use your sleeve. The ring comes off; and there's another ring underneath, and it's older. You do that one. You don't get to the bottom. Somebody's always been thirsty, and there's always been a jug.", { insight = 4 } },
+		{ "Fill it up again for whoever's next", "There isn't a tap. You look for one all the same.", "It's full when you turn round. It was only waiting to see if you'd think of it. There's a small sound from over by the desk, like a pen being put down.", { karma = 3 } } } } },
+a30_hub = {
+	{ "Look for the bus", "It goes by, every so often, without a sound.", "It's a forty-three. You used to run for that. You put your arm out, just as you would, and it slows; and there's the driver, looking at you, with his eyebrows up. The doors fold open.", nil, {
+		{ "Wave him on", "You're waiting for somebody.", "He puts up one finger off the wheel. They do that, when you've let them go. You watch the lights until they're only grey. You'd thought that you would mind more.", { insight = 5 } },
+		{ "Ask him if he's on time", "He never was.", "\"Four minutes late,\" says the driver. \"It's the roadworks.\" You could cry. You don't get on. You stand there in the warm that's coming out of the door, and have a good long sniff of wet coats.", { hp = 1, qi = 0.5 } } } } },
+a31_hub = {
+	{ "Go and stir something", "There are forty cooks. They don't agree.", "There's one pot, and nobody's in charge of it. A fisherman's putting in fish. A woman from the desert's taking them out. They both look at you. You've got the spoon.", nil, {
+		{ "Taste it, and give your verdict", "They've all gone quiet.", "\"It wants an onion,\" you say. It goes round the whole camp. You hear it, being passed along, from fire to fire, in nine different accents. A boy arrives, out of breath, with a sack.", { karma = 3 } },
+		{ "Give the spoon to somebody's aunt", "You know when you're beaten.", "She takes it as if you'd handed her a sword. In ten minutes there are two queues and a rota. You get the first bowl. It's got fish in; it's very good.", { hp = 1, stones = 3 } } } } },
+a32_hub = {
+	{ "Look at the pencil marks on the door-frame", "It's the same height, over and over.", "There are dates, but they aren't in any numbers that you know. By each there's a bit of a face. It's getting crosser. You work it out in the end: one of them had said that he was still growing.", nil, {
+		{ "Stand against it", "You take off your boots. It's only fair.", "You're not the same height. You're a bit under. There's a pencil on a nail; and you look round, and nobody's watching but the keeper, and it's holding out a ruler.", { hp = 1, insight = 3 } },
+		{ "See who did the drawing", "They've got a nice line.", "It's all one hand. It's quick, and it's funny, and it's kind to his nose. It's the same hand that wrote on the page, where it was crossed out hardest. You'd got it into your head that she was stern.", { insight = 5 } } } } },
+a33_hub = {
+	{ "Go and meet the next one on the sill", "They're just standing there.", "It's a boy, with a bucket. He's got a good hold of it. \"I was only getting the water,\" he says. You tell him that it's all right, he can bring it in. He looks down at the bucket, and up at you. \"Will somebody want it?\" he says.", nil, {
+		{ "\"We were just saying that we'd run out.\"", "It isn't true.", "He carries it in with both hands, and he doesn't spill any. Three people thank him. He's shown where the kettle is. By the time that it boils he's got quite solid round the edges.", { karma = 4 } },
+		{ "Sit down on the sill with him for a bit", "There isn't a hurry.", "You look at the river. He tells you about the well, and his sister, and a step that was icy. He tells it as if it had happened to somebody else. \"Oh,\" he says, after a while. You stay where you are. He leans on you, and he weighs about the same as a cat.", { insight = 3, hp = 1 } } } } },
 -- nobody's road
 nn_road = {
 	{ "Walk up the line to the water cart", "It's half a mile ahead. You could do with stretching your legs, which is a joke.", "The whole road goes past you, backwards: a wedding bed on a handcart, a man carrying a door. The water-seller is a girl of about twelve with a voice like a sergeant. \"One dipper each,\" she says. \"I don't care who you used to be.\"", nil, {
@@ -287,9 +332,10 @@ local function build(t, id, tag)
 	if t[5] then x.opens = {}; for i, o in ipairs(t[5]) do x.opens[i] = build(o, id .. "_" .. i, tag) end; x.go = true end
 	return x
 end
-M.built = {}
+M.built = { quiet = {} }          -- part 68: see XianSense.HERE.quiet
 for k, l in pairs(M.PLACE) do local b = {}; for i, t in ipairs(l) do b[i] = build(t, ("sp_%s%d"):format(k, i), TAGS[k]) end; M.built[k] = b end
 do local b = {}; for i, t in ipairs(M.THINK) do b[i] = build(t, "sp_th" .. i, TAGS.think) end; M.built.think = b end
+for _, x in ipairs(M.built.think) do if x.title == "Wonder what the throne is singing" then x.when = function(G) return (tonumber(G.flags.actAt) or 0) < 16 end end end          -- part 68: it stopped singing long ago
 M.at = {}
 for id, l in pairs(M.AT) do local b = {}; for i, t in ipairs(l) do b[i] = build(t, "sa_" .. id .. "_" .. i, "bond") end; M.at[id] = b end
 function M.tree(t, id, tag) return build(t, id, tag or "bond") end

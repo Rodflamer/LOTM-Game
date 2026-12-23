@@ -8,6 +8,7 @@ local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i))
 local function i(id, title, card, scene, fx, tag) return { id = "hn_" .. id, title = title, text = card, scene = scene, fx = fx, need = 0, tag = tag, here = true } end
 
 M.HERE = {
+quiet = {},          -- part 68: a place with nothing to buy and nobody to ask. It has its own written spots (XianSpots.AT), or only your thoughts
 town = {
 	i("t1", "Buy a bun from the first stall you see", "You can smell it from here.", "It's pork, or it was once. The woman tells you the news with it, for nothing: the price of rice, whose son has gone for a soldier, which well not to use. You leave knowing the town a little.", { hp = 1, insight = 2 }, "knowledge"),
 	i("t2", "Sit where the old people sit", "Every town has a wall like this one, in the sun.", "They look you over. After a while one of them moves up. They're arguing about a flood that was before you were born, in either world, and by the end of it you've got an opinion.", { insight = 4 }, "knowledge"),

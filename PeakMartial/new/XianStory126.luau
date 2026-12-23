@@ -78,6 +78,7 @@ S.a26_hub = {
      recap="You sat with Scholar Yuen over the Second Archive fragment and helped him read it."},
     {title="Scout the forbidden vault's outer door", desc="study the nine bolts the abbots fear", leadsTo="a26_vault_door", flag="a26_go_vault",
      recap="You went down to the sealed vault and read the warnings the abbots left on its door."},
+    {title="See who's sawing in the kitchen", desc="It's after the last bell. Somebody's having trouble with a chair.", leadsTo="a26_chair", flag="a26_go_chair"},
     {title="Call the convocation — it is time to decide", desc="leave the hub and force the question", leadsTo="a26_council", flag="a26_left", major=true, lockFlag="a26_left",
      recap="You ended your wandering of the monastery and called the convocation that would decide its fate."},
   },

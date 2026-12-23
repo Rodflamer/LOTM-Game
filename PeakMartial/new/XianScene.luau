@@ -52,7 +52,8 @@ local KINDW = { town = "town inn market shop outpost village city docks ferry de
 	war = "war arena keep", throne = "throne court palace", archive = "archive library tower", road = "road caravan pilgrim crossroads", cave = "cave shaft ravine abyss warren catacomb" }
 -- part 65: always read in this order, so a place is the same kind of place every time ("abandoned_village" is a ruin, not a town on some days)
 local KINDO = { "archive", "ruin", "cave", "war", "temple", "road", "throne", "town", "wild" }
-local KINDAT = { black_water_basin = "water", stilt_salvage_camp = "water", sunken_architect_city = "under", mortal_world = "town", wardens_memory_deeps = "archive", four_gate_throne_city = "town", all_roads_crossroads_town = "town", river_bridge_town = "town" }
+local KINDAT = { reliquary_terraces = "temple", court_of_brass_meridians = "throne", desert_observatory = "archive", sandbound_relic_vault = "archive", coldhearth_waystation = "road", wayhouse_splintered_paths = "road", shifting_dune_sea = "road", vigil_of_stilled_hours = "archive", monastery_of_nine_names = "temple", bell_terraces = "temple", forbidden_sutra_vault = "temple", echo_sanctum = "temple", hall_of_kept_voices = "temple", unfixed_expedition_camp = "road", veil_of_unseeing = "road", hall_of_unspent_futures = "archive", threshold_between = "archive", memory_of_the_summoning = "archive", convergent_war_camp = "war", world_spanning_constructs = "archive", last_reliquary = "archive", seam_of_reality = "archive", lanqiao_rebuilt_threshold = "town", horizon_of_further_archives = "archive",
+	black_water_basin = "water", stilt_salvage_camp = "water", sunken_architect_city = "under", mortal_world = "town", wardens_memory_deeps = "archive", four_gate_throne_city = "town", all_roads_crossroads_town = "town", river_bridge_town = "town" }
 function M.kind(loc)
 	loc = tostring(loc or ""):lower()
 	if KINDAT[loc] then return KINDAT[loc] end
@@ -72,7 +73,8 @@ local ROLES = {
 local KINDWHO = { town = { "the townsfolk", "one of the townsfolk" }, temple = { "the monks", "one of the monks" }, wild = { "the hunters who work these parts", "one of the hunters" },
 	ruin = { "the scavengers", "one of the scavengers" }, war = { "the soldiers", "one of the soldiers" }, throne = { "the courtiers", "one of the courtiers" },
 	archive = { "the keepers", "one of the keepers" }, road = { "the travellers", "one of the travellers" }, cave = { "the people who live down here", "one of the people who live down here" } }
-local LOCWHO = { { "lantern", "your worshippers", "one of your worshippers" }, { "demon_market", "the traders", "one of the traders" }, { "stonegate_market", "the traders", "one of the traders" },
+local LOCWHO = { { "reliquary_terraces", "the pilgrims", "one of the pilgrims" }, { "unfixed", "the map-makers", "one of the map-makers" }, { "convergent", "the people in the camp", "somebody from the camp" }, { "lanqiao_rebuilt", "the new arrivals", "one of the new arrivals" }, { "wayhouse", "the other guests", "one of the other guests" }, { "brass_meridians", "the clerks", "one of the clerks" }, { "last_reliquary", "your own people", "one of your own people" },
+	{ "lantern", "your worshippers", "one of your worshippers" }, { "demon_market", "the traders", "one of the traders" }, { "stonegate_market", "the traders", "one of the traders" },
 	{ "ironveil", "the miners", "one of the miners" }, { "sect", "the disciples", "one of the disciples" }, { "refugee", "the refugees", "one of the refugees" }, { "archive", "the keepers", "one of the keepers" },
 	{ "library", "the keepers", "one of the keepers" }, { "temple", "the monks", "one of the monks" }, { "war", "the soldiers", "one of the soldiers" }, { "throne", "the courtiers", "one of the courtiers" } }
 function M.who(step)
@@ -353,7 +355,7 @@ function M.recap(G, st, STEPS, fromId)
 end
 -- part 67: places you can walk between before your tea goes cold. Going from one to the other is not a journey, and nobody tells you about the road
 local GROUND = {}
-for i, l in ipairs({ "black_water_basin stilt_salvage_camp sunken_architect_city", "sunken_architect_city archivists_threshold", "lanqiao_river_town ninefold_ferry_docks", "heshan_gate_city contested_border_marches mortal_war_camp", "reliquary_terraces archive_outer_seals second_archive_interior archivists_threshold ironwood_siege_lines pilgrim_encampment", "monastery_of_nine_names forbidden_sutra_vault bell_terraces" }) do
+for i, l in ipairs({ "black_water_basin stilt_salvage_camp sunken_architect_city", "sunken_architect_city archivists_threshold", "lanqiao_river_town ninefold_ferry_docks", "heshan_gate_city contested_border_marches mortal_war_camp", "reliquary_terraces archive_outer_seals second_archive_interior archivists_threshold ironwood_siege_lines pilgrim_encampment", "monastery_of_nine_names forbidden_sutra_vault bell_terraces echo_sanctum hall_of_kept_voices shurens_waystone", "coldhearth_waystation high_pass_road memorial_cairns", "court_of_brass_meridians desert_observatory sandbound_relic_vault", "wayhouse_splintered_paths shifting_dune_sea hybrid_relic_shrine", "vigil_of_stilled_hours sealed_throne_antechamber wardens_memory_deeps", "unfixed_expedition_camp veil_of_unseeing shifting_third_archive", "hall_of_unspent_futures third_archive_interior convergence_of_archivists", "threshold_between memory_of_the_summoning", "last_reliquary seam_of_reality throne_of_the_architects", "lanqiao_rebuilt_threshold ninefold_ferry_docks horizon_of_further_archives" }) do
 	for w in l:gmatch("%S+") do GROUND[w] = GROUND[w] or {}; GROUND[w][i] = true end
 end
 function M.nextDoor(a, b) for i in pairs(GROUND[a] or {}) do if GROUND[b] and GROUND[b][i] then return true end end return false end

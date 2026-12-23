@@ -107,6 +107,7 @@ S.a32_hub = {
      recap="You pressed the Archivist on whatever the confession had left unspoken."},
     {title="Cross the seam to the Sealed Throne", desc="Study the means of authorship laid out on the throne", leadsTo="a32_throne", flag="a32_seek_throne",
      recap="You crossed the seam to study the means of authorship laid out upon the Sealed Throne."},
+    {title="Help the keeper dry the cups", desc="There are eleven, and none of them match.", leadsTo="a32_eleven", flag="a32_go_eleven"},
     {title="Go to the seam and name the meaning of everything", desc="Leave the Reliquary and make the choice", leadsTo="a32_seam", flag="a32_left", major=true,
      lockFlag="a32_left",
      recap="You stopped gathering counsel and went to the seam to author the meaning of everything."},
@@ -191,7 +192,7 @@ S.a32_throne = {
 }
 
 S.a32_seam = {
-  id="a32_seam", act=32, seq=5, lane=3,
+  noInstants=true, tenDone=true, id="a32_seam", act=32, seq=5, lane=3,
   title="The Seam of Reality",
   branchName="Naming The Meaning",
   branchDesc="You stand at the seam with the throne's tools within reach and every companion's counsel behind you. The Architects' unclaimed authorship is yours to spend, once, however you choose.",

@@ -79,6 +79,7 @@ S.a23_hub = {
      recap="You talked your way toward the sand-bound relic vault and its sealed charts."},
     {title="Find Scholar Yuen among the ledgers", desc="weigh the roads to the map", leadsTo="a23_yuen_talk", flag="a23_visit_yuen",
      recap="You sought out Scholar Yuen to weigh the honest roads to the map."},
+    {title="See about the lamp that's gone out", desc="The man with his palms up has been trying to catch your eye.", leadsTo="a23_flame", flag="a23_go_flame"},
     {title="Answer the King's pull — present yourself", desc="leave the hub; go before the Cartographer-King", leadsTo="a23_audience", flag="a23_left", major=true, lockFlag="a23_left",
      recap="You stopped wandering and went before the Cartographer-King."},
   },

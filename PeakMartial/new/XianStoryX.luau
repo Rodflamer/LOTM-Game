@@ -36,7 +36,7 @@ local L = {
 	cave = { { "Breathe the deep Qi", "Cold, thick, very old.", "qi", 7 }, { "Mine the spirit vein", "It pulses when you hit it.", "stones", 6 }, { "Go without light", "Your skin learns to see.", "insight", 5 }, { "Fight what crawls", "Something always crawls.", "mastery", 6 }, { "Endure the cold springs", "Count to a thousand. Again.", "hp", 5 } },
 }
 local PLACE = {}
-for kind, words in pairs({ town = "town inn market shop outpost village city docks ferry waystation wayhouse camp lanqiao court_ mortal_world", temple = "temple peak shrine monast bell_ cairn", wild = "outskirts valley wild forest territor basin", ruin = "ruin abandoned cursed formation waystone", war = "war battle siege border", throne = "throne", archive = "archive archivist library reliquary vault observatory kept_voices", road = "road caravan pilgrim dune desert", cave = "cave shaft ravine abyss", between = "_between summoning seam_of veil_of unspent echo_sanctum stilled_hours world_spanning" }) do          -- part 41: between = the gray place
+for kind, words in pairs({ town = "town inn market shop outpost village city docks ferry waystation wayhouse camp lanqiao court_ mortal_world", temple = "temple peak shrine monast bell_ cairn", wild = "outskirts valley wild forest territor basin", ruin = "ruin abandoned cursed formation waystone", war = "war battle siege border", throne = "throne", archive = "archive archivist library reliquary vault observatory kept_voices", road = "road caravan pilgrim dune desert", cave = "cave shaft ravine abyss", between = "_between summoning seam_of veil_of unspent echo_sanctum stilled_hours world_spanning memory_deeps" }) do          -- part 41: between = the gray place
 	for w in words:gmatch("%S+") do table.insert(PLACE, { w, kind }) end
 end
 table.sort(PLACE, function(a, b) if #a[1] ~= #b[1] then return #a[1] > #b[1] end return a[1] < b[1] end)          -- part 41: longest word first, so the match never depends on table order
@@ -45,6 +45,9 @@ function X.place(loc)
 	for _, p in ipairs(PLACE) do if loc:find(p[1], 1, true) then return p[2] end end
 	return "wild"
 end
+-- part 68: places with nothing to buy and nobody to ask. For "here and now" they are quiet: their own written spots, or only your thoughts
+local QUIET = { "veil_of", "unspent", "echo_sanctum", "stilled_hours", "world_spanning", "memory_deeps", "kept_voices", "last_reliquary", "outer_seals", "archivists_threshold", "second_archive", "unfixed_expedition", "convergent_war", "third_archive", "convergence_of_archivists", "horizon_of" }
+function X.herePlace(loc) loc = tostring(loc or ""):lower(); for _, w in ipairs(QUIET) do if loc:find(w, 1, true) then return "quiet" end end return X.place(loc) end
 local REWARD = { qi = "Qi", stones = "Spirit Stones", insight = "Insight", hp = "Vitality restored", body = "Body training", mastery = "Weapon mastery", herbs = "Herbs", sect = "Contribution", ["karma+"] = "+Karma", ["karma-"] = "-Karma, Qi" }
 
 -- part 57: the old instant library (the same thirty deeds everywhere) is gone. See XianSense (places) and XianRed (the Red Lantern).
@@ -150,7 +153,7 @@ function X.instants(G, step)
 	local have = #out
 	if step.way and not step.road and not tostring(step.id):match("^fd_") and step.id ~= "rd_go" then pcall(function() for _, i in ipairs(require(RS:WaitForChild("XianSpots", 10)).onTheWay(G, step)) do add(i) end end) end          -- part 61: on a journey there is time to think
 	if step.noInstants or step.id == "pregame" or step.location == "void" or step.location == "real_world" then return out end
-	do local sok, here = pcall(function() return require(RS:WaitForChild("XianSense", 10)).here(G, step, X.kind(G), X.place(step.location)) end)          -- part 57: things that belong in this place, each once in a life
+	do local sok, here = pcall(function() return require(RS:WaitForChild("XianSense", 10)).here(G, step, X.kind(G), tostring(step.id):match("^pm_rest_") and "quiet" or X.herePlace(step.location)) end)          -- part 57: things that belong in this place, each once in a life
 		if sok then for _, i in ipairs(here) do add(i) end else warn("XianSense.here: " .. tostring(here)) end end
 	return out
 end
@@ -640,13 +643,14 @@ local openConfirm          -- v26: only one confirmation at a time; a new one re
 -- part 36: speech written as 'Like this.' is shown as "Like this." (apostrophes and lower-case quotes are left alone)
 function X.speech(s)
 	if not s:find("'", 1, true) then return s end
-	local out, open, n, at = {}, false, #s, 0
+	local out, open, n, at, dq = {}, false, #s, 0, false          -- part 68: dq = inside "speech" already, where a 'quote' is somebody quoting, and stays as it is
 	for i = 1, n do
 		local ch = s:sub(i, i)
-		if ch == "\n" and s:sub(i + 1, i + 1) == "\n" then open = false end
+		if ch == "\n" and s:sub(i + 1, i + 1) == "\n" then open = false; dq = false end
+		if ch == "\"" then dq = not dq end
 		if ch == "'" then
 			local p, q = i > 1 and s:sub(i - 1, i - 1) or " ", i < n and s:sub(i + 1, i + 1) or " "
-			if not open and p:match("[%s%(%-\"]") and q:match("[^%s]") and (s:find("'", i + 1, true) or n + 1) < (s:find("\n\n", i, true) or n + 1) then ch = "\""; open = true; at = i
+			if not open and not dq and p:match("[%s%(%-\"]") and q:match("[^%s]") and (s:find("'", i + 1, true) or n + 1) < (s:find("\n\n", i, true) or n + 1) then ch = "\""; open = true; at = i
 			elseif open and (p:match("[,%.!%?%-]") or q:match("[%s%.,!%?;:%)%-]") and p:match("[^%s]")) and not (p:match("%a") and q == " " and s:sub(at + 1, i):find("%s")) then ch = "\""; open = false end
 		end
 		out[i] = ch
@@ -1047,6 +1051,10 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 			local function want() return count() < 4 or openIn() < 2 end          -- four on show, and never fewer than two you can take now
 			do local auth, rest2 = {}, {}          -- part 40: the chapter's own written choices come before the road's filler
 				for _, d in ipairs(open) do if d.c.filler or d.c.added then table.insert(rest2, d) else table.insert(auth, d) end end
+				if step.isHub then          -- part 68: in a hub, what you haven't done yet stands in front; what you have waits under "More paths"
+					local at, fl = {}, G.flags or {}; for i, d in ipairs(auth) do at[d] = i + (d.c.flag and fl[d.c.flag] and 200 or d.c.side and 100 or 0) end
+					table.sort(auth, function(a, b2) return at[a] < at[b2] end)
+				end
 				for _, d in ipairs(auth) do if count() < 6 then head[d] = true else table.insert(rest2, d) end end
 				open = rest2
 			end

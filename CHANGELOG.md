@@ -22,6 +22,40 @@ Rules:
 
 ---
 
+## 2026-12-23  v28 part 68: Acts 19 to 33 rewritten, and twelve new visits (place v935)
+
+### Added
+- Twelve new short visits in Acts 20 to 33: lamp-oil with Nin, a stranger with a kettle, one lamp in the King's archive, the cup, Grandmother's chair, washing up with Hobb, an ordinary Tuesday, a cut branch, Queen Sable's hat-box, eleven cups, the green stone, and supper (new XianStory135, XianBeats32). Each opens from its act's hub and leads back to it.
+- Things to do on the spot that belong to each place, for the hubs of Acts 20 to 33 (XianSpots). Silent places such as the Veil and the archives have their own quiet set (XianStoryX, XianSense).
+- The places in Acts 22 to 33 have their own ground, neighbours and crowds (XianScene).
+
+### Bugs
+- Speech quoted inside speech came out with the wrong quote marks: "How do you spell "Ilse"?" (XianStoryX).
+- Side stories (a pig for sale, a merchant's heir, a ghost's proposal) offered themselves in the middle of serious talks. From Act 16 on they start only from hubs and from the first and last chapter of an act (XianSide).
+- The last page of the story, the final decision and the naming of the seam offered detours (XianFate, XianStory132, XianStory133).
+- Coming back to a place could add scenery that belonged somewhere else (XianDepth).
+- "Wonder what the throne is singing" still came up long after the throne had gone quiet (XianSpots).
+- Some names, pronouns and titles were wrong in Acts 25 to 31 (XianStory125, 127, 130, 131, XianRoads).
+
+### Polish
+- Acts 19 to 33 rewritten: every chapter, a line for what each choice led to, words for coming back, and the 14 rest-camp scenes (new XianBeats24 to XianBeats31).
+- In a hub, what you haven't done yet stands in front. What you have done waits under "More paths" (XianStoryX).
+
+### Checked
+- All offline suites and dead_check pass on the final code.
+- Live on test saves: all 289 chapters of Acts 19 to 33 were opened one by one, and each showed its new text. a30_reckoning shows a one-time crossroads page first, as designed.
+- Live with the bot: 24 short lives of 24 to 30 chapters on human, demon, beast and no path, with no faults. The last 8 ran on the final code.
+- All 12 visits, all four endings, and the go home, devour and hand-over roads were walked by hand-picked choices.
+- The bot started each life at the act with a made-up history. Nobody has played one unbroken life from the fall to Act 33. Hard mode was not replayed for this part.
+
+### Watch out
+- The new visits have no paintings of their own yet. Codex is back on 26 December.
+- About 60 older side chapters earlier in the story (Stonegate, mortal world, clan, Abyss commune, some eastern ones) are still in the old style.
+- No save data format changes. New flags only.
+- Not published: players get parts 64 to 68 when the place is published and the servers restart.
+
+---
+
 ## 2026-12-23  v28 part 67: Act 18 rewritten, and the lake gets its own scenery (place v923)
 
 ### Added

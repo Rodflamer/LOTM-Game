@@ -88,6 +88,7 @@ S.a29_hub = {
      recap="You sought Xian out in the Hall, where your guide stands strangely close."},
     {title="Sit with Bai Feng among the light", desc="Let her rest; hear what she sees", leadsTo="a29_baifeng_rest", flag="a29_sit_baifeng",
      recap="You sat with Bai Feng among the branching futures and let her speak freely."},
+    {title="Stoop down to the dimmest lamp", desc="It's by the coats. It smells of toast.", leadsTo="a29_tuesday", flag="a29_go_tuesday"},
     {title="Step to where the light converges", desc="Go meet the listener", leadsTo="a29_convergence", flag="a29_left", major=true,
      lockFlag="a29_left",
      recap="You stopped reading yourself and walked to where all the light converged — to meet the three as one."},

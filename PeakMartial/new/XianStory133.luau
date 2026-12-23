@@ -67,6 +67,8 @@ S.a33_hub = {
      recap="You walked down to the Ninefold Ferry docks where your journey first began."},
     {title="Climb to the seam and read what lies beyond", desc="Where the order you authored thins, and something further glimmers past it.", leadsTo="a33_horizon", flag="a33_saw_horizon",
      recap="You went to the seam of the world and looked past it at the further archives."},
+    {title="See who's asking for you on the steps", desc="She's come for her stone.", leadsTo="a33_nin", flag="a33_go_nin"},
+    {title="Go down to supper", desc="Riv's found a door. They've put it up on barrels, by the water.", leadsTo="a33_table", flag="a33_go_table"},
     {title="Climb to the high room and decide what you become", desc="Stop tending the door. Choose your ending. There is no returning from this.", leadsTo="a33_decision", flag="a33_left", major=true,
      locksOut={"Tending The Door"},
      recap="You stopped tending the Threshold and climbed to the high room to choose your ending."},
@@ -234,7 +236,7 @@ S.a33_horizon = {
 -- THE DECISION (fork: four non-reconverging branches + gated loop-back)
 -- ----------------------------------------------------------------------------
 S.a33_decision = {
-  id="a33_decision", act=33, seq=5, lane=3,
+  noInstants=true, tenDone=true, id="a33_decision", act=33, seq=5, lane=3,
   title="The High Room",
   branchName="What You Become",
   branchDesc="You climb to the high room of the Threshold, where the whole river bends below and the seam of the world glimmers at the edge of sight. Here the four roads part, and they do not meet again.",

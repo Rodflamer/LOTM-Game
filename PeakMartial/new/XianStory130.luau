@@ -126,7 +126,7 @@ S.a30_hub = {
      recap="You walked the seam with the Warden, who remembers how guides like Xian were made."},
     {title="Sit with Bai Feng where the gray flickers", desc="She can feel what Xian is more clearly here than anywhere; let her read the bond for you.", leadsTo="a30_baifeng_talk", flag="a30_saw_baifeng",
      recap="You sat with Bai Feng, who read the true shape of Xian in the flickering threshold."},
-    {title="Find Dawei at the threshold's edge", desc="Shuren's old companion was guided too, once, and abandoned; he knows the other ending.", leadsTo="a30_dawei_talk", flag="a30_saw_dawei",
+    {title="Find Dawei at the threshold's edge", desc="Shuren's old companion had a guide too, once, and was left. They know the other ending.", leadsTo="a30_dawei_talk", flag="a30_saw_dawei",
      recap="You sought out Dawei, who was guided and then left, to learn the other ending of a guide's loyalty."},
     {title="Approach the memory of the summoning", desc="Draw near the bright wound in the gray where you first arrived; do not yet enter it.", leadsTo="a30_summoning_edge", flag="a30_saw_summoning",
      recap="You approached the memory of your own summoning, the bright wound at the threshold's heart."},
@@ -296,7 +296,7 @@ S.a30_dawei_talk = {
      recap="You asked Dawei what abandonment by a guide does to a person, to understand severance from inside."},
     {title="\"Did you ever forgive Lir? Or the thing that made it?\"", desc="Ask whether forgiveness was even possible for him.", leadsTo="a30_dawei_forgive", flag="a30_asked_dawei_forgive", karma=3,
      recap="You asked Dawei whether he ever forgave the guide that left him, or the mind that made it."},
-    {title="\"You think I should cut Xian loose before it can leave me first.\"", desc="Name the bitter advice you sense he is offering.", leadsTo="a30_dawei_advice", flag="a30_named_dawei_advice", karma=-2,
+    {title="\"You think I should cut Xian loose before it can leave me first.\"", desc="Say out loud what you think they're telling you.", leadsTo="a30_dawei_advice", flag="a30_named_dawei_advice", karma=-2,
      recap="You named the bitter advice under Dawei's words: sever Xian before it can abandon you."},
   },
 }

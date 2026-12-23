@@ -111,6 +111,7 @@ S.a20_hub = {
     {title="Study the two weaves once more", desc="Re-read the Archive's revelation (gated; closes once you decide).", leadsTo="a20_revelation", flag="a20_restudied_weave",
      gate=function(G) return G.flags and not G.flags.a20_left and not G.flags.a20_reached_decision end,
      recap="You returned to the two weaves to study the wound the Architects left, more closely."},
+    {title="Go with Nin for the lamp-oil", desc="The girl with the cord of stones. She's been sent, and she'd like you to carry the can.", leadsTo="a20_nin", flag="a20_go_nin"},
     {title="Stand and address the gathered south", desc="Decide, openly, what you will make true.", leadsTo="a20_decision", flag="a20_reached_decision", major=true, lockFlag="a20_left",
      recap="You stood before the gathered south to decide what to do with the truth of the Archive."},
   },

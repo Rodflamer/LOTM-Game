@@ -63,7 +63,7 @@ S.a27_hub = {
      onTick=function(g, cap, qmult) g.spiritStones = (g.spiritStones or 0) + 3 end},
   },
   choices={
-    {title="Speak with Dawei at the wall", desc="The conflicted disciple, hearing his master again", leadsTo="a27_talk_dawei", flag="a27_saw_dawei",
+    {title="Speak with Dawei at the wall", desc="They're hearing Shuren's voice again, for the first time in years", leadsTo="a27_talk_dawei", flag="a27_saw_dawei",
      recap="You sat with Dawei beneath the voice of the master who shaped him."},
     {title="Hear Kessen's restless reading", desc="The hybrid-path arrival scents power in the work", leadsTo="a27_talk_kessen", flag="a27_saw_kessen",
      recap="You let Kessen argue for seizing what Shuren left unfinished."},
@@ -91,13 +91,13 @@ S.a27_talk_dawei = {
   npc="Dawei",
   nextStep=nil,
   choices={
-    {title="'He had truth in him. I should have heard it sooner.'", desc="Concede the rival's mercy had merit", leadsTo="a27_dawei_forgive", flag="a27_dawei_told_forgive", karma=10,
+    {title="'Shuren was right about a lot of it. I should have listened sooner.'", desc="Say that the kinder answer had something in it", leadsTo="a27_dawei_forgive", flag="a27_dawei_told_forgive", karma=10,
      recap="You told Dawei his master had been right about mercy, and you wrong to be so sure."},
-    {title="'His work is unfinished. I mean to finish it — and surpass him.'", desc="Claim the legacy for yourself", leadsTo="a27_dawei_claim", flag="a27_dawei_told_claim", karma=-6,
+    {title="'It isn't finished. I mean to finish it, and go further.'", desc="Claim the legacy for yourself", leadsTo="a27_dawei_claim", flag="a27_dawei_told_claim", karma=-6,
      recap="You told Dawei you would take Shuren's work and go past it, leaving him to choose sides."},
-    {title="'His words are a tool now. I'll use them where they cut deepest.'", desc="Treat the recording as leverage", leadsTo="a27_dawei_pragmatic", flag="a27_dawei_told_pragmatic", karma=-2,
+    {title="'Those words are a tool now. I'll use them where they cut deepest.'", desc="Treat the recording as leverage", leadsTo="a27_dawei_pragmatic", flag="a27_dawei_told_pragmatic", karma=-2,
      recap="You told Dawei plainly that you saw his master's voice as a weapon."},
-    {title="'I don't know yet. Help me ask him.'", desc="Defer; invite him to question the voice with you", leadsTo="a27_dawei_unsure", flag="a27_dawei_told_unsure", karma=4,
+    {title="'I don't know yet. Help me ask.'", desc="Don't decide. Question the voice together", leadsTo="a27_dawei_unsure", flag="a27_dawei_told_unsure", karma=4,
      recap="You admitted you hadn't decided, and asked Dawei to interrogate the recording at your side."},
   },
 }
@@ -154,7 +154,7 @@ S.a27_dawei_exile = {
   location="echo_sanctum",
   nextStep=nil,
   choices={
-    {title="Take Shuren's work alone", desc="Proceed to claim the research without him", leadsTo="a27_claim", flag="a27_claim_alone",
+    {title="Take Shuren's work alone", desc="Go on and claim the research without Dawei", leadsTo="a27_claim", flag="a27_claim_alone",
      recap="With Dawei gone, you went to seize Shuren's work alone."},
     {title="Return to the Sanctum's heart", desc="Sit with what you traded away", leadsTo="a27_hub", flag="a27_exile_lingered",
      recap="You returned to the Sanctum, the cost of Dawei's exile sitting in your chest."},
@@ -376,7 +376,7 @@ S.a27_waystone = {
   choices={
     {title="Press the waystone for the way on (re-question it)", desc="It answers only so far before pointing back to the recording", leadsTo="a27_waystone_press", flag="a27_pressed_waystone",
      recap="You pressed the waystone, which only pointed you back toward the recording itself."},
-    {title="Bring Dawei's message to him", desc="Carry the private line back", leadsTo="a27_hub", flag="a27_carried_message",
+    {title="Bring Dawei their message", desc="It wasn't meant for anyone else", leadsTo="a27_hub", flag="a27_carried_message",
      recap="You resolved to carry Shuren's private words back to Dawei."},
     {title="Return to the Sanctum", desc="Leave the antechamber", leadsTo="a27_hub", flag="a27_left_waystone",
      recap="You left the waystone and returned to the Sanctum."},
@@ -518,7 +518,7 @@ S.a27_interrogate = {
     {title="Take the full location, more than he meant to give", desc="Extract everything; the Third Archive is found", leadsTo="a27_exit", flag="a27_got_full_archive", karma=2, major=true,
      locksOut={"Forgive Shuren's Path"},
      recap="You wrung the Third Archive's full location from the voice, learning more than Shuren meant to leave."},
-    {title="Leave him one withheld word and go with what you have", desc="Honor the dignity of the dead; depart", leadsTo="a27_exit", flag="a27_left_word", karma=6, major=true,
+    {title="Leave Shuren one word unsaid, and go with what you have", desc="Honor the dignity of the dead; depart", leadsTo="a27_exit", flag="a27_left_word", karma=6, major=true,
      recap="You stopped short of the last secret, leaving Shuren one withheld word, and went with what you had."},
     {title="Step back and consult the others", desc="Return to the Sanctum mid-argument", leadsTo="a27_hub", flag="a27_interrogate_paused",
      gate=function(G) return G.flags and not G.flags.a27_left end,
