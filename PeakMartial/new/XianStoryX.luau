@@ -1293,5 +1293,6 @@ function X.install(STEPS)
 	do local ook, oe = pcall(function() return require(RS:WaitForChild("XianOaths", 10)).install(STEPS) end); if not ook then warn("XianOaths: " .. tostring(oe)) end end          -- part 63: easy power, and your word
 	do local gok, ge = pcall(function() return require(RS:WaitForChild("XianGates", 10)).install(STEPS) end); if not gok then warn("XianGates: " .. tostring(ge)) end end          -- part 56
 	do local eok, ee = pcall(function() return require(RS:WaitForChild("XianExpand", 10)).sweep(STEPS) end); if not eok then warn("XianExpand.sweep: " .. tostring(ee)) end end          -- part 61
+	do local nok, ne = pcall(function() return require(RS:WaitForChild("XianEnds", 10)).install(STEPS) end); if not nok then warn("XianEnds: " .. tostring(ne)) end end          -- part 70: every ending is the last chapter of its own telling
 end
 return X

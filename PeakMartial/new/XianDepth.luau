@@ -242,31 +242,31 @@ end
 -- the road you actually walked (main-road companions whose chapters you visited) and from the world's memory
 -- (friends, enemies, debts and the dead in G.world). Lines are worded to hold whatever you chose with them.
 local ROAD = {
-	{ "caravan_life", "Bao the merchant tells your story at every stop for the rest of his life. It gets better each time, and less true. He never charges for that one." },
-	{ "outskirts_hunter", "Dao Wei still boils tea by the same fire at the edge of the wilds. When fresh arrivals fall out of the sky, he tells them about you, and pours a second cup." },
-	{ "ruins_scholar_dialogue", "In the tower in the ruins, the old scholar adds a new shelf. On it is one thin volume, in his best hand, about the stranger who sat at his table and did not pretend to know." },
-	{ "peak_ascetic_path", "On the coldest peak, the frozen ascetic opens his mouth for the first time in a decade and says one word to the wind. Those who climb up later swear it was your name." },
-	{ "temple_enlighten", "At the mountain temple, the old nun still sits on the step you swept. She tells novices it is dirty. Then she asks them who told them so." },
-	{ "beast_spring", "At the spring under the old tree, the stag with moss on its antlers still raises its head when strangers come, and waits to see what kind of animal they are. It remembers what kind you were." },
-	{ "ironveil_elder", "In Ironveil the miners carve a new mark on the oldest waystone. They argue about what it should say. Bao Geng settles it with one word, and buys the first round." },
-	{ "merchant_road_encounter", "Somewhere on the eastern road, three bandits tell the story of the day they picked the wrong traveller. They tell it as a warning. They tell it a lot." },
-	{ "cursed_village_investigation", "The village that stood silent for forty years is spoken of now in the past tense, one way or another. A little girl with a voice like two voices is part of that story. So are you." },
-	{ "stonegate_dao_witnesses", "In Stonegate, a girl who once drew a fire in the sky that was not fire grows up to draw maps. Every one has a small mark in the east, where you went." },
-	{ "archivist_wellbeing", "Somewhere in the First Archive, in handwriting too small for anyone else to read, there is a page about the one who asked whether it was happy." },
-	{ "mechanism_last_moment", "Shan, Riv and Bai Feng each keep one thing from the Northern Depths. They never agree on what it means. They meet once a year to argue about it, and pretend that is the reason they meet." },
+	{ "caravan_life", "Bao the merchant's got a story about you that he tells at every stop. It's longer each time, and by now there's a tiger in it. He's never charged for that one." },
+	{ "outskirts_hunter", "Dao Wei's still got his kettle on, out at the edge of the wilds. If somebody new falls out of the sky, he gives them the good cup, and tells them that the last one took sugar." },
+	{ "ruins_scholar_dialogue", "There's a new shelf up in the tower in the ruins. It has just the one thin book on it. The old scholar's left the last page blank, and he goes and looks at it on Sundays, in case." },
+	{ "peak_ascetic_path", "The ascetic on the coldest peak said something, that winter. It was the first word he'd let go of for ten years. Everybody who climbs up there says that it was your name. He says that it was \"ow\"." },
+	{ "temple_enlighten", "The old nun at the mountain temple still sits on that step that you'd swept. She tells every novice that it's dirty, and waits to see which of them looks." },
+	{ "beast_spring", "The stag with the moss on its antlers still comes down to the spring. It puts its head up for every stranger, and has a good long look; and then it goes back to its drink. It isn't you." },
+	{ "ironveil_elder", "They've cut a new mark on the oldest waystone, up in Ironveil. The miners argued over it for a week, and Bao Geng settled it in one word, and it's been spelt wrong." },
+	{ "merchant_road_encounter", "There are three bandits on the eastern road who tell people about the day they picked the wrong traveller. They tell it so often that they've hardly time to rob anyone." },
+	{ "cursed_village_investigation", "Nobody calls it the silent village now. There's a little girl who comes into that story, who'd talk in two voices at once; and so do you, about halfway through." },
+	{ "stonegate_dao_witnesses", "There's a girl in Stonegate who once drew a fire in the sky that wasn't one. She does maps now. They're very good; and on all of them, right over to the east, there's a small pair of boots." },
+	{ "archivist_wellbeing", "There's a page in the First Archive, written so small that nobody else can read it, about somebody who'd asked it if it was happy. It's got the answer on the back." },
+	{ "mechanism_last_moment", "Shan, Riv and Bai Feng have each kept one thing out of the Northern Depths. They get together every year to have a row about what it means. It's a long way to come for a row. They all bring cake." },
 }
 local WORLD = {
-	friend = { "%s, %s, never forgets you. Years later they name a child after you, and the child grows up tired of hearing why.",
-		"%s, %s, keeps a cup at their table for you, in case you come back. Nobody else is allowed to use it." },
-	dead = { "%s, %s, is buried %s. Someone leaves flowers there every spring. Some years it is you.",
-		"You still think of %s, %s, who died %s. You stop expecting it to get easier, and it gets easier." },
-	foe = { "%s, %s, hears how your road ended and is quiet for a long time. Then they laugh, once, and pour two drinks.",
-		"%s, %s, still hates you. It has become one of the steadiest things in their life. In a way, you gave them that." },
-	debt = { "%s still owes you, or you them. Neither of you mentions it any more. It has become a kind of friendship.",
-		"The debt between you and %s is never settled. You both prefer it that way: it is a reason to meet." },
+	friend = { "%s, %s, called a baby after you. It's a big strong child, and it's heartily sick of being told why.",
+		"%s, %s, has got a cup on the shelf that's yours. It's got a chip in it. There was a guest who used it once, and nobody's forgotten the look." },
+	dead = { "%s, %s, is buried %s. There are flowers on it every spring. You'd only been going to leave them the once.",
+		"You still turn round to tell things to %s, %s, who died %s. You've stopped minding. You tell them anyway." },
+	foe = { "%s, %s, heard how it all came out, and didn't say a word for an hour. Then they laughed, just once, and went to feed the hens.",
+		"%s, %s, still can't stand you. They've kept it up for years, in all weathers. You'd be quite worried if you heard that it had stopped." },
+	debt = { "There's still that debt between you and %s. Neither of you brings it up. You've both forgotten which way round it goes.",
+		"You and %s have never settled up. You did have it in your hand once, all counted out, and you both looked at it, and talked about the weather." },
 }
 local function hsh(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i)) % 2147483647 end; return h end
-function D.afterword(G, step)
+function D.afterword(G, step, bare)          -- bare (part 70): two lines at most, for the middle of a last chapter (XianEnds)
 	if not step or not step.ending or step.badEnding then return nil end
 	if (G.flags or {}).hard then return nil end
 	local id = tostring(step.id or step.ending)
@@ -276,7 +276,7 @@ function D.afterword(G, step)
 	local said = type(G.flags.afterSaid) == "table" and G.flags.afterSaid or {}; G.flags.afterSaid = said          -- part 61: an ending doesn't tell you what the last ending told you
 	for _, r in ipairs(ROAD) do if vis[r[1]] and (not said[r[1]] or said[r[1]] == id) then table.insert(road, r) end end
 	local h = hsh(id)
-	for i = 1, math.min(2, #road) do local r = table.remove(road, ((h + i * 7) % #road) + 1); said[r[1]] = id; table.insert(lines, r[2]) end
+	for i = 1, math.min(bare and 1 or 2, #road) do local r = table.remove(road, ((h + i * 7) % #road) + 1); said[r[1]] = id; table.insert(lines, r[2]) end
 	local ok, Gen = pcall(function() return require(RS:WaitForChild("XianGen")) end)
 	local w = type(G.world) == "table" and G.world or {}
 	local fr, dd, fo, db = {}, {}, {}, {}
@@ -290,7 +290,7 @@ function D.afterword(G, step)
 	srt(fr); srt(dd); srt(fo); srt(db)
 	local function lab(pp) return ok and Gen.label(pp.kind) or "someone you met" end
 	local function one(kind, l)
-		if #l == 0 or #lines >= 4 then return end
+		if #l == 0 or #lines >= (bare and 2 or 4) then return end
 		local pp = l[(h % #l) + 1]; local t = WORLD[kind][(h % #WORLD[kind]) + 1]
 		if kind == "dead" then table.insert(lines, t:format(pp.name, lab(pp), pp.where and ("near " .. pp.where) or "on the road"))
 		elseif kind == "debt" then table.insert(lines, t:format(pp.name))
@@ -298,6 +298,7 @@ function D.afterword(G, step)
 	end
 	one("friend", fr); one("dead", dd); one("foe", fo); one("debt", db)
 	if #lines == 0 then return nil end
+	if bare then return table.concat(lines, "\n\n") end
 	return "AFTERWARDS\n\n" .. table.concat(lines, "\n\n")
 end
 -- part 51: a line of scenery does not come back until about forty others have been read
@@ -370,7 +371,7 @@ function D.openPlace(G, step, body)
 	if tr and TRIAL[tr] and id:match("_1$") then table.insert(parts, TRIAL[tr]) end
 	do local ok, ln = pcall(echo, G); if ok and ln then table.insert(parts, ln) end end          -- v28: your habits catch up with you
 	do local ok, ln = pcall(function() return require(RS:WaitForChild("XianMind")).stateLine(G, id) end); if ok and ln then table.insert(parts, ln) end end          -- v28: Righteous / Unhinged
-	do local ok, aw = pcall(D.afterword, G, step); if ok and aw then body = body .. "\n\n" .. aw end end          -- v28 part 20: endings remember
+	do local ok, aw = pcall(D.afterword, G, step); if ok and aw and not step.lastChapter then body = body .. "\n\n" .. aw end end          -- v28 part 20: endings remember
 	if #parts == 0 then return body end
 	return table.concat(parts, "\n\n") .. "\n\n" .. body
 end

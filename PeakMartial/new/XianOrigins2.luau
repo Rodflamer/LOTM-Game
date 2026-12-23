@@ -151,7 +151,7 @@ human = {
 		{ c("Run", "Down the mountain, broom and all.", "hm_town", 0, "o_hm_ran"),
 			c("Shout what you know, here, in the courtyard", "Everyone is watching. Make them listen.", "hm_justice", 8, "o_hm_shouted", true) } },
 	{ "hm_end_well", "Swept Away", "azure_bell_temple", ending = "Swept Away",
-		"You go quietly. The founder lives another year. The sect never knows your name, because servants' names are not written down.\n\nBut Little Tan, now an elder herself, finds your broom propped against the well, and something in her breaks open. Thirty years later, when she is Sect Master, the well is filled in with stone. She never says why." },
+		"You go quietly. The founder lives another year. The sect never knows your name, because servants' names are not written down.\n\nBut Little Tan, now an elder himself, finds your broom propped against the well, and something in her breaks open. Thirty years later, when she is Sect Master, the well is filled in with stone. She never says why." },
 },
 hybrid = {
 	{ "hy_p_cell", "The Long Cell", "border_fort_outpost",

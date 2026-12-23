@@ -507,7 +507,7 @@ function W.install(STEPS)
 			local w = W.get(G); w.done[L.key] = true; w.cur = nil; w.pull = 0
 			-- the last line answers how you went through it
 			local b, d = 0, 0; for i = 1, last do if F(G)[("wl_%s_%db"):format(L.key, i)] then b += 1 end; if F(G)[("wl_%s_%dd"):format(L.key, i)] then d += 1 end end
-			local s = STEPS[("wl_%s_end"):format(L.key)]; s.logText = L.fin[2] .. NL .. NL .. (d > b and L.fin[4] or L.fin[3])
+			local s = STEPS[("wl_%s_end"):format(L.key)]; s.tail = d > b and L.fin[4] or L.fin[3]; s.logText = L.fin[2] .. NL .. NL .. s.tail
 			return nil
 		end })
 		n += 1

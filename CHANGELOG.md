@@ -22,6 +22,29 @@ Rules:
 
 ---
 
+## 2026-12-23  v28 part 70: 49 endings as real last chapters (place v944)
+
+### Polish
+- 49 endings rewritten as the real last chapter of their own novel: the beast, demon, architect, human, halfblood, no-name, watcher and weaver beginnings, the two ways home, and all 20 Will storylines (new XianEnds, XianEndsA, XianEndsA2, XianEndsB). They share one idea, a place kept for you at a table, and each ending turns it its own way. The sad ones have an empty place.
+- An ending now remembers what you did on the way there, and says what became of people you met (XianEnds, XianDepth).
+- Every ending has its own two ways of going on, with its own result, instead of the same two buttons everywhere.
+- The lines about what became of the world are in the same voice as the rest of the story (XianDepth).
+
+### Bugs
+- After an ending, the story put a stock travel line on top of its own ("you go before the village can thank you"). The last chapter now leads straight into the next one (XianScene).
+- An elder was called he and she in the same life (XianOrigins2).
+
+### Checked
+- New suite test/ends_test.luau: 49 last chapters, 0 problems. All other offline suites and dead_check pass.
+- Live on a test save: all 49 endings opened, and both ways out of each one, 98 of 98 right. 10 bot lives of 16 chapters starting from endings, no faults.
+- The stock travel line fix was made after those lives and is checked offline here; it is played live with part 71.
+
+### Watch out
+- Old saves are not touched.
+- The 52 mixed-blood endings are still the old ones. They are part 71.
+
+---
+
 ## 2026-12-23  v28 part 69: the old side chapters rewritten (place v940)
 
 ### Polish
