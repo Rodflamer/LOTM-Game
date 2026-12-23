@@ -310,6 +310,7 @@ W.TRAIN = require(RS:WaitForChild("XianWillT", 10))          -- part 54
 function W.trainAt(G, step)
 	local f = F(G); local N = tonumber(f.lifeN) or 0
 	if N < 4 or N - (tonumber(f.wlTrainAt) or -99) < W.TRAIN.EVERY or N - (tonumber(f.wlSideAt) or -99) < W.TRAIN.EVERY then return nil end
+	if tostring(step.location) == "first_archive" then return nil end          -- part 72: there isn't a book in it to read
 	local ok, kind = pcall(function() return require(RS.XianScene).kind(step.location) end)
 	if not ok or not W.TRAIN.K[kind] or f["wltr_" .. kind] or not (W.STEPS and W.STEPS["wl_train_" .. kind .. "_1"]) then return nil end
 	local o = type(f.wlTrO) == "table" and f.wlTrO or { n = 0, at = N }; f.wlTrO = o          -- part 65: asked in two chapters running, and then it lets you be for a while

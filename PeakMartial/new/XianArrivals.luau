@@ -135,7 +135,7 @@ end
 -- called from go() on the way to chapter `id`. Returns a chapter to play first, or nil.
 function M.due(G, id, STEPS, quiet)          -- part 54: quiet = something cut in a moment ago; the side roads wait, a great place does not
 	local st = STEPS[id]
-	if type(st) ~= "table" or G.flags.arcReturn or st.ending or st.crossroads or st.arcTitle or st.arrival or st.skipDetour or st.returning or st.isHub then return nil end
+	if type(st) ~= "table" or G.flags.arcReturn or st.ending or st.crossroads or st.arcTitle or st.arrival or st.skipDetour or st.returning or (st.isHub and id ~= "archive_entrance") then return nil end          -- part 72: the first hall of the Archive has a passage in front of it
 	if st.location == "void" or st.location == "real_world" then return nil end
 	G.flags.arrived = G.flags.arrived or {}
 	G.flags.arrN = (G.flags.arrN or 0) + 1

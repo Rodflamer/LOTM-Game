@@ -537,9 +537,9 @@ They're by themselves. They've got a plain grey coat, and dust up to the knee, a
 
 They stop in front of the gate, and they look at it. They look for so long that it starts to be rude not to say something.
 
-"I heard that there were eight of you in there," they say. They've got quite an ordinary voice. "I heard that you were doing it all together. I thought, that can't be right. That's a job for one."
+"I heard that there were seven of you in there," they say. They've got quite an ordinary voice. "I heard that you were doing it all together. I thought, that can't be right. That's a job for one."
 
-"It was," says the Warden, from behind you. "He was never very happy."
+"It was," says the Warden, from behind you. "They were never very happy."
 
 "So I've come to take over. I'd start with whoever's weakest, I should think, and work up." They look along the row of you, one after another. They get to the post, and the Monk gives them a little wave. Then they go back, and go along again, more slowly, as if there were something that they couldn't get to add up.
 

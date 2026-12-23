@@ -147,7 +147,7 @@ It's quiet. There are seven of you round the table. You can see each of them thi
 
 So you split up the map. The Sect Heir does it, with a ruler. The Monk packs everybody a lunch. You're all to write home on Thursdays.
 
-And the letters come. There's a woman in a fishing town who woke up one morning talking a language that nobody knew; she's very nice, but she'd like to stop with the boats. There's a boy who remembers dying. He wants to be a baker. There's a soldier who's had four names, and he cries when he's asked for the second one, and Ren Shu stays with him for a week, and doesn't put it down as a visit.
+And the letters come. There's a woman in a fishing town who woke up one morning talking a language that nobody knew; she's very nice, but she'd like to stop with the boats. There's a boy who remembers dying. He wants to be a baker. There's a soldier who's had four names, and he cries when he's asked for the second one, and Ren Shu stays with him for a week, and doesn't put it down as a visit. There's somebody called Shuren, very thin, up in the hills, and four of you have tea there out of some extremely good cups. Shuren listens to the whole of it, and asks what's on the other end of the rope, and says no, thank you; and walks you to the gate.
 
 "It's going to be somebody that we've walked past," says the Hunter.
 

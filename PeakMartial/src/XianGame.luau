@@ -2923,7 +2923,7 @@ task.spawn(function()
 		table.insert(host.choices, choice)
 	end
 	if STEPS.a16_entry then
-		local ab = {title="Set out for the Archives Beyond", desc="A harmonic in the new weave leans south. Follow it past the mortal kingdoms toward the Second Archive.", leadsTo="a16_entry", flag="began_archives_beyond", karma=0, major=true, recap="You set out past the mortal kingdoms to seek the Archives the Architects left behind."}
+		local ab = {title="Set out for the Archives Beyond", desc="A harmonic in the new weave leans south. Follow it past the mortal kingdoms toward the Second Archive.", leadsTo="a16_entry", flag="began_archives_beyond", karma=0, major=true, recap="You tell everybody that you're only going down to Lanqiao, about some pears. The Warden has packed you a bag for a year."}
 		addBridge("ongoing_cultivation","a16_entry",ab); addBridge("second_archive_begins","a16_entry",ab); addBridge("the_world_rebuilt","a16_entry",ab)
 	end
 	if STEPS.road_day1 then

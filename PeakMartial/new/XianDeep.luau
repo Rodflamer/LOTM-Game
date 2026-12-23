@@ -461,7 +461,7 @@ function M.install(STEPS)
 				elseif G0.lover then t, dsc = "Ask " .. G0.lover .. " what they're afraid of", "Love means knowing the worst of each other."
 				elseif G0.arrival then t, dsc = "Look for the story under this place", "Every town has one. This one is still being written." end
 				table.insert(st.choices, ch(t, dsc, 0, sid(k, 0, -1),
-					{ flag = flag, gate = function(G) return not F(G)[flag] and M.fresh(G, k) end, recap = "You followed the story of " .. title .. " further than anyone expected." }))
+					{ flag = flag, gate = function(G) return not (G0.arrival and st.noPlace) and not F(G)[flag] and M.fresh(G, k) end, recap = "You followed the story of " .. title .. " further than anyone expected." }))
 			end
 		end
 	end

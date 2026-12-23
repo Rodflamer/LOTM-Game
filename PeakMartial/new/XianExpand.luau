@@ -471,7 +471,7 @@ function E.travels(STEPS, s)
 		if not (x and (x.sideOf or x.braid)) then break end
 		local to = x.nextOn or (x.choices and x.choices[1] and x.choices[1].leadsTo); x = to and STEPS[to] or nil
 	end
-	return x ~= nil and x ~= s and tostring(x.location) ~= tostring(s.location)
+	return x ~= nil and x ~= s and tostring(x.location) ~= tostring(s.location) and x.location ~= "sealed_throne_gate"          -- part 72: nobody turns off on the last steps up to the palace
 end
 function E.step(G, id, STEPS)
 	G.flags = G.flags or {}

@@ -22,6 +22,37 @@ Rules:
 
 ---
 
+## 2026-12-23  v28 part 72: choices that lead to scenes, and a story in the right order (place v959)
+
+### Added
+- About 460 choices between the crossroads and the northern cave now lead to a small written scene instead of one flat line (new XianBeats38, 39, 40).
+- Nine side chapters rewritten to fit the road on either side of them: the eastern range, the voice under the seal, the no-sect trail, the old ring of stones, the dreaming village, the camp (new XianBeats42).
+- The Ninth Hour and its three roads are told in full, and the way in to the Archive has its own passage with eleven coat pegs (new XianBeats41).
+
+### Bugs
+- The formation chapter offered a choice called "Fall" that dropped you out of the sky, back to the start of the game (XianStoryX).
+- The Ninth Hour counted eight people when seven had joined, and "Become the thread" jumped past the eighth, the east and the Archive to a world with nine threads. It comes back to the road now (XianCross).
+- The seven were used before they had all met, and the companions' names were used before anyone had told you them (XianBeats38, 39, 40).
+- The eastern valley could open in front of you for the first time after you had already been standing in it (XianStoryX).
+- The Archive showed ladders, sleeping students and a book to read. It is bare walls, so none of that turns up there now (XianBeats41, XianWill, XianDeep).
+- The old ring of stones skipped the training that the formation needs. It leads to the training now (XianBeats42).
+- Riv and Shuren had two versions of the same thing in different chapters. There is one version now (XianBeats19, 33, 35).
+- The walk south offered a town well and a crowded street in the middle of nowhere (XianBeats41).
+
+### Polish
+- When what you chose already tells the journey, the general travel lines stay out of it. You can't walk "out of the road by the road" any more (XianStoryX, XianScene).
+- Two choice titles with broken quote marks have plain names (XianBeats42).
+
+### Checked
+- Offline suites pass, no dead ends. New checks: came_check (every written result lands on exactly one choice), spine, parents, quotes.
+- Live on test saves: 30 bot lives of 6 to 14 chapters with no faults, and the Ninth Hour, the Archive door and six side chapters picked by hand. About half of the lives were read through.
+- The last five wording fixes (one pronoun, two choice titles, the line before an arrival, the result of setting out south) are checked offline only.
+
+### Watch out
+- Old saves are not touched. No save data changed.
+
+---
+
 ## 2026-12-23  v28 part 71: mixed-blood endings, plot holes, choices that fit (place v950)
 
 ### Added

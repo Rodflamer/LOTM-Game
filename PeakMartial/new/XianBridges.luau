@@ -43,11 +43,9 @@ M.LINKS = {
 	{ nil, "clan_mythic_dragon", "Lay your hands on the palace wall", "Your clan's blood remembers this stone.", 2, "touched_palace_wall", function(G) return rank(G, "clan") == 8 end, "council_assembly" },
 	{ nil, "clan_legendary_sword", "Draw your clan's form, here, now", "The palace is waiting to be shown.", 2, "drew_clan_form", function(G) return rank(G, "clan") == 7 end, "council_assembly" },
 	{ nil, "clan_transcendent_echo", "Listen for the ancestors", "Your bloodline is louder in here.", 4, "heard_ancestors", function(G) return rank(G, "bloodline") >= 5 or rank(G, "clan") == 5 or rank(G, "clan") == 6 end, "council_assembly" },
-	{ nil, "evil_formation_crisis", "Look at what you did to the formation", "It stabilised. Differently.", -4, "faced_the_scar", function(G) return (G.karma or 0) <= -20 end, "seventh_recruitment" },
 	{ nil, "mortal_world_ripple", "Feel outward, past the mountain", "The mortal world is noticing.", 4, "felt_the_ripple", nil, "seventh_cultivator" },
 	{ nil, "realm_gate_abyss_commune", "Speak to the Abyss directly", "You are strong enough now to have its attention.", 0, "spoke_to_abyss", function(G) return (G.majorRealm or 0) >= 6 end, "realm_gate_abyss_commune_3" },
 	{ nil, "warden_last_secret", "Ask the Warden what is left", "There is one thing. There always was.", 5, "asked_last_secret", nil, "warden_last_secret_3" },
-	{ nil, "seven_converge", "Wait for all seven to arrive", "Two and a half months. You could use the rest.", 4, "gathered_seven", nil, "ongoing_world" },
 }
 function M.install(STEPS)
 	for _, s in ipairs(M.NEW) do if not STEPS[s.id] then STEPS[s.id] = s end end

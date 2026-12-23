@@ -17,7 +17,7 @@ B.archivist_origin = [["Eleven," says the Archivist. "There were eleven of us. W
 
 It shows you. The light goes thin, and for a moment there's a row of people in it, standing the way that people do when they've been told to stand still: an old man with a stick, two sisters, a boy with ink on his chin.
 
-"They died with everybody else. You mustn't think that we're them. We're what they knew, and how they argued. Somebody had to be left who could explain." It thinks. "The fourth of us used to hum. We've kept that. It isn't information. We had a vote."
+"They died with everybody else. You mustn't think that we're them. We're what they knew, and how they argued. Somebody had to be left who could explain. There's a twelfth, if you like, but that's only the building. It doesn't say much." It thinks. "The fourth of us used to hum. We've kept that. It isn't information. We had a vote."
 
 Nobody says anything. It takes you a while to notice that there's a tune in the room, very small, going round and round, and that it's been there since you came in.]]
 
@@ -35,7 +35,7 @@ Shan's looking at the water. His temple used to take in the wounded, from both s
 
 B.archivist_collapse = [[It doesn't want to tell you this one. The light goes down, as if somebody had turned their chair.
 
-"It wasn't the Architects," it says. "People always suppose that it was. There was another group. They were clever, and they were frightened, and they thought that the three paths ought to be kept apart for good, before somebody got hurt. So they built a machine to do it. And when they heard that the Architects were nearly ready, they turned theirs on first."
+"It wasn't the Architects, in the end," it says. "They'd meant to. It's all on the walls, they'd written it down for the day after. But there was another group. They were clever, and they were frightened, and they thought that the three paths ought to be kept apart for good, before somebody got hurt. So they built a machine to do it. And when they heard that the Architects were nearly ready, they turned theirs on first."
 
 "And it killed everyone," says Bai Feng.
 
@@ -209,9 +209,9 @@ The other one, on the rug, hasn't said a word. They're watching Shuren the way y
 
 B.northern_standoff = [[Nobody moves. It goes on for so long that the lamp starts to smoke, and the one on the rug leans over and trims it.
 
-There are eight of you. If you pull on the formation hard enough to throw Shuren across the room, you'll shake it, and today's the one day that you can't. They know that. They've put themselves exactly where you'd have to.
+There are eight of you, and Riv. If you pull on the formation hard enough to throw Shuren across the room, you'll shake it, and today's the one day that you can't. They know that. They've put themselves exactly where you'd have to.
 
-Overhead, the biggest of the rings comes round to where it started, and there's a click. It's a tiny sound, like a latch. You feel it in your thread, and so does everybody else; Riv puts out her hand as if she had missed a stair.
+Overhead, the biggest of the rings comes round to where it started, and there's a click. It's a tiny sound, like a latch. You feel it in your thread, and so does everybody else; even Riv, who hasn't got one, puts out her hand as if she had missed a stair.
 
 "That's one," says Shuren. "There are seven." They look as though they might be sick. "Please, will one of you say something?"]]
 
@@ -235,7 +235,7 @@ And it's pushing. It's got its shoulder against the thing that you've all been h
 
 "There." Bai Feng has got the map in one hand. She points with the other: there's a stone in the very middle, no bigger than a plum. "All eight of us, at the same moment. It said that it had to be perfect." She folds the map up small. "I've never done anything perfect with other people in the room," she says.]]
 
-B.mechanism_last_moment = [[Shan's on your left. Riv is on your right, with a ball of wool making a lump in her coat. The end of it goes away across the floor, and through the door, and up.
+B.mechanism_last_moment = [[Shan's on your left, and Bai Feng is on your right. Riv hasn't got a thread. She never has had. She's standing in the doorway behind you, with a ball of wool making a lump in her coat. The end of it goes away across the floor, and through the door, and up.
 
 You can feel the others down the thread, one after another, like people breathing in the dark in the same house. And past them, a very long way off, there's something old and dry that's trying not to be a nuisance. "I am told that people hold hands," says the Warden. "I have been holding the arm of the chair."
 
@@ -249,7 +249,7 @@ It's the last time that any of you laugh for six hours.]]
 
 B.mechanism_deactivation = [[In the first hour it pushes, and you hold.
 
-In the second hour it finds out which of you is tired. It goes for Riv's bad shoulder, and then the thing that Bai Feng's grandmother said to her. It's got nothing against them. It's only looking for the loose board.
+In the second hour it finds out which of you is tired. It goes for Ren Shu's bad knee, and then the thing that Bai Feng's grandmother said to her. It's got nothing against them. It's only looking for the loose board.
 
 In the third hour one of the rings stops. You'd got so used to the hum that you hear the gap in it, like a missing tooth.
 
@@ -257,7 +257,7 @@ In the fourth hour Shan's thread goes slack. There's nothing there, where he was
 
 In the fifth hour nobody thinks anything.
 
-In the sixth, the last ring comes round to where the little bird is. It slows down. It stops, as softly as somebody closing a door on a child who's asleep; and in all that quiet, there's Riv, breathing out.]]
+In the sixth, the last ring comes round to where the little bird is. It slows down. It stops, as softly as somebody closing a door on a child who's asleep; and in all that quiet, there's Riv in the doorway, who's had nothing to hold but the string, breathing out.]]
 
 B.ninth_thread_activation = [["That was very well done," says the Archivist, down the thread. "We gave it a mark. We'll tell you what it was another time." You all know there isn't one.
 
@@ -353,7 +353,7 @@ They have to think about where to begin. "Not this." They tip their head back at
 
 "You could've come and said that," says Riv. "We had tea."
 
-"You'd already got your eighth thread," says Shuren. "I thought you'd all made up your minds." There's a silence. "Had you?"
+"You'd come about a rope," says Shuren. "I asked you what was on the other end of it, and nobody quite knew. I thought you'd all made up your minds." There's a silence. "Had you?"
 
 You think of eleven people in a library, who chose for everybody, and were ashamed of it, and couldn't make it come out even.]]
 

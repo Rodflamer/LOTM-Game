@@ -507,7 +507,7 @@ She's got her boots off, and she's looking at a hole in one of them.
 
 "And you did," you say.
 
-"I came home and I put my finger on it, and I'd got a splinter in my finger, and I thought, that's a sign. I don't believe in signs." She pokes a bit of folded leather down into the toe. "They weren't in any hurry, to begin with. It was more as if there was a noise that they didn't care for. It's got quicker, though. Eight months back it all got a lot quicker."
+"I came home and I put my finger on it, and I'd got a splinter in my finger, and I thought, that's a sign. I don't believe in signs." She pokes a bit of folded leather down into the toe. "They weren't in any hurry, to begin with. It was more as if there was a noise that they didn't care for. It's got quicker, though. Just lately it's all got a lot quicker."
 
 She stops. The cracks in the door are glowing, and they've made a little ladder of light on the side of her face.
 
@@ -519,7 +519,7 @@ Riv doesn't say no. She goes on whittling at a tent peg that was perfectly all r
 
 "You knew where the stream was," you say. "In the dark."
 
-"Three months ago," says Riv. "It was before I met any of you. I found the valley, and I found that." She jerks her chin at the door. "I'd come all that way. So I put my hand on it."
+"It was that spring," says Riv. "It was before I met any of you. I found the valley, and I found that." She jerks her chin at the door. "I'd come all that way. So I put my hand on it."
 
 "What happened?"
 
@@ -527,7 +527,7 @@ Riv doesn't say no. She goes on whittling at a tent peg that was perfectly all r
 
 You nod.
 
-"I ran away," says Riv. "I ran till I was sick. I'm not ashamed of it, it was the right thing to do. I'd do it again." She has another go at the peg. There isn't a lot left of it. "And then I got to the crossroads, and there were the three of you, all sitting there not telling each other your names. And I thought, well, they're going that way. They look daft enough. I'll go with them, it'll be safer."
+"I ran away," says Riv. "I ran till I was sick. I'm not ashamed of it, it was the right thing to do. I'd do it again." She has another go at the peg. There isn't a lot left of it. "And then I got to the crossroads, and there were the three of you, all sitting there not telling each other your names. And I thought, well, they're going the other way. They look daft enough. I'll go with them, it'll be safer."
 
 She looks at the peg. She throws it into the fire.
 
@@ -539,7 +539,7 @@ B.eastern_warden_omission = [[It comes in down the thread, and it's walking on t
 
 "You knew what this was," says Riv.
 
-"I know what it's called. I've got it written down. It is the First Archive." It says it as you'd say the name of somebody that you used to write to. "It isn't dangerous. It wasn't, at any rate. The people who built my chair built that as well, and they put into it whatever they could carry. It has been trying to get somebody's attention ever since."
+"I know what it's called. I've got it written down. I never knew where they had put it. It is the First Archive." It says it as you'd say the name of somebody that you used to write to. "It isn't dangerous. It wasn't, at any rate. The people who built my chair built that as well, and they put into it whatever they could carry. It has been trying to get somebody's attention ever since."
 
 "For ten thousand years?" says Shan.
 

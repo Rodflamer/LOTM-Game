@@ -46,7 +46,7 @@ function X.place(loc)
 	return "wild"
 end
 -- part 68: places with nothing to buy and nobody to ask. For "here and now" they are quiet: their own written spots, or only your thoughts
-local QUIET = { "veil_of", "unspent", "echo_sanctum", "stilled_hours", "world_spanning", "memory_deeps", "kept_voices", "last_reliquary", "outer_seals", "archivists_threshold", "second_archive", "unfixed_expedition", "convergent_war", "third_archive", "convergence_of_archivists", "horizon_of" }
+local QUIET = { "veil_of", "unspent", "echo_sanctum", "stilled_hours", "world_spanning", "memory_deeps", "kept_voices", "last_reliquary", "outer_seals", "archivists_threshold", "second_archive", "unfixed_expedition", "convergent_war", "third_archive", "convergence_of_archivists", "horizon_of", "cursed_village", "falling_city", "first_archive" }
 function X.herePlace(loc) loc = tostring(loc or ""):lower(); for _, w in ipairs(QUIET) do if loc:find(w, 1, true) then return "quiet" end end return X.place(loc) end
 local REWARD = { qi = "Qi", stones = "Spirit Stones", insight = "Insight", hp = "Vitality restored", body = "Body training", mastery = "Weapon mastery", herbs = "Herbs", sect = "Contribution", ["karma+"] = "+Karma", ["karma-"] = "-Karma, Qi" }
 
@@ -153,7 +153,7 @@ function X.instants(G, step)
 	local have = #out
 	if step.way and not step.road and not tostring(step.id):match("^fd_") and step.id ~= "rd_go" then pcall(function() for _, i in ipairs(require(RS:WaitForChild("XianSpots", 10)).onTheWay(G, step)) do add(i) end end) end          -- part 61: on a journey there is time to think
 	if step.noInstants or step.id == "pregame" or step.location == "void" or step.location == "real_world" then return out end
-	do local sok, here = pcall(function() return require(RS:WaitForChild("XianSense", 10)).here(G, step, X.kind(G), (tostring(step.id):match("^pm_rest_") or tostring(step.id):match("^hz_")) and "quiet" or X.herePlace(step.location)) end)          -- part 57: things that belong in this place, each once in a life
+	do local sok, here = pcall(function() return require(RS:WaitForChild("XianSense", 10)).here(G, step, X.kind(G), (tostring(step.id):match("^pm_rest_") or tostring(step.id):match("^hz_") or tostring(step.id):match("^cxf_")) and "quiet" or X.herePlace(step.location)) end)          -- part 57: things that belong in this place, each once in a life
 		if sok then for _, i in ipairs(here) do add(i) end else warn("XianSense.here: " .. tostring(here)) end end
 	return out
 end
@@ -467,6 +467,10 @@ local function go(S, id, why)
 	do local sok, btxt = pcall(function()          -- v28 part 26: every journey is explained
 			local wasAsked = asked ~= "__return" and asked ~= id and not (S.STEPS[asked] and S.STEPS[asked].route)
 			local fs, ts = S.STEPS[fromId], S.STEPS[id]; local near = not how and not wasAsked and fs and ts and fs.act and fs.act == ts.act and X.APART[fs.location or ""] and X.APART[ts.location or ""]          -- part 49: next door, not a journey
+			if not how and not wasAsked and fs and ts and ts.novel then          -- part 72: what you chose has a written result that takes you there, and the next chapter opens where you are. Nobody needs the milestones as well
+				local took = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[fromId]
+				if took and type(took.recap) == "string" and #took.recap > 30 then for _, c in ipairs(fs.choices or {}) do if c.told and c.recap == took.recap then return nil end end end
+			end
 			return require(RS.XianScene).bridge(G, fs, ts, how or (wasAsked and "taken" or nil), near)
 		end)
 		G.flags.bridge = (sok and type(btxt) == "string") and { to = id, text = btxt } or nil
@@ -493,6 +497,7 @@ local function go(S, id, why)
 	end
 	if isMain(st) then G.flags.mainAt = id; G.flags.retStack = nil end          -- part 52
 	if st.location then G.flags.storyLocation = st.location end
+	if not st.arrival then pcall(function() local k = require(RS.XianArrivals).placeOf(st.location); if k then G.flags.arrived = G.flags.arrived or {}; G.flags.arrived[k] = true end end) end          -- part 72: you've stood in it now, so nobody opens it in front of you like a hand next week
 	S.addLogEntry(st.logTitle or st.title or "", X.text(G, st))
 	if st.fx then local r = X.apply(G, st.fx, S); if r ~= "" then S.addLogEntry("Consequence", r, GREEN) end end
 	if st.deed then X.deed(G, st.deed) end
@@ -854,7 +859,7 @@ local function render0(S, keepLoop)          -- v25: X.render (below) lays the c
 		return
 	end
 	-- variants (the first fork)
-	if step.isVariantNode then
+	if step.isVariantNode and tostring(step.id) ~= "final_karma_split" then          -- part 72: the formation is not the White Room. It used to offer you a second fall out of the sky
 		pcall(function() require(RS.XianOrigins).apply(S.VARIANTS) end)          -- v20: every path wakes somewhere of its own
 		local vlist = (G.hybridPath and (S.VARIANTS["hy_" .. G.hybridPath] or S.VARIANTS.hybrid)) or S.VARIANTS[G.path or "none"] or S.VARIANTS.none          -- v21: every hybrid wakes somewhere of its own
 		for _, v in ipairs(vlist) do
@@ -1281,6 +1286,12 @@ function X.install(STEPS)
 			local okB, B = pcall(require, m)
 			if okB and type(B) == "table" then for id, l in pairs(type(B._again) == "table" and B._again or {}) do if STEPS[id] then STEPS[id].again = l end end; for id, t in pairs(B) do local s = STEPS[id]; if s and type(t) == "string" then s.logText = t; s.novel = true
 					if type(B._recaps) == "table" then for _, c in ipairs(s.choices or {}) do if type(c) == "table" and c.flag and not c.filler and B._recaps[c.flag] then c.recap, c.told = B._recaps[c.flag], true end end end end end          -- part 65: and what each choice led to
+				for id, l in pairs(type(B._to) == "table" and B._to or {}) do for sid, s in pairs(STEPS) do if sid == id or sid:sub(1, #id + 4) == id .. "_way" then for _, c in ipairs(s.choices or {}) do if l[c.leadsTo] and STEPS[l[c.leadsTo]] then c.leadsTo = l[c.leadsTo] end end end end end          -- part 72: a road that used to go back on itself (and the side tracks that rejoin it)
+				for id, l in pairs(type(B._came) == "table" and B._came or {}) do for _, c in ipairs(STEPS[id] and STEPS[id].choices or {}) do for _, w in ipairs(l) do if type(c.title) == "string" and not c.filler and c.title:find(w[1], 1, true) then c.recap, c.told = w[2], true; if w[3] then c.title = w[3] end; if w[4] and STEPS[w[4]] then c.leadsTo = w[4] end; break end end end end
+				for _, loc in ipairs(type(B._bareAt) == "table" and B._bareAt or {}) do for _, s in pairs(STEPS) do if type(s) == "table" and s.location == loc then s.noPlace = true end end end          -- part 72: a place that tells itself
+				for id, l in pairs(type(B._at) == "table" and B._at or {}) do if STEPS[id] then STEPS[id].location = l end end          -- part 72: where a chapter is really told
+				for id, l in pairs(type(B._drop) == "table" and B._drop or {}) do local s = STEPS[id]; if s and type(s.choices) == "table" then local keep = {}; for _, c in ipairs(s.choices) do local out = false; for _, w in ipairs(l) do if tostring(c.title):find(w, 1, true) then out = true end end; if not out then table.insert(keep, c) end end; if #keep > 0 then s.choices = keep end end end          -- part 72: a choice that has no business in this place
+				for _, id in ipairs(type(B._bare) == "table" and B._bare or {}) do if STEPS[id] then STEPS[id].noPlace = true end end          -- part 72: a chapter that is not an ordinary day in town          -- part 72: and what each choice led to, by its title
 			else warn("XianStoryX: " .. m.Name .. ": " .. tostring(B)) end
 		end
 	end

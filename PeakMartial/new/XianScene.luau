@@ -355,7 +355,7 @@ function M.recap(G, st, STEPS, fromId)
 end
 -- part 67: places you can walk between before your tea goes cold. Going from one to the other is not a journey, and nobody tells you about the road
 local GROUND = {}
-for i, l in ipairs({ "black_water_basin stilt_salvage_camp sunken_architect_city", "sunken_architect_city archivists_threshold", "lanqiao_river_town ninefold_ferry_docks", "heshan_gate_city contested_border_marches mortal_war_camp", "reliquary_terraces archive_outer_seals second_archive_interior archivists_threshold ironwood_siege_lines pilgrim_encampment", "monastery_of_nine_names forbidden_sutra_vault bell_terraces echo_sanctum hall_of_kept_voices shurens_waystone", "coldhearth_waystation high_pass_road memorial_cairns", "court_of_brass_meridians desert_observatory sandbound_relic_vault", "wayhouse_splintered_paths shifting_dune_sea hybrid_relic_shrine", "vigil_of_stilled_hours sealed_throne_antechamber wardens_memory_deeps", "unfixed_expedition_camp veil_of_unseeing shifting_third_archive", "hall_of_unspent_futures third_archive_interior convergence_of_archivists", "threshold_between memory_of_the_summoning", "last_reliquary seam_of_reality throne_of_the_architects", "lanqiao_rebuilt_threshold ninefold_ferry_docks horizon_of_further_archives" }) do
+for i, l in ipairs({ "eastern_valley first_archive", "black_water_basin stilt_salvage_camp sunken_architect_city", "sunken_architect_city archivists_threshold", "lanqiao_river_town ninefold_ferry_docks", "heshan_gate_city contested_border_marches mortal_war_camp", "reliquary_terraces archive_outer_seals second_archive_interior archivists_threshold ironwood_siege_lines pilgrim_encampment", "monastery_of_nine_names forbidden_sutra_vault bell_terraces echo_sanctum hall_of_kept_voices shurens_waystone", "coldhearth_waystation high_pass_road memorial_cairns", "court_of_brass_meridians desert_observatory sandbound_relic_vault", "wayhouse_splintered_paths shifting_dune_sea hybrid_relic_shrine", "vigil_of_stilled_hours sealed_throne_antechamber wardens_memory_deeps", "unfixed_expedition_camp veil_of_unseeing shifting_third_archive", "hall_of_unspent_futures third_archive_interior convergence_of_archivists", "threshold_between memory_of_the_summoning", "last_reliquary seam_of_reality throne_of_the_architects", "lanqiao_rebuilt_threshold ninefold_ferry_docks horizon_of_further_archives" }) do
 	for w in l:gmatch("%S+") do GROUND[w] = GROUND[w] or {}; GROUND[w][i] = true end
 end
 function M.nextDoor(a, b) for i in pairs(GROUND[a] or {}) do if GROUND[b] and GROUND[b][i] then return true end end return false end
@@ -373,9 +373,11 @@ function M.bridge(G, fromStep, st, how, near)
 	local from, to = M.placeName(a), M.placeName(b)
 	local parts = {}
 	local ch = G.storyFlow and G.storyFlow.choices and G.storyFlow.choices[fromStep.id]
-	if near then          -- two rooms of the same place: no travelling
+	if near or how ~= "return" and how ~= "taken" and (a == "road" or from == "the road") then          -- two rooms of the same place: no travelling. And you can't walk out of a road by the road
 	elseif how == "return" then
 		table.insert(parts, turn(G, BACK, h // 3))          -- part 51: not the same sentence every time
+	elseif how == "taken" and st.arrival then          -- part 72: you've got where you were going. You're only standing in the door of it
+		return nil
 	elseif how == "taken" then
 		table.insert(parts, turn(G, TAKEN, h // 3))
 	elseif ch and type(ch.recap) == "string" and ch.recap:find("^You ") and #ch.recap < 220 then
