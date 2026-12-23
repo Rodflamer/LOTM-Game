@@ -313,17 +313,17 @@ He looks at his hand as if he wasn't sure that it was allowed to be there.
 
 He has, too. It's on his back. He has carried it for two hundred miles.]]
 
-B.arrival_scholar = [[She's talking before you've sat down.
+B.arrival_scholar = [[He's talking before you've sat down.
 
 "There's a room on the north side with no windows, isn't there? About so big. It's got a hum in it. Don't tell me. No, do."
 
 You say that there is. It's where Riv keeps the onions.
 
-"I knew it," says Scholar Yuen, and she sits down on a rock all of a sudden, and puts the back of her wrist against her eyes. There's a smear of ink there now to go with the others. "I've been on that hill for two years. I've done it all from outside. You can hear it, if you've got the right sort of bowls. I had it down as nine threads in the spring. And I counted, and there were only eight, and I thought, well, that's my whole life wrong. And then it was nine."
+"I knew it," says Scholar Yuen, and he sits down on a rock all of a sudden, and puts the back of his wrist against his eyes. There's a smear of ink there now to go with the others. "I've been on that hill for two years. I've done it all from outside. You can hear it, if you've got the right sort of bowls. I had it down as nine threads in the spring. And I counted, and there were only eight, and I thought, well, that's my whole life wrong. And then it was nine."
 
-She's got a bundle of paper as thick as your arm, tied up with what used to be a sash. She holds it out, and then she doesn't quite let go of it.
+He's got a bundle of paper as thick as your arm, tied up with what used to be a sash. He holds it out, and then he doesn't quite let go of it.
 
-"I want to come in," she says. "I'll work. I'll do two years for nothing, and you can have all of that. I want to write it down properly, and I want people to be able to read it. There's something odd about the seventh thread, and I'm nearly sure that you don't know." She hears herself. "I'm sorry," says Yuen. "I've mostly been talking to bowls."]]
+"I want to come in," he says. "I'll work. I'll do two years for nothing, and you can have all of that. I want to write it down properly, and I want people to be able to read it. There's something odd about the seventh thread, and I'm nearly sure that you don't know." He hears himself. "I'm sorry," says Yuen. "I've mostly been talking to bowls."]]
 
 B.hostile_sect_response = [[It's a very good letter. That's what's wrong with it. Nobody has crossed anything out.
 

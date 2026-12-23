@@ -1126,14 +1126,14 @@ S.arrival_hybrid = {
 S.arrival_scholar = {
 	id="arrival_scholar", title="The Formation Scholar",
 	location="eastern_valley",
-	desc="She wants to study the formation. This is both valuable and complicated.",
+	desc="He wants to study the formation. This is both valuable and complicated.",
 	logTitle="Scholar Yuen",
-	logText="'I have been mapping the palace formation's external Qi signature from two hundred kilometers for two years,' she says. 'My data shows a formation of extraordinary complexity. My models predicted a nine-thread configuration three months before you apparently activated one.'"..NL..NL.."She produces a sheaf of notes that is thicker than your forearm. 'I would like to study the internal formation structure. I would like access to whatever historical documentation you have. I would like to publish my findings through channels that can reach the cultivation scholarly community.'"..NL..NL.."'In exchange,' she says, 'I offer two years of full-time formation analysis, my existing two years of external data, and anything useful my research produces. I believe the formation is significantly more complex than even you understand. I believe I can find things in it that you would not.'",
+	logText="'I have been mapping the palace formation's external Qi signature from two hundred kilometers for two years,' he says. 'My data shows a formation of extraordinary complexity. My models predicted a nine-thread configuration three months before you apparently activated one.'"..NL..NL.."He produces a sheaf of notes that is thicker than your forearm. 'I would like to study the internal formation structure. I would like access to whatever historical documentation you have. I would like to publish my findings through channels that can reach the cultivation scholarly community.'"..NL..NL.."'In exchange,' he says, 'I offer two years of full-time formation analysis, my existing two years of external data, and anything useful my research produces. I believe the formation is significantly more complex than even you understand. I believe I can find things in it that you would not.'",
 	nextStep="new_arrivals",
 	loops={},
 	choices={
-		{title="Grant her access. Her work has value.",major=true,karma=5,leadsTo="new_arrivals",flag="arrival_yuen_granted"},
-		{title="Conditional access. She reports to you first.",karma=3,leadsTo="new_arrivals",flag="arrival_yuen_conditional"},
+		{title="Grant him access. His work has value.",major=true,karma=5,leadsTo="new_arrivals",flag="arrival_yuen_granted"},
+		{title="Conditional access. He reports to you first.",karma=3,leadsTo="new_arrivals",flag="arrival_yuen_conditional"},
 		{title="'The Warden decides.'",karma=8,leadsTo="new_arrivals",flag="arrival_yuen_warden_decides"},
 	}
 }

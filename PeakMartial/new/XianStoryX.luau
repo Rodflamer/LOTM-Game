@@ -478,11 +478,12 @@ local function go(S, id, why)
 	-- v26: the karma reset at the start of a life's opening chapter is gone. It often fired right after a breakthrough and wiped karma players had earned.
 	do local en = S.STEPS[id]; if en and en.ending then G.world = type(G.world) == "table" and G.world or {}; G.world.endings = G.world.endings or {}; if not G.world.endings[id] then G.world.endings[id] = os.time(); S.addLog("ENDING: " .. en.ending .. ". Every ending is a true one.") end end end          -- v20: endings are remembered
 	local st = S.STEPS[id]
-	G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.visited = G.storyFlow.visited or {}; G.storyFlow.visited[id] = true
+	G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.visited = G.storyFlow.visited or {}; local been = G.storyFlow.visited[id]; G.storyFlow.visited[id] = true
 	do          -- part 53: a chapter you read a moment ago is not read out in full again when you come back to it
 		local l = type(G.flags.lastIds) == "string" and string.split(G.flags.lastIds, "|") or {}
-		G.flags.again = (id ~= "gen_scene" and not st.ending and (not st.npc or st.act) and table.find(l, id)) and id or nil
-		if G.flags.again then G.flags.againN = (tonumber(G.flags.againN) or 0) + 1 end          -- part 61: the welcomes come round in turn
+		G.flags.again = (id ~= "gen_scene" and not st.ending and (not st.npc or st.act) and (table.find(l, id) or st.again and been)) and id or nil
+		if st.again and not been and type(G.flags.againAt) == "table" then G.flags.againAt[id] = nil end
+		if G.flags.again then G.flags.againN = (tonumber(G.flags.againN) or 0) + 1; X.cameBack(G, G.flags.again) end          -- part 61: the welcomes come round in turn
 		if st.gateAct then G.flags.gateN = (tonumber(G.flags.gateN) or 0) + 1 end
 		table.insert(l, id); while #l > 15 do table.remove(l, 1) end
 		G.flags.lastIds = table.concat(l, "|")
@@ -500,6 +501,16 @@ local AGAIN = { "You are back. Nothing here has moved without you.", "You know t
 	"The light has moved round. Nothing else has.", "Somebody has kept your place for you.", "You half hoped that it would have sorted itself out.", "So. Where were you?", "It's all still going on. You're only a little late.", "You find that you'd been thinking about it the whole time.", "It was easier to leave than it is to come back.",
 	"They look up when you come in, and go on.", "You stand where you stood before. There's nearly a mark.", "And here it is again, with its arms folded.", "You have had time to think. It hasn't helped as much as you'd like.", "Not much has changed. You have, a bit." }
 local WHITE = { "The white has not changed. It doesn't know how.", "Xian has not moved. Xian may not know that people do.", "You are still in the White Room, and it is still very white." }
+-- part 66: a place with its own words for coming back (st.again, from B._again in an XianBeats) says each of them once, in turn
+function X.cameBack(G, id)
+	local a = X.STEPS and X.STEPS[id]; if not (a and a.again) then return end
+	local at = type(G.flags.againAt) == "table" and G.flags.againAt or {}; at[id] = (tonumber(at[id]) or 0) + 1; G.flags.againAt = at
+end
+function X.backText(G, st, t)
+	local n = tonumber(G.flags.againN) or 0; local k = st.again and type(G.flags.againAt) == "table" and tonumber(G.flags.againAt[st.id])
+	if k then return st.again[k] or AGAIN[n % #AGAIN + 1] end
+	return X.short(t, st.id, n)
+end
 function X.short(t, id, n)
 	if #t < 420 then return t end
 	local ps = {}; for p in (t .. NL):gmatch("([^\n]+)\n") do if p:find("%S") then table.insert(ps, p) end end
@@ -546,7 +557,7 @@ function X.shape(G, st)
 end
 function X.text(G, st)
 	local t = st.logText or st.desc or ""
-	if G.flags and G.flags.again == st.id and type(t) == "string" then t = X.short(t, st.id, tonumber(G.flags.againN) or 0)          -- part 53
+	if G.flags and G.flags.again == st.id and type(t) == "string" then t = X.backText(G, st, t)          -- part 53
 	elseif st.fall and G.flags then local ok, r = pcall(function() return require(RS.XianProse).fall(G, st) end); if ok and type(r) == "string" then t = r end end
 	if st.gateAct and G.flags then local ok, r = pcall(function() return require(RS.XianGates).text(G, st, t) end); if ok and type(r) == "string" then t = r end end          -- part 61
 	if st.before then local ok, r = pcall(st.before, G); if ok and type(r) == "string" then t = r .. NL .. NL .. t end end          -- part 57: how you came to be here
@@ -1260,7 +1271,7 @@ function X.install(STEPS)
 	for _, m in ipairs(beats) do          -- v28 part 15: the story beats rewritten at novel length (XianBeats1, 2, ...: chapter id -> text)
 		if m:IsA("ModuleScript") and m.Name:match("^XianBeats%d+$") then
 			local okB, B = pcall(require, m)
-			if okB and type(B) == "table" then for id, t in pairs(B) do local s = STEPS[id]; if s and type(t) == "string" then s.logText = t; s.novel = true
+			if okB and type(B) == "table" then for id, l in pairs(type(B._again) == "table" and B._again or {}) do if STEPS[id] then STEPS[id].again = l end end; for id, t in pairs(B) do local s = STEPS[id]; if s and type(t) == "string" then s.logText = t; s.novel = true
 					if type(B._recaps) == "table" then for _, c in ipairs(s.choices or {}) do if type(c) == "table" and c.flag and B._recaps[c.flag] then c.recap = B._recaps[c.flag] end end end end end          -- part 65: and what each choice led to
 			else warn("XianStoryX: " .. m.Name .. ": " .. tostring(B)) end
 		end

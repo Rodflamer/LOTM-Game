@@ -22,6 +22,32 @@ Rules:
 
 ---
 
+## 2026-12-23  v28 part 66: Act 17 rewritten, and coming back to a place (place v921)
+
+### Added
+- Places can have their own words for when you come back (`B._again` in an XianBeats module, XianStoryX). Each line is said once, in turn. 14 places in Acts 16 and 17 have them.
+- 12 new ways to arrive in a town (XianScene). There were 5, and they came round too often.
+
+### Bugs
+- Coming back to a hub said its last paragraph over again: the queen's letter was still arriving after you had met her (XianStoryX).
+- Scholar Yuen was "she" on arrival and "he" in every later act. It is "he" everywhere now (XianBeats19, XianBeats20, XianStory2).
+- After starting a new life without leaving the game, filler lines from the old life could come up again (XianProse).
+
+### Polish
+- Act 17 rewritten, all 15 chapters and 27 choice results: Heshan Gate, Queen Sable and the four ways over the Glasswater (new XianBeats22). It says where Shan and Bai Feng go meanwhile, and Wei Lan is the same person you met at the palace.
+
+### Checked
+- All offline suites and dead_check pass. story_check has two new checks for coming back to a place.
+- Live on test saves with the bot: 34 short lives on human, demon, beast, no path and hard mode. Every Act 17 chapter and all four crossings were reached. The last 5 lives had 0 faults.
+- An earlier run found a crash in the new coming-back code. It was fixed before this save.
+- The bot jumped straight to Acts 16 and 17 with a made-up history for most of these.
+
+### Watch out
+- Acts 18 and later are still in the old, heavier style.
+- **New save flag: `againAt` (how often you have come back to a place). Old saves work without it.**
+
+---
+
 ## 2026-12-22  v28 part 65: further into the story, and Act 16 rewritten (place v917)
 
 ### Bugs

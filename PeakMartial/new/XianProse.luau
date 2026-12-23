@@ -547,6 +547,7 @@ local memo = {}          -- the same chapter reads the same every time it is dra
 function P.wrap(G, step, body)
 	if type(body) ~= "string" or #body >= 650 or not step or not step.arcTitle or step.people or step.braid or step.detour or step.badEnding or step.novel then return body end
 	local id = tostring(step.id or "")
+	if type(G.flags) == "table" and type(G.flags.proseRecent) ~= "string" then memo = {} end          -- part 66: a new life starts with nothing already said
 	local mk = id .. "|" .. #body .. "|" .. tostring(G.majorRealm or 0) .. tostring(G.path)          -- part 54: a new realm, a new line
 	if memo[mk] then return memo[mk] end
 	local h = hash(id)

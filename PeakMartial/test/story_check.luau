@@ -56,3 +56,9 @@ print("chapters", total, "| by act", table.concat(al, " "))
 local any = false
 for k, l in faults do any = true; table.sort(l); print(k .. ": " .. #l); for i = 1, math.min(#l, 25) do print("   " .. l[i]) end end
 print(any and "FAULTS" or "PASS")
+-- part 66: a place with its own words for coming back uses them, in turn, and never says the chapter over again
+do local n = 0; for id, s in STEPS do if type(s) == "table" and s.again then n += 1; local seen = {}; assert(s.id == id, id); for _, l in s.again do assert(type(l) == "string" and #l > 30 and not seen[l] and not (s.logText or ""):find(l, 1, true), id); seen[l] = true end end end; assert(n >= 13, "again " .. n); print("PASS 4 places with their own return", n) end
+do local G = { flags = { againN = 3 } }; X.STEPS = STEPS; local st = STEPS.a17_hub; local seen = {}          -- the lines come in turn, then a plain welcome, and a place without its own words is cut short as before
+	for i = 1, #st.again do X.cameBack(G, "a17_hub"); local t = X.backText(G, st, st.logText); assert(t == st.again[i], "turn " .. i); seen[t] = true end
+	X.cameBack(G, "a17_hub"); local t = X.backText(G, st, st.logText); assert(#t > 5 and not seen[t] and #t < 200, t)
+	X.cameBack(G, "a18_hub"); assert(#X.backText(G, STEPS.a18_hub, STEPS.a18_hub.logText) < #STEPS.a18_hub.logText); print("PASS 5 coming back") end

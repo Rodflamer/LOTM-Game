@@ -447,7 +447,7 @@ From the last ridge you can see the palace, and there's somebody sitting on the 
 
 B.new_arrivals = [[There are four of them, and they've made a sort of camp. They've been sharing a kettle, and it's plain that they don't agree about how long you ought to leave it.
 
-There's a sect master, who's far too old to have come so far, and got here first. There's a young man who once tried to walk two paths at the same time, and it broke him; and one morning a month ago he got up, and it hadn't. There's a scholar with ink up to both elbows. She's been drawing your palace for two years, from a hill, and she'd like very much to see if she got the back right.
+There's a sect master, who's far too old to have come so far, and got here first. There's a young man who once tried to walk two paths at the same time, and it broke him; and one morning a month ago he got up, and it hadn't. There's a scholar with ink up to both elbows. He's been drawing your palace for two years, from a hill, and he'd like very much to see if he got the back right.
 
 And there's one sitting a little way off from the others, who gets up when you look at them, and then seems to wish that they hadn't. You know them. The last time, there was a rug.
 
