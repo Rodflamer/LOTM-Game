@@ -396,7 +396,7 @@ local PATH = {
 	none = "There is something unfinished about you, as if the world keeps forgetting to fill you in. People forget your name and are embarrassed about it.",
 }
 function D.look(G)
-	local r = require(script.Parent:WaitForChild("XianCore")).storyRealm(G)
+	local r = require(script.Parent:WaitForChild("XianCore")).grown(G)
 	local line = REALM[1][2]
 	for _, x in ipairs(REALM) do if r >= x[1] then line = x[2] end end
 	local X = require(RS:WaitForChild("XianStoryX"))

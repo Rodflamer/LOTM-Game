@@ -44,7 +44,7 @@ M.LINKS = {
 	{ nil, "clan_legendary_sword", "Draw your clan's form, here, now", "The palace is waiting to be shown.", 2, "drew_clan_form", function(G) return rank(G, "clan") == 7 end, "council_assembly" },
 	{ nil, "clan_transcendent_echo", "Listen for the ancestors", "Your bloodline is louder in here.", 4, "heard_ancestors", function(G) return rank(G, "bloodline") >= 5 or rank(G, "clan") == 5 or rank(G, "clan") == 6 end, "council_assembly" },
 	{ nil, "mortal_world_ripple", "Feel outward, past the mountain", "The mortal world is noticing.", 4, "felt_the_ripple", nil, "seventh_cultivator" },
-	{ nil, "realm_gate_abyss_commune", "Speak to the Abyss directly", "You are strong enough now to have its attention.", 0, "spoke_to_abyss", function(G) return require(script.Parent:WaitForChild("XianCore")).storyRealm(G) >= 6 end, "realm_gate_abyss_commune_3" },
+	{ nil, "realm_gate_abyss_commune", "Speak to the Abyss directly", "You are strong enough now to have its attention.", 0, "spoke_to_abyss", function(G) return require(script.Parent:WaitForChild("XianCore")).grown(G) >= 6 end, "realm_gate_abyss_commune_3" },
 	{ nil, "warden_last_secret", "Ask the Warden what is left", "There is one thing. There always was.", 5, "asked_last_secret", nil, "warden_last_secret_3" },
 }
 -- v16 (2026-12-14): point choices at the new branches in XianStory134. { host step, choice flag, new target, new desc }

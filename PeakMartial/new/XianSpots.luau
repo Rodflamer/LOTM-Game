@@ -116,8 +116,8 @@ between = {
 }
 
 -- ═════════════════════════════════════ something to think about. { title, card, scene, fx, { two ways to end the thought } , when = function(G) }
-local function early(G) return require(script.Parent:WaitForChild("XianCore")).storyRealm(G) <= 1 end
-local function later(G) return require(script.Parent:WaitForChild("XianCore")).storyRealm(G) >= 2 end
+local function early(G) return require(script.Parent:WaitForChild("XianCore")).grown(G) <= 1 end
+local function later(G) return require(script.Parent:WaitForChild("XianCore")).grown(G) >= 2 end
 M.THINK = {
 	{ "Think about home", "Only for a minute. It's like pressing a bruise.", "You try to remember what was on the kitchen table. A cup. A bill, face down. The little plant that you were always about to water. It'll be dead by now, or else somebody has been in and is looking after it, and you can't decide which of those is the harder thing to think.", nil, {
 		{ "Decide that somebody is watering it", "You can't know. So you may as well choose.", "You give them a face, and a jug. They're humming. It isn't true, and it isn't quite a lie. You notice that you can breathe all the way down again.", { hp = 1, insight = 2 } },

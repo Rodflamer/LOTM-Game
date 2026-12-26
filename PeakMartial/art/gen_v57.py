@@ -68,7 +68,9 @@ FALL = {
 }
 for k, t in FALL.items(): jobs['out\\drop\\%s.png' % k] = t + ' ' + DROP
 for k, v in c.items():
-    if re.match(r'op_land_', k): jobs['out\\drop\\%s.png' % k] = 'The last second of the fall and the landing. %s: %s ' % (v.get('t') or k, (v.get('txt') or '')[:380]) + DROP
+    b = re.match(r'op_land_(dr|ph|tg|fo)$', k)          # part 81: falling, and turning into something small
+    if b: jobs['out\\drop\\%s.png' % k] = 'The last second of a long fall. %s: %s ' % (v.get('t') or k, (v.get('txt') or '')[-420:]) + DROP.replace('an adult from the MODERN world: grey hoodie, jeans, socks', {'dr': 'already a very small, thin, blue eastern water dragon with whiskers', 'ph': 'already a small round ember bird with red-gold feathers', 'tg': 'already a white tiger cub with dark stripes', 'fo': 'already a young red fox with a bushy tail'}[b.group(1)] + ', with no human body left')
+    elif re.match(r'op_land_', k): jobs['out\\drop\\%s.png' % k] = 'The last second of the fall and the landing. %s: %s ' % (v.get('t') or k, (v.get('txt') or '')[:380]) + DROP
 # part 58: the Lantern Market (XianMarket). tab_market is the page's backdrop; the rest are one painting per stall and game.
 MARKET = ('STYLE (strict): painted wuxia/xianxia scenery in ink wash with soft colour, 16:9 landscape, dark as a game screen: deep indigo and near-black, jade-green lantern light as the brightest thing, strong vignette, thin mist. Keep the left third calm and dark (menu text sits there). '
           'A cheerful night fair of skill and wit. NO coins, money, chips, betting, dice cups, cards or gambling of any kind; no smoking, pipes, alcohol, nudity or gore. No text, letters, numbers, logos, watermarks or UI, and nothing from an existing game, film, anime or book.')

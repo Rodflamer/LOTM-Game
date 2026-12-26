@@ -5,7 +5,7 @@
 local RS = game:GetService("ReplicatedStorage")
 local M = { END = {} }
 local NL = "\n"
-for _, n in ipairs({ "XianEndsA", "XianEndsA2", "XianEndsB", "XianEndsC", "XianEndsC2" }) do
+for _, n in ipairs({ "XianEndsA", "XianEndsA2", "XianEndsB", "XianEndsC", "XianEndsC2", "XianEndsK" }) do
 	local ok, t = pcall(function() return require(RS:WaitForChild(n, 10)) end)
 	if ok and type(t) == "table" then for id, e in pairs(t) do if id == "DECIDE" then M.DECIDE = e else M.END[id] = e end end else warn("XianEnds, " .. n .. ": " .. tostring(t)) end
 end
@@ -16,7 +16,7 @@ function M.holds(G, cond)
 	local v = G.storyFlow and G.storyFlow.visited or {}
 	local r
 	if cond:sub(1, 2) == "v:" then r = v[cond:sub(3)] and true or false
-	elseif cond:sub(1, 2) == "r:" then r = require(script.Parent:WaitForChild("XianCore")).storyRealm(G) >= (tonumber(cond:sub(3)) or 99)
+	elseif cond:sub(1, 2) == "r:" then r = require(script.Parent:WaitForChild("XianCore")).grown(G) >= (tonumber(cond:sub(3)) or 99)
 	elseif cond == "good" then r = (tonumber(G.karma) or 0) >= 60
 	elseif cond == "bad" then r = (tonumber(G.karma) or 0) <= -60
 	else r = (G.flags or {})[cond] and true or false end

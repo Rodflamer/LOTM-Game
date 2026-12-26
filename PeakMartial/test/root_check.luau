@@ -12,7 +12,7 @@ local BAN = { "wine", "beer", "drunk", "gambl", "wager", "bets", "execut", "hang
 local seen, words, n = {}, 0, 0
 local function chk(w, t)
 	words += select(2, t:gsub("%S+", ""))
-	if #t > 60 and seen[t] and not w:find("_wolf") and not w:find("^elm_%a+_%a+ /") then no(w .. " said twice: " .. t:sub(1, 50)) end; seen[t] = true
+	if #t > 60 and seen[t] and not w:find("_wolf") and not w:find("_kin") and not w:find("^elm_%a+_%a+ /") then no(w .. " said twice: " .. t:sub(1, 50)) end; seen[t] = true
 	if t:find("[\128-\255]") then no(w .. " not ascii") end
 	if select(2, t:gsub('"', "")) % 2 ~= 0 then no(w .. " odd quotes: " .. t:sub(1, 60)) end
 	if t:find("%*") or t:find("  ") then no(w .. " stars or double space") end
@@ -51,14 +51,14 @@ local function road(path, start, more, pick, hops)
 			if r and S[r].route then R.enter(G, r); r = S[r].route(G); table.insert(out, r); r = nil end
 			if not r then local b = R.on(G, s, S[to]); if b and b:find("{", 1, true) then no("unfilled " .. b) end end
 		end
-		G.flags.storyStep = to; from = to; if path == "beast" and not to:match("^bt_") and not to:match("^fd_") and not to:match("^way_") then G.flags.btShape = G.flags.btShape or to end; G.flags.lifeN = (G.flags.lifeN or 0) + 1
+		G.flags.storyStep = to; from = to; if path == "beast" and not to:match("^bt_") and not to:match("^[dptf][rhgo]_") and not to:match("^op_") and not to:match("^fd_") and not to:match("^way_") then G.flags.btShape = G.flags.btShape or to end; G.flags.lifeN = (G.flags.lifeN or 0) + 1
 	end
 	if not G.flags.weapon then no(start .. " never got a weapon") end
 	if not G.flags.cult then no(start .. " never learned") end
 	print(start, pick, G.flags.weapon, G.flags.cult, G.flags.sect or "-", G.flags.elementKnown and G.flags.element or "?", table.concat(out, " "))
 	return G
 end
-for _, o in { { "human", "hm_wake" }, { "demon", "dm_wake" }, { "beast", "bt_wake" }, { "hybrid", "hy_wake" }, { "none", "nn_wake", { noPath = true } }, { "array", "ar_wake" }, { "weaver", "wv_wake" }, { "human", "hm_wake", { hard = true } } } do
+for _, o in { { "human", "hm_wake" }, { "demon", "dm_wake" }, { "beast", "bt_wake" }, { "beast", "dr_wake", { kin = "dr" } }, { "beast", "ph_wake", { kin = "ph" } }, { "beast", "tg_wake", { kin = "tg" } }, { "beast", "fo_wake", { kin = "fo" } }, { "hybrid", "hy_wake" }, { "none", "nn_wake", { noPath = true } }, { "array", "ar_wake" }, { "weaver", "wv_wake" }, { "human", "hm_wake", { hard = true } } } do
 	if not S[o[2]] then no("no " .. o[2]) else for p = 1, 4 do road(o[1], o[2], o[3], p, 60) end end
 end
 local h = 0; for id in S do if id:match("^hz_.*_wake$") and h < 4 then h += 1; road("hybrid", id, nil, h, 60) end end

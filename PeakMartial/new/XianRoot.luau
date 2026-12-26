@@ -224,7 +224,9 @@ local function page(STEPS, id, title, loc, text, ch, more)
 	return s
 end
 local function pick(title, card, told, to, op) return { title = title, desc = card, recap = told, rulesDesc = true, told = true, leadsTo = to, karma = 0, root = op } end
+local function kin() return require(RS:WaitForChild("XianKin", 10)) end
 function R.install(STEPS)
+	for k, v in pairs(kin().K) do R.ARM[k] = { v.arm[1], v.arm[2], v.arm[3], v.arm[4], v.arm[5], v.arm[6], v.arm[7] }; local l = v.learn; for _, c in ipairs(l[4]) do if c[4] == "GO" then c[4] = STONE end end; R.LEARN[k] = l end          -- part 81
 	local n = 0
 	for k, a in pairs(R.ARM) do
 		local ch = {}; for i, w in ipairs(R.PICK) do ch[i] = pick(w[1], a[3 + i][1], a[3 + i][2], "__return", { arm = w[2] }) end
@@ -243,9 +245,10 @@ function R.install(STEPS)
 		page(STEPS, "elm_" .. e .. "_" .. who, s[1], who == "crowd" and "waystation_inn" or "roadside_camp", s[2][i], ch); n += 1
 	end end
 	for e, t in pairs(R.WOLF) do local ch = {}; for j, c in ipairs(R.WOLFDO) do ch[j] = pick(c[1], "", c[2], "__return") end; page(STEPS, "elm_" .. e .. "_wolf", R.SHOW[e][1], "grey_moon_forest", t, ch); n += 1 end
+	for e, t in pairs(kin().ELM) do local ch = {}; for j, c in ipairs(kin().DO) do ch[j] = pick(c[1], "", c[2], "__return") end; page(STEPS, "elm_" .. e .. "_kin", R.SHOW[e][1], "dry_river_village", t, ch); n += 1 end          -- part 81
 	page(STEPS, STONE, "What You Are", "roadside_camp", "", {}, { route = function(G)
 		local f = F(G); local wolf = G.path == "beast" and not f.btShape
-		local id = "elm_" .. R.element(G) .. "_" .. (wolf and "wolf" or f.elementBy == "alone" and "alone" or "crowd")
+		local id = "elm_" .. R.element(G) .. "_" .. (wolf and (kin().of(G) and "kin" or "wolf") or f.elementBy == "alone" and "alone" or "crowd")
 		local at = STEPS[f.storyStep or ""]; if at and at.root and STEPS[id] then STEPS[id].location = at.location end          -- it happens where you are
 		return id
 	end })
@@ -263,6 +266,7 @@ local function armKind(G, id, a, b)
 	local f, from, l = F(G), tostring(a.id), a.location
 	if from:match("^hz_") or from:match("^fd_hz") then return "hz" end
 	if WAIT[id] then return nil end
+	if kin().of(G) and kin().id(id) then return kin().root(G, a, b) end          -- part 81: each of them has a page of its own, at home
 	if has(l, "border_fort") then return (from == "hy_break" or not has(b.location, "border_fort")) and "hy" or nil end          -- there's nothing to choose from in a cage
 	if G.path == "beast" and has(l, "grey_moon") then return not tostring(id):match("^fd_") and "bt" or nil end          -- learn to walk first
 	if (tonumber(f.lifeN) or 0) >= 12 then return "late" end
@@ -290,6 +294,7 @@ function R.due(G, asked, id, STEPS, fromId)
 	if not f.cult then
 		local s = SLOT[id]
 		if s and not f["lrn_" .. s] and since("armAt") >= 1 and (s == "wv" or has(a.location, HOME[s]) or has(a.location, "guild")) and (s ~= "bt" or G.path == "beast") then return "lrn_" .. s end
+		local kn = kin().root(G, a, b); if kn and not f["lrn_" .. kn] and since("armAt") >= 1 then return "lrn_" .. kn end          -- part 81
 		if war or G.path == "beast" and not f.btShape then return nil end          -- nobody serves a wolf noodles
 		if not (open and since("askAt") >= (f.askAt and 4 or 3) or moving and not a.way and since("askAt") >= 9) then return nil end
 		if f.hard and not f.lrn_hard then return "lrn_hard" end

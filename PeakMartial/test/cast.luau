@@ -11,7 +11,7 @@ local tot, by, all, chars = {}, {}, 0, 0
 local function has(t, n) for _, w in W[n] do if t:find("%f[%w]" .. w .. "%f[%W]") then return true end end end
 local perAct, main3 = {}, 0
 for id, s in S do local t = type(s.logText) == "string" and s.logText or ""; if t ~= "" then all += 1; local full = t; for _, c in s.choices or {} do full ..= "\n" .. tostring(c.title) .. "\n" .. tostring(c.recap or c.desc) end
-	local a = id:match("^a(%d+)_") or id:match("^bt_") and "beast" or id:match("^hz_") and "hybrid" or id:match("^nt_") and "night" or id:match("^cx") and "cross" or id:match("^hard_") and "hard" or s.act and ("act" .. tostring(s.act)) or s.arcTitle and "arcs" or "other"
+	local a = id:match("^a(%d+)_") or (id:match("^bt_") or id:match("^dr_") or id:match("^ph_") or id:match("^tg_") or id:match("^fo_")) and "beast" or id:match("^hz_") and "hybrid" or id:match("^nt_") and "night" or id:match("^cx") and "cross" or id:match("^hard_") and "hard" or s.act and ("act" .. tostring(s.act)) or s.arcTitle and "arcs" or "other"
 	perAct[a] = perAct[a] or { 0, 0, 0 }; perAct[a][1] += 1
 	local m = false
 	for n in W do if has(full, n) then tot[n] = (tot[n] or 0) + 1; if n == "Shan" or n == "Riv" or n == "Bai" then m = true end end end

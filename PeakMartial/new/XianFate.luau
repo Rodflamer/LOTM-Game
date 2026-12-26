@@ -290,7 +290,7 @@ local function installCameos(STEPS, A)
 				local n = G.npcs and G.npcs[id]
 				if not n or n.dead or not n.met then return false end
 				if not (TURNED[n.set or ""] or (n.stage or 1) >= 99) then return false end
-				return require(RS.XianCore).storyRealm(G) >= 2 and math.random() < 0.2          -- rare
+				return require(RS.XianCore).grown(G) >= 2 and math.random() < 0.2          -- rare
 			end,
 			nodes = { { "1", cm[2], cm[4], choices = ch } } })
 	end
@@ -304,8 +304,8 @@ end
 local function installDragon(STEPS, A)
 	local aid = "fx_dragon"
 	build(STEPS, A, { id = aid, title = "The Dragon Graveyard", loc = "ruin", prio = 5,
-		test = function(G) return require(RS.XianCore).storyRealm(G) >= 3 and not (G.flags and G.flags.con_dragon_bone) end,
-		need = function(G) return require(RS.XianCore).storyRealm(G) >= 3 and not (G.flags and G.flags.con_dragon_bone) end,
+		test = function(G) return require(RS.XianCore).grown(G) >= 3 and not (G.flags and G.flags.con_dragon_bone) end,
+		need = function(G) return require(RS.XianCore).grown(G) >= 3 and not (G.flags and G.flags.con_dragon_bone) end,
 		nodes = {
 			{ "1", "The Graveyard Opens", [[Once a century the sky over the northern wastes tears like wet paper, and behind it is a valley of bones.
 

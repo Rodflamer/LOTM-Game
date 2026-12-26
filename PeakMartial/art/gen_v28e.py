@@ -17,7 +17,7 @@ def rank(k):          # v28 part 29: everything before the game is installed fir
     if re.match(r'(pp|nm|rm|hv|tr)_', k): return (5, 0)          # recurring people, nemeses, romance, heavens, wounds: last
     return (4, 0)
 # v28 part 36: every painting must pass Roblox image moderation (reviewed 2026-12-19: 5 of 933 pulled)
-SAFE = 'ROBLOX-SAFE (strict): blood is allowed but ALWAYS BLACK like spilled ink, never red (cuts, black spatter, a wound bleeding black); any scene with danger enough to shed blood is painted gloomy: heavy dark sky, cold desaturated light, deep shadows. No gore (no exposed flesh or bone, severed limbs, mutilation, piles of corpses), no hanged or hanging bodies, executions or torture shown, no smoking, cigarettes, pipes or tobacco, no gambling (dice, dice cups, cards, coins on tables, gaming tables, fortune wheels), no drugs, alcohol, nudity or sexual content.'
+SAFE = 'ROBLOX-SAFE (strict, for all ages; a painting was pulled and the account warned on 2026-12-26): NO blood of any colour, NO wounds, cuts or injuries, NO dead or dying people or animals, NO bodies lying on the ground, NO corpses or bones of people, NO weapon or claw touching anybody, NO attack landing. If the text has a fight or a death in it, paint the calm moment BEFORE it, or the place and the weather, or an empty thing left behind (a cloak, a lamp, tracks in snow): tension shown by posture and light, never by harm. No hanged or hanging figures, executions, torture, chains on people, no smoking, pipes or tobacco, no gambling (dice, dice cups, cards, coins on tables, gaming tables, fortune wheels), no drugs, alcohol, nudity or sexual content. Everyone fully clothed. Original designs only: nothing from an existing game, film, anime or book.'
 SAFER = {          # chapters whose first painting broke the rule: the scene to paint instead
     'demon_market_path': 'The Underground Market (in demon market). A cave market lit by red torches that give no heat; stalls covered with draped cloth, sealed jars and lidded crates; hooded sellers watch from the shadows as you walk down worn stone steps into it. Show the key action of this moment like a single comic-book panel, readable at a glance, without any text or speech bubbles.',
     'hz_architect_demon_human_end_pow': 'Order, at Any Price (in iron foundry city). Seen from behind, you sit at a desk in a high control room and sign an order by lamplight; through the great window, an iron foundry city at dawn, cranes and furnaces, ten thousand workers standing in perfect rows. Cold, perfect, oppressive. Show the key action of this moment like a single comic-book panel, readable at a glance, without any text or speech bubbles.',
@@ -29,10 +29,15 @@ SCRUB = [          # v28 part 36: Roblox warned about smoking and gambling; scru
     (r'smoking and playing dice', 'talking quietly'), (r'(gambling|gaming) (den|hall|house)', 'teahouse'), (r'gambling table|green table|gaming table', 'tea table'),
     (r'\b(gambl\w*|dice cups?|dice|wagers?|betting|bets)\b', 'luck'), (r'full of smoke', 'full of lamplight'), (r'\b(smoking|tobacco|opium)\b', ''),
     (r'\bGilded Den\b', 'Gilded Teahouse'),
+    # part 81: no blood, wounds or bodies reach the painter at all
+    (r'\bblood(ied|y|stained|-stained)?\b(?! ?line)', 'red light'), (r'\b(corpses?|dead (body|bodies|man|men|woman|women|wolf))\b', 'fallen cloaks'), (r'\b(opens? (his|her|your|its) (throat|shoulder)[^.]*)', 'stands very still'),
+    (r'\b(gore|guts|entrails|severed|beheaded|decapitat\w*|slaughter\w*|butcher\w*)\b', 'ruin'), (r'\b(stab\w*|slash(es|ed|ing)?|bleed\w*|bled)\b', 'falters'),
 ]
 # part 79: in these the reader is a wolf, and the painter had drawn a person. REDO: painted again, first in the list, though the game already has a painting
 MAN = {'bt_bridge', 'bt_council', 'bt_end_moon', 'bt_end_truce', 'bt_p_moon'}          # full-moon nights, on two legs
-REDO = {'elm_water_wolf', 'elm_earth_wolf', 'bt_alpha', 'bt_lore', 'bt_nets', 'bt_p_pack', 'bt_end_king'}
+REDO = set()          # empty again: the seven wolf scenes went in at part 81
+KIN = { 'dr': 'a very small, thin, blue water DRAGON of the eastern kind, about as long as a skipping rope, with four little feet and two whiskers', 'ph': 'a small round ember BIRD with glowing red-gold feathers, no bigger than a hen',
+    'tg': 'a young WHITE TIGER cub with dark stripes', 'fo': 'a young red FOX with a bushy tail' }
 def wolf(k): return (k in ('arm_bt', 'lrn_bt') or k.startswith('bt_') and not k.startswith('bt_p_moon') or k.startswith('elm_') and k.endswith('_wolf')) and k not in MAN
 # part 77: the pages a player reaches first are painted first (steps from the beginning, by the choices in storymap.json); the generated side stories (dp_) come last
 from collections import deque
@@ -54,6 +59,8 @@ for k in sorted(c, key=order):
     where = (v.get('loc') or '').replace('_', ' ')
     scene = '%s%s. %s' % (t, (' (in ' + where + ')') if where else '', (v.get('txt') or '')[:900])
     scene += ' Paint exactly this moment: the people, place, time of day and objects the text names, and nothing it does not. Its own composition and camera angle, unlike any other picture of the same place. Show the key action like a single comic-book panel, readable at a glance, without any text or speech bubbles.'
+    kin = next((v for x, v in KIN.items() if k.startswith(x + '_') or k in ('arm_' + x, 'lrn_' + x)), None)          # part 81: the other beasts
+    if kin: scene += ' IMPORTANT: "you" in this text is ' + kin + ', never a person: show the reader as that animal, or look out through its eyes. No human figure stands for the reader.'
     if wolf(k): scene += ' IMPORTANT: "you" in this text is a young grey WOLF on four paws, never a person: show the reader as that wolf, or look out through its eyes. No human figure stands for the reader.'
     scene = SAFER.get(k, scene)
     for a, b in SCRUB: scene = re.sub(a, b, scene, flags=re.I)

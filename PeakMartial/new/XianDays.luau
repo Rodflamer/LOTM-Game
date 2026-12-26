@@ -200,7 +200,7 @@ function M.due(G, id, STEPS, fromId, ret)          -- ret: on the way back from 
 	local far = act(a, fromId) ~= act(b, id)          -- the way to a new act is the longest there is: a crossroads or a hub may start it
 	if not ret and far and not ((tonumber(act(b, id)) or 0) >= 16) then return nil end
 	if not ret and not far and (tonumber(act(a, fromId)) or 0) >= 16 then return nil end          -- inside one act the places are next door to each other
-	for _, l in ipairs(ret and { tostring(id) } or { tostring(id), tostring(fromId) }) do if l:match("^[nhbdaw][nmtyrvz]_") then return nil end end          -- the first stories have their first days instead
+	for _, l in ipairs(ret and { tostring(id) } or { tostring(id), tostring(fromId) }) do if l:match("^[nhbdaw][nmtyrvz]_") or l:match("^ph_") or l:match("^tg_") or l:match("^fo_") then return nil end end          -- the first stories have their first days instead
 	for _, s in ipairs(ret and { b } or { a, b }) do if s.opening or s.way or s.ending or s.arcTitle or (not (far and s == a) and (s.crossroads or s.isHub)) or s.npc or s.life or s.skipDetour or s.arrival or s.returning or s.wound or s.gateAct or s.isVariantNode or s.badEnding then return nil end end
 	if G.flags.arcReturn or tostring(id):match("^hard_") or tostring(id):match("^wl_") or id == "gen_scene" or fromId == "gen_scene" then return nil end
 	local la, lb = a.location, b.location

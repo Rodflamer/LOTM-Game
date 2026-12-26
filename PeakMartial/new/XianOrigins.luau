@@ -185,7 +185,7 @@ demon = {
 },
 beast = {
 	{ "bt_wake", "The Den Under Silverpine", "grey_moon_forest",
-		"You wake in a den that smells of blood, milk and pine. You are small and furred and you have four legs, and every one of them feels wrong. Your mind is a person's mind. Your body is a spirit wolf cub's, silver-grey, with a mark like a crescent moon on your brow that makes the other cubs keep their distance.\n\nThe pack mother, a huge grey she-wolf called Ash-Eye, noses you over and growls a word you somehow understand: 'Moonborn.' The whole den goes quiet.",
+		"You wake in a den that smells of fur, milk and pine. You are small and furred and you have four legs, and every one of them feels wrong. Your mind is a person's mind. Your body is a spirit wolf cub's, silver-grey, with a mark like a crescent moon on your brow that makes the other cubs keep their distance.\n\nThe pack mother, a huge grey she-wolf called Ash-Eye, noses you over and growls a word you somehow understand: 'Moonborn.' The whole den goes quiet.",
 		{ c("Fight the biggest cub", "Learn the shape of this body by using it.", "bt_rank", -4, "o_bt_fought"),
 			c("Stay close to Ash-Eye and learn", "Watch how the pack lives before you try to live in it.", "bt_lore", 3, "o_bt_learn"),
 			c("Slip out of the den alone", "Wolf or not, you were not made to be anyone's cub.", "bt_lone", 0, "o_bt_lone") } },
@@ -211,7 +211,7 @@ beast = {
 			c("Walk into Ironveil on two legs and free them by cunning", "One night as a person. Use it.", "ironveil_arrive", 2, "o_bt_follow"),
 			c("Go to the hunters and bargain", "They want money. You know where the spirit herbs grow.", "bt_bridge", 6, "o_bt_bargain") } },
 	{ "bt_alpha", "The Grey King Falls", "grey_moon_forest",
-		"Iron-Tooth fights like a winter: slowly, then all at once. He opens your shoulder to the bone. You open his throat. The pack watches in silence while the old king dies, and then, one by one, they roll onto their backs.\n\nThe moon on your brow burns, and for the first time you hear them all: the bears in the high ridges, the river serpents, the old owls. Every great beast in the forest is listening to you.",
+		"Iron-Tooth fights like a winter: slowly, then all at once. He puts you down nine times, and you get up nine times, and the tenth time he's the one who stays down. You wait. The old king lays his head on his paws. Then he walks out through the ring, up to the high ridges, and one by one the pack roll onto their backs.\n\nThe moon on your brow burns, and for the first time you hear them all: the bears in the high ridges, the river serpents, the old owls. Every great beast in the forest is listening to you.",
 		{ c("Call every beast in the forest to war", "The song wanted a king. Give it one.", "bt_war", -15, "o_bt_war_call", true),
 			c("Call a council of the great beasts", "Kings that listen last longer.", "bt_council", 4, "o_bt_council"),
 			c("Raise Iron-Tooth's pups as your own", "Rule gently. Start at home.", "bt_council", 6, "o_bt_gentle") } },

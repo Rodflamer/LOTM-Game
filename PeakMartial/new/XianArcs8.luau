@@ -201,7 +201,7 @@ arc { id = "cs_lian", title = "The Sword in the Snow", loc = "ninth_stair_peak",
 -- ══════════════════════════════════════════════ BAI QINGYU, the ferryman of the Ninefold River
 arc { id = "cs_qing", title = "The Ferryman Who Drowned", loc = "ninefold_ferry_docks", nodes = {
 	{ "start", "The Ferryman Who Drowned", "", desc = "A ferryman who drowned three hundred years ago and never got off the river.",
-		route = function(G) if dead(G, "qing") then return nil end; if G.path == "beast" then return "cs_qing_drowning" end; return "cs_qing_ferry" end },
+		route = function(G) if dead(G, "qing") then return nil end; if G.path == "beast" and not require(game:GetService("ReplicatedStorage"):WaitForChild("XianKin")).of(G) then return "cs_qing_drowning" end; return "cs_qing_ferry" end },
 	{ "ferry", "A Story for a Fare", "The ferry across the Ninefold River costs one story. The ferryman is young, pale, with wet hair that never dries, and he poles the boat without ever looking at the water.\n\n'Bai Qingyu,' he says. 'Tell me something true, and I'll take you across. Tell me a lie, and I'll take you across anyway, but I'll know.'",
 		choices = {
 			{ "Tell him the truest thing you know", "Where you came from. What you lost.", 4, "river", { flag = "cs_qing_friend", recap = "You paid the ferryman Bai Qingyu with the truest story you know." } },

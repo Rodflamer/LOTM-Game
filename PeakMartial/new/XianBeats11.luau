@@ -115,9 +115,11 @@ In one season you are no longer a cub. In two, you are the third wolf in the pac
 The first wolf is Iron-Tooth, Ash-Eye's mate. A scarred grey king, huge, with one torn ear and eyes like old ice. He has started watching you. More precisely, he has started watching the silver moon-mark on your brow, the way old kings watch their sons.]]
 B.bt_alpha = [[Iron-Tooth fights like a winter: slowly, then all at once.
 
-It happens in the clearing at moonrise, with the whole pack in a ring. He opens your shoulder to the bone in the first exchange, and you go down in the snow, and you think, clearly, that you are going to die. Then you are up again. And you open his throat.
+It happens in the clearing at moonrise, with the whole pack in a ring. He knocks you flat in the first exchange, and he does it again in the second. You lie there with your mouth full of snow, and you think, clearly, that you have made a mistake. Then you are up again. You go on getting up. It's the ninth time, or the tenth, when you see that he's breathing hard, and that you aren't.
 
-The pack watches in silence while the old king dies. Ash-Eye does not look away.
+So you don't go for him. You stand over him, and you wait. And the old king looks at you for a long moment, and puts his head down on his paws.
+
+Nobody makes a sound. Iron-Tooth gets up. He shakes the snow off, and he walks out through the ring, not fast, up toward the high ridges where the old wolves go to be let alone. Ash-Eye watches him until he's among the trees.
 
 Then, one by one, they roll onto their backs in the snow.
 

@@ -49,7 +49,7 @@ arc { id = "cs_yue", title = "The Runaway Princess", loc = "refugee_road", nodes
 		route = function(G)
 			if dead(G, "yue") then return "cs_yue_ghost" end
 			local p = G.path
-			if p == "demon" then return "cs_yue_purge" elseif p == "human" then return "cs_yue_guest" elseif p == "hybrid" then return "cs_yue_cages" elseif p == "beast" then return "cs_yue_rumour" end
+			if p == "demon" then return "cs_yue_purge" elseif p == "human" then return "cs_yue_guest" elseif p == "hybrid" then return "cs_yue_cages" elseif p == "beast" and not require(game:GetService("ReplicatedStorage"):WaitForChild("XianKin")).of(G) then return "cs_yue_rumour" end
 			return "cs_yue_rescue"
 		end },
 	{ "rescue", "The Girl in the Ditch", "The refugee road is used to screaming, so nobody turns when it starts. You do.\n\nThree men in plain grey coats have a girl pinned in the ditch. She is dressed like everyone else on this road, in mud and rags, but she fights like someone who was taught to, and the men are not bandits. Bandits don't carry matching knives. Bandits don't say 'Your Highness' as they raise them.\n\nShe sees you over their shoulders. She doesn't beg. She just looks at you, the way a drowning person looks at the only rope in the river, and waits to see what kind of person you are.",
@@ -266,7 +266,7 @@ arc { id = "cs_kang", title = "The Hunter's Bargain", loc = "deep_wild_forest", 
 	{ "start", "The Hunter's Bargain", "", desc = "An old hunter who has killed one of everything, and wants one more.",
 		route = function(G)
 			if dead(G, "kang") then return nil end
-			if G.path == "beast" then return "cs_kang_prey" elseif G.path == "hybrid" then return "cs_kang_jailer" end
+			if G.path == "beast" and not require(game:GetService("ReplicatedStorage"):WaitForChild("XianKin")).of(G) then return "cs_kang_prey" elseif G.path == "hybrid" then return "cs_kang_jailer" end
 			return "cs_kang_mentor"
 		end },
 	{ "prey", "Iron Teeth in the Grass", "The trap closes on your leg with a sound like a bell, and the old hunter steps out of the trees as if he'd been waiting all morning. He probably has.\n\n'Moon-marked,' says Hunter Kang, crouching to look at your fur. 'I've killed one of everything in this forest. Never one of you.' He doesn't raise his spear. Not yet. 'They say your kind can talk. If you can, now's the time.'",

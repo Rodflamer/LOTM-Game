@@ -60,13 +60,20 @@ function Core.alignName(rank) for _, a in ipairs(Core.ALIGN) do if a.rank == ran
 -- lived through (flags.lifeN), and never less than the act you have reached. Used for pacing side stories and for what the text says of you.
 local LIVED = { 8, 18, 30, 45, 60, 78, 96, 116, 138, 162, 188, 216 }
 local ACT = { [16] = 2, [18] = 3, [20] = 4, [22] = 5, [24] = 6, [26] = 7, [28] = 8, [30] = 9, [32] = 10 }
-function Core.storyRealm(G)
+local function far(G, pace)
 	local f = type(G) == "table" and type(G.flags) == "table" and G.flags or {}
-	local n, r = tonumber(f.lifeN) or 0, 0
+	local n, r = (tonumber(f.lifeN) or 0) * pace, 0
 	if f.armAt and not f.cult then return 0 end          -- part 77: nobody has shown you how to breathe yet
 	for i, at in ipairs(LIVED) do if n >= at then r = i end end
 	local v = type(G) == "table" and type(G.storyFlow) == "table" and G.storyFlow.visited
 	if type(v) == "table" then for act, least in pairs(ACT) do if least > r and v["a" .. act .. "_entry"] then r = least end end end
 	return r
+end
+function Core.storyRealm(G) return far(G, 1) end          -- the plain count. XianDuel asks this one: what you were born as doesn't change a fight
+-- part 81: the same, for a beast that was born further along and grows faster (XianKin: head, pace). Everything the story tells and opens asks this one
+function Core.grown(G)
+	if type(G) ~= "table" or G.path ~= "beast" then return far(G, 1) end
+	local k = require(script.Parent:WaitForChild("XianKin")).stats(G); local f = type(G.flags) == "table" and G.flags or {}
+	return math.min(#LIVED, far(G, k.pace) + (f.armAt and not f.cult and 0 or k.head))
 end
 return Core

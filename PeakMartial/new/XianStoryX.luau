@@ -77,7 +77,7 @@ local function as(G, strong)          -- G as a gate sees it: never too weak, an
 			bloodline = { name = "Primordial Dragon", rarity = "Divine" }, clan = { name = "Celestial Emperor Clan", rarity = "Divine", tier = 9 }, weapon = { name = "your weapon", rarity = "Divine", mastery = 1e6 },
 			body = { strength = 1e6, agility = 1e6, endurance = 1e6, perception = 1e6, spiritRes = 1e6, qiAffinity = 1e6 }, abode = { level = 10 }, hybridLevel = 100 }
 		p[k] = setmetatable({}, { __index = function(_, key)
-			if key == "majorRealm" then return strong and 30 or core().storyRealm(G) end
+			if key == "majorRealm" then return strong and 30 or core().grown(G) end
 			if strong then local v = own[key]; if v ~= nil then return v end end
 			return G[key]
 		end, __newindex = G })
@@ -261,9 +261,9 @@ function X.nextArc(G, targetId)
 	if X.midAct(targetId) or X.here(cur, tg) then return nil end
 	G.arcClock = (G.arcClock or 0) + 1
 	if G.arcClock < 5 or (G.flags.cutN or 9) < X.CUT then return nil end                       -- part 54: at least five decisions of your own story between arcs (was two), and four after anything else cut in
-	local k, best = X.kind(G), nil
+	local k, best = X.kind(G), nil; if k == "beast" and require(RS:WaitForChild("XianKin", 10)).of(G) then k = "kin" end          -- part 81: the beast stories are about a wolf
 	for _, arc in ipairs(A.list) do
-		if not G.arcSeen[arc.id] and (arc.who == k or arc.who == "any") and not X.deadArc(G, arc) and math.min(8, tonumber(arc.req and arc.req.realm) or 0) <= core().storyRealm(G) and X.check(G, arc.req) and X.testOk(G, arc.test) then          -- v27: arcs may test anything
+		if not G.arcSeen[arc.id] and (arc.who == k or arc.who == "any") and not X.deadArc(G, arc) and math.min(8, tonumber(arc.req and arc.req.realm) or 0) <= core().grown(G) and X.check(G, arc.req) and X.testOk(G, arc.test) then          -- v27: arcs may test anything
 			local score = (arc.prio or 0) + (arc.who == k and 2 or 0) + hash(arc.id .. (G.reincarnations or 0)) % 10 / 10
 			if not best or score > best.s then best = { arc = arc, s = score } end
 		end
@@ -497,9 +497,12 @@ function X.shape(G, st)
 	local id = tostring(st.id)
 	if G.flags.btShape and G.flags.btShape ~= id then return nil end
 	if id == "arm_bt" or id == "lrn_bt" or id:match("^elm_") then return nil end          -- part 77
+	local Kin = require(RS:WaitForChild("XianKin", 10)); local kin = Kin.of(G)          -- part 81
+	if Kin.id(id) or kin and (id == "arm_" .. kin or id == "lrn_" .. kin) then return nil end
 	if id == "bt_bridge" then G.flags.btShape = "bt_bridge"; return nil end
 	if id == "beast_spring" or id:match("^bt_") or id:match("^o[gp]_") or id:match("^fd_") or id:match("^way_") or id:match("^hz_") or id:match("^menace") or id:match("^gate_") then return nil end
 	G.flags.btShape = id
+	if kin then return Kin.shape(G) end
 	return "The moon was full on the way. You lay down in the bracken as a wolf, and in the morning you had elbows.\n\nYou'd forgotten about elbows. It's a person's body, near enough: ash-grey hair, a mark like a crescent on the brow, and ears that you'll want to keep a hood over. You took a shirt and trousers off somebody's washing line, and left them a hare.\n\nThe wolf hasn't gone anywhere. You can feel it lying down just under the skin, with its chin on its paws. It'll get up when you ask."
 end
 function X.text(G, st)
@@ -1151,6 +1154,7 @@ function X.install(STEPS)
 	do local dok, de = pcall(function() return require(RS:WaitForChild("XianDeep", 10)).install(STEPS) end); if not dok then warn("XianDeep: " .. tostring(de)) end end          -- v28 part 30: short arcs grow sagas (last, so no padder touches them)
 	do local ook, oe = pcall(function() return require(RS:WaitForChild("XianOpening", 10)).install(STEPS) end); if not ook then warn("XianOpening: " .. tostring(oe)) end end          -- part 57: the drop, the landing, the way there
 	do local dok, de = pcall(function() return require(RS:WaitForChild("XianDays", 10)).install(STEPS) end); if not dok then warn("XianDays: " .. tostring(de)) end end          -- part 61: the first days, stories on the road, what a mortal can't do
+	do local kok, ke = pcall(function() return require(RS:WaitForChild("XianKin", 10)).install(STEPS) end); if not kok then warn("XianKin: " .. tostring(ke)) end end          -- part 81: a dragon, a phoenix, a tiger, a fox
 	do local pok, pe = pcall(function() return require(RS:WaitForChild("XianPast", 10)).install(STEPS) end); if not pok then warn("XianPast: " .. tostring(pe)) end end          -- part 76: past lives, and the end of the world
 	do local tok, te = pcall(function() return require(RS:WaitForChild("XianThreads", 10)).install(STEPS) end); if not tok then warn("XianThreads: " .. tostring(te)) end end          -- part 75: nights on the road, keepsakes, daily life
 	do local ook, oe = pcall(function() return require(RS:WaitForChild("XianOaths", 10)).install(STEPS) end); if not ook then warn("XianOaths: " .. tostring(oe)) end end          -- part 63: easy power, and your word

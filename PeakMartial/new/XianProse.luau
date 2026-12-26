@@ -484,7 +484,7 @@ local ALIGN = {          -- by karma: how the world sits on you
 }
 -- part 54: what the story says about your body has to be true of you: mortal only while you are one, and after that by realm and by path
 local function band(G, h)
-	local r = require(script.Parent:WaitForChild("XianCore")).storyRealm(G)
+	local r = require(script.Parent:WaitForChild("XianCore")).grown(G)
 	if r > 0 and BODY[G.path] and (h or 0) % 8 == 0 then return G.path end
 	return r <= 0 and "mortal" or r <= 1 and 1 or r <= 3 and 2 or r <= 5 and 3 or r <= 8 and 4 or r <= 12 and 5 or r <= 19 and 6 or 7
 end
@@ -509,7 +509,7 @@ function P.truth(G, t)
 	t = t:gsub("%*(%a[^%*\n]-)%*", "%1")          -- part 55: *stress* was shown with its stars
 	-- the story screen takes "Words:" at the start of a paragraph for somebody speaking. Unless what follows is speech, a hard space after the colon tells it otherwise
 	t = ("\n" .. t):gsub("(\n%u[%w' %-]-:)%s+([^%s'\"\226])", "%1\u{A0}%2"):sub(2)
-	local r = require(script.Parent:WaitForChild("XianCore")).storyRealm(G)
+	local r = require(script.Parent:WaitForChild("XianCore")).grown(G)
 	for _, x in ipairs(TRUTH) do
 		if r >= x[1] then local i, j = t:find(x[2], 1, true); if i then t = t:sub(1, i - 1) .. x[3] .. t:sub(j + 1) end end
 	end
@@ -548,7 +548,7 @@ function P.wrap(G, step, body)
 	if type(body) ~= "string" or #body >= 650 or not step or not step.arcTitle or step.people or step.braid or step.detour or step.badEnding or step.novel then return body end
 	local id = tostring(step.id or "")
 	if type(G.flags) == "table" and type(G.flags.proseRecent) ~= "string" then memo = {} end          -- part 66: a new life starts with nothing already said
-	local mk = id .. "|" .. #body .. "|" .. tostring(require(script.Parent:WaitForChild("XianCore")).storyRealm(G)) .. tostring(G.path)          -- part 54: a new realm, a new line
+	local mk = id .. "|" .. #body .. "|" .. tostring(require(script.Parent:WaitForChild("XianCore")).grown(G)) .. tostring(G.path)          -- part 54: a new realm, a new line
 	if memo[mk] then return memo[mk] end
 	local h = hash(id)
 	local before, after = {}, {}
