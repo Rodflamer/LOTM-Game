@@ -1,0 +1,34 @@
+!map a33 Bai Feng=Nuan;Shan=Mu;Riv=Burr;Kessen=Tarrow;Yuen=Ansel
+@a33_baifeng_talk ~Nuan at the Water
+-"I can hear it all, still," she says. "I thought that it'd stop, when I got better, and it didn't.
++"I can hear it all, still," she says. "I thought that it'd stop, after you'd gone, and it didn't.
+@a33_baifeng_wish ~What Nuan Wants
+-"I thought that you got better so that you could do things. I don't think so now. I think it's so you can not do them," says Nuan.
++"I thought that you got a gift so that you could do things. I don't think so now. I think you're allowed to not do them," says Nuan.
+@a33_decision
+@a33_end_ascend
+@a33_end_layd
+@a33_end_seek
+-Wei Lan's done you a scarf. It's nine feet long; she'd kept on not wanting to cast off.
++The old woman with the blue thread has done you a scarf. It's nine feet long; she'd kept on not wanting to cast off.
+@a33_end_tend
+@a33_entry
+-He's got greyer. He's sitting
++It's Brother Mu, from the temple. He's got greyer. He's sitting
+-Nuan's down by the water with her skirt tucked up. She doesn't turn round.
++The bell-founder's daughter is down by the water with her skirt tucked up. Nuan doesn't turn round.
+=Embrace Shan on the steps|Embrace Brother Mu on the steps|
+@a33_exit
+@a33_hub
+-There aren't any locks; Tarrow offered, and they thought about it,
++There aren't any locks; the joiner offered, and they thought about it,
+-If you look round quickly,
++Some people have turned up whom you know. They'd heard, they say, and it was more or less on the way. There's Burr, who's brought a goat. There's Tarrow, looking at the hinges. There's Ansel, who's counted the steps twice. They're only stopping for a day or two.
+
+If you look round quickly,
+@a33_nin
+@a33_shan_souls
+@a33_shan_talk ~Brother Mu on the Steps
+@a33_table
+-Wei Lan's telling a boatman how to bring up his daughters.
++Nuan's father's telling a boatman how to bring up his daughters.

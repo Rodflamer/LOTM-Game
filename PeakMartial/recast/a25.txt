@@ -1,0 +1,31 @@
+!map a25 Shan=Yun;Riv=Ping
+@a25_descend
+-You can hear your own lot, on the stair, not saying anything.
++You can hear Ping, at the top of the stair, not saying anything.
+@a25_entry
+-and another, and Yuen says, "That's where I dropped the kettle." Nobody's talked much about how they feel. You started from here. You went out by that road with your heads up, and you've been
++and another, and there's the bush where you dropped the kettle. You haven't said much about how you feel, and Xian hasn't asked. You started from here. You went out by that road with your head up, and you've been
+-just as you left it. Somebody's swept.
++just as you left it. Somebody's swept. There's a girl on the steps with a broom, called Ping, who says that nobody told her to, and nobody's told her to stop. And there's Dawei, sitting on their bag. They'd had the same thought as you, and they'd got a lift on a cart.
+@a25_exit
+-You've all come out on the front step, and you're just sitting there. There's a wind. There's a cloud going along. Ping's dropped a crust, and it fell straight down, and hit the ground, and you all watched it, and felt better.
++You've all come out on the front step, and you're just sitting there, you and Dawei and the girl with the broom. There's a wind. There's a cloud going along. Ping's dropped a crust, and it fell straight down, and hit the ground, and you all watched it, and felt better.
+-That was in the lake, and Yuen's been carrying it about in a sock.
+
+"And the other half went up the mountain," says Yuen. "What mountain?"
++That was in the lake, and you've been carrying it about in a sock.
+
+"And the other half went up the mountain," you say. "What mountain?"
+@a25_fair_trade
+@a25_hub
+-You've lost Yun already. He's put his lamp down by a pillar, and he's walking round
++You aren't the first one in. There's a man called Yun, who came up a week ago to see if it was true. He used to be a clerk of the courts. He's put his lamp down by a pillar, and he's walking round
+@a25_shan_cost ~The Clerk's Price
+-"I dug two graves for that once," says Yun. "I stood there with the shovel, and I thought, how could they be so silly?
++"I buried a friend for that once," says Yun. "I stood there with the shovel, and I thought, how could he be so silly?
+@a25_shan_fate
+@a25_shan_talk ~Yun in the Vigil
+-And he's smiling. You know that smile. He had it when he found the monks' ink.
++And he's smiling. You've seen that smile before, on people who were going to miss their dinner.
+@a25_shan_transcribe ~Let Yun Transcribe the Vigil
+@a25_warden_want

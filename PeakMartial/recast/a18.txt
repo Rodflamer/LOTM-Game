@@ -1,0 +1,72 @@
+!map a18 Bai Feng=Luo;Riv=Sedge;Shan=Qu;Kessen=Qu;Scholar Yuen=Fen;Yuen=Fen
+@a18_bai_reading ~Luo At The Water's Edge
+-that she hasn't noticed.
+
+"Sit down," says Luo.
++that she hasn't noticed. She ties the ribbons on the posts, for the quiet ones. She's got one round her own wrist.
+
+"Sit down," says Luo.
+@a18_crossroads
+-Sedge has brought her bucket. Qu's asleep standing up, with one arm round a post, and Fen's holding
++The eel-girl has brought her bucket. The baker's asleep standing up, with one arm round a post, and there's a boy called Fen, who does the measuring for the divers, holding
+@a18_descent_road
+-You go down by the roofs. There isn't another way.
++There's a girl sitting on the edge, with no shoes on. She does eels, and her name's Sedge, and she'll take you across to the town for a copper, if you'll walk where she walks.
+
+You go down by the roofs. There isn't another way.
+-"I always know," says Sedge.
++"I never looked at it from up here," she says. "I always know," says Sedge.
+=Tell her to track, not to wonder|Tell her that you're paying to be taken across|Sedge looks at you for a moment. Then she goes ahead, and does not tell you the next thing she notices.
+@a18_entry
+-there's nothing to walk towards. Fen reads to you all out of a book about drains. By the sixth day everyone wants to know how it ends.
++there's nothing to walk towards. You go with a salt-train, forty mules and an old woman called Bo. In the evenings she reads out loud to the mules, from a book about drains. By the sixth day you all want to know how it ends.
+-"This is it," says Luo. She's stopped a good way back. "This is the one that I saw. It was all salt, and then it was drowned." She has her hand out in front of her, flat, as you'd feel for a window in the dark. "It used to run off to the east, all this. It was only a river. And then there was the Collapse, and the ground broke, and it all came here instead. There was a city in the way."
+
+"Was?" says Qu.
+
+"It's still there," says Luo. "It's all still there. The doors are shut. It's only got the wrong thing on top of it."
++"That's as far as they go," says Bo. She's stopped a good way back, and so have all the mules. "It used to run off to the east, all that. It was only a river. And then there was the Collapse, and the ground broke, and it all came here instead. There was a city in the way."
+
+"Was?" you say.
+
+"It's still there," says Bo. "It's all still there. The doors are shut. It's only got the wrong thing on top of it." She gives you the book about drains. She says that she knows how it ends. Then she turns the mules round, and you watch them get small.
+=Hold Bai Feng's arm on the way down|Give Bo your water before she goes|She looks at the bottle, and then at all that water. She laughs until she has to hold on to a mule. She takes it, though.
+=Go first, and make the others keep up|Go straight down, and don't look round|You step down onto the first fallen tower without waiting. It moves, a very little, the way that a boat does.
+@a18_exit
+-somebody left it here for you to breathe, before there was such a thing as a king. Fen puts his lamp
++somebody left it here for you to breathe, before there was such a thing as a king.
+
+There are five of you. You'd meant to come by yourself. But Sedge wanted to see where the eels went, and Luo wanted to say good night to it properly, and Qu wouldn't let anyone go through a door that he hadn't looked at. Fen puts his lamp
+-"Everyone got both their shoes?" says Qu.
+
+You all look. Sedge wrings out her hair. Qu's got
++"Everyone got both their shoes?" says Fen.
+
+"Never had any," says Sedge. She wrings out her hair. Qu's got
+@a18_hub
+-Qu's there. You'd forgotten that he was coming. He's walked round by the coast, with his tools on his back, and he's been here for four days, and he's mended eleven chairs.
+
+"I've been asking about," he says. He's leaning on the rail, and it's a good rail; you've got an idea that he's been at it with a plane.
++There's a joiner staying at the bakery, called Qu. He goes from town to town with his tools on his back, and he's been here for four days, and he's mended eleven chairs. He'd meant to be gone by now.
+
+"You'll be wanting to go down," he says. "I've been asking about." He's leaning on the rail, and it's a good rail; you've got an idea that he's been at it with a plane.
+=Sit at Riv's fire on the outer platform|Go out to the eel-girl's fire|
+=Walk to the cult's pile-shrine with Kessen|Walk to the pile-shrine with the joiner|Qu says that he'll come. He says that he only wants to look at how it's fixed to the posts.
+=Find Bai Feng at the water's edge|Find the woman at the water's edge|
+@a18_listen_beasts
+-and Qu writes it down, and then he looks at what he's got, and he takes off his glasses.
++and Fen writes it down on the back of his tide-table, and then he looks at what he's got, and he stops chewing.
+@a18_listen_riv ~What Sedge Reads
+-"When I was nine there was a fox," says Sedge.
++"When I was nine there was an otter," says Sedge.
+-Some girl with no shoes, who looks at the ground.
++Some girl with no shoes, who looks at the mud.
+-there's always the ground."
++there's always the mud."
+@a18_market
+=Ask Tesk what the thieves know|Ask Tesk what the thieves know, and take it to the woman at the water's edge|"The ones who came back all said the same thing," says Tesk. "They said that it was being kind." You think that Luo had better hear that. She's one of the ones with the ribbons, and she's been down on the bottom step since yesterday.
+@a18_riv_fire ~The Eel-Girl's Fire
+-"I had a leopard once, for three provinces, off one bad foot," she says.
++"I had a pike once, for three winters, off one bad fin," she says.
+-That's all I'm any good at. Luo does the stars, and you do whatever it is you do, and I look at the ground
++That's all I'm any good at. Luo does the listening, and you do whatever it is you do, and I look at the mud

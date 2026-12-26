@@ -1,0 +1,73 @@
+!map a20 Bai Feng=Su;Riv=Burr;Shan=Lu;Kessen=Geng;Scholar Yuen=Master Lu;Yuen=Lu
+@a20_baifeng_talk ~The Knot-Woman's Stone
+-She's gone right out to the edge
++She's the one who ties the knots and won't take money for it. Her name's Su. When she's had enough of it she shuts up her stall, and she's gone right out to the edge
+-"I want to say something about Xian," she says. "I've had it for ages. I kept on thinking that it was something I'd eaten."
++"I want to say something about that friend of yours," she says. "The one that won't come off the stairs. I saw it through the door. I thought that it was something I'd eaten."
+-And Xian's not got one.
++And that one's not got one.
+-And Xian's gone to such a lot of trouble to be something that nobody remembers. You saw it.
++And your friend's gone to such a lot of trouble to be something that nobody remembers. You've seen it.
+="Keep this between us||"I don't read it on purpose," says Su. "I'd have to put a bag over my head." But she promises.
+@a20_branch_take
+-"You'll want to start at the edge," says Geng. He can't bear it. He's come to hold the lamp.
++"You'll want to start at the edge," says Geng. He does the doors here. He can't bear it. He's come to hold the lamp.
+@a20_branch_teach
+-Lu doesn't say that he told you so. He's
++The scholar from the arch doesn't say that he told you so. He's
+@a20_branch_withhold
+=Tell one person the truth|Tell one person the truth|You tell Geng, who does the doors, and only Geng. He sits with it all night, and in the morning he carries half of it.
+@a20_decision
+-Su's out by her stone.
++The knot-woman's out by her stone.
+@a20_emergence
+-"Three hundred?" says Burr.
+
+And then
++"Three hundred?" you say.
+
+And then
+-and it's not Su.
++and it's not the keeper.
+-"Don't say anything," says Lu into your ear. He's come round in front of you, sideways, so as to be in the way.
++"Don't say anything," says somebody into your ear. It's a man in scholar's grey, with ink on his cuffs. He's come round in front of you, sideways, so as to be in the way.
+-I've read about this place. There are four kingdoms
++I'm Lu. I've had thirty years here. There are four kingdoms
+=Go and find Bai Feng first|Go and sit down with them first|You go down four steps and sit on the fifth, between a man and his goat, and you ask him where he's come from. It takes him some time to be able to say.
+@a20_entry
+-It's six hundred and eleven. Lu counted.
++It's six hundred and eleven. You counted.
+-There's something the matter with the air, though.
++They don't come out with you. It's the other way home, for them. Hu's going to try the baker's, as he hears that there's a room. Qu shakes your hand, and then he shakes the handrail. Sedge has gone already; she doesn't like goodbyes, and she's left you an eel.
+
+There's something the matter with the air, though.
+-"It's looking at you again," says Su. She's stopped two steps down.
++"It's looking at you again," says Luo. She's the last, and she's stopped two steps down.
+-It's looking at the bit that's still you when you're asleep."
++It's looking at the bit that's still you when you're asleep. I should be polite to it, if I were you." And she ties a bit of ribbon on the rail, and goes down after the others.
+@a20_exit
+-The drawing gets as far as your knees; and then Su goes
++The drawing gets as far as your knees; and then Su the knot-woman goes
+-You're all sat about on the bottom terrace, on a warm evening, with the packing half done. Lu wants to see what the scholars down in the glass desert have got to say. Burr wants to be anywhere that isn't a flight of steps. Xian's come
++You're sat on the bottom terrace, on a warm evening, with the packing half done. Some of them have come down to help, and they're mostly eating. Lu says that you ought to see the scholars down in the glass desert. Burr, who minds the goats, says that she's never seen anything past the ridge, and she's never felt the want of it. Xian's come
+-You all look at it.
++They all look at it.
+@a20_hub
+-Burr's gone for a look round. Geng is under the porch with his head in the hinges. Lu's had to be rescued from some people who wanted him to bless a goat.
++There's a man called Geng under the porch with his head in the hinges. He says that he'll have those doors right if it kills him. Some people have asked you to bless a goat. You did your best with it, and its owner, who's called Burr, says that it's been unbearable ever since.
+=Sit with Scholar Yuen|Sit with Lu, the scholar who begged you|
+=Walk to the encampment edge|Walk out to the edge of the camp|It gets easier to breathe with every tent that you pass. Somebody's there already. You can see why she did it.
+@a20_pilgrims
+-Lu's got his hand over his eyes.
++The scholar in grey has got his hand over his eyes.
+@a20_remembering
+-"What happens when it's done?" says Burr.
++"What happens when it's done?" you say.
+@a20_revelation
+-"That's a knot," says Geng, with real pain.
++"That's a knot," you say.
+@a20_threshold
+-"They didn't agree," says Lu. "You did say."
++"They didn't agree," you say. "You did tell me."
+@a20_yuen_confession ~The Third Day
+@a20_yuen_talk ~Lu's Proposal

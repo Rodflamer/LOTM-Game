@@ -1,0 +1,7 @@
+!map - Kessen=Harl;Yuen=the librarian
+@hb_gate_c ~Harl of the Faithful
+@hb_gate_e
+@hb_gate_f ~Harl's Choice
+@hb_relic_c ~The Librarian's Face
+-the librarian sees what you are carrying
++There is an old monk who keeps the books. He sees what you are carrying

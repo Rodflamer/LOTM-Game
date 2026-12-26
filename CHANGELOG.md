@@ -22,6 +22,31 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 79: nobody walks with you after the Throne (place v1038)
+
+### Added
+- From act 16 to the end of the story you walk alone. Shan, Riv, Bai Feng, Yuen and Kessen no longer travel with you: they went home after the Throne, and they write. Each place now has its own people, met there and left there: a bell-founder's daughter in Lanqiao, a smuggler and a customs clerk in the war, an eel-girl and a joiner in the salt town, a goat-girl on the terraces, a scholar who lives in a cupboard, a family with sledges on the salt, and others (XianBeats48, XianBeats49, XianBeats50, 253 edits).
+- The night fires from act 16 on are with strangers met once: a postwoman and a man carrying a door, two drovers who argue about salt, a road-mender, an old groom, a family moving house, a schoolmaster with a list of people to thank, and a mapmaker with a bad hip. The last supper is with the people of the salt camp (XianThreads).
+- Seven resting places, the gate, the relic and the devouring page changed to match.
+- The first friends now appear at the end as letters and cards.
+
+### Bugs
+- People in the side stories could be given Shan's or Xian's name by chance. Those names are out of the pool (XianDeep, XianGen).
+- Fifteen chapters kept an old companion's name in the title at the top of the page after their text had changed. Found in the live playtest and fixed (XianStoryX).
+
+### Checked
+- Live playtest on two test saves: 975 chapters (all of acts 16 to 33, the nights, the rests, the gate) were opened in the running game with no errors, and no old companion is named in the text of acts 16 to 33. After the title fix the game was started again and no old name is left in those titles.
+- Played by hand: a choice in the salt town to the next scene, and act 21 into a night fire, its answer, and act 22.
+- All 24 offline test suites pass. The scripts in Studio are identical to the ones in the repository.
+
+### Watch out
+- The first journey (acts 4 to 15) still has the old companions. That is the next part.
+- Most of acts 16 to 33 still share stand-in paintings. The painter was restarted, so new ones are made from the new text.
+- The text is made from recast/*.txt by recast/recast.luau. Change those files, not the XianBeats modules.
+- **No save data changed.** A player who is already past act 16 meets the new people from their next page on.
+
+---
+
 ## 2026-12-26  v28 part 78: 23 scenes get their own painting (place v1035)
 
 ### Added

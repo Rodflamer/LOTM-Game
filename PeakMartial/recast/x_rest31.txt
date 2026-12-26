@@ -1,0 +1,8 @@
+!map - Kessen=Tarrow
+@pm_rest_a31
+=Ask Kessen||He's been turning it over for three days. He's never been known to leave a lid on anything.
+@pm_rest_a31_scene
+-"It's not a book," says Tarrow.
++"It's not a book," says Tarrow. In those hands it looks like a stamp.
+=Read it with him||You get it open between you, with a hairpin. It isn't an answer. It's a name, and it's got "good boy" written after it. Tarrow has to go for a walk.
+=Tell him to keep it shut||"Till it's all over," says Tarrow. He's very relieved. He puts it inside his hat, and puts the hat on.

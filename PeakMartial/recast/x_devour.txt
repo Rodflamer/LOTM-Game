@@ -1,0 +1,4 @@
+!map - Bai Feng=Lark
+@cxx_devour2
+-Lark's sitting on a wall. You did know that she'd be there. She gets down,
++There's a girl sitting on a wall, with salt on her boots. Her name's Lark. You did know that she'd be there. She gets down,

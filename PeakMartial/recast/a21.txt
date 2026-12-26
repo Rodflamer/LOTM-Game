@@ -1,0 +1,22 @@
+!map a21 Bai Feng=Su;Riv=Burr;Shan=Lu;Kessen=Geng;Yuen=Lu
+@a21_entry
+-says Burr. She's been up since three. "I make it nine thousand.
++says Burr. She's up here with the goats most nights, and she's been counting since three. "I make it nine thousand.
+@a21_riv_lines ~Burr's Read of the Lines
+@a21_hub
+-Geng's sent to say
++Geng, who hangs the doors, has sent to say
+-Burr's back from wherever she goes.
++Burr's back from wherever it is that she takes the goats.
+=Hear Riv's read|Hear what the goat-girl's seen|
+=Walk the outer seals with Kessen|Go under the hill with Geng|
+@a21_seals_kessen
+-You've never seen him look so unhappy about one.
++You've never seen a man look so unhappy about one.
+-"I'm a chair man," says Geng.
++"I'm a door man," says Geng.
+@a21_exit
+=Thank each of them by name||You go round the fire and thank them one at a time. Geng pretends to be busy with a strap.
+@a21_branch_shield
+-Burr's at the bottom. You're at the top.
++Burr's at the bottom, with the goats. You're at the top.

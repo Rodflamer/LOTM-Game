@@ -1,0 +1,67 @@
+!map a28 Bai Feng=Lark;Scholar Yuen=Ansel;Yuen=Ansel;Riv=Teng;Shan=Hobb;Kessen=Hobb;Wei Lan=Orsa
+@a28_approach_council
+-Ansel's got ink in his hair. Hobb's been greasing runners. Teng's sharpening
++Ansel's got ink in his hair. Orsa's been greasing runners. Teng's sharpening
+-and she's holding Hobb's sleeve.
++and she's holding her mother's sleeve.
+-and we'd very likely be here till we're all as old as Orsa."
+
+"It's not so bad," says Orsa.
++and we'd very likely be here till we're all as old as Hobb."
+
+"It's not so bad," says Hobb.
+-The sand-glass is nearly out. Hobb's started to go round, putting the lids on.
++The sand-glass is nearly out. Hobb's got up to go round, putting the lids on.
+@a28_baifeng_spared
+=Commit to the slow mortal road||Orsa's found a rope. Lark ties her own knot.
+@a28_baifeng_talk
+-Only I got broken, in the north, when we did the Eight. It doesn't slide off me. It catches."
++Only I got a knock on the head, when I was seven, when the sky came down on our street. It doesn't slide off me. It catches."
+-I haven't told Hobb."
++I haven't told my mum."
+@a28_entry
+-It's six weeks. It's grass, and then it's thorn, and then there's a morning when Teng scuffs at the ground and it's salt.
++It's six weeks. It's grass, and then it's thorn, and then there's a morning when you scuff at the ground and it's salt.
+-You put a stick up. The shadow goes the wrong way. You all stand round it, and look; and then you remember, and you all look at your feet.
++You put a stick up. The shadow goes the wrong way. You stand there, you and Dawei and Xian, and look; and then you remember, and you all look at your feet.
+-You've turned round to say something to Lark.
+
+She's standing quite still.
++Her name's Orsa. She's turned round to say something to her daughter.
+
+It's a girl of about sixteen, by the last sledge. She's standing quite still.
+-"It's seen me," says Lark.
++"It's all right, Lark," says Orsa. She doesn't sound as though it was.
+
+"It's seen me," says Lark.
+=Lead Bai Feng back|Lead the girl back to the sledges|
+@a28_exit
+-You all stop in front of it. It's a house.
++You all stop in front of it. There's you, and Dawei, and Xian, and there are four of them from the camp who've waited two years to see it. It's a house.
+-Teng puts her bow up, and she keeps a hand on it for a minute. Hobb puts down his tools. Hobb puts down his ledger, and then goes back, and turns it to face the wall. Ansel takes the sock out of his coat, and lays it down with the greatest care, and wipes his palms.
++Teng puts her bow up, and she keeps a hand on it for a minute. Hobb puts down his ladle. Ansel puts down his board, and then goes back, and turns it to face the wall. You take the sock out of your coat, and lay it down with the greatest care, and wipe your palms. You'll be wanting it back, on the way out. You say so, to the boots.
+-"'Let whoever comes to the white door,'" says Ansel, "'put down what they are carrying.'"
++"'Let whoever comes to the white door,'" you say, "'put down what they are carrying.'"
+@a28_hub
+-Lark's on the last sledge, with her back to it. She's got her knees up. Ansel's borrowed a drawing-board. He's done a chart
++Orsa's girl is on the last sledge, with her back to it. She's got her knees up. There's a thin man called Ansel, who does their sums, and he's got a drawing-board. He's done a chart
+-Teng's off walking along where the white gets whiter. She isn't looking at anything. She's better at that than all the rest of you together.
++Teng's off walking along where the white gets whiter. She used to hunt for the camp, when there was anything to hunt. She isn't looking at anything. She's better at that than all the rest of them together.
+@a28_notseeing_path
+@a28_pin_formation
+@a28_slow_road
+-and Hobb's taught Hobb one with a lot of verses.
++and Hobb's taught you one with a lot of verses.
+-and a hand on Hobb's shoulder.
++and a hand on her mother's shoulder.
+@a28_track_path
+=Call a halt|Call a halt, and let everybody rest|
+@a28_veil_study
+-I'd only say that everyone we've met who was good at looking at things ended up not much use to sit next to.
++I'd only say that everyone I've met who was good at looking at things ended up not much use to sit next to.
+=Ask Riv to hunt it||She grins. It takes about ten years off her. "I'll want rope," says Teng, "and nobody's to be clever."
+@a28_yuen_notseeing
+-It's in the lining of his collar. He's had it there since the lake.
++It's in the lining of his collar. It blew into the camp, two winters ago.
+@a28_yuen_pin
+@a28_yuen_talk

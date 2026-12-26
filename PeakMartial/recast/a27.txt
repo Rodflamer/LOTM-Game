@@ -1,0 +1,38 @@
+!map a27 Kessen=Corm;Shan=Quill;Yuen=Chu;Wei Lan=Lady Ru
+@a27_claim
+@a27_dawei_exile
+@a27_descent
+-Chu reads them out. His voice sounds flat,
++Chu's come down with you, to read them out. His voice sounds flat,
+-"And did what?" says Riv.
++"And did what?" you say.
+-It's Dawei whom you see first.
++It's Dawei whom you see first. You hadn't known that they were here. Suli had; she'd let them in on the Tuesday.
+@a27_exit
+-"I shouldn't sit," says Riv.
++"I shouldn't sit," says Corm. He's come to see about the hinge.
+-They'll be walking a bit behind for a while.
++They're going the same way that you are. They'll be walking a bit behind.
+-"What would Shuren be carrying?" says Quill.
+
+Nobody has to answer that. You can hear the snow coming off the roof. You all pick up your things; and Suli runs out
++"What would Shuren be carrying?" says Quill.
+
+Nobody has to answer that. You can hear the snow coming off the roof. Quill's got his bindings to do, and Chu's got breakfast to sing. They shake hands with you, one after the other. You pick up your things; and Suli runs out
+@a27_hub
+-Riv's asked it if it's afraid of spiders. It is.
++Suli's asked it if it's afraid of spiders. It is.
+-Corm's going round and round with a lamp, tapping.
++Corm, who does the bells, is going round and round with a lamp, tapping.
+-Lady Ru's got the bottom stair. She's knitting, and she's got her head cocked at the wall, and she's got a look that you've seen before, over a table, on people
++Lady Ru's got the bottom stair. She said that she'd only come to see where the draught was from. She's got her head cocked at the wall, and she's got a look that you've seen before, over a table, on people
+=Confer with Wei Lan||She moves her skirts off the second stair.
+@a27_kessen_eager ~Corm Bares His Teeth
+@a27_kessen_rebuked
+@a27_kessen_redirect
+-"They had that old boy with the buns," he says. "'You were made to.' I've gone over that a good bit. He'd got it off by heart, you know. He wasn't even lying. Somebody told him that the world's got to be all screwed down tight or it'll fall to bits, and he looked at me and thought, there's a screw."
++"We had one come up here to buy a bell," he says. "Old boy, nice smile. He'd got it off by heart, you know. He wasn't even lying. Somebody told him that the world's got to be all screwed down tight or it'll fall to bits, and he looked at me and thought, there's a screw."
+@a27_talk_kessen ~Corm Prowls The Curve
+@a27_weaponize
+@a27_resolution_gate
+@a27_talk_weilan ~Lady Ru At The Door

@@ -29,7 +29,7 @@ end
 
 -- ═════════════════════════════════════════ WHO A SAGA IS ABOUT (cast once per arc, from its title)
 local SUR = { "Li", "Wang", "Zhao", "Chen", "Lin", "Xu", "Su", "Han", "Gu", "Mo", "Yan", "Qin", "Shen", "Lu", "Feng", "Ye", "Tang", "Jiang", "Wei", "Huang", "Pei", "Ning", "Cao", "Ou" }
-local GIV = { "Tian", "Ming", "Rou", "Jian", "Xue", "Hao", "Lan", "Yun", "Ci", "Ling", "Shan", "Wu", "Yi", "Qiu", "Zhen", "Heng", "Kai", "Yao", "Sheng", "Ruo", "Bing", "Zhi", "Xian", "Ao" }
+local GIV = { "Tian", "Ming", "Rou", "Jian", "Xue", "Hao", "Lan", "Yun", "Ci", "Ling", "Shen", "Wu", "Yi", "Qiu", "Zhen", "Heng", "Kai", "Yao", "Sheng", "Ruo", "Bing", "Zhi", "Xiu", "Ao" }
 local FOET = { "Young Master", "Elder", "Steward", "Envoy", "Hall Master", "Old Ancestor", "Third Prince", "Lady", "Patriarch", "Deacon", "Inspector", "Sword Lord" }
 local ALLY = { "a disciple named {n} who failed every exam but this one", "a hired blade called {n} who laughs at the wrong moments", "an apothecary's daughter called {n} who keeps a knife in her sleeve",
 	"a disgraced guard named {n} who still salutes out of habit", "a beggar boy who calls himself {n} and lies about everything except loyalty", "a one-armed swordswoman named {n}",

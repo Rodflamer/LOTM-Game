@@ -1,0 +1,57 @@
+!map a23 Riv=Oyun;Scholar Yuen=Duan;Yuen=Duan;Kessen=Tarrow
+@a23_audience
+=Bow courteously||You bow, and as you come up you scratch your left ear. At the back of the hall the man from the cupboard drops all of his papers.
+="Keep your map.||There's a sort of squeak. It's Osk.
+@a23_caged
+-Bai Feng taught you how, on the river: you don't push, you just stand there till it tells you.
++Somebody showed you how, by a lake: you don't push, you just stand there till it tells you.
+@a23_decode
+-"Yes," says Tarrow. He's gone red to the ears. "That's it. That's the thing we'd like."
+
+He could have stopped you, you think, and it doesn't cross his mind.
++"Yes," you say. "That's it. That's the thing I'd like."
+
+He could have stopped you, you think, and it doesn't cross his mind.
+-And you go and lie in a hole for five weeks.
++And you go and lie in a hole for five weeks, next to the big man with the borrowed quilt. His name's Tarrow.
+=Carry the method out||"Which way?" says Wei Lan. And two of you point, at once, and it's the same way.
+=Let someone else speak first||"Which way?" says Wei Lan. And two of you point, at once, and it's the same way.
+@a23_entry
+-Oyun can't bear it. There isn't a mark on it anywhere. She keeps looking down, and there she is, looking up.
++The man's daughter comes along to mind them. She's called Oyun, and she was born here, and she still can't bear it. There isn't a mark on it anywhere. She keeps looking down, and there she is, looking up.
+-says Wei Lan. She sits a camel as if it were a sofa.
++says Wei Lan. She's got her own reasons for going, and you've got the same road. She sits a camel as if it were a sofa.
+-"And the third house?" says Duan.
++"And the third house?" you say.
+@a23_exit
+-Wei Lan isn't riding in front any more. Duan's lost a pencil, and hasn't looked for it. Tarrow's got his head back, and he's watching the sky, though it's broad day. He's been watching it since you left. He's humming something.
++Wei Lan isn't riding in front any more. She'll be turning off at the well. There's a big man on the last camel, who asked if he could share the road as far as the sand. You saw him in the hole at the observatory. He's got his tools on his back, and he's watching the sky, though it's broad day. His name's Tarrow. He's humming something.
+@a23_gates
+-One's drawing Tarrow's ears.
++One's drawing your ears.
+@a23_hub
+-It's the rudest thing in the whole place, says Duan: there are people
++It's the rudest thing in the whole place: there are people
+=Find Scholar Yuen among the ledgers|Ask if there's anybody here who isn't pleased|The clerk at the desk thinks about it. Then he sends you to a cupboard.
+@a23_observatory_visit
+-Tarrow's lying down there with them. He's got somebody's spare quilt.
++There's a very big man at the end who isn't one of them. He's got somebody's spare quilt, and it only covers half of him. There's a bag of tools under his head.
+-"I've never known where I was," says Tarrow.
++"I've never known where I was," says the big man. He says that his name's Tarrow, and that he only came to mend a door.
+="Owning knowing is this court's sickness|"Owning knowing is this court's sickness."|"I know," says Tarrow. "I know. It's only, he wants to have it. I'd just like to be able to." He gives his quilt back, all the same.
+@a23_steal
+-Duan's got the tissue out on his saddle, and he's found it already
++Duan's come with you. He says that he couldn't have looked the king in the face. He's got the tissue out on his saddle, and he's found it already
+@a23_vault_peek
+-There are maps on silk, and maps on skin, and one that's knotted out of string. Duan goes along
++There are maps on silk, and maps on skin, and one that's knotted out of string. There's a scholar in there already, called Duan, who came for a fortnight and has been here for two years. He goes along
+@a23_yuen_talk ~The Man in the Cupboard
+-He's found a cupboard. It's got a window in it, and he's put his papers on the sill.
+
+"I've been working out how we leave," says Duan.
++He's called Duan. He came for a fortnight, to look something up, and that was two years ago. They were so pleased to have him. He lives in a cupboard now. It's got a window in it, and he's put his papers on the sill.
+
+"I've been working out how we leave," says Duan. He's never said it out loud before, and he looks to see if the door's shut.
+-with Tarrow, and learn
++with that lot at the observatory, and learn
+@a23_yuen_theft

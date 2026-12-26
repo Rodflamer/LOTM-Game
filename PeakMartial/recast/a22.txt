@@ -1,0 +1,47 @@
+!map a22 Bai Feng=Su;Riv=Burr;Shan=Lu;Kessen=Geng
+@a22_entry
+-and there's a wind, and nobody sings. Burr goes in front out of habit.
++and there's a wind, and nobody sings. The ones who can walk are going as far as the inn, and then they're going home by the salt road. Burr goes in front, because the goats do.
+-But she'd had her palm flat on the wall of that house every day for five weeks, and it got on her, like paint.
++But she'd had her palm flat on the wall of that house every day for eleven years, tying other people's knots for them, and it got on her, like paint.
+-Whatever happened down there in that hall, she'd come up the stairs from it on her own feet.
++Whatever happened up there on that hill, she'd come down from it on her own feet.
+@a22_anchor
+-and you once copied out a book of drains.
++and you once read a book about drains.
+-Your people along the wall
++The people along the wall
+@a22_baifeng_window
+@a22_shan_ward
+-"I've been writing it up," says Lu.
++He was a scholar last week. He's had his sleeves rolled up ever since the hill, and you don't think that he's noticed.
+
+"I've been writing it up," says Lu.
+-I did one for you when we left the river, and I did you another at the top of those stairs, and I had a look
++I did one for you when you came out of those doors, and I did you another when we left the hill, and I had a look
+@a22_conduit
+@a22_depart_prep
+-Amah's done you a parcel each. It's cold dumplings, and they're tied up in leaves. She goes along the row. She's got to Burr, and she looks up at her, and reaches up, and puts her collar straight. Burr lets her.
++They're all stopping here, or else they're going home. Burr's off down the salt road with the goats. She's had a parcel, too. It's cold dumplings, and they're tied up in leaves. Amah looks up at her, and reaches up, and puts her collar straight. Burr lets her.
+-You all stand about in the yard. You look at them, in the thin sort of light that there is up here, with their collars up.
++You all stand about in the yard. You look at them, in the thin sort of light that there is up here, with their collars up. Su's at her window. She puts up her hand, or somebody does.
+@a22_exit
+=Pause at the crest|Sit everybody down at the crest, before you go down|
+-You put on a stone. Burr puts on two, and won't say what the second one's for.
++You put on a stone. Then you put on another. There's nobody to ask you what the second one's for.
+-"That's the desert," says Yuen. "It was sand. And then it got very hot, just the once." He's got a scarf over his nose. "They've been there
++"That's the desert," says Dawei. They're going down as far as the camels, and so is Wei Lan, who has got business there. "It was sand. And then it got very hot, just the once. They've been there
+-"What do they do with it all?" says Lu.
++"What do they do with it all?" you say.
+-Su's walking next to you. She's been quiet since the inn. She's got her face up to the sun, and her eyes shut, and she's feeling her way with her feet; and just for the moment you can't tell who it is that's enjoying it, and you don't ask.
+
+"I can see us," says Burr, pointing. And there you are, very small, coming down the sky to meet yourselves.
++Xian's walking next to you. It's got its face up to the sun, and its eyes shut, and it's feeling its way with its feet. It hasn't said a word since the inn. Somebody there had asked it to pass the salt, and thanked it by name.
+
+"I can see us," says Xian. And there you are, very small, coming down the sky to meet yourselves.
+@a22_hub
+-they step round your people's feet
++they step round everybody's feet
+@a22_dawei_fire
+@a22_supplies
+=Buy deep|Buy enough for a hard road|

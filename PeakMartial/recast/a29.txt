@@ -1,0 +1,21 @@
+!map a29 Bai Feng=Lark;Shan=Hobb;Riv=Teng;Yuen=Ansel;Kessen=Hobb
+@a29_baifeng_rest
+@a29_baifeng_thread
+-"We had a keeper in the north. It was dusty, and it was kind, and it gave us that chair. And then there was the one down in the lake, with the bits missing. We thought, that's the brother. Didn't we? Or it's a cousin. And I kept thinking that there ought to be a join. When you've got two people, there's a place where the one stops. I'd feel about for it. I thought it was me."
++"You had a keeper in the north. You told us at supper. It was dusty, and it was kind, and it gave you a chair. And then there was the one down in the lake, with the bits missing. You thought, that's the brother. Didn't you? Or it's a cousin. But they've both got hold of you still, I can see where. And there ought to be a join. When you've got two people, there's a place where the one stops. I've been feeling about for it. I thought it was me."
+-"All that way. That town with the smuggler, and the baker, and those people on the bridge. We thought that we were going to an exam. We thought it'd be when we got here." She pulls her hand out, and holds it in the other one. "We've been in it since we got up."
++"All that way. All those people you told us about, and what you said to them. You thought that you were going to an exam. You thought it'd be when you got here." She pulls her hand out, and holds it in the other one. "You've been in it since you got up."
+@a29_entry
+@a29_exit
+-And that leaves you, and all the others, and Xian. It's come as far as the step. It's half a step behind you.
++The four from the camp go out by the front. Somebody's got to tell the oxen. Orsa'll be standing there, with her hand up to the side of her face; and Lark's going to walk up to her with her eyes open. You'd like to have seen it. Teng gives you half an apple.
+
+And that leaves you, and Xian. It's come as far as the step. It's half a step behind you.
+@a29_feared_futures
+@a29_hub
+@a29_plead
+@a29_threshold_meet ~Lark at the Edge
+-"The one in the north, it remembered. It couldn't do anything else. And the one in the lake. You'd go in, and it'd be all done, it'd be over, it was like looking in a drawer. This one's not."
++"The one in the north that you told us about, it remembered. It couldn't do anything else. And the one in the lake. You said that it'd be all done, it'd be over, it was like looking in a drawer. This one's not."
+-"And it's not only here," she says. "I know it. I know this one! It's cleared its throat like that before. We were in the north, and there was a keeper, and I said that he'd got nice eyes..."
++"And it's not only here," she says. "It's on you. It's been on you ever since you walked in to us off the salt. I thought that it was just how you smelt. It's the same one! It's cleared its throat at you before..."

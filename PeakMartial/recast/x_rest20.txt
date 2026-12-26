@@ -1,0 +1,8 @@
+!map - Riv=Burr
+@pm_rest_a20
+=Ask Riv why||She's been walking next to you for a fortnight, and she's told you the names of all the goats.
+@pm_rest_a20_scene
+-after fox; and he'd come back
++after strays; and he'd come back
+=Tell her one true thing||You tell her one thing about the Archive. It's a small one, but it's true. "Right," says Burr. She puts it wherever it is that she puts them.
+=Thank her, and keep||You say thank you, and that's all that you say. "That's all right," says Burr. She goes and holds the goats.

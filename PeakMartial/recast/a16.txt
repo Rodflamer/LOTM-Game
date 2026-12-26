@@ -1,0 +1,92 @@
+!map a16 Bai Feng=Nuan;Shan=Mu
+@a16_baifeng_water ~Listening Already
+-"I can't stop hearing it," she says, before you've sat down.
++Nobody else will sit there. The woman with the buns said that somebody ought to. She's the bell-founder's girl, and her name's Nuan, and she can tell you which bell's going to crack a year before it does.
+
+"I can't stop hearing it," she says, before you've sat down.
+-You've never seen Nuan's feet before.
++They've gone blue.
+-I could keep out the Throne."
++I grew up under forty bells."
+-There's the old road
++You're the one that it's asking about, you know," says Nuan. "There's the old road
+-," says Nuan. "It's louder there.
++. It's louder there.
+@a16_bf_wants
+="Lonely things can be reasoned with||"You're going to take it a cake," says Nuan. "I've known you for an hour, and I know that you are."
+@a16_baifeng_after
+-"You've got to tell me," you say. "Every time that it gets louder. Even if it's the middle of the night. Even if it's stupid."
++"You've got to tell somebody," you say. "Every time that it gets louder. Even if it's the middle of the night. Even if it's stupid."
+
+"There's my dad," says Nuan. "He's deaf as a post. He'd be very good."
+-It's getting dark. You go down
++She draws you the map before the light goes. She does it on the back of a bill for some tin, in one line, without lifting the pencil, and she doesn't once look at the paper.
+
+You go down
+-She walks on your left, so that you're between her and the south.
++She walks on your left, so that you're between her and the south. After tomorrow there won't be anybody there.
+-"I've never been so scared of a place," she says. "And I can't wait to get there. I keep on trying to find the join, where one stops and the other one starts." She bumps you with her elbow. She's never done that before. "You do me," says Nuan, "and I'll do the map."
++"I've never been so scared of a place," she says. "And I'd go tonight, if you asked me. So don't." She bumps you with her elbow. "I'm stopping here, with my hands over my ears. You go and see what it wants. And if it's nice," says Nuan, "you can send me a card."
+@a16_baifeng_spared
+-the cat on Mu's ledger
++the cat in the record-room
+-"We won't know where it is, though. Only that it's south, and it's far."
++"You won't know where it is, though. Only that it's south, and it's far."
+-We'll have to do it the slow way, and ask people."
++You'll have to do it the slow way, and ask people."
+-But she eats her supper that night
++But her father has you in for supper, and she eats all of hers
+-, all of it, and then most of yours
++, and then most of yours
+@a16_pilgrim_road
+-Nuan came too. She hadn't said that she was going to. She's
++The bell-founder's girl has come up after you. You hadn't asked her to. She's
+@a16_carry_records
+-"We'll know more than anybody down there. And we're going to be the easiest people in the world to rob."
++"You'll know more than anybody down there. And you're going to be the easiest person in the world to rob."
+-If somebody tips the boat. If it's raining, and I put my foot down wrong."
++If somebody tips the boat. If it's raining, and you put your foot down wrong."
+-But he's lit up. You haven't seen it before.
++But he's lit up.
+-"She'll like the river," says Mu.
++He isn't coming. He's got the rest of them to dust. "She'll like the river," says Mu.
+@a16_shan_records ~The Temple Records
+-It smells of beeswax and old paper, and there's a cat on the ledger. Mu's got
++It smells of beeswax and old paper, and there's a cat on the ledger. The monk who looks after it is called Mu, and he's got ink up to his elbows. He's got
+@a16_charter_hull
+-Nuan comes down to have a look. She looks at the black boards,
++There's a girl on the river-stair with her shoes off, and she gets up and comes along to have a look. She looks at the black boards,
+@a16_departure
+-Mu's looking at the temple. Nuan has gone up to the front, with her back to it all. The bridge
++There's nobody in it but the boatman, and you, and Xian. You'd had friends, in the north. They've got homes, and they've gone to them, and you'd have thought less of them if they hadn't. The bridge
+@a16_exit
+-"Oi," says somebody.
+
+Riv's sitting on the bank with her boots off. She's caught a fish. Scholar Yuen is beside her with a hat on, and he's holding the fish, at arm's length, and apologising to it.
+
+"There's a river kingdom, and then a dry one," she says, when you've got them both aboard. "They're having a war. I couldn't find anybody who knew what about. After that it's meant to be salt." She has a bun. "I asked if anybody had heard of an Archive. They all laughed, except for one old man, and he went in and shut his door."
++"Oi," says somebody.
+
+There's a pedlar on the bank with her boots off. She's caught a fish, and she'll swap you half of it for a ride as far as the next landing.
+
+"There's a river kingdom, and then a dry one," she says, when you've got her aboard. "They're having a war. I couldn't find anybody who knew what about, and I've sold buttons to both sides. After that it's meant to be salt." She has a bun. You ask if she's ever heard of an Archive. "I said that word in a pub once," says the pedlar. "They all laughed, except for one old man, and he went in and shut his door."
+
+She gets off at the landing, and that's the last that you ever see of her.
+@a16_hub
+-You could go tonight. You've got nothing to pack. But Mu's up the hill in the record-room, and he's had the lamp lit for two days. Nuan is down on the river-stair, and she hasn't been to bed. And there's Xian
++You could go tonight. You've got nothing to pack, and there's nobody to wait for. The ones who stood in the Throne with you have gone home, one at a time, and each of them said that they'd write.
+
+But there's a lamp up the hill, in the temple record-room, and it's been lit for two days. There's a girl down on the river-stair who hasn't been to bed. And there's Xian
+-Riv went on ahead a week ago, with Scholar Yuen, to have a look at the hills. She said that somebody ought to, and that he needed the walk.
++They aren't your business, either of them. It's just that you'll be the last person through here who could do anything about it.
+=Climb to the temple and find Shan|Climb to the temple, where the lamp is|
+=Sit with Bai Feng by the water|Sit with the girl by the water|
+@a16_road_scout
+-You do it the way that Riv would.
++You do it the way that a hunter would.
+@a16_seal_temple
+-The monks cut the stone
++The monks cut the stone
+@a16_shan_fear
+-You say. And I'll do it
++You say. And I'll do it

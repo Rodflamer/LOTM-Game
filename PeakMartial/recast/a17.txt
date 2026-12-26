@@ -1,0 +1,93 @@
+!map a17 Riv=Magpie;Scholar Yuen=Clerk Pao;Yuen=Pao
+@a17_crossroads
+-The south gate's got a man in it who takes your copper, and then he looks at your boots and gives you it back.
++The south gate's got a man in it who takes your copper, and then he looks at your boots and gives you it back.
+
+They've all come to see which way you'll go. It's how you can tell that nobody else is going.
+-says Magpie. "I've got us some salt."
++says the woman from the under-city. "I've got us some salt."
+-says Pao. "I wouldn't get in anyone's way." He's got the string.
++says Pao. "I wouldn't get in anyone's way." It's his half-day off from the customs-house, and he's got the string.
+=Let Riv smuggle the party across unseen.|Let Magpie smuggle you across unseen.|It's a very small door. You have to go in sideways, with your chin on your knees.
+@a17_entry
+-So you split up. Shan and Bai Feng stay with the boat, and they'll bring it round the long way, with the luggage. You'll walk across the middle with Magpie and Clerk Pao, and meet them on the other side. It's four days on the map. Xian says that it'll come with you, as it gets seasick. It hasn't got a stomach. Nobody brings it up.
++So the boatman puts you off, with your bag, and he takes the boat home. He won't have any money for it. He keeps looking at the sky. It's four days across the middle, on the map, and you'll be doing it on your own feet. Xian says that it'll come with you, as it gets seasick. It hasn't got a stomach. You don't bring it up.
+-"It only started when you mended things," says Magpie. "I asked a man. They reckon a god's woken up. This lot say that it's their god, and that lot say that it's theirs." She spits over the edge. "They're killing each other over who it's singing to."
+
+"It's a sort of machine," says Pao, very quietly. "It isn't singing to anyone." He's holding his charts against his chest. "I think that we're the only people for a hundred miles who know that."
++There's a goatherd on the ridge, with no goats. "It started in the spring," he says. "They reckon a god's woken up. This lot say that it's their god, and that lot say that it's theirs." He spits over the edge. "They're killing each other over who it's singing to."
+
+It's a sort of machine. It isn't singing to anyone. It started in the spring because that was when you mended it. You look along the ridge, both ways, and it comes to you that you're the only person for a hundred miles who knows that.
+
+"There's me," says Xian. "But I shouldn't think that I count."
+=Count the villages between the armies|Count the villages between the armies|You count eleven roofs still smoking, and you make the goatherd tell you the name of each place.
+=Listen to the note until you can hum it|Listen to the note until you can hum it|You listen until the sky-note sits in your chest. The goatherd asks you to stop humming it.
+@a17_exit
+-Shan's there, on the wall. He's got the kettle going. Bai Feng gets down when she sees you, and she counts you as you come up the road, and she does it with her finger. They've been here for two days. The boat's in a ditch round the back, and they won't say how it got there.
+
+"What was it like?" says Shan.
+
+You all think about it. Magpie has a look in the pot. Pao opens his mouth, and then he takes off his hat and starts picking bits of grass out of it.
+
+"It was only a war," says Magpie.
+
+And you know what she means. There wasn't a monster in it.
++The woman whose beans they are has got a kettle going, on the wall. She's got three cups out. She says that she always puts out three.
+
+"What was it like?" she says. She means back there. You're the first one who's come through in a month.
+
+You think about it. Xian has a look in the pot. You open your mouth, and then you start picking bits of grass off your sleeve.
+
+"It was only a war," you say.
+
+And she nods, as if you'd told her something. There wasn't a monster in it.
+-"They put one of those right over the top of them," says Bai Feng. She's looking up.
++"I'd like to know who put that there," says the woman. She's looking up.
+-"The Architects. They didn't leave a note, or anything. You'd think that they'd have asked."
++"Right over the top of people. They didn't leave a note, or anything. You'd think that they'd have asked."
+@a17_hub
+-You've got a room over a teahouse, with a slope in it. If you put a pear down, it goes and stands by the door.
+
+Pao was off before he'd got his hat on straight. There's a customs-house here, with two hundred years of writing in it. Magpie's gone down some steps behind the fishmonger's, and it's no use asking her what's at the bottom. There's a market.
++You've got a room over a teahouse, with a slope in it. If you put a pear down, it goes and stands by the door.
+
+You ask the teahouse woman how a person gets south. "Depends what sort," she says. If you like it in writing, there's a customs-house, with two hundred years of it, and a clerk who's gone a bit funny about the sky. If you don't, there are some steps behind the fishmonger's, and you want to ask for Magpie. There's a market.
+=Walk to the customs-house with Scholar Yuen|Walk to the customs-house and find the clerk|
+=Descend into the under-city to find Riv|Go down the steps and ask for Magpie|
+@a17_riv_streets
+-She's got a barrel to sit on, and somebody's given her a pie. There are lamps going away in both directions, and people coming by with things on their shoulders, and they all say good evening to her. She's been here for a day.
++She's a small woman in a coat with a lot of pockets, and she's got a barrel to sit on, and somebody's given her a pie. There are lamps going away in both directions, and people coming by with things on their shoulders, and they all say good evening to her. She doesn't ask you what you want. She's had a look at your boots.
+-"I had wolves once, and I had deer. If you
++"I was a forester, before. I had wolves, and I had deer. If you
+@a17_walk_unseen
+-"And we'll never know how many it was," says Pao. "That we could have, I mean." He's got a piece of string in his hand, and he's been tying knots in it. There are a good many knots. "I did try to count," he says.
++She's got a piece of string in her pocket, and she takes it out, and ties a knot in it. There are a good many knots. "I count the drums," says Magpie. "Every trip. I couldn't tell you what for." She holds out her hand, and you shake it, and she goes back in under the hill with the cart. It's still got the bad wheel. You can hear it for ages.
+@a17_break_siege
+=Let them kneel||You let them. It is quiet, and it is easy, and Xian has gone to look at something else.
+@a17_market
+=Ask Yuen to re-check his survey against this deadline|Take this to the clerk at the customs-house|
+@a17_map_wound
+-It rings. You'd been told
++The clerk's shut his window for the day, and put up a card. It rings. You'd been told
+@a17_sell_skysong
+-"We told them that it's a god," says Clerk Pao. It's the first thing that he's said since breakfast. "They were only guessing, before. They might've got over it. And we went and told them that they were right, and we knew that they weren't, and it was so that we could have some horses."
++The clerk from the customs-house is standing at the bottom of it, with his hat in his hand. He's come out to see. "You told them that it's a god," says Pao. "They were only guessing, before. They might've got over it. And you went and told them that they were right, and you knew that they weren't, and it was so that you could have some horses."
+=Tell Yuen he is right|Tell him that he's right|You tell him he is right and that you would do it again. It does not help either of you. He walks beside you as far as the milestone, and shakes hands.
+@a17_yuen_resolve ~A Clerk's Resolve
+-But no one knew what this would do. You didn't, when you mended it. I didn't, and I'd been staring at it for two years. And here's all this. There are more of these threads. Someone's going to mend another one some day, and think that they're being kind."
++But no one knew what this would do. Somebody mended that thing in the spring. They can't have known. And here's all this. Someone's going to mend another one some day, and think that they're being kind."
+
+He doesn't ask you why you've gone red.
+-But you say where we're going, and I'll come. I'll bring the string, in case."
++But you're the one that they'll stop shooting for. You say which way you're going. I've got a half-day owing. I'll bring the string, in case."
+@a17_yuen_survey
+-You can't see Pao at first. You can see some ledgers, and there's a hat on top.
++You can't see the clerk at first. You can see some ledgers, and there's a hat on top.
+-"And then you mended the world. Now this man
++"And then you get to this spring. Now this man
+-"It's stretching," says Pao. "It's the thread.
++"It's stretching," says the hat. There's a man under it, called Pao, and he's got ink on his nose. "It's that thing in the sky.
+-"The clerk's put 'moon-touched'.
++"I'd put 'moon-touched'.
+-It hasn't got a column, so he's put it under 'livestock'.
++We haven't got a column, so I'd put it under 'livestock'.

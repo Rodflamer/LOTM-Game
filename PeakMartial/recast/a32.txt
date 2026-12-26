@@ -1,0 +1,34 @@
+!map a32 Bai Feng=Lark;Shan=Lu;Riv=Teng;Yuen=Ansel;Kessen=Tarrow;Wei Lan=Orsa
+@a32_architect
+@a32_baifeng ~What Lark Reads
+@a32_confession
+@a32_eleven
+@a32_entry
+-Nobody's got anything. And then Ansel makes a sort of squeak.
+
+He gets out the sock. It's only the page from the lake. He's been carrying it for a year; he's always looked at the writing. He turns it, so that you can see the edge where it was torn. It goes in and out, and in.
+
+"She didn't tear it," says Ansel. "She cut it out."
++Nobody's got anything. There are six of them who've come down with you, to see, and they all go through their pockets. And then you make a sort of squeak.
+
+You get out the sock. It's only the page from the lake. You've been carrying it for a year; you've always looked at the writing. You turn it, so that you can see the edge where it was torn. It goes in and out, and in.
+
+"She didn't tear it," says Ansel. "She cut it out."
+=Wait until all of you are inside|Wait until everybody is inside|You hold the way until the last of them is through. Whatever this is, nobody hears about it second-hand.
+@a32_exit
+-"Where do we go now?" says Ansel.
+
+It hadn't come up. You'd always had somewhere to get to. You all look at each other; you're a very dirty lot.
++"Where does one go now?" says Ansel.
+
+It hadn't come up. You'd always had somewhere to get to. You all look at each other; you're a very dirty lot.
+-"I'd like to see what they've done with the steps," you say.
++They've each got a different road. They write down where they live, on the backs of things.
+
+"I'd like to see what they've done with the steps," you say. You mean the ones at Lanqiao, where you came in.
+=Walk the last road||You go north, you and Xian. Orsa lends you an ox. It's glad of it.
+@a32_hub
+@a32_mercy
+@a32_seam
+@a32_search
+@a32_shan ~Lu's Record

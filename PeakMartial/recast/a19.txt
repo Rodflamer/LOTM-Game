@@ -1,0 +1,66 @@
+!map a19 Bai Feng=Luo;Riv=Sedge;Shan=Hu;Kessen=Qu;Scholar Yuen=Fen;Yuen=Fen
+@a19_entry
+-It's Hu who knocks.
++It's Qu who knocks.
+-and Qu, who'd been leaning on it, has to be caught by the belt.
++and Fen, who'd been leaning on it, has to be caught by the belt.
+-Hu has got hold of her elbow. He's looking at the lights, and then at his ledger, and you can see that he's wondering about the size of the ledger.
++Sedge has got hold of her elbow. Fen's looking at the lights, and then at his notebook, and you can see that he's wondering about the size of the notebook.
+@a19_threshold_court
+-"It shouted at us," says Sedge.
++"It shouted at me," you say.
+-Most people wanted to stand there, for a bit."
++Most people wanted to stand there, for a bit. Mr Hu did. He only came in to get out of the wet, and that was eleven years ago."
+
+There's an old man behind it with a brush over his ear. He was a monk once, you'd say, from the haircut. He gives you a little bow, and then he goes on looking at you all, one after another, as if you were something to eat.
+@a19_keeper_intent
+-"And who was?" says Hu.
++"And who was?" says Qu.
+@a19_keeper_truth
+-Luo's reaching up to the next one. Hu's got hold of her wrist.
++Luo's reaching up to the next one. The old man's got hold of her wrist. You hadn't thought that he could move so fast.
+@a19_the_price
+-You've never heard him say it like that. He's gone quite white.
++He's only known her since breakfast. He's gone quite white.
+@a19_hub
+-And Hu has unrolled a scroll. It's the good paper, that he's been carrying since the river, and it's blank from one end to the other.
++And Hu has unrolled a scroll. It's the good paper, that he's been saving for eleven years, and it's blank from one end to the other.
+@a19_decision
+-Fen's sharpened every pencil that he's got.
++Fen's sharpened every pencil that he's got.
+=Read it through Bai Feng|Read it through Luo — take the whole truth|Hu turns his face to the wall. Luo's looking at you as if you'd given her a present.
+@a19_branch_claim
+-He's getting old. You'd never noticed. There's a brown spot on the back of his hand that wasn't there at the river.
++He's old. You hadn't thought about it, before. There's a brown spot on the back of his hand.
+@a19_branch_copy
+-You've been sick in a boat. And
++You've been sick in a boat. And
+@a19_exit
+-He writes down the day, and he writes down what you chose
++He's coming up with you. He says that he'd forgotten there was an up. He writes down the day, and he writes down what you chose
+=Count your company as they come out|Count them as they come out|
+@a19_feng_freely
+-It might be the most respectful thing that you've ever said to anybody
++It might be the most respectful thing that you've ever said to anybody
+-Then she does something you haven't seen her do before, and blows her nose
++Then she gets out a handkerchief, and blows her nose
+-and it's not like Hu to forget to look at a person.
++and he's a man who looks at people. It's all he's had to do.
+@a19_feng_talk ~Luo's Offer
+-The one from before. She was frightened all the time, and she never had any friends.
++The one from before. She was frightened all the time, and she never had any friends. She ties ribbons on posts.
+@a19_shan_fragments
+-I've kept the temple's books for thirty years, and I'll tell you something, and you're not to tell the abbot.
++I kept a temple's books for thirty years, before this, and I'll tell you something that I never told the abbot.
+@a19_shan_risk
+-And she'd be on the bench, being rude about my beans.
++And she'd be on somebody's bench, being rude about their beans.
+-and we'll have to run.
++and we'll have to run.
+@a19_shan_talk ~The Blank Scrolls
+-"There were two boys at the temple," says Hu.
++"There were two boys at my temple," says Hu.
+-I'm sorry. I'd rather not know a thing in the world."
++It's why I came away. I'm sorry. I'd rather not know a thing in the world."
+@a19_heard_enough_node
+=Go back to the others|Go back to the others|You go back to where Luo and Hu are waiting, and the hall lets you.

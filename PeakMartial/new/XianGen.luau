@@ -66,7 +66,7 @@ local KINDS = {
 local KBY = {}; for _, k in ipairs(KINDS) do KBY[k.k] = k end
 Gen.KINDS = KBY
 local SUR = { "Lin", "Wei", "Zhao", "Qin", "Mo", "Bai", "Han", "Su", "Yun", "Xiao", "Gu", "Feng", "Shen", "Lu", "Tang", "Jiang", "Ye", "Hua", "Shi", "Ruan", "Ou", "Kong", "Lan", "Cao" }
-local GIV = { "Yi", "Rou", "Chen", "Hao", "Xue", "Ming", "Ling", "Ran", "Feng", "Jin", "Yue", "Tao", "Qing", "An", "Shan", "Hui", "Zhu", "Lei", "Xi", "Bo", "Ning", "Wen", "Kai", "Yao" }
+local GIV = { "Yi", "Rou", "Chen", "Hao", "Xue", "Ming", "Ling", "Ran", "Feng", "Jin", "Yue", "Tao", "Qing", "An", "Shen", "Hui", "Zhu", "Lei", "Xi", "Bo", "Ning", "Wen", "Kai", "Yao" }
 local PLACES = { "on the salt road", "at a ferry crossing on the Grey River", "in a teahouse with one short table leg", "beside a burnt shrine", "deep in a bamboo forest", "at the top of a mountain pass", "in a market town that smells of fish", "outside an abandoned spirit-stone mine", "at a crossroads inn with no name", "on the ice of a frozen lake", "in a field of broken swords", "below the outer gate of a sect", "at the edge of an old battlefield", "in a village that went quiet last week" }
 local TIMES = { "At dusk", "In the rain", "At the hour of the ox", "Under a red moon", "In fog thick as congee", "In the white heat of noon", "In the first snow", "Just before dawn" }
 local KIN = { "younger brother", "daughter", "sworn sister", "old master", "husband", "son", "elder sister", "only friend" }

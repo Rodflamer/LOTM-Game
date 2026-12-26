@@ -1,0 +1,79 @@
+!map a26 Shan=Quill;Scholar Yuen=Master Chu;Yuen=Chu;Wei Lan=Lady Ru
+@a26_absorb_sect
+@a26_bell_terraces
+-Quill's got ink on both cuffs.
++There's a man called Quill, who came up the stair a month ago to mend their bindings, and hasn't finished. He's got ink on both cuffs.
+-He's been quiet ever since the Throne, and you've been watching him. You think that he's been watching himself.
++He looks round, to see who it is, and he moves up.
+-"And here we are," says Quill. "We can read. I looked over his shoulder. I never said.
++"And here I am," says Quill. "I can read it. I had an uncle. I looked over his shoulder. I never said.
+@a26_chair
+=Find her a chair of her own||Corm, who mends the bells, has got a plank. It has four legs, all the same, and it's the dullest chair in the world. "I could go to sleep on that," says Suli. She puts the other one by the wall, where it can lean.
+@a26_council
+-There's Chu, hugging his sock.
++There's Chu, holding on to his desk. You've got your sock.
+@a26_entry
+-And you go round the rock, because Riv's gone round the rock, and there's a stair.
++And you go round the rock, because a goat's gone round the rock, and there's a stair.
+-"I've never heard of this," says Quill. "It's not in anything. I've got a list of every monastery that ever borrowed a book." He's stooped down. He's got his finger in one of the bowls. "It's been swept. There's no needles on it. Somebody was up here with a broom, not two days ago, sweeping a road for nobody to come up."
++"I'd never heard of this," says Xian. It says it as you'd say that you'd never seen your own back. It's stooped down. It's got its finger in one of the bowls. "It's been swept. There's no needles on it. Somebody was up here with a broom, not two days ago, sweeping a road for nobody to come up."
+-Lady Ru's got a hand on the small of her back. "How many?" she says.
+
+"Steps?"
+
+"Bells, dear. You can tell what a place spends by its bells." She's been counting since the first tree. She's got a look on her face that you last saw when she was talking about rice.
++There's a lady resting on the ninth step, with a mule. She's come up from the valley about the rice. She's got a hand on the small of her back. "How many?" she says.
+
+"Steps?"
+
+"Bells, dear. You can tell what a place spends by its bells." Her name's Lady Ru, and she's been counting since the first tree. She's got a look on her face like somebody pricing a cow.
+=Climb openly||You hold your hands well out. Xian does it, too, and says that it feels like a scarecrow.
+@a26_exit
+-Chu's got it against his chest, whatever it is that he's come away with, the whole of it, or a half and a tune. His hands have stopped shaking. You find that you don't like it.
+
+"It's how you get in," he says, after a couple of hundred steps.
++Chu's come with you as far as the trees. He's got it against his chest, whatever it is that you've come away with, the whole of it, or a half and a tune, and he doesn't want to be the one to hand it over. His hands have stopped shaking. You find that you don't like it.
+
+"It's how you get in," he says, after a couple of hundred steps.
+-He misses a step, and Riv's got him.
++He misses a step, and you catch him.
+-"Then somebody'll have to tell us where it walks," says Quill.
+
+"Who?" says Riv. "Who's left?"
+
+You go down another hundred.
++"Then somebody'll have to tell me where it walks," you say.
+
+"Who?" says Chu. "Who's left?"
+
+He gives it to you. He goes back up. You go down another hundred.
+@a26_honor_vows
+-"I've been in some very clever parties," says Quill. "I think I like this one."
++"I've worked for some very clever people," says Quill. "I think I like this lot."
+=Take the long way round without||You start walking. It is a very long way. Quill comes with you as far as the first bend, humming.
+@a26_hub
+-Lady Ru's in the kitchen. She's sat down at the head of the table, and there are three young monks bringing her tea.
+
+You haven't seen Quill since breakfast. He's found the copying room.
+
+And Chu's walking up and down the terrace with his sock. He's got the half of the thing that came out of the lake, and he keeps on taking it out and putting it back. "They've got the rest," he says. "They've got it in a cupboard."
++Lady Ru's in the kitchen. She's sat down at the head of the table, and there are three young monks bringing her tea.
+
+There's a bookbinder about somewhere, they tell you, called Quill. He'll be up on the terrace, or he'll be in the copying room.
+
+And there's Master Chu, who does their old languages for them. You'd hardly got your boots off when you showed him the half of the thing that came out of the lake, and he had to sit down. He's been walking up and down with it ever since, taking it out of the sock and putting it back. "We've got the rest," he says. "We've got it in a cupboard."
+@a26_open_vault
+@a26_trade_lore
+@a26_vault_confession
+@a26_vault_door
+@a26_yuen_translation ~The Half Page
+-"I've been trying to make sense of this since the Terraces. I thought it was a code.
++"I've been at it since you put it in my hand. I thought it was a code.
+-They've got the other side of it. They sing it. They sing it before breakfast! I heard them through the wall.
++We've got the other side of it. We sing it. We sing it before breakfast! I've been singing it for thirty years.
+-They've no idea what it is. They think that it's grace."
++We've no idea what it is. We think that it's grace."
+-"They've only got a few lines of it by heart. The rest's below, in that vault. And we've got this.
++"We've only got a few lines of it by heart. The rest's below, in that vault. And you've got this.
+-"I've wanted to know what it said for six months. I've dreamt about it. And I sat here last night, and I'd got my ear against the wall, and I'd got a pencil; and I went and put the pillow over my head.
++"I've wanted to know what it said since I was nineteen. I've dreamt about it. And I sat here last night, and I'd got them all singing through the wall, and I'd got a pencil; and I went and put the pillow over my head.

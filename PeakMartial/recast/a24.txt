@@ -1,0 +1,86 @@
+!map a24 Bai Feng=Mim;Riv=Hesk;Shan=Mim;Kessen=Tarrow;Yuen=Xian
+@a24_baifeng_cure
+-And you'd be nice to her. You'd all be so nice.
++And they'd be nice to her, here. They'd all be so nice.
+@a24_baifeng_peace
+-And then I was on that boat, with all of you being sick; and I thought
++And then I was scrubbing a step one day, with my sleeves wet; and I thought
+@a24_baifeng_read ~Mim Listens
+-She's got herself into the corner
++She's called Mim, and she does the rooms. She's been stuck for nine years, halfway between two things that she won't tell you, and she can hear a fly change its mind. She's got herself into the corner
+-He's always been like that. I liked it. You could tell it was him coming up the stairs."
++He's like that. I liked it, as soon as he came in. You could tell it was him coming up the stairs."
+@a24_bind
+-You've got all of us, there's nobody missing."
++There's nobody missing. You can count us."
+=Keep the fragment where only||You move it again, and tell nobody. Not even Hesk. Especially not Hesk.
+=Give him room||You keep to the far end of the long room, and let him have the fire.
+@a24_confront
+-You got me out of that cellar, and you gave me a chair to mend."
++I've only had you for a week, and I'd got to thinking that I'd ask you things."
+@a24_entry
+-You give back the camels' boots at the edge of the sand. There's a rack for them.
++You give back the camels' boots at the edge of the sand. There's a rack for them. The girl takes the camels home. There's only you, and Xian, and the big man with the tools, who's going the same way as far as the inn.
+-I don't mean Tarrow. My mum
++I don't mean Tarrow. My mum
+-It's been calling me in for my dinner since the pass."
++It's been calling me in for my dinner since the observatory."
+@a24_exit
+-It's a K, and it's quite steady.
++It's a T, and it's quite steady.
+-You read it, and hand it on.
+
+Tarrow's walking out at the side, where you can see him. Whatever it was that you did at that gate, it's done, and he's carrying it, and so are you. Nobody's found out yet how to talk about it. He's got his tools.
+
+"They cut a key," says Hesk, after a mile or two. "Four thousand years ago. They must have thought that they'd be wanting to get back in."
+
+"Or that somebody would," says Mim.
+
+"Then there's a way to open it. It's just not a way I like." She kicks a stone. It goes a long way, on sand as hard as that. "I'll tell you what I'd want to know. I'd want to know why you'd hide a thing so that you couldn't find it yourself, and then go and leave a key lying about."
+
+You all think of it at the same time, you believe. You see it go along the line. There's only one person left who'd know. It was there. It's been sitting on that hill for three thousand years, and it counts.
+
+"It never said there was a third one," says Xian, quite hurt.
+
+"Did anyone ask?" says Hesk.
++You read it, and you give it to Hesk, who's come as far as the last wall. She minds the wall here. She burns the note.
+
+Tarrow's walking out at the side, where you can see him. He's going west, at the black rock, where there's a town that he says is all doors. Whatever it was that you did at that gate, it's done, and he's carrying it, and so are you. Neither of you has found out yet how to talk about it. He's got his tools.
+
+"They cut a key," says Hesk. "Four thousand years ago. They must have thought that they'd be wanting to get back in. So there's a way to open it. It's just not a way I like." She kicks a stone. It goes a long way, on sand as hard as that. "I'll tell you what I'd want to know. I'd want to know why you'd hide a thing so that you couldn't find it yourself, and then go and leave a key lying about."
+
+You think of it a mile further on, and you stop walking. There's only one person left who'd know. It was there. It's been sitting on that hill for three thousand years, and it counts.
+
+"It never said there was a third one," you say.
+
+"Did you ask?" says Xian.
+=Ride beside Kessen|Walk beside Tarrow as far as the rock|You walk at his side and talk about nothing. After an hour, he answers.
+=Keep an eye on Kessen|Keep an eye on Tarrow|You watch him all the way to the rock. He knows. He stands up straighter for it, and that is worse.
+@a24_forge
+-Behind you Mim's got both her hands over her mouth.
++Behind you there's a woman with a mop, and she's got both her hands over her mouth.
+=Go to Bai Feng|Go to Mim, by the pump|
+@a24_hub
+-That's their Qi, says Xian; it's what
++That's their Qi, says Xian. It's what
+=Sit with Bai Feng and ask|Find the woman who can hear him|
+=Follow Kessen across|Follow Tarrow across the dunes to the black stones|
+@a24_peace
+-and I've had supper with all three of you for ages.
++and I've had supper with all three of you every night this week.
+@a24_riv_autonomy
+@a24_riv_ironwood ~The Ironwood Scent
+@a24_riv_warning ~What Hesk Has Seen
+-Hesk gets you by the pump. She waits till it's making a noise.
++There's a woman called Hesk who minds the wall. She used to be a trapper, and some of her still is. She gets you by the pump, and she waits till it's making a noise.
+-"He gets up when he thinks that we're all off.
++"That friend of yours. He gets up when he thinks that we're all off.
+-He's been two animals tied up in one sack ever since I've known him, and he makes jokes about it, and he mends chairs. I thought that he'd got used to it. I never asked."
++He's two animals tied up in one sack, and he makes jokes about it, and he mends chairs. You'd think that he'd got used to it. I don't expect that anyone's asked."
+-They've bought him his tea four nights running. Four nights! We only got here today. They came on ahead of us, to wait."
++They've bought him his tea every night. And they were here before you were. They'd come on ahead of him, to wait."
+@a24_study
+-You take lamps, and Xian's biggest sheet of paper, and a rope round Tarrow's middle, with Hesk on the end.
++You take lamps, and the back of the menu, and a rope round Tarrow's middle, with Hesk on the end.
+-No one's listening to it. Xian's stopped writing.
++No one's listening to it. Xian's looking at its feet.

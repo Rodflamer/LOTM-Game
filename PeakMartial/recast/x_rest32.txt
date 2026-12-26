@@ -1,0 +1,10 @@
+!map - Yuen=Ansel;Bai Feng=Lark;Shan=Lu;Riv=Teng;Kessen=Tarrow;Wei Lan=Orsa
+@pm_rest_a32
+=Ask the company|Ask them all where they'll go|After. When there's an after.
+@pm_rest_a32_scene ~Ask them all where they'll go
+-Orsa's going home, to nine hundred people who've very likely let the gutters go.
++Orsa's going back to a camp full of people who've very likely let the pump go.
+-"I'd like to go wherever it is that I'm not needed," she says, "and have you all come round anyway. Is that allowed?"
++"I'd like to go somewhere that I'm not needed," she says, "and not know anybody, and have it be all right. And then I'd like a card, now and then. Is that allowed?"
+='It is allowed.||"You'd have to write it small," says Teng. "She never has any room." So that's settled. Ansel makes a list of who's to send one to who, and it comes out even.
+='Ask me again||"I shan't be there," says Lark. "I'll be at home." She thinks about it. "You could ask me by post."

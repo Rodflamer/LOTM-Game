@@ -1,0 +1,28 @@
+!map a31 Bai Feng=Lark;Shan=Lu;Riv=Teng;Yuen=Ansel;Kessen=Tarrow
+@a31_entry
+-"Is that you?" says Lu.
+
+They're on a hill, with a fire going. There's a kettle. You were gone for about as long as it took to boil, by their reckoning; and Teng's counted everybody, and she's come out one short, and she's just putting her boots on to go and look.
++"Is that you?" says Hobb.
+
+It's the people from the salt. They're on a hill, with a fire going, and all the oxen lying down. They haven't got anything to follow any more, and they'd stopped to think about it. There's a kettle. You were gone for about as long as it took to boil, by their reckoning; and Teng had seen you go out like a candle, and she's just putting her boots on to come and look.
+-"And we've been in and out of all three of those houses," says Ansel, "slamming the doors."
++"And you've been in and out of all three of those houses," says Ansel, "slamming the doors."
+@a31_exit
+-Those of you who are left have pulled in close.
++Those who haven't gone yet have pulled in close.
+-"We went right by it! It's that post.
++"I grew up next to it! It's that post.
+@a31_hub
+-Teng's down by the horses, mending something that wasn't broken. Tarrow won't come in to the fire. He's on the edge,
++Lu's here, the scholar from the terraces, with his sleeves still rolled up. Teng's down by the horses, mending something that wasn't broken. And there's a very big man with a bag of tools, whom you last saw going west to look at some doors. Tarrow won't come in to the fire. He's on the edge,
+@a31_kessen_cost
+@a31_kessen_method
+@a31_kessen_talk
+@a31_news
+@a31_provision
+-Teng's people aren't saying anything. They're buying oats.
++The horse people aren't saying anything. They're buying oats.
+@a31_riv_talk
+@a31_seize
+@a31_shepherd

@@ -1,0 +1,22 @@
+!map a30 Bai Feng=Lark
+@a30_baifeng_self
+-It isn't comfortable. She doesn't do it as she used to, with her teeth set, as if you were hot. She only looks.
++It isn't comfortable. She only looks.
+-"You're furious," says Lark. "You're so angry! I've never seen you like that with anyone. You weren't as cross as that with the man who burned the mill. You had him tied up in about a minute, and you went and had your dinner. And you've been
++"You're furious," says Lark. "You're so angry! There's a mill in here, that somebody burned, and you weren't as cross as that with him. You had him tied up in about a minute, and you went and had your dinner. And you've been
+@a30_baifeng_separate
+@a30_baifeng_talk
+-"There's a tie. I always knew that there was one, I'd just never had it without all the other stuff on top. I thought it was a string.
++"There's a tie. I saw that there was one as soon as you walked in off the salt. I thought it was a string.
+@a30_baifeng_trust
+@a30_dawei_advice
+-There's Riv. She'd as soon have a tooth out as have someone tell her which mushrooms.
++I'd an aunt like that. She'd as soon have a tooth out as have someone tell her which mushrooms.
+@a30_entry
+-"Riv?" you say. "Shan?"
++"Hello?" you say. "Is anybody in?"
+@a30_forgive
+@a30_hub
+-There's Lark, a good way off, with her legs crossed.
++There's Lark, from the salt, a good way off, with her legs crossed.
+@a30_reckoning
