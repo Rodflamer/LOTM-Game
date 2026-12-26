@@ -30,6 +30,10 @@ SCRUB = [          # v28 part 36: Roblox warned about smoking and gambling; scru
     (r'\b(gambl\w*|dice cups?|dice|wagers?|betting|bets)\b', 'luck'), (r'full of smoke', 'full of lamplight'), (r'\b(smoking|tobacco|opium)\b', ''),
     (r'\bGilded Den\b', 'Gilded Teahouse'),
 ]
+# part 79: in these the reader is a wolf, and the painter had drawn a person. REDO: painted again, first in the list, though the game already has a painting
+MAN = {'bt_bridge', 'bt_council', 'bt_end_moon', 'bt_end_truce', 'bt_p_moon'}          # full-moon nights, on two legs
+REDO = {'elm_water_wolf', 'elm_earth_wolf', 'bt_alpha', 'bt_lore', 'bt_nets', 'bt_p_pack', 'bt_end_king'}
+def wolf(k): return (k in ('arm_bt', 'lrn_bt') or k.startswith('bt_') and not k.startswith('bt_p_moon') or k.startswith('elm_') and k.endswith('_wolf')) and k not in MAN
 # part 77: the pages a player reaches first are painted first (steps from the beginning, by the choices in storymap.json); the generated side stories (dp_) come last
 from collections import deque
 sm = json.load(open('storymap.json', encoding='utf-8'))
@@ -39,17 +43,18 @@ while q:
     k = q.popleft()
     for x in sm[k].get('c', []):
         if x['to'] in sm and x['to'] not in depth: depth[x['to']] = depth[k] + 1; q.append(x['to'])
-def order(k): return (not k.startswith(('arm_', 'lrn_', 'elm_')), k.startswith('dp_'), depth.get(k, 9999), rank(k), c[k].get('arc') or '', k)
+def order(k): return (k not in REDO, not k.startswith(('arm_', 'lrn_', 'elm_')), k.startswith('dp_'), depth.get(k, 9999), rank(k), c[k].get('arc') or '', k)
 jobs, skipped = {}, 0
 for k in sorted(c, key=order):
     if not (c[k].get('txt') or '').strip(): continue          # only a signpost: it has no page of its own
-    if k in have or k == 'pm_pro_white_hard' or not re.fullmatch(r'[a-z0-9_]+', k): skipped += 1; continue
+    if (k in have and k not in REDO) or k == 'pm_pro_white_hard' or not re.fullmatch(r'[a-z0-9_]+', k): skipped += 1; continue
     if c[k].get('loc') == 'real_world' or k in ('enter_world', 'op_fall') or k.startswith('op_land_'): continue          # part 57: gen_v57.py paints these
     if k in HARD or k.startswith('hard_') or c[k].get('hard'): continue          # hard mode has its own art (gen_hard.py)
     v = c[k]; t = v.get('t') or k
     where = (v.get('loc') or '').replace('_', ' ')
     scene = '%s%s. %s' % (t, (' (in ' + where + ')') if where else '', (v.get('txt') or '')[:900])
     scene += ' Paint exactly this moment: the people, place, time of day and objects the text names, and nothing it does not. Its own composition and camera angle, unlike any other picture of the same place. Show the key action like a single comic-book panel, readable at a glance, without any text or speech bubbles.'
+    if wolf(k): scene += ' IMPORTANT: "you" in this text is a young grey WOLF on four paws, never a person: show the reader as that wolf, or look out through its eyes. No human figure stands for the reader.'
     scene = SAFER.get(k, scene)
     for a, b in SCRUB: scene = re.sub(a, b, scene, flags=re.I)
     scene += ' ' + SAFE
