@@ -22,6 +22,36 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 81: five beasts, and you never choose which (place v1041)
+
+### Added
+- Four new beast lives beside the wolf: a dragon, a phoenix, a white tiger and a fox. Each has its own place, people, 10 chapters, 3 or 4 endings, and its own pages for choosing a weapon, learning to breathe and finding an element (XianKin, XianKinA, XianKinB, XianEndsK).
+- You don't choose your beast and no roll is shown: you find out by falling. It stays for the whole life, and only reincarnation or nirvana can change it.
+- Rarity: wolf Common 45 %, fox Uncommon 25 %, tiger Rare 16 %, phoenix Epic 9 %, dragon Legendary 5 %.
+- Rarer beasts start at a higher realm and climb faster in the story (Core.grown in XianCore).
+- Each has its own early goal, told by the first person it meets: the dragon brings the river back, the phoenix keeps the last kiln lit until spring, the tiger guards the gate and asks travellers for something true, the fox grants one wish honestly.
+- Xian remembers which of them you were in your last life (XianPastT).
+
+### Polish
+- The wolf's fight with the old king is told without blood, and the old king walks away (XianBeats11, XianOrigins).
+- Seven repainted wolf scenes are in the game (XianArtCh).
+
+### Bugs
+- The wolf-only side stories no longer open for other beasts (XianArcs7, XianArcs8).
+
+### Checked
+- All 25 story checks pass.
+- Live on a test save: every new page (71) was opened in the running game by a test script, with no errors or warnings. Every script in the place matches the repo.
+- Live with real clicks: the dragon's landing, its first chapter and its list of questions. The save keeps the beast.
+- Simulated only: the chapters from beginning to end, all endings, and the odds.
+
+### Watch out
+- **New in the save: flags.kin (dr, ph, tg, fo; bt or nothing means the wolf). Old beast saves stay wolves.**
+- The new beast pages have no paintings of their own yet; they show the picture of their place.
+- The fighting system was not touched, and what you were born as does not change a fight.
+
+---
+
 ## 2026-12-26  v28 part 80: a painting for every weapon, breath and element (place v1039)
 
 ### Added
