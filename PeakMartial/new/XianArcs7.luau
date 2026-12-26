@@ -71,7 +71,7 @@ arc { id = "cs_yue", title = "The Runaway Princess", loc = "refugee_road", nodes
 		choices = {
 			{ "Tell her everything they do here", "Let her look at it properly.", 6, "flight", { flag = "cs_yue_friend", tag = "truth", recap = "You told Princess Yue Lian the truth about the cages, and she opened yours." } },
 			{ "Say nothing, and spit at her feet", "She pays for this. She can live with it.", -2, "hunted", { flag = "cs_yue_enemy", recap = "You spat at Princess Yue Lian's feet through the bars." } },
-			{ "Strangle her through the bars", "She came close enough.", -15, "dead", { tag = "hunger", fight = { name = "Princess Yue Lian", realm = 0 } } } } },
+			{ "Snatch her sleeve through the bars", "She came close enough. Let her guards come and get her.", -15, "dead", { tag = "hunger", fight = { name = "Princess Yue Lian", realm = 0 } } } } },
 	{ "rumour", "Soldiers in the Forest", "There are men in the forest today, the kind that smell of oil and iron. They are searching for someone. You hear them call it 'Her Highness' and 'the girl' and, when they think nobody is listening, 'the body'.\n\nThe pack doesn't care about human business. But the wind is from the east, and on the east wind there is a scent: one frightened human, alone, hiding somewhere the soldiers haven't thought to look yet.",
 		choices = {
 			{ "Leave the humans to their business", "Their kings and queens are nothing to the forest.", 0, "end", { flag = "cs_yue_never", recap = "Soldiers searched the forest for a princess. You let them." } },

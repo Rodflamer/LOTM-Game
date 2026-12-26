@@ -29,7 +29,7 @@ Two roads used to meet a third here, on a bare hill. In the middle of it stands 
 
 TURN BACK. THE THRONE REMEMBERS EVERYONE WHO CAME BEFORE YOU.
 
-You aren't the first to read it today. A monk in a patched robe is sitting with his back to the stone and his eyes shut. A woman with dried blood on her boots is cleaning a knife that's already clean. A girl of about twenty, with a crest on her collar, has had one of her six trunks put down so that she can sit on it.
+You aren't the first to read it today. A monk in a patched robe is sitting with his back to the stone and his eyes shut. A woman with red clay on her boots is cleaning a knife that's already clean. A girl of about twenty, with a crest on her collar, has had one of her six trunks put down so that she can sit on it.
 
 There's a good forty feet between each of them. It's the distance you'd leave between strange dogs.
 

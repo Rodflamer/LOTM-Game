@@ -68,7 +68,7 @@ arc { id = "og_bt", path = "beast", title = "The Moon That Stopped Rising", loc 
 		choices = {
 			{ "Take the grain from her hand, gently", "A gift is a gift.", 6, "pines", { flag = "og_bt_girl" } },
 			{ "Take the whole granary", "The pack needs more than a bucket.", -6, "pines", { flag = "og_bt_raid", fx = { hp = 20 } } },
-			{ "Take the girl", "She'd be a meal for three pups.", -15, "pines", { tag = "hunger", flag = "og_bt_ate" } } } },
+			{ "Growl until she drops the bucket and runs", "Being feared is quicker than being fed.", -15, "pines", { tag = "hunger", flag = "og_bt_ate" } } } },
 	{ "pines", "Up the Silver Pines", "The Silver Pines grow so tall that their tops are above the clouds, and the bark is cold as metal. You climb for a day and a night. At the top there is nothing but stars, and a hole in the sky where the moon should be, and an old she-wolf made of white light, curled up asleep in the hole.\n\nShe is the moon. She is very, very tired.",
 		loc = "moon_hill_wild",
 		choices = {

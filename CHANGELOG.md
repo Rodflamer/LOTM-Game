@@ -22,6 +22,25 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 82: every picture checked for the Roblox rules (place v1042)
+
+### Polish
+- Every painting the game uses was looked at after the Roblox warning, 2,374 pictures. 81 were taken out: people lying as if dead, dead animals, a noose-shaped tree, bones, people tied up or caged, and all the red-drop bloodline pictures (XianArt, XianArtCh).
+- Pages that lost their picture show the painting of their place until a safe one is painted. The bloodline pictures all share one calm painting.
+- Four violent lines are milder: the princess at the bars, the girl at the granary, and the woman with blood on her boots, in two places (XianArcs7, XianArcs9, XianBeats17, XianOpening).
+- The painter's old bloodline prompt no longer asks for a drop of blood.
+
+### Checked
+- All 25 story checks pass, and every changed script in the place matches the repo.
+- Live on a test save: 26 pages (24 of which lost a picture) were opened in the running game by a test script. Each still shows a picture, with no errors.
+- The game's scripts now use no picture that was not looked at.
+
+### Watch out
+- The removed pictures are still uploaded on the account; the game just doesn't use them any more. Players keep seeing them until the game is published.
+- 24 pages need a new, safe painting. The painter picks them up on its next run.
+
+---
+
 ## 2026-12-26  v28 part 81: five beasts, and you never choose which (place v1041)
 
 ### Added
