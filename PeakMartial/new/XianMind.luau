@@ -355,7 +355,7 @@ function M.costMult(G, c) local id = M.type(G); if id and M.tones(c)[M.TYPES[id]
 -- v28 part 24: THE OTHER VOICE. A mind that has broken (unhinged, or a dark personality under heavy Strain) sometimes hears a second voice.
 -- In about one chapter in four it adds a choice of its own, nearly always to kill someone, story people included. Never forced: you can ignore it.
 local DARK = { deranged = 40, paranoid = 60, feral = 60, vengeful = 60, hollow = 70 }
-local NAMED = { "Dao Wei", "Bao", "Lin Yao", "Riv", "Shan", "Bai Feng", "Xian" }          -- story people, matched by name
+local NAMED = { "Dao Wei", "Bao", "Lin Yao", "Halden", "Vesh", "Yezi", "Ivo", "Harrow", "Ninglu", "Oswin", "Tansy", "Minru", "Xian" }          -- story people, matched by name
 local ROLES = { "the archivist", "the innkeeper", "the merchant", "the elder", "the nun", "the scholar", "the ascetic", "the hunter", "the stranger", "the guard", "the bandit", "the old man", "the old woman",
 	"the monk", "the disciple", "the cultivator", "the master", "the trader", "the farmer", "the traveller", "the priest", "the smith", "the healer", "the captain", "the soldier", "the sect leader", "the woman", "the man" }          -- never a child
 local ANON = { "Kill the next one who speaks to you. Any of them. It doesn't matter.", "Somebody here has to die before you leave. Pick one. Or I will.", "They are all looking at you. Make one of them stop." }

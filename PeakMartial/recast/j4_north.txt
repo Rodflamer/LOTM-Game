@@ -1,0 +1,17 @@
+!map - Shan=Bracken;Riv=Ketta;Bai Feng=Ninglu
+!ids after_the_ninth mechanism_chamber mechanism_deactivation mechanism_last_moment northern_amplification northern_arrival northern_camp_investigation northern_camp_notes northern_distortion_camp northern_journey_begins northern_level_one northern_level_three_entrance northern_level_two northern_shuren_alternative northern_standoff northern_threat_response return_to_world unified_field_moment 
+@northern_journey_begins
+-"It's the Qi," says Ketta. She's crouching with her hand held out,
++"It's the Qi," says Ketta. She's had a handcart up and down this road since she was nine. She's crouching with her hand held out,
+@northern_distortion_camp
+-You stop for three nights, because Bracken wants to listen to it.
++You stop for three nights, because Bracken wants to listen to it. He does roofs, when he isn't holding up his corner of things, and he says that you've got to hear a house before you mend it.
+@northern_arrival
+-Bracken takes off his sandals and puts them side by side by the entrance,
++Bracken takes off his roofing boots and puts them side by side by the entrance,
+@northern_level_one
+-She's got to the last blanket, and she stays there. "I know this one. We had tea with them. They said no, and they walked us to the gate."
++She's got to the last blanket, and she holds it out to you. "That's a good one," she says. "That's somebody who likes nice things." And you know it. You've sat on it. They gave you tea, and they said no, and they walked you to the gate.
+@northern_shuren_alternative
+-"You could've come and said that," says Ketta. "We had tea."
++"You could've come and said that," says Ninglu. "We had tea."

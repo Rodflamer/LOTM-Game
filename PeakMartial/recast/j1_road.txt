@@ -1,0 +1,87 @@
+!map - Shan=Halden;Riv=Vesh;Bai Feng=Yezi
+!ids road_camp1 road_day1 road_town_arrive stonegate_departure stonegate_departure_baifeng stonegate_hub stonegate_library stonegate_library_mountain stonegate_library_theory stonegate_market eastern_road_day1 eastern_road_day1_baifeng eastern_road_day2 eastern_road_village formation_perimeter rep_throne_alone rep_throne_baifeng rep_throne_together throne_approach village_hall village_plots village_tracks crossroads_heir_revelation crossroads_investigation crossroads_meeting crossroads_meeting_evil crossroads_meeting_good crossroads_morning_decision crossroads_the_night path_claim path_claim_continues path_council_option path_delegation_monk path_outside_attempt path_repair_first path_temp_holder path_world_outside throne_council_path throne_deliberation throne_gate throne_gate_vision throne_inscription throne_interior throne_interior_bloodline throne_paths_open throne_repair_path throne_revelation throne_road_alliance throne_road_decision throne_road_neutral throne_road_solo warden_questions warden_questions_evil warden_questions_good warden_speaks 
+@path_world_outside
+-You've crossed half a world with these people. You've bled on the same floor.
++You've crossed half a world with these people. You've slept on the same floor.
+-"If we're going to lose each other," she says, "I ought to know what to shout."
++"If we're going to lose each other," she says, "I ought to know what to put on the letter. All of it, I mean. The whole name."
+-"Vesh," says the Hunter. She says it
++"Vesh Carrow," says the Hunter. She says it
+-He's gone pink to the ears. "Halden," he says. "Nobody had asked. I thought that perhaps it was a rule."
++He's gone pink to the ears. "It's only Halden," he says. "They found me on a step. I thought that perhaps you'd all be disappointed."
+-it sounds quite different out here. You'll go on calling them the Hunter and the Monk in your head for months. It's hard to stop.
++it sounds quite different out here. And you see why it's now that she's asked.
+-"So what do we do?" she says. There are four people in the world who know enough to ask it.
++"I'm going home," says Yezi. She's got to the bottom of her page. "There's somebody there who knows more than they've told me, and they'll only say it to my face. I'll send you my cousin. She's got the same great-grandmother, and a better ruler."
+
+"I'd be no good either," says Vesh. "Not sitting round a floor. I'll send you somebody who can carry things." Halden says that he's got a temple to go and apologise to. There's a cook there, he says, who's wasted on monks.
+
+So that's that. You'd got used to the noise that they make. There are three roads down off this hill, and then there's yours.
+
+"Well?" says Vesh, doing up her coat. "Where will you start?"
+='We start with the sects|'I'll start with the sects. They have the resources and the people.'|
+='We tell no one until|'I'll tell no one until I've got a plan.'|"Then you'd better get one," says the Hunter. You shake hands on it, all four of you, in a sort of a heap, and it takes some time for anybody to be the first to let go. The man with the donkey waves. You wave back, and you don't tell him, and it's surprising how much it weighs.
+='We need to go back and understand|'We ought to understand the palace better before anybody goes anywhere.'|Nobody argues. You did rather rush it. You all go back in, and you stay for nine days, and you measure everything; and at the end of it the Warden says, very nicely, that it could've told you all that. What it can't tell you is who's out there. So you say goodbye on the step, after all, with chalk on your knees.
+='We split up and gather intelligence|'Four roads, then. Nobody looks in the same place twice.'|"I was hoping you'd say that," says the Hunter. She's gone before you have worked out who's got the pot. You're all to write. The Monk's the only one who's brought stamps, and he gives you his.
+@crossroads_investigation
+*It says what it said the first time: turn back, the Throne remembers. It's only that it goes on, underneath, where the grass has grown up.
+
+The Monk has got down on his knees to it. He's pulling up the grass in handfuls, and putting it in a tidy heap.
+
+"There's more," he says. "It's a different hand. It's a good deal older. I can't read a word of it." He sounds delighted.
+
+"People stand here," says the Hunter. She's been walking round and round you with her head down. "That's a boot from the coast. That's somebody with a stick. That one had a child with her. It isn't one lot. They've come one at a time, for years, from all over, and they've stopped just where you are, and they've gone home." She looks up. "I'd want to know what they'd read."
+
+The Sect Heir hasn't said a thing. She'd bent down to brush the mud off the lowest bit of the stone, and she's still bent down.
+='What do you see?'||She doesn't answer you. She licks her thumb, and rubs, and there's a bit more of it.
+=Study the inscriptions||You lie down flat in the wet, next to her. It's a circle, with a bite out of it. You've seen that. It takes you a moment to think where. It's on her collar.
+=Follow one set||You take the one with the stick. It goes down the hill, and along by a ditch, very steady, and you think about who'd come all that way to be told to turn back.
+@crossroads_heir_revelation
+*"That's ours," says the Sect Heir.
+
+She turns her collar out, so that you can all see. There's the circle, in gold thread, with the bite out of it. There's the circle on the stone. Somebody had cut it with a chisel, and it's worn down nearly flat.
+
+"It can't be," says the Monk. "Forgive me. But that stone's older than writing."
+
+"Yes," she says.
+
+She doesn't sound surprised. She sounds like somebody who has been told all her life that there was no smell of gas.
+
+"There's a thing that we say, at New Year," she says. "All the little ones have to learn it. We were not founded, we were remembered. Everybody thinks that it's poetry. I was made to stand on a chair and say it." She does up her collar again. It takes her two goes. "I don't think it's poetry. I think that somebody was trying to tell us, and it was the only way they could get it past the uncles."
+='Does this change||"It changes who I'm cross with," she says. She gets out her map, and looks at it, and puts it away. Then it's too dark to go anywhere, and somebody has to see about a fire.
+='What does your sect remember||"That it's tired," she says. "It's the next line. We were remembered, and it was tired. I always thought that was about the sect." The Hunter has started breaking sticks. It's getting dark.
+='You knew something||"I'd hoped something," says the Sect Heir. "It isn't the same. You feel much more of a fool." She walks off a little way, by herself, down the far side of the hill.
+@crossroads_the_night
+*There's only the one fire, so there's nothing for it. You all have to sit round it.
+
+Nobody has said a name. It's gone on for too long now, and it would be embarrassing. When the Monk wants the salt he says, "Excuse me."
+
+He walked out of his temple eighteen months ago. He tells you that quite early on, to the pot, as if it had been the pot that asked. There was something in the library, and he'd shown it to his masters, and they'd told him to put it back. "And I did put it back," says the Monk. "And then I found that I'd got my boots on."
+
+The Hunter used to go after beasts, for money. She doesn't now. "They'd stopped running from me," she says. "They'd go straight by me. I had one tread on my foot. So I thought, well, what's behind you?" She's been walking the other way ever since, to see.
+
+The Sect Heir says that her tea's cold. By and by she says that nobody knows she's here.
+
+Then they've all said something, and they're all being very careful not to look at you.
+=Tell them something true||You tell them that you didn't pick this. You were sitting in a room, and then you weren't. It sounds mad, out loud. "Ah," says the Monk, and moves up, so that you can have the side without the smoke.
+=Listen more||You put another stick on. It's odd what people will say to a stick. By the time that it's burnt down you know about the Monk's bad knee, and the Hunter's gran, and that the Sect Heir's never slept outdoors before, and has been lying about it since Tuesday.
+=Tell them what you think||You say that you've come to help. It goes down very well. You lie awake on it, like a stone under the blanket, and about three in the morning the Hunter says, in the dark, "You needn't have, you know."
+@crossroads_morning_decision
+*It gets light very slowly, and it isn't worth it when it comes. It's all grey. There's frost on the trunks.
+
+Somebody's stomach goes off, like a door. Nobody laughs. Then the Sect Heir says, "That was me," with great dignity, and after that everybody does.
+
+"There's three ways down," says the Monk, when he's got his breath. He has turned himself round, with his eyes shut, like a man looking for a draught. He stops. "It's that one. I can feel it on my face. It's like when somebody's left the back door open."
+
+The Hunter has got her bow on, and her blanket rolled, and she's stamping her feet. She's not looking where he's pointing. She's looking at you.
+
+"Go on, then," she says. "You say."
+
+"Why me?"
+
+"Well, she's got a sect, and he's got a god, and I don't like being looked at," says the Hunter. "You haven't got anything."
+
+It's the nicest thing that anybody's said to you for days. You go and stand at the top of the path.
+='We go together.||"All right," says the Hunter. She picks up one end of a trunk, as if she'd been asked to a dance and it was this or the wall. But they stop at the stone, all three of them, before you're off the hill. There's something that has got to be settled first.
+='We go. We stay||"As long as we can," says the Monk. He tries it over. "Yes. I could promise that." The Sect Heir says that it had better be gone into properly, then, before there's any walking.
+='I go first.||You get about ten steps. "Wait," says the Sect Heir, behind you. "I'm not being funny. But go where, and what for?" She's quite right. You come back up.

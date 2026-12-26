@@ -253,7 +253,7 @@ local ROAD = {
 	{ "cursed_village_investigation", "Nobody calls it the silent village now. There's a little girl who comes into that story, who'd talk in two voices at once; and so do you, about halfway through." },
 	{ "stonegate_dao_witnesses", "There's a girl in Stonegate who once drew a fire in the sky that wasn't one. She does maps now. They're very good; and on all of them, right over to the east, there's a small pair of boots." },
 	{ "archivist_wellbeing", "There's a page in the First Archive, written so small that nobody else can read it, about somebody who'd asked it if it was happy. It's got the answer on the back." },
-	{ "mechanism_last_moment", "Shan, Riv and Bai Feng have each kept one thing out of the Northern Depths. They get together every year to have a row about what it means. It's a long way to come for a row. They all bring cake." },
+	{ "mechanism_last_moment", "Bracken, Ketta and Ninglu have each kept one thing out of the Northern Depths. They get together every year to have a row about what it means. It's a long way to come for a row. They all bring cake." },
 }
 local WORLD = {
 	friend = { "%s, %s, called a baby after you. It's a big strong child, and it's heartily sick of being told why.",

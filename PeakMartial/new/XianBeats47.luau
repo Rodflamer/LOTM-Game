@@ -204,10 +204,10 @@ B._how = {
 	road_town_arrive = { { "Go and get rid of the bags", "There's a hook for each of them, behind the door of the inn. You get yours up, and then you've got two free hands and a town." },
 		{ "Sit on the bags, and watch who goes by", "You see a goose, and a wedding, and the same man three times. He's got a different hat on for the third. You think that he may only be cold." } },
 	eastern_road_day1_baifeng = { { "Do it with her: in, and round, and wait", "You're not very good at it. She moves your elbow. The third time it goes round, it waits for you as well." } },
-	eastern_road_day2 = { { "Ask the tree if it minds", "It's what the little girl would have done. Bai Feng doesn't laugh. The leaves go over, all together, and show you their backs, and you walk on underneath." } },
+	eastern_road_day2 = { { "Ask the tree if it minds", "It's what the little girl would have done. Yezi doesn't laugh. The leaves go over, all together, and show you their backs, and you walk on underneath." } },
 	village_hall = { { "Write underneath that they got off safely", "There's a pen. There's a bit of room left, at the very bottom. You put the date, and then you put: Thank you for the beans." } },
-	village_plots = { { "Water it, since you're here", "It takes nine buckets. Riv does the corners. You see her say something to the willowgrass." } },
-	village_tracks = { { "Go along the first few in your socks", "It's quite smooth. Nobody says anything. After a minute Shan sits down on a step and unlaces his boots." } },
+	village_plots = { { "Water it, since you're here", "It takes nine buckets. Vesh does the corners. You see her say something to the willowgrass." } },
+	village_tracks = { { "Go along the first few in your socks", "It's quite smooth. Nobody says anything. After a minute Halden sits down on a step and unlaces his boots." } },
 	stonegate_outpost_notice = { { "Say that you'll come back and tell them", "They both write it down, and then they remember, and cross it out. \"We never saw you,\" says the second one, and he waves." } },
 	merchant_road_resolution = { { "Walk with the last cart for a bit", "The driver's got a flute that he can't play. By the turning you both can't play it." } },
 }

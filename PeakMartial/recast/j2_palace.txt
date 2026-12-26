@@ -1,0 +1,46 @@
+!map - Shan=Ivo;Riv=Harrow;Bai Feng=Ninglu;Monk=Cook;Hunter=Scout;Sect Heir=Copyist
+!ids mortal_world_bai_sect mortal_world_bai_sect_stop mortal_world_decision mortal_world_formation_defense mortal_world_ripple mortal_world_xu_reason cx_formation cxf_open1 cxf_open2 cxf_self1 cxf_self2 cxf_stolen1 cxf_stolen2 abyss_signal architects_remaining_work arrival_scholar clan_divine_inheritance clan_legendary_sword clan_mythic_dragon_2 clan_transcendent_echo_2 council_assembly council_assembly_2 council_formation eighth_search evil_aftermath_reckoning evil_crossroads evil_formation_crisis evil_formation_power evil_formation_response evil_rival_cultivator final_approach formation_complete good_choice_point good_collapse_prevention good_cost_arrives good_dialogue_abyss good_murals_decode hb_xu_a hostile_sect_response karma_evil_formation karma_good_formation karma_neutral_formation neutral_abyss_inquiry neutral_collapse_study neutral_long_work neutral_opens ongoing_cultivation ongoing_world pm_nosect_trail realm_gate_abyss_commune_3 seven_converge seven_formation_test seven_gaps_identified seven_training_arc the_world_rebuilt unknown_cultivator unknown_cultivator_2 warden_last_secret wei_lan_advice world_after world_crisis_response 
+@world_crisis_response
+-when the Scout comes in off the hill. She's been gone for four days.
++when the Scout comes in off the hill. The Hunter sent her. She can carry things, the note said, and she can't sit still, and that's all that anybody's been told. She's been gone for four days.
+@unknown_cultivator_2
+-The Copyist has come up behind you. You hear her stop breathing.
++Somebody has come up behind you. It's the Sect Heir's cousin, who got here on Tuesday with eleven rulers, and who everybody's calling the Copyist. You hear her stop breathing.
+@council_assembly
+-There's the Cook, who's about as much on the ground as anyone could be.
++There's the Cook, who walked up from the Monk's temple with a ladle, and who's about as much on the ground as anyone could be.
+@mortal_world_ripple
+-"They'll want to know who did it," says Ivo.
++"They'll want to know who did it," says Ivo. That's the Cook. It turned out that he'd had a name all along.
+-Harrow's counting on her fingers.
++Harrow's the Scout, and she's counting on her fingers.
+@mortal_world_bai_sect
+-"I said I'd call when I got here," says Ninglu.
++"I said I'd call when I got here," says Ninglu, who's the Copyist.
+@mortal_world_decision
+-"All right," says Ivo. He's found a bit of chalk.
++"All right," says Ivo. He's come in from the kitchen, and he's found a bit of chalk.
+@evil_crossroads
+-he made a joke about monks.
++he made a joke about thin cooks.
+@evil_formation_crisis
+-It's Ninglu who has been given the job of saying it.
++It's Ninglu, the Copyist, who has been given the job of saying it.
+@cxf_self1
+-in front of a monk;
++in front of the Cook;
+@the_world_rebuilt
+-Harrow says "Where did I leave my,"
++The Scout says "Where did I leave my,"
+-"What do we do now?" says Ivo.
++"What do we do now?" says Ivo, who does the cooking.
+@hostile_sect_response
+-"Stop what?" says Harrow. "Breathing?"
++"Stop what?" says Harrow, from the window, where she's meant to be scouting. "Breathing?"
+-Ninglu has read it twice, and now she's holding it up to the lamp.
++Ninglu has copied it out twice, and now she's holding it up to the lamp.
+@arrival_scholar
+-It's where Harrow keeps the onions.
++It's where Ivo keeps the onions.
+@ongoing_world
+=Go and see who's knocking||You've got your pack on before you've finished the dumpling. You get as far as the bottom of the hill, and there's Harrow, sitting on the wall. "I'm not coming," she says. "It's my week for the firewood. I give it three weeks before you know what you're even looking for." She's quite right. She's put a pie in your hood.

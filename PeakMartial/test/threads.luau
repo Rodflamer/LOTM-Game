@@ -74,11 +74,11 @@ print(X.text(G, S.nt_last):sub(-420))
 local E = { path = "beast", karma = 0, flags = {}, storyFlow = { visited = {}, choices = {} } }
 if T.last(E) or T.due(E, "a17_entry", S, "bt_wake", true) and false or T.step(E, "bt_rank", "crossroads", S) then no("empty life spoke") end
 -- a dead friend doesn't sit by the fire
-local D = { path = "human", flags = { lifeN = 99, voiceKilled = { Riv = true } }, storyFlow = { visited = { road_day1 = true } } }
+local D = { path = "human", flags = { lifeN = 99, voiceKilled = { Vesh = true } }, storyFlow = { visited = { road_day1 = true } } }
 local EARLY = { nt_bags = true, nt_watch = true, nt_boots = true, nt_aunt = true }
 for i = 2, #order do local d = T.due(D, order[i][2], S, order[i - 1][2], true); if EARLY[d or ""] then no("the dead came to supper") break end end
 for _, k in T.NIGHTS do if k[2] >= 16 then local t = k[4]; for _, m in k[5] do t ..= m[2] end; for _, c in k[6] do t ..= c[1] .. c[2]; if c[5] then no(k[1] .. " still counts friends") end end          -- part 79
-	for _, w in { "Shan", "Riv", "Bai Feng" } do if t:find("%f[%w]" .. w .. "%f[%W]") then no("night " .. k[1] .. " names " .. w) end end end end
+	for _, w in { "Halden", "Vesh", "Yezi", "Shan", "Riv", "Bai Feng" } do if t:find("%f[%w]" .. w .. "%f[%W]") then no("night " .. k[1] .. " names " .. w) end end end end
 do local g = { path = "human", flags = { lifeN = 9, voiceKilled = { Teng = true } }, storyFlow = { visited = {} } }; if T.due(g, "a32_entry", S, "a31_exit", false) then no("Teng is dead") end end
 for _, a in { "a17_entry", "a22_entry", "a32_entry", "eastern_road_day2" } do for i = 1, 6 do local l = T.on({ flags = { ntN = i, ntSeam = i % 2 == 0 or nil } }, S[a]); if l:find("{") or l:find("  ") then no("on: " .. l) end; if i < 3 then print(a, l) end end end
 print(n, "pieces of text", bad == 0 and "PASS" or bad .. " FAIL")

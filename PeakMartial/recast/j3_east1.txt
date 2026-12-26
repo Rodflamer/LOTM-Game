@@ -1,0 +1,74 @@
+!map - Shan=Oswin;Riv=Tansy;Bai Feng=Minru
+!ids eastern_archive_partial eastern_decision eastern_monk_examine rep_eap_touch rep_ed_baifeng rep_eme_records rep_aa_cost rep_aa_wake archive_case_of_mistaken archive_crisis_decision archive_entrance archive_extended_stay archive_preparation archive_the_farmer archivist_architects_personal archivist_collapse archivist_fate archivist_location archivist_ninth archivist_request archivist_risks archivist_separation_device archivist_unified_detail arr_archive arr_east bai_feng_revelation eastern_departure eastern_group_chamber eastern_investigation eastern_night_camp eastern_pre_collapse_clue eastern_riv_confession eastern_riv_origin eastern_ruins_deeper eastern_sect_origin eastern_shan_secret eastern_timing_connection eastern_valley_explore eastern_warden_justification eastern_warden_omission hb_archive_a hb_door_a hb_door_b hb_door_bad hb_door_c hb_door_d hb_door_e hb_door_f ninth_thread_explanation pm_abandoned_camp riv_stone_message shan_recognition warden_origin_confirmation 
+@arr_east
+-"Well, this is nice," says Oswin.
++There are four of you, by now. You'd set out by yourself. But there were three villages that had the dream, and it's turned out that each of them had one person in it who couldn't leave it alone. There's Tansy, who catches rats. There's Oswin, who's a lay brother, and had only been sent out for beans. And there's Minru, who cuts the letters on gravestones; she used to be somebody, in a sect up in the snow, and she's brought a map.
+
+"Well, this is nice," says Oswin.
+@pm_abandoned_camp
+-Tansy goes round it on her hands and knees.
++Tansy, who catches rats for a living, goes round it on her hands and knees.
+-"It's twelve lots going, then," says Oswin. He's been counting under his breath.
++"It's twelve lots going, then," says Oswin. He's a lay brother, from the temple over the ridge, and he'd only been sent out for beans. He's been counting under his breath.
+@eastern_investigation
+-and Oswin walks up the middle with his hands behind his back,
++and Oswin, the lay brother, walks up the middle with his hands behind his back,
+-Minru runs one finger all the way down it with her eyes shut.
++Minru cuts gravestones, when she's at home. She runs one finger all the way down it with her eyes shut.
+@eastern_pre_collapse_clue ~What Brother Anselo Said
+-"They put them in the vault, with the maps. They told us that they were bad books."
+
+"You said that it was only maps," you say.
+
+"I did say that. I'm sorry."
++"They put them in the vault. They told us that they were bad books."
+
+"You said that it was only a goat," you say.
+
+"I did say that. I'm sorry."
+@eastern_shan_secret
+-"I counted ours. We've stopped twice for Tansy's foot. It's thirteen."
++"I walked it once, last spring, as far as the ridge. I counted. I stopped twice for my foot. It's thirteen."
+@eastern_riv_confession
+-"It was that spring," says Tansy. "It was before I met any of you. I found the valley, and I found that."
++"It was that spring," says Tansy. "It was before you ever came by. I found the valley, and I found that."
+-"And then I got to the crossroads, and there were the three of you, all sitting there not telling each other your names. And I thought, well, they're going the other way. They look daft enough. I'll go with them, it'll be safer."
++"And I went home, and I caught rats. I've never caught so many rats. And then you walked into the yard, and asked if anybody knew the way. And I thought, well, that one's going whatever I say. Looks daft enough. I'll go too, it'll be safer."
+@eastern_timing_connection
+-She counts it back on her fingers. It was after the rain. It was the week that the mint seller came, because there'd been a line of geese going over, at the wrong time of year, and the mint seller had asked what they were late for. She stops at her thumb.
+
+"We did that," says Tansy.
+
+"We finished the ring," says Oswin. He's put down the bowl he was wiping. "For the first time in ten thousand years there were eight people holding hands, and we thought that it was only us who'd noticed."
++She counts it back on her fingers. It was after the rain. It was the week of the geese, a whole line of them, going over at the wrong time of year. She'd stood in the yard, and wondered what they were late for. She stops at her thumb.
+
+You heard those geese. You heard them through the palace window, on the day that the mint seller sat down.
+
+"That was us," you say. So then you've got to tell them. There's a ring, on a floor, a long way off. For the first time in ten thousand years there were eight people holding hands; and you'd thought that it was only you who'd noticed.
+
+Oswin has put down the bowl he was wiping.
+-"So did we wake it up?" says Tansy.
++"So did you wake it up?" says Tansy.
+='The Warden never mentioned this||"Who's the Warden?" says Oswin. You tell him that, as well. You're thinking about how carefully it had said good luck.
+='Then it's been waiting for us||"I don't see that it does," says Tansy. "It was a door before, and it's still a door." But she moves her blanket round, so that she can see it.
+@eastern_warden_omission
+-It comes in down the thread, and it's walking on tiptoe.
++It comes in down the thread, and it's walking on tiptoe. You're the only one who's on the other end of it, so you say it out loud for the rest of them, as it comes.
+-"You knew what this was," says Tansy.
++"You knew what this was," you say.
+@bai_feng_revelation
+='What does this mean for the formation||"It means that it's not a lock," she says. "That ring of yours. You've been holding it as if it were a lock."
+='What does my sect's connection|'What's your sect got to do with this?'|
+@eastern_sect_origin
+-"My great-grandmother dreamed that diagram," says Minru. "She was so proud. She woke up the entire house."
++"My grandmother dreamed the Fourth one," says Minru. "She was so proud. She woke up the entire house."
+@archive_crisis_decision
+-You send for the others. It's nine days before the last of them comes over the ridge, in the rain, with a handcart.
++You send for the others, all seven of them, off the thread. It's nine days before the last of them comes over the ridge, in the rain, sitting on a handcart, with a carter called Ketta to pull it.
+-The mint seller has made tea for nine. Minru has got a list with two columns.
++The mint seller has made tea for twelve. Ninglu has come with her rulers, and she's got a list with two columns.
+@archive_preparation
+-It's made eight, so that nobody needs to share.
++It's made eight, so that nobody needs to share. Oswin and Tansy and Minru are stopping here, to see to the door. They've done the colouring in.
+-"What do I do with this?" says Tansy. She's holding up a ball of wool.
++"What do I do with this?" says Ketta. That's her road, up there, and she's said that she'll walk you in. She's holding up a ball of wool.

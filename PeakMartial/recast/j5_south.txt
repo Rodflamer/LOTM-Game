@@ -1,0 +1,11 @@
+!map - Send=Send
+@world_aftermath_2
+=Send word to the Monk and Hunter|Send word ahead of you before moving|You write two letters, and they're both the same letter: it's early, send whoever you're sending. You pay a boy to run with one of them. He looks at your face, and gives you back half the money, and runs.
+@second_archive_begins
+-and by the third week Shan's walking along in his vest, with his robe on his head.
++and by the third week you're walking along in your vest, with your robe on your head.
+-and you all stand and look at a valley with a lake in it.
++and you stand and look at a valley with a lake in it.
+-"How much further is it?" says Riv.
++"How much further is it?" you say.
+=Keep going south||By the end of that week you've got a brown nose. Nobody's said the word bridge for three days.

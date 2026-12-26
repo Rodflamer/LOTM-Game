@@ -28,7 +28,7 @@ X.install(STEPS)
 local X = env.require(inst("XianStoryX")); local M = env.require(inst("XianMind"))
 X._S = X._S or {}; X._S.STEPS = STEPS; X.STEPS = X.STEPS or STEPS
 local bad = 0
-for _, who in ipairs({ "Riv", "Shan", "Bai Feng", "Bao", "Lin Yao", "Dao Wei" }) do
+for _, who in ipairs({ "Vesh", "Halden", "Yezi", "Ivo", "Harrow", "Ninglu", "Oswin", "Tansy", "Minru", "Bao", "Lin Yao", "Dao Wei" }) do
 	local G = { flags = { voiceKilled = { [who] = true } }, karma = 0, majorRealm = 30, minorRealm = 0, world = {}, storyFlow = { visited = {}, choices = {}, revealed = {} } }
 	local cut, ends = 0, 0
 	for id, s in pairs(STEPS) do if type(s) == "table" then

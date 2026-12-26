@@ -22,6 +22,33 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 83: the first journey has its own people (place v1043)
+
+### Added
+- The first journey has no fixed companions any more. Each part of it has its own local people, met there and left there (XianBeats50, XianBeats51, made by recast/recast.luau):
+  - The crossroads, the long road and the palace gate: Halden (the Monk), Vesh (the Hunter), Yezi (the Sect Heir). They say goodbye on the palace steps, go home, and each sends somebody.
+  - The palace: Ivo the Cook, Ninglu the Copyist (Yezi's cousin), Harrow the Scout.
+  - The eastern valley and the archive: Oswin the lay brother, Tansy the ratcatcher, Minru the letter-cutter.
+  - The north: Bracken the roofer, Ninglu, and Ketta with her handcart. The south you walk alone.
+- Four crossroads chapters are told again from the start: the waystone, the Sect Heir's collar, the night, and the morning. Their choices now have proper results.
+
+### Bugs
+- The travellers used to tell you their names at the crossroads fire and then again, as if for the first time, on the palace steps. Now nobody gives a name at the fire, and on the steps they give the whole of it.
+- The fireside nights and the "on the road" lines stop once the three have gone home (XianThreads).
+- The chapter history could name the wrong person you spoke with in acts 16 to 33. It now names the local one (XianStoryX).
+
+### Checked
+- All 25 story checks pass. The two that still used the old names (threads, dead_check) were updated, and dead_check now covers nine of the new people.
+- Every changed script in the place matches the repo.
+- Live on a test save: 40 chapters from all legs were opened in the running game by a test script. No errors, and none of the old names. They were opened one by one, not played through as a single life.
+
+### Watch out
+- **Save data: the list of story people a player has killed is stored by name. A save that lists Shan, Riv or Bai Feng no longer affects anyone in the story.**
+- Some eastern valley chapters share one painting until the painter makes safe new ones.
+- Internal chapter ids still contain the old names (eastern_shan_secret and so on), because saves point to them.
+
+---
+
 ## 2026-12-26  v28 part 82: every picture checked for the Roblox rules (place v1042)
 
 ### Polish

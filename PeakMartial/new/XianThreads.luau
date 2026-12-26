@@ -23,12 +23,12 @@ end
 
 -- ═════════════════════════════════════ 1. keepsakes: { key, how you came by it, { on the road x2 }, the last chapter }
 T.THINGS = {
-	{ "thread", "f:nt_bags_1", { "You've still got the blue thread. It's gone round your button twice, and it's a good deal dirtier than when Riv gave it to you.", "A button comes off, and you've got just the thing for it. It's blue. You think about it, and you put the button in your pocket, and you leave the thread where it is." },
-		"Riv's half of the blue thread is on her bow, above the grip. She's had to change the string nine times. She's never changed that." },
-	{ "spoon", "f:nt_bags_2", { "You eat with Shan's spoon. It's got a bite out of one side. You've got used to it, and other spoons feel a bit too sure of themselves.", "You lose the spoon. You turn out the bag, and both boots. It's behind your ear. It's been there since breakfast." },
-		"There's a wooden spoon with a bite out of it. Shan wouldn't have it back. He says that it's got used to you." },
-	{ "cup", "f:nt_bags_3", { "You're still carrying Bai Feng's cup. It's wrapped up in your spare socks. It's come further than she has. You aren't being brave with it.", "The bag goes down hard, on a stone. You unroll the socks with your eyes shut. It's all right. You have to sit down for a bit." },
-		"The cup with the gold rim went home by post, in seven socks. It's got a chip. Bai Feng writes back that it's always had the chip." },
+	{ "thread", "f:nt_bags_1", { "You've still got the blue thread. It's gone round your button twice, and it's a good deal dirtier than when Vesh gave it to you.", "A button comes off, and you've got just the thing for it. It's blue. You think about it, and you put the button in your pocket, and you leave the thread where it is." },
+		"Vesh's half of the blue thread is on her bow, above the grip. She's had to change the string nine times. She's never changed that." },
+	{ "spoon", "f:nt_bags_2", { "You eat with Halden's spoon. It's got a bite out of one side. You've got used to it, and other spoons feel a bit too sure of themselves.", "You lose the spoon. You turn out the bag, and both boots. It's behind your ear. It's been there since breakfast." },
+		"There's a wooden spoon with a bite out of it. Halden wouldn't have it back. He says that it's got used to you." },
+	{ "cup", "f:nt_bags_3", { "You're still carrying Yezi's cup. It's wrapped up in your spare socks. It's come further than she has. You aren't being brave with it.", "The bag goes down hard, on a stone. You unroll the socks with your eyes shut. It's all right. You have to sit down for a bit." },
+		"The cup with the gold rim went home by post, in seven socks. It's got a chip. Yezi writes back that it's always had the chip." },
 	{ "book", "c:village_hall|Take the last book", { "The book from the empty village is at the bottom of your bag. You've read it so often that you know who had the bad leg, and who was cross about the goose.", "It rains right through the bag. You dry the village's book out a page at a time, by the fire, and you find a bit that you'd missed: somebody had drawn the well." },
 		"The village has got its book back. Somebody had put in a new page before they returned it. It just says that the beans were very good." },
 	{ "moss", "c:village_plots|Cut a little of the moss", { "You kept back a bit of that moss, in a pot lid, with some water on it. You'd thought that it would die. It's got a flower.", "The moss has filled up the lid, and started on the bag. You explain to it about the bag." },
@@ -47,39 +47,39 @@ T.THINGS = {
 
 -- ═════════════════════════════════════ 2. nights: { key, first act, title, text with {m}, { what you did -> what they say }, three choices { title, what comes of it, karma, fx, who } }
 T.NIGHTS = {
-{ "bags", 4, "Everything You Own", [[It's Riv who says that you ought to count the food, and she does it by picking up everybody's bag and tipping it out.
+{ "bags", 4, "Everything You Own", [[It's Vesh who says that you ought to count the food, and she does it by picking up everybody's bag and tipping it out.
 
 It makes one heap. You all look at it.
 
-There isn't much of you, laid out on a blanket. There are nine onions. There's a hat that nobody owns up to. Shan's got two books and a wooden spoon with a bite out of it. Riv's got a bag of feathers, and a stone, and she's still got that bit of blue thread that she picked off a thorn. Bai Feng has six handkerchiefs, ironed, and one cup with a gold rim, rolled up in a seventh.
+There isn't much of you, laid out on a blanket. There are nine onions. There's a hat that nobody owns up to. Halden's got two books and a wooden spoon with a bite out of it. Vesh's got a bag of feathers, and a stone, and she's still got that bit of blue thread that she picked off a thorn. Yezi has six handkerchiefs, ironed, and one cup with a gold rim, rolled up in a seventh.
 
 {m}
 
-"Three days," says Riv, about the onions. She starts putting things back, and she isn't being careful about whose is whose. "Everybody carry something of somebody else's," she says. "Then you'll think twice about falling in a river."]],
-	{ { "v:stonegate_dao_merchant", "\"Whose is the bucket?\" says Bai Feng. It's yours. You'd rather not go into it." }, { nil, "Yours is the smallest pile. Somebody pushes an onion over to it, so that it doesn't look so bare." } },
-	{ { "Carry the thread for Riv", "She bites it in two, and winds one half round your top button. \"That's not for mending,\" she says. \"That's so I'd know you. If I only found the coat.\"", 1, { insight = 2 }, "riv" },
-	{ "Carry the spoon for Shan", "He gives it to you handle first. \"It was a very hard dumpling,\" says Shan. He watches you put it in your sleeve. \"I've had that for thirty years. I don't think that I've ever told anybody it was a dumpling.\"", 1, { insight = 2 }, "shan" },
-	{ "Carry the cup for Bai Feng", "She holds it out, and she doesn't let go. You both stand there, holding a cup. \"It was my mother's,\" says Bai Feng. \"You aren't to be brave with it.\" Then she does let go.", 1, { insight = 2 }, "feng" } } },
+"Three days," says Vesh, about the onions. She starts putting things back, and she isn't being careful about whose is whose. "Everybody carry something of somebody else's," she says. "Then you'll think twice about falling in a river."]],
+	{ { "v:stonegate_dao_merchant", "\"Whose is the bucket?\" says Yezi. It's yours. You'd rather not go into it." }, { nil, "Yours is the smallest pile. Somebody pushes an onion over to it, so that it doesn't look so bare." } },
+	{ { "Carry the thread for Vesh", "She bites it in two, and winds one half round your top button. \"That's not for mending,\" she says. \"That's so I'd know you. If I only found the coat.\"", 1, { insight = 2 }, "riv" },
+	{ "Carry the spoon for Halden", "He gives it to you handle first. \"It was a very hard dumpling,\" says Halden. He watches you put it in your sleeve. \"I've had that for thirty years. I don't think that I've ever told anybody it was a dumpling.\"", 1, { insight = 2 }, "shan" },
+	{ "Carry the cup for Yezi", "She holds it out, and she doesn't let go. You both stand there, holding a cup. \"It was my mother's,\" says Yezi. \"You aren't to be brave with it.\" Then she does let go.", 1, { insight = 2 }, "feng" } } },
 
-{ "watch", 4, "The Second Watch", [[Shan's got the second watch, and he does it with his eyes shut.
+{ "watch", 4, "The Second Watch", [[Halden's got the second watch, and he does it with his eyes shut.
 
 You lie there, and you can hear him not singing. He's humming it down his nose, so as not to wake anybody. He gets as far as the high bit, and stops, and goes back and has another run at it.
 
-"You can come and sit," says Shan. "You're breathing like a person who's awake."
+"You can come and sit," says Halden. "You're breathing like a person who's awake."
 
 It's cold. He's got half a blanket, and he gives you half of the half. There's nothing out there but some trees.
 
 {m}
 
-"They'd ring a bell for this, at the temple," he says, by and by. "Two in the morning. You'd all get up, and stand there. I used to wonder what we thought was going to happen." He looks at Riv, who's got her mouth open, and at Bai Feng, asleep as straight as a ruler. "I think it's just so that there'd be somebody up," says Shan.]],
-	{ { "c:road_camp1|Tell them what Xian told you", "\"That white room of yours,\" he says. \"Was there anywhere to sit down?\" You say that there wasn't. He shakes his head over it. \"No,\" says Shan. \"They never think of that.\"" }, { "c:road_camp1|Tell them some of it", "\"You left a hole in your story,\" he says. \"I've been walking round it. I don't mind it. I only thought you'd like to know that I know where the edge is.\"" }, { "c:road_camp1|I have my own reasons", "\"I never did ask you about your reasons,\" he says. \"I'm not asking now. I'm only mentioning how well I've done.\"" }, { nil, "He doesn't ask you what you were lying awake about. He moves the pot a bit nearer to your feet." } },
+"They'd ring a bell for this, at the temple," he says, by and by. "Two in the morning. You'd all get up, and stand there. I used to wonder what we thought was going to happen." He looks at Vesh, who's got her mouth open, and at Yezi, asleep as straight as a ruler. "I think it's just so that there'd be somebody up," says Halden.]],
+	{ { "c:road_camp1|Tell them what Xian told you", "\"That white room of yours,\" he says. \"Was there anywhere to sit down?\" You say that there wasn't. He shakes his head over it. \"No,\" says Halden. \"They never think of that.\"" }, { "c:road_camp1|Tell them some of it", "\"You left a hole in your story,\" he says. \"I've been walking round it. I don't mind it. I only thought you'd like to know that I know where the edge is.\"" }, { "c:road_camp1|I have my own reasons", "\"I never did ask you about your reasons,\" he says. \"I'm not asking now. I'm only mentioning how well I've done.\"" }, { nil, "He doesn't ask you what you were lying awake about. He moves the pot a bit nearer to your feet." } },
 	{ { "Take the watch, and let him sleep", "He's gone before you've finished saying it, sitting up, with his mouth open. You look at some trees until it gets light. You find out why it's better if somebody's up. It's that it might as well be you.", 3, { insight = 3 }, "shan" },
-	{ "Ask him to sing it properly", "He looks both ways, like a boy at an orchard wall. Then he sings it. It's dreadful. Riv says, \"Is it dying?\" in her sleep, and Bai Feng smiles without opening her eyes. She knows the words.", 2, { insight = 2 }, "shan" },
-	{ "Sit there, and don't say anything", "It gets a bit less dark, and then a bit less. A bird says one thing. \"There,\" says Shan, as if you had both been working on it.", 1, { insight = 3 }, "shan" } } },
+	{ "Ask him to sing it properly", "He looks both ways, like a boy at an orchard wall. Then he sings it. It's dreadful. Vesh says, \"Is it dying?\" in her sleep, and Yezi smiles without opening her eyes. She knows the words.", 2, { insight = 2 }, "shan" },
+	{ "Sit there, and don't say anything", "It gets a bit less dark, and then a bit less. A bird says one thing. \"There,\" says Halden, as if you had both been working on it.", 1, { insight = 3 }, "shan" } } },
 
 { "boots", 5, "Somebody Else's Boots", [[You wake up, and your boots have gone.
 
-Riv's got them. She's sitting with her back to you, and she's got one of them upside down between her knees, and a mouthful of nails.
+Vesh's got them. She's sitting with her back to you, and she's got one of them upside down between her knees, and a mouthful of nails.
 
 "You walk on the outsides," she says, round the nails. "I could follow you across a stone floor. I could follow you in the dark. I've been listening to it for a month, and it's driving me out of my mind."
 
@@ -89,17 +89,17 @@ You say that you're sorry.
 
 {m}
 
-"There," says Riv. She holds it up to the light, and squints along it. "Now you're nobody in particular. If you were anybody else I'd have charged you."]],
+"There," says Vesh. She holds it up to the light, and squints along it. "Now you're nobody in particular. If you were anybody else I'd have charged you."]],
 	{ { "c:village_tracks|Go along the first few in your socks", "\"And then you go and take them off,\" she says, \"and walk about in somebody's garden in your socks.\" She's quiet for two nails. \"That was all right, that was.\"" }, { "bad", "\"There were people running from you, back there,\" she says. \"I read it, when we came past after. They'd got their children by the wrists.\" Bang. \"I'm not saying anything. I'm saying that I can read.\"" }, { "good", "\"People come out to look at you, after you've gone past,\" she says. \"Did you know? I see where they've stood. They come right down to the gate.\"" }, { nil, "\"I had a brother who walked like that,\" she says. It's the first that you've heard of a brother. She bangs in two more, and you don't hear any more about him." } },
-	{ { "Walk up and down for her", "You go as far as the tree, and back. She listens with her head on one side. \"Again,\" says Riv. You do it six times. On the sixth she nods, and she looks so pleased that she has to go and shout at the fire.", 1, { body = 1 }, "riv" },
-	{ "Ask who told her to move", "She takes the last nail out of her mouth, and looks at it. \"Everybody,\" says Riv. \"So I got good at being gone first.\" She chucks you the boot. \"I haven't felt like it lately,\" she says. \"It's a nuisance.\"", 2, { insight = 4 }, "riv" },
+	{ { "Walk up and down for her", "You go as far as the tree, and back. She listens with her head on one side. \"Again,\" says Vesh. You do it six times. On the sixth she nods, and she looks so pleased that she has to go and shout at the fire.", 1, { body = 1 }, "riv" },
+	{ "Ask who told her to move", "She takes the last nail out of her mouth, and looks at it. \"Everybody,\" says Vesh. \"So I got good at being gone first.\" She chucks you the boot. \"I haven't felt like it lately,\" she says. \"It's a nuisance.\"", 2, { insight = 4 }, "riv" },
 	{ "Mend her quiver, while she isn't looking", "You're bad at it. You do it with string. She finds it at breakfast, and turns it round and round. She doesn't undo it. All that week, whenever she reaches back for an arrow, you hear her swear at the knot.", 3, { insight = 2 }, "riv" } } },
 
-{ "aunt", 5, "A Letter to an Aunt", [[Bai Feng's writing to her aunt. She does it every tenth day, on her knee, with a proper brush.
+{ "aunt", 5, "A Letter to an Aunt", [[Yezi's writing to her aunt. She does it every tenth day, on her knee, with a proper brush.
 
-"She hasn't got an aunt," Riv tells you, not very quietly.
+"She hasn't got an aunt," Vesh tells you, not very quietly.
 
-"I am aware of that," says Bai Feng.
+"I am aware of that," says Yezi.
 
 It's so that there'll be some, she says. If the sect sends somebody to look through her desk, there ought to be letters. So the aunt's got a house, with a plum tree, and she's got a bad hip, and views. She disapproves of ferries. By now there's a neighbour as well, who plays the flute, and things have been getting rather warm between them.
 
@@ -107,11 +107,11 @@ It's so that there'll be some, she says. If the sect sends somebody to look thro
 
 She blows on the ink. She looks at what she's put, and you see her not like it.
 
-"It's only that I've run out of things for her to say back," says Bai Feng. "She always asks if I'm eating. I put that in every time. I don't know what aunts say after that."]],
-	{ { "c:stonegate_departure_baifeng|by yourself", "\"I told her what you said, about it being eight years,\" says Bai Feng. \"She thought that it was forward of you. She's thinking about it, though.\"" }, { "c:stonegate_departure_baifeng|pay it back", "\"She wants to know if it's been paid yet,\" says Bai Feng. \"I've said that we're still working out the sum.\"" }, { nil, "She lets you see a page of it. You're in it. You're taller, and you've got a better coat." } },
+"It's only that I've run out of things for her to say back," says Yezi. "She always asks if I'm eating. I put that in every time. I don't know what aunts say after that."]],
+	{ { "c:stonegate_departure_baifeng|by yourself", "\"I told her what you said, about it being eight years,\" says Yezi. \"She thought that it was forward of you. She's thinking about it, though.\"" }, { "c:stonegate_departure_baifeng|pay it back", "\"She wants to know if it's been paid yet,\" says Yezi. \"I've said that we're still working out the sum.\"" }, { nil, "She lets you see a page of it. You're in it. You're taller, and you've got a better coat." } },
 	{ { "Write the aunt's answer for her", "You do it with your left hand, so that it'll look old. You put: I should think that you're tired, and it's all right if you don't win. You sign it with a plum. She reads it standing up. She folds it very small. The next day she tells you that your spelling's a disgrace.", 3, { insight = 3 }, "feng" },
-	{ "Ask what the neighbour's called", "\"Mr Bo,\" says Bai Feng, at once. She's thought about it. By the time the fire's out you've got him a boat, and a wronged brother, and Riv says that if he doesn't propose by the new moon she's going to go round there herself.", 1, { insight = 2 }, "feng" },
-	{ "Tell her what yours used to say", "You tell her about the phone, and how it would ring on a Sunday. She'd say, is that you? as though it might not be. Bai Feng thinks about that. She picks the brush up, and puts it in. \"Is that you?\" she says, trying it. \"Yes,\" she says. \"That's very good.\"", 2, { insight = 3 }, "feng" } } },
+	{ "Ask what the neighbour's called", "\"Mr Bo,\" says Yezi, at once. She's thought about it. By the time the fire's out you've got him a boat, and a wronged brother, and Vesh says that if he doesn't propose by the new moon she's going to go round there herself.", 1, { insight = 2 }, "feng" },
+	{ "Tell her what yours used to say", "You tell her about the phone, and how it would ring on a Sunday. She'd say, is that you? as though it might not be. Yezi thinks about that. She picks the brush up, and puts it in. \"Is that you?\" she says, trying it. \"Yes,\" she says. \"That's very good.\"", 2, { insight = 3 }, "feng" } } },
 
 { "after", 16, "What You'd Do After", [[It rains so hard that you have to stop, and there's one rock, and it isn't a big rock. There are two people under it already. They move up.
 
@@ -266,34 +266,34 @@ T.ON = { "You're up before the sun, and nobody talks much until the first hill. 
 
 -- ═════════════════════════════════════ 3. daily life: what the tabs did since the story last looked. {x} is the name of it
 T.LIFE = {
-	realm = { crew = { "\"You've changed,\" says Riv. She walks all the way round you. \"You're the same size. You just take up more.\" It's {x}, you tell her. She says that it'll be murder on your boots.", "You've come up into {x}, and you'd meant to mention it. You don't need to. Shan had put a second blanket away, that you used to need, and he'd never said a word.", "It's {x} now. You crack a cup, picking it up. Then you crack another. For three days Bai Feng hands you things as though you were a small child, or a very large one." },
+	realm = { crew = { "\"You've changed,\" says Vesh. She walks all the way round you. \"You're the same size. You just take up more.\" It's {x}, you tell her. She says that it'll be murder on your boots.", "You've come up into {x}, and you'd meant to mention it. You don't need to. Halden had put a second blanket away, that you used to need, and he'd never said a word.", "It's {x} now. You crack a cup, picking it up. Then you crack another. For three days Yezi hands you things as though you were a small child, or a very large one." },
 		alone = { "You're not used to it yet. It's {x}, and there's more of you than there was. You keep ducking under doors that you'd have cleared by a foot.", "Dogs have started to get up when you go by. They don't bark. It's {x}, and they noticed before you did.", "You sleep less, since {x}, and you hear more. There's a mouse in the wall of every inn in the world." } },
-	house = { crew = { "You've got a house. It's the {x}, and it's a long way behind you, and you've told them all about it. \"And there's a door?\" says Bai Feng. There's a door. Riv wants to know which way it faces.", "There's a letter about the {x}. They want to know where you'd like the shelves. You all have a view on it. It's the most peaceful argument that you've had for a month." },
+	house = { crew = { "You've got a house. It's the {x}, and it's a long way behind you, and you've told them all about it. \"And there's a door?\" says Yezi. There's a door. Vesh wants to know which way it faces.", "There's a letter about the {x}. They want to know where you'd like the shelves. You all have a view on it. It's the most peaceful argument that you've had for a month." },
 		alone = { "You've got the {x} to go back to, these days. You find that you think about it at odd times: which step creaks, and if anyone's shut the window.", "Someone at an inn asks where you're from. You've got your mouth open to say one thing, and you hear yourself say the {x}. You walk on it all the next day, that word, from." } },
-	pets = { crew = { "There are more of you than there were. It's {x}, and it's decided that it belongs to Riv. Riv says that she doesn't care for animals who follow people about. She's saved it the fat off her dinner.", "{x} won't walk behind Shan. It goes in front, and sits down, and waits for him, and looks at the sun. He's started to apologise to it." },
+	pets = { crew = { "There are more of you than there were. It's {x}, and it's decided that it belongs to Vesh. Vesh says that she doesn't care for animals who follow people about. She's saved it the fat off her dinner.", "{x} won't walk behind Halden. It goes in front, and sits down, and waits for him, and looks at the sun. He's started to apologise to it." },
 		alone = { "You've got company, now: {x}. It's had a good look through your bag. It's slept on your hat. It seems to think that it's you who has been taken in.", "{x} is ahead of you on the road. It stops at every bend, to see if you're coming. Nobody's done that for you for a long time." } },
-	weapon = { crew = { "Riv's had a look at it. It's called {x}, and she turns it over, and tries the weight, and sniffs it. \"Well, somebody loved it,\" she says. She gives it back to you the right way round.", "You're still getting used to {x}. You catch it on a branch. You catch it on Shan. \"No, no,\" he says, \"it's I who should look where you're going.\"" },
+	weapon = { crew = { "Vesh's had a look at it. It's called {x}, and she turns it over, and tries the weight, and sniffs it. \"Well, somebody loved it,\" she says. She gives it back to you the right way round.", "You're still getting used to {x}. You catch it on a branch. You catch it on Halden. \"No, no,\" he says, \"it's I who should look where you're going.\"" },
 		alone = { "It hangs differently, {x}. You've had to learn how to sit down again. An old man on a wall watches you go through a gate with it, and he says, \"New, is it?\" quite kindly.", "You keep putting your hand down to see if {x} is there. It always is. You think that by the winter you'll have stopped." } },
-	jobs = { crew = { "You've been picking up work, wherever there's any. You come back in the evenings with sore hands and a few stones, and Shan's kept you some. \"What was it today?\" he says. He really wants to know. It was buckets.", "Between one place and the next, you've been earning your keep. Bai Feng has never had a job. She asks you a great many questions about it. She'd like to know who tells you when you can stop." },
+	jobs = { crew = { "You've been picking up work, wherever there's any. You come back in the evenings with sore hands and a few stones, and Halden's kept you some. \"What was it today?\" he says. He really wants to know. It was buckets.", "Between one place and the next, you've been earning your keep. Yezi has never had a job. She asks you a great many questions about it. She'd like to know who tells you when you can stop." },
 		alone = { "You've been working, in between. It isn't the sort of thing that gets into songs. You've carried, and swept, and somebody's grandmother paid you in pears. You sleep like a stone, and you've got enough for the road.", "They know your face, now, at a few back doors. \"Oh, good, it's you,\" says a cook, and she gives you the heavy end. You're surprised by how much you like it." } },
-	sect = { crew = { "So you've gone and joined the {x}. Bai Feng wants to know everything: who keeps the keys, and if they count the spoons. Riv wants to know if you've got to wear the hat.", "The {x} has written to you, about your duties. Shan reads it over your shoulder. \"They've spelt 'obedience' wrong,\" he says, \"so I should think that you'll be all right.\"" },
+	sect = { crew = { "So you've gone and joined the {x}. Yezi wants to know everything: who keeps the keys, and if they count the spoons. Vesh wants to know if you've got to wear the hat.", "The {x} has written to you, about your duties. Halden reads it over your shoulder. \"They've spelt 'obedience' wrong,\" he says, \"so I should think that you'll be all right.\"" },
 		alone = { "You belong to the {x}, these days. It's got a handshake. You keep forgetting which hand.", "Somebody sees the mark of the {x} on your sleeve, and moves up for you on the bench. You're not sure if it's respect. It's a good seat, though." } },
-	pills = { crew = { "You smell of it, they say. You've been at the furnace again, and it's in your hair. You've got a dozen little pills to show for it, rolling round in a box. Riv has tried one. She's not blinked since Tuesday.", "Your last batch went off with a bang. You've got no eyebrows. Everyone's being very good about it. Bai Feng lends you her pencil." },
+	pills = { crew = { "You smell of it, they say. You've been at the furnace again, and it's in your hair. You've got a dozen little pills to show for it, rolling round in a box. Vesh has tried one. She's not blinked since Tuesday.", "Your last batch went off with a bang. You've got no eyebrows. Everyone's being very good about it. Yezi lends you her pencil." },
 		alone = { "Your fingers have gone yellow, from the herbs. You've been making pills, whenever you can get a fire that keeps still. The first lot could have been used on a road. These ones you'd very nearly swallow.", "You stop to look at a weed, and you know what it's called, and what it's good for, and what it'll do to you if you're greedy. It used to be only a lot of green." } },
-	forged = { crew = { "You've been forging. Shan's got the first one that came out right, on a bit of cord round his neck, and nobody's told him what it was meant to be. He thinks it's a duck.", "There's a burn on your arm in the shape of a pair of tongs. Riv thinks that it's the best thing about you." },
+	forged = { crew = { "You've been forging. Halden's got the first one that came out right, on a bit of cord round his neck, and nobody's told him what it was meant to be. He thinks it's a duck.", "There's a burn on your arm in the shape of a pair of tongs. Vesh thinks that it's the best thing about you." },
 		alone = { "You've got a hammer blister in a new place. You've been at somebody's forge again. You like how it won't let you think about anything else.", "Things turn out a bit straighter than they did, off the anvil. There's an old smith who used to wince. The other day he only looked away." } },
 }
 
 -- ═════════════════════════════════════ the works
-local ACTS = { [4] = true, [5] = true, [9] = true }; for a = 16, 33 do ACTS[a] = a ~= 30 and a ~= 17 end
+local ACTS = { [4] = true, [5] = true }; for a = 16, 33 do ACTS[a] = a ~= 30 and a ~= 17 end
 local function actOf(s, id) return tonumber(tostring(id or s.id):match("^a(%d+)_")) or tonumber(s.act) end
 -- acts 4 to 15: are the three of the first journey on the road with you? From act 16 nobody is; it only says that this is a road, with fires on it
 function T.crew(G, st)
 	local a = st and actOf(st); if not a or not (ACTS[a] or st.id == "a17_entry") or st.arcTitle then return false end
 	local v = G.storyFlow and G.storyFlow.visited or {}
-	if a < 16 and (not v.road_day1 or v.cxw_blood1) then return false end
+	if a < 16 and (not v.road_day1 or v.cxw_blood1 or v.path_world_outside or v.world_crisis_1) then return false end          -- part 83: the three of them go home from the palace steps
 	if a >= 16 then return true end
-	local dead = F(G).voiceKilled; if type(dead) == "table" then for w in pairs(dead) do w = tostring(w); if w:find("Shan") or w:find("Riv") or w:find("Bai Feng") then return false end end end
+	local dead = F(G).voiceKilled; if type(dead) == "table" then for w in pairs(dead) do w = tostring(w); if w:find("Halden") or w:find("Vesh") or w:find("Yezi") then return false end end end
 	return true
 end
 -- who you've sat with: { riv = n, shan = n, feng = n }, and the one you've sat with most
@@ -408,14 +408,14 @@ function T.step(G, fromId, id, STEPS)
 end
 -- the last chapter: who writes to you from the first road, and what came all this way in your bag
 local LAST = {
-	riv = "There's a letter from Riv. It's one line. She's slept in the same bed, it says, two nights running, and she left her boots by it, and she went out, just to see, and came back, and there they were.",
-	shan = "Shan's written, on the back of a hymn. He's got his stove. It's a big one, with a bench round it. Every year there's somebody new who's afraid of him, for about a day.",
-	feng = "There's a card from Bai Feng, in very small writing. She's got a door that isn't locked on either side. She had it put in specially. People keep telling her that it's come open.",
+	riv = "There's a letter from Vesh. It's one line. She's slept in the same bed, it says, two nights running, and she left her boots by it, and she went out, just to see, and came back, and there they were.",
+	shan = "Halden's written, on the back of a hymn. He's got his stove. It's a big one, with a bench round it. Every year there's somebody new who's afraid of him, for about a day.",
+	feng = "There's a card from Yezi, in very small writing. She's got a door that isn't locked on either side. She had it put in specially. People keep telling her that it's come open.",
 }
 function T.last(G)
 	local out, l = {}, T.has(G)
 	local b, best = T.bond(G); local dead = F(G).voiceKilled
-	local name = { riv = "Riv", shan = "Shan", feng = "Bai Feng" }
+	local name = { riv = "Vesh", shan = "Halden", feng = "Yezi" }
 	if best and b[best] >= 4 and not (type(dead) == "table" and dead[name[best]]) then table.insert(out, LAST[best]) end
 	local t = {}; for i = 1, math.min(2, #l) do table.insert(t, l[i][4]) end
 	if #t > 0 then table.insert(out, table.concat(t, " ")) end
