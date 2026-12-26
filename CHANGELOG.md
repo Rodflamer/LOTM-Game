@@ -22,6 +22,24 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 80: a painting for every weapon, breath and element (place v1039)
+
+### Added
+- 46 new paintings: every page where you choose a weapon (11), learn to breathe (13) and find your element (22) now has its own picture instead of one shared by many pages (XianArtCh).
+
+### Bugs
+- The painter was never told that you are a wolf in the wolf life, so some wolf scenes show a person. It is told now, and seven of those scenes are being painted again (art/gen_v28e.py).
+
+### Checked
+- Roblox moderation approved all 46.
+- Live playtest on a test save: all 46 chapters were opened in the running game, each shows its own painting, and every image loads.
+
+### Watch out
+- Not in the game yet: the seven wolf repaints. Until they are uploaded, five wolf-life pages keep a wrong picture (bt_alpha, bt_lore, bt_nets, bt_p_pack, bt_end_king), and the water and earth pages of the wolf life keep a shared one.
+- **No save data changed.**
+
+---
+
 ## 2026-12-26  v28 part 79: nobody walks with you after the Throne (place v1038)
 
 ### Added

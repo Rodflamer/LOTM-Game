@@ -449,4 +449,14 @@ return {
 	throne_road_decision = 100605517631520, dm_heretic = 102665706566664, a16_entry = 112929644136242, way_ar_ironveil_arrive = 103066975627575, way_wv_sage_encounter = 80287116525407, way_dm_demon_market_path = 111754567173728, way_dm_ravine_arrive = 108287777195166,
 	way_hm_ironveil_arrive = 140125563016684, way_hm_temple_arrive = 130624678486270, way_hy_outskirts_wander = 140021613255923, way_hy_ravine_arrive = 78246256990892, way_nn_ahead_crossroads = 140534593462123, way_nn_ahead_outskirts_wander = 101594715696610,
 	way_nn_ahead_sage_encounter = 125290981465532, way_nn_outskirts_wander = 117619537204640, way_self_body_reforge = 109243909355215, way_self_outskirts_hunt = 105587991518574,          -- v28 part 77: 23 scenes that shared a picture
+	arm_ar = 109266919375019, arm_bt = 74885382166673, arm_dm = 95162429470104, arm_hard = 120850004230446, arm_hm = 124928770057527,          -- v28 part 80: choosing a weapon, learning to breathe, finding an element
+	arm_hy = 115805277780339, arm_hz = 101956656604930, arm_late = 83096612439365, arm_nn = 105687099347464, arm_road = 118583442226090,
+	arm_wv = 91040633058606, lrn_alone = 113311777889261, lrn_ar = 129315424260606, lrn_book = 127271014121593, lrn_bt = 109075216285398,
+	lrn_dm = 139296849818480, lrn_ferry = 85983475720942, lrn_hard = 95767415087844, lrn_hm = 91772140877349, lrn_last = 91487858989264,
+	lrn_late = 128388964637289, lrn_reed = 104673968306349, lrn_road = 92041411845134, lrn_wv = 140273656364663, elm_cup = 105742321992309,
+	elm_earth_alone = 114482671372714, elm_earth_crowd = 77350868233912, elm_fire_alone = 100634722623888, elm_fire_crowd = 94167848193125, elm_fire_wolf = 115989596416213,
+	elm_lightning_alone = 107096527898872, elm_lightning_crowd = 108177589883509, elm_lightning_wolf = 87335719362555, elm_metal_alone = 97366048578992, elm_metal_crowd = 77212235918243,
+	elm_metal_wolf = 131891212103076, elm_storm = 82886643486175, elm_water_alone = 111845232507260, elm_water_crowd = 99937387895915, elm_well = 121891387609905,
+	elm_wind_alone = 139555642858233, elm_wind_crowd = 120857387002118, elm_wind_wolf = 131815523936203, elm_wood_alone = 122248638830578, elm_wood_crowd = 131713026215518,
+	elm_wood_wolf = 84979176544851,
 }
