@@ -1,7 +1,6 @@
 -- XianMix (v23): every chapter that asks for a choice offers a real spread of them.
 --   * at least one good, one neutral and one dark choice, and at least four in all
 --   * an added choice walks the same road as the written choice nearest to it in karma (same flags, requirements, return)
---   * some added choices need strength: XianPower (installed after this) greys them out for a weak cultivator
 local M = {}
 local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i)) % 2147483647 end return h end
 M.MIN = 4

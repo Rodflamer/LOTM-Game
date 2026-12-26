@@ -333,7 +333,7 @@ function F.build(ctx, Shared)
 			c.AnchorPoint = V2(1, 0); c.Position = U(1, -12, 0, 12); c.Size = U(0, 360, 0, 0); c.ZIndex = 40; c.Active = true
 			local function add(t, size, col, f) local l = text(c, t, size, col, f); l.ZIndex = 41 return l end
 			add("GO TO ARC  (for testing)", 15, RED, BOLD)
-			add("Your cultivation is NOT adjusted to the arc. If you die there, your story AND your cultivation reset to the start.", 12, C3(235, 200, 190), REG)
+			add("It takes you straight to the start of an arc, whether or not your story would have led there.", 12, C3(235, 200, 190), REG)
 			local sc = mk("ScrollingFrame", c, { BackgroundTransparency = 1, BorderSizePixel = 0, Size = U(1, 0, 0, 260), CanvasSize = U(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 4, ZIndex = 41 })
 			mk("UIListLayout", sc, { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder })
 			local list = table.clone(X.arcs and X.arcs.list or {}); table.sort(list, function(a, b2) return tostring(a.title) < tostring(b2.title) end)

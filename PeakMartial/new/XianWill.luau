@@ -109,12 +109,12 @@ function W.try(G, c, step, S)          -- false = it broke, and you pay for havi
 	if (W.roll or math.random)() < p then log(S, ("YOUR WILL HOLDS.  (%d%%)"):format(math.floor(p * 100 + 0.5))); return true end
 	local f = F(G); local w = W.get(G)
 	f.mindStrain = math.clamp((tonumber(f.mindStrain) or 0) + 8, 0, 99)
-	G.hp = math.max(1, math.floor((G.hp or 1) * 0.6)); G.qi = math.floor((G.qi or 0) * 0.85)
+	
 	w.pull = math.clamp((w.pull or 0) + 8, 0, 100)
 	grow(G, S, 1, "You failed, and learned the size of the thing.")
 	local t = BROKE[(#tostring(step and step.id) * 7 + #tostring(c.title)) % #BROKE + 1]
 	G._storyNote = { title = "YOUR WILL BREAKS", text = t .. "\n\nThat way is closed to you now. You will have to go by one of the others.", col = Color3.fromRGB(255, 110, 100) }
-	log(S, ("YOUR WILL BREAKS.  It had %d%% to hold. Strain +8, and you are hurt."):format(math.floor(p * 100 + 0.5)))
+	log(S, ("YOUR WILL BREAKS.  It had %d%% to hold. Strain +8."):format(math.floor(p * 100 + 0.5)))
 	return false
 end
 function W.onChoice(G, c, step, S)
@@ -220,7 +220,7 @@ local T = {
 	},
 }
 local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i)) % 2147483647 end; return h end
-local function gateOk(G, c) if not c.gate then return true end; local ok, r = pcall(c.gate, G); return ok and r == true end
+local function gateOk(G, c) return require(RS.XianStoryX).gateOk(G, c) end
 local function plain(c) return c.leadsTo and c.leadsTo ~= "__return" and not c.side and not c.genEntry and not c.web and not c.setPath and not c.cross and not c.ret and not c.pers and not c.will and not (type(c.npc) == "table" and c.npc.kill) end
 local function badStop(s) return s.ending or s.badEnding or s.crossroads or s.isHub or s.isVariantNode or s.arcTitle or s.qte or s.mustChoose or s.location == "void" or s.location == "white_room" or s.location == "real_world" or s.location == "within" end
 local function roads(G, step)
@@ -287,6 +287,7 @@ function W.voice(main, c, step, h, lead)
 	end
 	local base = (c.recap or "") ~= "" and c.recap or c.desc or ""
 	main.recap = (base ~= "" and (base .. NL .. NL) or "") .. peopled(Say.LINE[sayLine(c, step, h)], step)
+	main.of = c          -- part 77: the choice it stands for. What that one gives, and whom it fights, this one does too
 	return main
 end
 -- the chapters that have their own
@@ -303,8 +304,7 @@ local function forceable(G, c, step)
 	local ok = require(RS.XianStoryX).allowed(G, c, step)
 	local ml; pcall(function() ml = mind().locks(G, c, step) end)
 	if ok == true and not ml then return nil end
-	local need = math.max(tonumber(c.power) or 0, type(c.req) == "table" and tonumber(c.req.realm) or 0)
-	return math.max(0, need - (G.majorRealm or 0))
+	return 0
 end
 W.TRAIN = require(RS:WaitForChild("XianWillT", 10))          -- part 54
 function W.trainAt(G, step)
@@ -338,7 +338,7 @@ function W.choices(G, step)
 		local open = {}; for _, c in ipairs(step.choices) do if not c.will and not (X.isSpent and X.isSpent(G, step, c)) and X.allowed(G, c, step) == true then table.insert(open, c) end end
 		local c, e = W.said(G, step, open)
 		if c then
-			main = mk("hold", h, c.leadsTo, { flag = c.flag, lockFlag = c.lockFlag, fx = c.fx, karma = c.karma, ret = c.ret, npc = c.npc, major = c.major, own = true })
+			main = mk("hold", h, c.leadsTo, { flag = c.flag, lockFlag = c.lockFlag, fx = c.fx, karma = c.karma, ret = c.ret, npc = c.npc, major = c.major, own = true, of = c })
 			main.title = "WILL: " .. e[2]; main.recap = e[3]
 			table.insert(out, main); return out
 		end
@@ -352,12 +352,12 @@ function W.choices(G, step)
 			for _, c in ipairs(step.choices) do
 				if c.leadsTo and c.leadsTo ~= "__return" and not c.genEntry and gateOk(G, c) then
 					if X.allowed(G, c, step) == true and not mind().locks(G, c, step) then open = open or c
-					elseif st >= 2 and not shut and math.max(0, (tonumber(c.power) or 0) - (G.majorRealm or 0)) <= W.REACH[st] then shut = c end
+					elseif st >= 2 and not shut and true then shut = c end
 				end
 			end
 			local c = shut or open
 			if c then
-				main = mk(shut and "force" or "hold", h, c.leadsTo, { karma = c.karma, flag = c.flag, cross = c.cross, major = c.major, tag = c.tag })
+				main = mk(shut and "force" or "hold", h, c.leadsTo, { karma = c.karma, flag = c.flag, cross = c.cross, major = c.major, tag = c.tag, of = c })
 				main.desc = shut and "This road is shut to you. Open it anyway." or "Hold nothing back, and mean it."
 				main.title = (shut and "WILL: Force it. " or "WILL: With everything you have. ") .. tostring(c.title)
 				main.recap = ((c.recap or c.desc or "") ~= "" and ((c.recap or c.desc) .. NL .. NL) or "") .. main.recap
@@ -374,7 +374,7 @@ function W.choices(G, step)
 				if g and g <= W.REACH[st] and (not gap or g > gap) then best, gap = c, g end
 			end
 			if best then
-				main = mk("force", h, best.leadsTo, { karma = best.karma, flag = best.flag, lockFlag = best.lockFlag, fx = best.fx, tag = best.tag, fight = best.fight, npc = best.npc })
+				main = mk("force", h, best.leadsTo, { karma = best.karma, flag = best.flag, lockFlag = best.lockFlag, fx = best.fx, tag = best.tag, fight = best.fight, npc = best.npc, of = best })
 				main.desc = "This road is shut to you. Open it anyway."
 				main.title = "WILL: Force it. " .. tostring(best.title)
 				main.recap = ((best.recap or best.desc or "") ~= "" and ((best.recap or best.desc) .. NL .. NL) or "") .. main.recap
@@ -384,7 +384,7 @@ function W.choices(G, step)
 		-- 2. a side story you have had enough of
 		if not main and away and st >= 3 and h % 2 == 0 and not step.life and f.arcReturn then main = mk("stop", h // 7, "__return"); if step.arcTitle then main.title = "WILL: Walk out of \"" .. tostring(step.arcTitle) .. "\", now, and don't come back" end end
 		-- 3. the road ahead
-		if not main and not away and st >= 2 and #r > 0 and h % 3 ~= 0 then
+		if not main and not away and not step.root and st >= 2 and #r > 0 and h % 3 ~= 0 then
 			local free; for _, c in ipairs(r) do if not c.major and not c.lockFlag and not c.fight then free = c; break end end
 			if free then
 				local to, lost = W.ahead(G, free.leadsTo, W.SKIP[st])
@@ -519,8 +519,7 @@ function W.install(STEPS)
 			local id = ("wl_train_%s_%d"):format(kind, i); local g = W.TRAIN.GROW[i]; local to = i < 3 and ("wl_train_%s_%d"):format(kind, i + 1) or "__return"
 			step(STEPS, id, b[1], "within", b[2], K[1], {
 				{ title = b[3], desc = ("Your Will grows by %d."):format(g[1]), recap = b[4], rulesDesc = true, leadsTo = to, karma = 0, wlFree = true, wlTrain = g[1] },
-				{ title = b[5], desc = ("Your Will grows by %d. It costs you blood, and Strain. If your Strain is 60 or more, it will go wrong."):format(g[2]), recap = b[6], rulesDesc = true, leadsTo = to, karma = 0, wlFree = true, wlTrain = g[2], wlHard = true, fx = { hp = -8 },
-					gate = b.realm and function(G) return (G.majorRealm or 0) >= b.realm end or nil, gateWhy = b.realm and function(G) return b.why .. " You are at stage " .. ((G.minorRealm or 0) + 1) .. " of 10." end or nil },          -- part 61: some things a mortal's body can't do, however much they want to
+				{ title = b[5], desc = ("Your Will grows by %d. It costs you Strain. If your Strain is 60 or more, it will go wrong."):format(g[2]), recap = b[6], rulesDesc = true, leadsTo = to, karma = 0, wlFree = true, wlTrain = g[2], wlHard = true },
 				{ title = "Stop here", desc = "", recap = W.TRAIN.STOP[(hash(kind) + i) % #W.TRAIN.STOP + 1], rulesDesc = true, leadsTo = "__return", side = true, karma = 0, wlFree = true, wlTrain = 1 },
 			}, { wlTrain = kind, route = function(G)
 				local f = F(G); STEPS[id].location = f.storyLocation or "road"          -- you train where you stand
@@ -544,7 +543,7 @@ function W.install(STEPS)
 			{ title = i == 1 and "WILL: Reach for it" or "WILL: Say it again: no", desc = "", recap = i == 1 and "Your hand went into the light up to the elbow, and then to the shoulder." or "\"No,\" you said, and something that had never once been refused stopped to listen.", rulesDesc = true, will = true, wlKind = "line", leadsTo = "wl_world_" .. (i + 1), karma = 0 },
 			{ title = "Let go of it", desc = "", recap = "You let go. It didn't hold it against you. It'll be there.", rulesDesc = true, leadsTo = "__return", side = true, karma = 0, wlFree = true } }
 		else ch = {
-			{ title = "WILL: Hold her, and the whole world with her", desc = "", recap = "You have no realm for this. You have it anyway. She sleeps in the sky you made, and when you move, the hills feel it." .. NL .. NL .. "The power of the world is yours: a new move is in your moveset.", rulesDesc = true, will = true, wlKind = "world", wlWorld = true, flag = "wl_took_world", leadsTo = "__return", karma = 0 },
+			{ title = "WILL: Hold her, and the whole world with her", desc = "", recap = "You have no realm for this. You have it anyway. She sleeps in the sky you made, and when you move, the hills feel it." .. NL .. NL .. "The power of the world is yours.", rulesDesc = true, will = true, wlKind = "world", wlWorld = true, flag = "wl_took_world", leadsTo = "__return", karma = 0 },
 			{ title = "Put her back, gently", desc = "", recap = "You laid her down where you found her. \"You could have,\" she said, half asleep. You know.", rulesDesc = true, leadsTo = "__return", karma = 12, wlSide = "b", wlFree = true } } end
 		step(STEPS, "wl_world_" .. i, c[1], i == 3 and "within" or "abyss_mouth_cave", c[2], "The Power of the World", ch, { wlWorld = i, route = function(G) local f = F(G); f.wlSideAt = tonumber(f.lifeN) or 0; f.wlWorldAt = f.wlSideAt; return nil end }); n += 1
 	end
@@ -594,7 +593,7 @@ function W.card(p, ctx)
 		local o = {}; for i = 1, math.min(5, #w.marks) do local m = w.marks[i]; table.insert(o, "You " .. (VERB[m.k] or "pushed at") .. " \"" .. tostring(m.at) .. "\"") end
 		t("Where you bent it:" .. NL .. table.concat(o, NL), 13, DIM)
 	end
-	t("Will grows when you act like yourself, face old wounds, come back from madness (or follow it, if that is who you are), and when you use it. You can also train it every day under Cultivate, in Breath & Vow.", 12, DIM)
+	t("Will grows when you act like yourself, face old wounds, come back from madness (or follow it, if that is who you are), and when you use it. You can also train it every day in Breath & Vow.", 12, DIM)
 	return f
 end
 return W

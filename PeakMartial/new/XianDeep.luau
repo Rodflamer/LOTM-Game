@@ -274,7 +274,6 @@ local function choices(st)
 	elseif s == 4 then
 		add(ch("Cut " .. E.foeS .. " down", "Not the end of them. But they will carry what you give them today.", -3, nxt, { fight = { name = E.foe }, flag = "dp_" .. k .. "_hurt" .. (a >= 8 and "2" or ""), tag = "courage", hidden = true,
 			gate = function(G) return not F(G)["dp_" .. k .. "_hurt" .. (a >= 8 and "2" or "")] end }))          -- part 54: you only cut them down once
-		do local okR, rc = pcall(function() return require(RS.XianRealms).deepChoice(E, h, nxt, sid(k, a, s, b)) end); if okR and rc then add(rc) end end          -- part 43: a choice for realms 17-30
 		if So and So.eatGate then add(ch("Eat one of them", "They caught one. Nobody is watching. You are so hungry.", -15, nxt, { fight = { name = "A captive from " .. E.faction }, gate = So.eatGate, pers = "eat", hidden = true, tag = "hunger", flag = "lx_ate_dp" .. k .. a })) end
 	end
 	return L

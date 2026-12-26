@@ -1,4 +1,4 @@
--- v28 part 36: chapter paintings imported 2026-12-19 (899; 1771 since part 41), keyed by step id. Merged into Cin.ART.steps by XianCinema.
+-- v28 part 36: chapter paintings imported 2026-12-19 (899), keyed by step id. Merged into Cin.ART.steps by XianCinema.
 return {
 	after_the_ninth = 105910307299836, ar_drain = 97911052230541, ar_end_city = 126974790828958, ar_end_ruin = 119758948436771,
 	ar_end_stone = 129125250247307, ar_end_tower = 111076209769600, ar_fall = 108475186439612, ar_guild = 108736047242134,

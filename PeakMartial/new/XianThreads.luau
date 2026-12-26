@@ -366,32 +366,9 @@ end
 T.ONS = { "You bury the fire, and shake out the blankets, and go on.", "Nobody says anything about last night. Somebody's put a better strap on your bag.", "In the morning it's all as it was. It's only that you're walking a bit closer together.", "You're up before the sun, and nobody talks much until it's warm.", "Somebody hums, for most of the next day." }
 function T.on(G, st) if F(G).ntSeam then return T.ONS[(tonumber(F(G).ntN) or 1) % #T.ONS + 1] end; local l = T.ON[(tonumber(F(G).ntN) or 1) % #T.ON + 1]; return (l:gsub("{b}", function() return require(RS.XianScene).placeName(st.location) end)) end
 
-local function lifeNow(G)
-	local Core = require(RS.XianCore); local w = {}; pcall(function() w = Core.work(G) end)
-	local pets = {}; for id in pairs(type(G.forest) == "table" and type(G.forest.pets) == "table" and G.forest.pets or {}) do pets[id] = true end
-	return { realm = tonumber(G.majorRealm) or 0, house = type(G.abode) == "table" and tonumber(G.abode.level) or 1, jobs = tonumber(w.done) or 0, weapon = type(G.weapon) == "table" and G.weapon.name or nil,
-		sect = type(G.sect) == "table" and G.sect.name ~= "None" and G.sect.name or nil, pills = type(G.alchemy) == "table" and tonumber(G.alchemy.pillsCrafted) or 0, forged = tonumber(G.forged) or 0, pets = pets }
-end
-local function realmName(G) local X = require(RS.XianData); local r = X.REALMS and X.REALMS[(tonumber(G.majorRealm) or 0) + 1]; return type(r) == "table" and r.name or nil end
--- what has changed since the story last looked: kind, the name of it
-function T.news(G)
-	local f, n = F(G), lifeNow(G); local o = f.thLife
-	if type(o) ~= "table" then f.thLife = n; return nil end
-	local got, x
-	if n.realm > (o.realm or 0) and realmName(G) then got, x = "realm", realmName(G); o.realm = n.realm
-	elseif n.house > (o.house or 1) then got, x = "house", require(RS.XianCore).HOUSES[n.house].name; o.house = n.house
-	elseif n.sect and n.sect ~= o.sect then got, x = "sect", n.sect; o.sect = n.sect
-	elseif n.weapon and n.weapon ~= o.weapon then got, x = "weapon", n.weapon; o.weapon = n.weapon
-	elseif n.jobs >= (o.jobs or 0) + 12 then got = "jobs"; o.jobs = n.jobs
-	elseif n.pills >= (o.pills or 0) + 6 then got = "pills"; o.pills = n.pills
-	elseif n.forged >= (o.forged or 0) + 4 then got = "forged"; o.forged = n.forged end
-	if not got then
-		o.pets = type(o.pets) == "table" and o.pets or {}
-		for id in pairs(n.pets) do if not o.pets[id] then local p = require(RS.XianLife).PETBY[id]; o.pets[id] = true; if p then got, x = "pets", p[2]; break end end end
-	end
-	if (got == "weapon" or got == "pets") and x and not tostring(x):match("^[Tt]he ") then x = "the " .. x end
-	return got, x
-end
+local function lifeNow() return {} end
+-- what has changed in your life since the story last looked. The systems it looked at are gone; new ones can report here: return kind, name
+function T.news(G) return nil end
 -- a line for the way there: what you've been doing, or something you carry. Never two in a row, and each of them once in a life
 function T.step(G, fromId, id, STEPS)
 	local f = F(G); f.thread = nil; f.thN = (tonumber(f.thN) or 0) + 1

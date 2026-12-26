@@ -25,7 +25,7 @@ X.install(STEPS)
 local Random_ = { new = function(seed) local s = seed or 1; local R = {}; function R:NextNumber(a, b) s = (s * 1103515245 + 12345) % 2147483648; local x = (s // 8) / (2147483648 / 8); return a and a + (b - a) * x or x end; function R:NextInteger(a, b) return a + math.floor(self:NextNumber() * (b - a + 1)) end; return R end }
 local bad = 0
 local function ok(c, w) if not c then bad += 1; print("FAIL " .. w) end end
-local O, W, L = env.require(inst("XianOaths")), env.require(inst("XianWill")), env.require(inst("XianLoad"))
+local O, W = env.require(inst("XianOaths")), env.require(inst("XianWill"))
 local function newG(e) return { path = "human", flags = { lifeN = 5 }, karma = 0, majorRealm = 1, minorRealm = 3, qi = 0, hpMax = 50, hp = 50, spiritStones = 100, deeds = {}, body = { endurance = e or 1 }, storyFlow = { visited = {}, choices = {} }, world = {} } end
 -- chapters: all there, all lead back, no text used twice
 local seen, n = {}, 0
@@ -47,14 +47,7 @@ for _, how in { "good", "bad" } do
 	ok(met == n, how .. ": met " .. met .. " of " .. n); ok(s.open == nil and s.kept + s.broke == #O.WORD, "promises")
 end
 do local G = newG(); G.flags.oaths = { open = { key = "gone" } }; ok(O.get(G).open == nil, "a promise that no longer exists") end
--- weights: slower Qi, Will by the press, a cap for the day, and only for those who can carry them
-do local G = newG(1); ok(not L.wear(G, "star") and L.wear(G, "sand"), "can"); local a = 0; for _ = 1, 500 do a += L.press(G) end; ok(a == L.BY.sand.cap, "cap " .. a); G.body.endurance = 30; L.wear(G, "star"); local b = 0; for _ = 1, 900 do b += L.press(G) end; ok(a + b == L.BY.star.cap, "one day " .. a + b)
-	G.flags.load.day -= 1; ok(L.get(G).got == 0, "new day"); L.wear(G, nil); ok(L.press(G) == 0 and L.mult(G) == 1, "off")
-	for _, x in L.LIST do local g = newG(40); g.body.qiAffinity, g.body.spiritRes, g.meridians = 60, 60, 20; local m0 = Core.breakdown(g, {}); local s0 = Core.speed(g, m0); L.wear(g, x.id); local m1 = Core.breakdown(g, {}); local s1 = Core.speed(g, m1); print(x.name, ("Qi speed x%.2f"):format(s1 / s0)); ok(math.abs(s1 / s0 - x.qi) < 0.03, "speed " .. x.id) end end
--- the pond: somebody watching the shine with a human delay catches them, somebody impatient doesn't
-do local K = env.require(inst("XianMarketRules")); for _, e in { 1, 30 } do for _, who in { { "slow, 0.7 s", 0.7 }, { "very slow, 1.1 s", 1.1 } } do local w = 0; for i = 1, 600 do local r = Random_.new(i); for k = 1, 3 do local q = K.pond(newG(e), k, r); if who[2] + r:NextNumber(-0.2, 0.2) < q.rest then w += 1 end; ok(#q.turns >= k, "turns") end end; print(("pond, endurance %d, %s: %.1f of 3"):format(e, who[1], w / 600)); if who[2] == 0.7 then ok(w / 600 > 2.7, "pond fair") end end end
-	ok(K.pondWill(3, true) == 3 and K.pondWill(3, false) == 0, "pond will") end
 -- hard mode, both ways in
-do local G = newG(); for _, w in { "pm_pro_white", "pm_pro_white_door", "pm_pro_white_tub" } do local c; for _, x in STEPS[w].choices do if x.leadsTo == "pm_pro_ask_hard" then c = x end end; ok(c, "ask for it in " .. w) end; local a = STEPS.pm_pro_ask_hard; ok(a.logText:find("Qi x0.6", 1, true), "told first"); X.apply(G, a.choices[1].fx); ok(G.flags.hard == true, "hard on"); ok(a.choices[2].fx == nil and STEPS[a.choices[2].leadsTo], "way back")
+do local G = newG(); for _, w in { "pm_pro_white", "pm_pro_white_door", "pm_pro_white_tub" } do local c; for _, x in STEPS[w].choices do if x.leadsTo == "pm_pro_ask_hard" then c = x end end; ok(c, "ask for it in " .. w) end; local a = STEPS.pm_pro_ask_hard; ok(#env.require(inst("XianFate")).hardList() > 20 and a.logText:find(env.require(inst("XianFate")).hardList(), 1, true), "told first"); X.apply(G, a.choices[1].fx); ok(G.flags.hard == true, "hard on"); ok(a.choices[2].fx == nil and STEPS[a.choices[2].leadsTo], "way back")
 	local G2 = newG(); G2.flags.ridMax = 7; local id, k = "pm_pro_refund", 0; while id ~= "pm_pro_rid_angry" and k < 20 do k += 1; id = STEPS[id].choices[1].leadsTo; local r = STEPS[id].route; id = r and r(G2) or id end; print("rude tries before hard mode", k); ok(id == "pm_pro_rid_angry", "rude road") end
 print(bad == 0 and "oath_check PASS" or ("oath_check: " .. bad .. " failed")); if bad > 0 then require("@lune/process").exit(1) end

@@ -494,7 +494,7 @@ function W.merge(O)
 	for k, v in pairs(W.VARIANTS) do O.VARIANTS[k] = v end
 	for k, v in pairs(W.CH) do O.CH[k] = v end
 	for k, list in pairs(W.EXTRA) do O.CH[k] = O.CH[k] or {}; for _, r in ipairs(list) do table.insert(O.CH[k], r) end end
-	local ok, L = pcall(function() return require(script.Parent:WaitForChild("XianLife", 5)) end)
+	local ok, L = pcall(function() return require(script.Parent:WaitForChild("XianLives", 5)) end)
 	W.L = ok and L or nil
 	if W.L then for key, h in pairs(W.L.HYBRIDS) do if W.HYB[key] then
 		O.VARIANTS["hy_" .. key] = { { id = "o_hy_" .. key, title = "Open your eyes", desc = W.HYB[key][3]:match("^[^%.]+%.") or "Two bloods, or more, waking at once.", karma = 0, nextStep = "hz_" .. key .. "_wake", location = W.HYB[key][2] } }

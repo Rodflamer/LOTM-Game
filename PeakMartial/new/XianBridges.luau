@@ -44,11 +44,45 @@ M.LINKS = {
 	{ nil, "clan_legendary_sword", "Draw your clan's form, here, now", "The palace is waiting to be shown.", 2, "drew_clan_form", function(G) return rank(G, "clan") == 7 end, "council_assembly" },
 	{ nil, "clan_transcendent_echo", "Listen for the ancestors", "Your bloodline is louder in here.", 4, "heard_ancestors", function(G) return rank(G, "bloodline") >= 5 or rank(G, "clan") == 5 or rank(G, "clan") == 6 end, "council_assembly" },
 	{ nil, "mortal_world_ripple", "Feel outward, past the mountain", "The mortal world is noticing.", 4, "felt_the_ripple", nil, "seventh_cultivator" },
-	{ nil, "realm_gate_abyss_commune", "Speak to the Abyss directly", "You are strong enough now to have its attention.", 0, "spoke_to_abyss", function(G) return (G.majorRealm or 0) >= 6 end, "realm_gate_abyss_commune_3" },
+	{ nil, "realm_gate_abyss_commune", "Speak to the Abyss directly", "You are strong enough now to have its attention.", 0, "spoke_to_abyss", function(G) return require(script.Parent:WaitForChild("XianCore")).storyRealm(G) >= 6 end, "realm_gate_abyss_commune_3" },
 	{ nil, "warden_last_secret", "Ask the Warden what is left", "There is one thing. There always was.", 5, "asked_last_secret", nil, "warden_last_secret_3" },
 }
+-- v16 (2026-12-14): point choices at the new branches in XianStory134. { host step, choice flag, new target, new desc }
+M.REWIRE = {
+	{ "a20_exit", "a20_withdrew", "pm_rest_a20" }, { "a25_exit", "a25_rest_before_road", "pm_rest_a25" },
+	{ "a27_exit", "a27_to_ongoing", "pm_rest_a27" }, { "a28_exit", "a28_rest_first", "pm_rest_a28" },
+	{ "a30_exit", "a30_exit_rest", "pm_rest_a30" }, { "a31_exit", "a31_rest_first", "pm_rest_a31" },
+	{ "a32_exit", "a32_exit_rest", "pm_rest_a32" },
+	{ "world_aftermath_2", "aft2_eastern_range", "pm_east_range" }, { "world_crisis_1", "crisis_talked_abyss", "pm_abyss_voice" },
+	{ "council_assembly", "assembly_find_nosect", "pm_nosect_trail" }, { "seven_gaps_identified", "gap_abyss_source", "pm_gap_abyss_source" },
+	{ "new_threat_emerges", "nte_visited_village", "pm_dream_village" }, { "new_threat_emerges", "nte_examined_camps", "pm_abandoned_camp" },
+	{ "second_archive_begins", "south_continued", "a16_entry" },
+}
+local REST_DESC = "Make camp and cultivate a while, then go on to the next act."
+function M.rewire(STEPS)
+	local n = 0
+	for _, r in ipairs(M.REWIRE) do
+		local H, T = STEPS[r[1]], STEPS[r[3]]
+		if H and T then
+			for _, c in ipairs(H.choices or {}) do
+				if c.flag == r[2] and c.leadsTo ~= r[3] then
+					c.leadsTo = r[3]; n += 1
+					if T.nextAct then
+						c.desc = REST_DESC
+						-- the rest camp's onward choices set the same flags as the act's own onward choice
+						local main; for _, m in ipairs(H.choices) do if m.leadsTo == T.nextAct then main = m end end
+						if main then for _, id in ipairs({ r[3], r[3] .. "_scene" }) do for _, x in ipairs((STEPS[id] or {}).choices or {}) do if x.leadsTo == T.nextAct then x.flag, x.lockFlag = main.flag, main.lockFlag end end end end
+					end
+				end
+			end
+		end
+	end
+	return n
+end
+
 function M.install(STEPS)
 	for _, s in ipairs(M.NEW) do if not STEPS[s.id] then STEPS[s.id] = s end end
+	pcall(M.rewire, STEPS)
 	-- hosts are found once, in a fixed order, so every player's map is the same
 	local ids = {}; for id in pairs(STEPS) do table.insert(ids, id) end; table.sort(ids)
 	local used = {}

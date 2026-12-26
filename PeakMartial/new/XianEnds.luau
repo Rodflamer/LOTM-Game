@@ -16,7 +16,7 @@ function M.holds(G, cond)
 	local v = G.storyFlow and G.storyFlow.visited or {}
 	local r
 	if cond:sub(1, 2) == "v:" then r = v[cond:sub(3)] and true or false
-	elseif cond:sub(1, 2) == "r:" then r = (tonumber(G.majorRealm) or 0) >= (tonumber(cond:sub(3)) or 99)
+	elseif cond:sub(1, 2) == "r:" then r = require(script.Parent:WaitForChild("XianCore")).storyRealm(G) >= (tonumber(cond:sub(3)) or 99)
 	elseif cond == "good" then r = (tonumber(G.karma) or 0) >= 60
 	elseif cond == "bad" then r = (tonumber(G.karma) or 0) <= -60
 	else r = (G.flags or {})[cond] and true or false end

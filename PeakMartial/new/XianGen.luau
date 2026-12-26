@@ -16,9 +16,8 @@ local function pick(r, t) return t[r:NextInteger(1, #t)] end
 local function fill(s, v) if type(s) ~= "string" then return s end; return (s:gsub("{(%w+)}", function(k) local x = v[k]; return x ~= nil and tostring(x) or "" end)) end
 local function hash(s) local h = 5381; for i = 1, #s do h = (h * 33 + s:byte(i)) % 2147483647 end; return h end
 local function core() return require(RS:WaitForChild("XianCore")) end
-local function scale(G) return 60 * 2.2 ^ math.min(G.majorRealm or 0, 20) end
-local function power(G) return (G.majorRealm or 0) + (G.minorRealm or 0) / 10 end
-local function chance(G, pow) return math.clamp(0.62 + (power(G) - (pow or 0)) * 0.22, 0.08, 0.95) end
+local function power(G) return require(script.Parent:WaitForChild("XianCore")).storyRealm(G) end
+local function chance(G, pow) return math.clamp(0.66 - ((pow or 0) - power(G)) * 0.1, 0.35, 0.85) end
 local function rank(G) local ok, a = pcall(function() return core().align(G.karma).rank end); return ok and a or 0 end
 
 -- ═══════════════════════════════════════════ memory
@@ -358,7 +357,7 @@ SH.rival = function(r, G, w, p)
 			C("Teach {name} what you know", "Make your rival better. Make yourself better.", 5, { who = p, att = 3, fx = { insight = 2 }, out = "You teach your rival. They learn fast. It makes you better too, and terrified." }),
 			C("Mock them again", "It worked last time.", -4, { who = p, att = -3, thread = { "rival", 5, 9 }, out = "It does not work this time. They just smile, and the smile follows you home." }),
 			C("Refuse the duel", "You have nothing to prove.", 0, { who = p, att = -1, out = "You walk away. People talk. Let them." }),
-			C("Train harder", "Next time.", 0, { fx = { qi = 0.1 }, thread = { "rival", 4, 7 }, out = "You train harder than you ever have. Next time." }),
+			C("Train harder", "Next time.", 0, { who = p, thread = { "rival", 4, 7 }, out = "You train harder than you ever have. Next time." }),
 		} }
 end
 
@@ -448,29 +447,13 @@ function Gen.advance(G)
 	w.cur = cur; w.lastShape = cur.shape
 end
 
--- part 61: what takes cultivation says so. 1 = Awakened Body, 2 = Qi Condensed
-local LOCK = { ["Heal them with your own Qi"] = { 1, "You have no Qi of your own to give yet." }, ["Drink what is left of their Qi"] = { 1, "You wouldn't know what to do with it." }, ["Let your aura fall on them"] = { 2, "You haven't got an aura. You'd only be standing there." },
-	["Exorcise it"] = { 1, "It would take more than words." }, ["Pay it with Qi"] = { 1, "You have no Qi of your own to pay with." }, ["Break the seals and go deeper"] = { 1, "The seals don't notice a mortal's hands." }, ["Take it into yourself"] = { 1, "There is nowhere in you yet to put it." } }
 local function finish(G, list, v)
 	local out = {}
 	for _, c in ipairs(list) do if c then
 		local g = c.gen
 		c.title = fill(c.title, v); c.desc = fill(c.desc, v); c.recap = c.desc
 		g.out = fill(g.out, v); g.lose = fill(g.lose, v); g.fact = fill(g.fact, v)
-		if g.risk then c.desc = c.desc .. ("  Risky: about %d%%."):format(math.floor(chance(G, g.risk) * 100 + 0.5)) end
-		local need, ins = g.cost and math.floor(g.cost * scale(G)) or nil, g.ins
-		g.costN = need
-		if need then c.desc = c.desc .. "  Costs " .. core().fmt(need) .. " stones." end
-		if need or ins then
-			c.gate = function(G2) return (not need or (G2.spiritStones or 0) >= need) and (not ins or (G2.insight or 0) >= ins) end
-			c.gateWhy = function(G2) if need and (G2.spiritStones or 0) < need then return "Needs " .. core().fmt(need) .. " Spirit Stones" end; return "Needs " .. ins .. " Insight" end
-		end
-		local lk = LOCK[c.title]
-		if lk then
-			local g0, w0 = c.gate, c.gateWhy
-			c.gate = function(G2) return (G2.majorRealm or 0) >= lk[1] and (not g0 or g0(G2)) end
-			c.gateWhy = function(G2) if (G2.majorRealm or 0) < lk[1] then return lk[2] .. " Reach " .. (lk[1] == 1 and "Awakened Body (the second realm)" or "Qi Condensed (the third realm)") .. " first." end; return w0 and w0(G2) or "" end
-		end
+		if g.risk then c.desc = c.desc .. "  Risky." end
 		table.insert(out, c)
 	end end
 	return out
@@ -525,11 +508,8 @@ function Gen.act(G, g, S)
 	local r = Random.new((w.cur and w.cur.seed or 1) + 7)
 	local win = not g.risk or r:NextNumber() < chance(G, g.risk)
 	local res = {}
-	if g.costN then G.spiritStones = math.max(0, (G.spiritStones or 0) - g.costN); table.insert(res, "-" .. core().fmt(g.costN) .. " Spirit Stones") end
-	if g.qiCost then local need = core().qiNeed(G.majorRealm or 0, G.minorRealm or 0); G.qi = math.max(0, (G.qi or 0) - need * g.qiCost); table.insert(res, ("-%d%% of a stage of Qi"):format(g.qiCost * 100)) end
 	local fx = win and g.fx or (not win and g.lfx) or nil
 	if fx then local ok, s = pcall(X.apply, G, fx, S); if ok and s ~= "" then table.insert(res, s) end end
-	if g.hurt or not win then G.hp = math.max(1, math.floor((G.hp or 1) * (g.hurt or 0.5))); table.insert(res, "Vitality badly hurt") end
 	local rec = (g.keep or g.dead or g.att or g.owes or g.follower or g.forget or g.thread) and commit(w, g.who) or (g.who and w.people[g.who.id])
 	if rec then
 		rec.seen = w.n
@@ -554,7 +534,6 @@ function Gen.act(G, g, S)
 	if win and g.next then w.force = g.next end
 	w.last = { text = win and g.out or (g.lose or "It goes badly."), res = table.concat(res, "   ") }
 	prune(w)
-	if S then pcall(S.recalcHp); pcall(S.updateSidebar) end
 	Gen.advance(G)
 end
 

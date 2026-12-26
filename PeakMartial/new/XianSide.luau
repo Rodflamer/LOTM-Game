@@ -483,7 +483,7 @@ function S.install(STEPS, A)
 				if n.dead then return gone end
 				local k = n.stage or 1
 				if k > 3 then return S.WRONG[n.set or ""] and cold or rest end
-				if k > 1 and (G.majorRealm or 0) < (realms[k] or 0) then return S.WRONG[n.set or ""] and cold or wait end          -- meeting someone is always open; later chapters wait for you to grow
+				if k > 1 and require(script.Parent:WaitForChild("XianCore")).storyRealm(G) < (realms[k] or 0) then return S.WRONG[n.set or ""] and cold or wait end          -- meeting someone is always open; later chapters wait for you to grow
 				local v = nodeId(p.id, "s" .. k .. "_" .. tostring(n.set)); if STEPS[v] then return v end
 				return nodeId(p.id, "s" .. k)
 			end }

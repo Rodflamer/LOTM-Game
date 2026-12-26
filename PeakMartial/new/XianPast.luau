@@ -38,12 +38,12 @@ function M.toneOf(G, id)
 	if f.wrecked and s < 4 then return "fear" end          -- it takes a great deal to be forgiven for that, and it can be done
 	return s >= 3 and "friend" or s <= -3 and "hate" or "known"
 end
--- XianSystems.newLife calls this before anything is wiped. "keep" is what the next life starts with
+-- XianLives.begin calls this before anything is wiped. "keep" is what the next life starts with
 function M.close(G, keep)
 	local old = F(G); local L = M.lives(G); local v = G.storyFlow and G.storyFlow.visited or {}
 	local id = M.ending(G); local d = {}
 	if type(old.voiceKilled) == "table" then for n in pairs(old.voiceKilled) do if type(n) == "string" and #n < 40 then table.insert(d, n) end end; table.sort(d) end
-	local e = { p = G.path or "none", hy = G.hybridPath, e = id, t = M.toneOf(G, id), d = d[1], dn = #d, r = tonumber(G.majorRealm) or 0, hard = old.hard and true or nil, how = "reborn",
+	local e = { p = G.path or "none", hy = G.hybridPath, e = id, t = M.toneOf(G, id), d = d[1], dn = #d, r = require(script.Parent:WaitForChild("XianCore")).storyRealm(G), hard = old.hard and true or nil, how = "reborn",
 		far = v.a33_exit and 4 or (v.epilogue or v.ninth_thread_activation or v.the_world_rebuilt) and 3 or v.crossroads and 2 or 1, m = tonumber(type(G.deeds) == "table" and G.deeds.mercy) or 0 }
 	L.n += 1; table.insert(L.log, e); while #L.log > 5 do table.remove(L.log, 1) end
 	keep.lives = L; keep.hard = old.hard and true or nil; keep.pro_asked_hard = old.hard and old.pro_asked_hard or nil          -- a grudge doesn't end because you did

@@ -2,11 +2,9 @@
 --  1. RID     the prologue's refund road becomes the game you cannot get rid of: 5-10 tries (random per player), each a new way,
 --             each time it comes back, suspiciously in view. Insist past the last try and it gets angry: flags.hard (HARD mode:
 --             see F.HARD for every penalty).
---  2. KILL    every "kill" choice starts a real fight. The card shows the target's cultivation. Lose and nothing happens.
+--  2. KILL    every "kill" choice is marked (c.fight = {}): personality, vows and Will read it. What happens is told, never fought.
 --  3. PEOPLE  key people you turned away come back, rarely, in other roles (a friend now, not what they were going to be).
---  4. SECTS   every sect is good, neutral or evil. Drift too far and you are expelled; much too far and they hunt you.
---  5. BODIES  constitutions come only from the story: trial arcs (the old conditions open them) with a death chance by rarity
---             that falls as you cultivate. The Dragon Graveyard is the first great one.
+--  4. DRAGON  the Dragon Graveyard, a story that can end you.
 --  6. WEB     a chapter with only one way on gets a side road off it, so the map branches instead of running in a line.
 local RS = game:GetService("ReplicatedStorage")
 local F = { stats = {} }
@@ -19,9 +17,9 @@ local function ctx() local ok, sh = pcall(function() return require(RS.XianShare
 local RID = {
 	{ "Try to refund it. Be responsible.", "The Responsible Thing", nil },
 	{ "Uninstall it. Properly this time.", "Uninstall",
-[[Control Panel. Programs. Peak Martial. Uninstall.
+[[Control Panel. Programs. Path of Xi'an. Uninstall.
 
-The progress bar fills from right to left, which is not how progress bars work. You decide not to think about it. "Peak Martial has been removed," says the box, and you click OK so hard the mouse squeaks.
+The progress bar fills from right to left, which is not how progress bars work. You decide not to think about it. "Path of Xi'an has been removed," says the box, and you click OK so hard the mouse squeaks.
 
 You eat cold rice standing up and go to bed early, like a person with a plan.
 
@@ -89,16 +87,13 @@ Then all the lights go out, the whole street, and in the dark something that is 
 Somewhere very deep down, something has written your name in a ledger.]]
 -- every penalty HARD mode applies, in one place, so the White Room and the stats panel say exactly what the code does
 F.HARD = {
-	"Your Qi gathers at little more than half of what it should. (Qi x0.6)",
-	"Breaking through fails more often, and a failure costs half of what you had gathered. (-12% chance, -50% Qi)",
-	"Every road that asks for a realm asks one more of you, and every road that asks for strength asks far more. (+1 realm, +60% attack)",
-	"Everything you fight is half as strong again. (Foes +50% health and attack)",
-	"Lose a fight in the story, and it is lost: that road closes, and they take a fifth of your Spirit Stones and your Qi. In a war, losing is death, and your story begins again.",
-	"Your Will can fail. The stronger it is, the likelier it holds; the chance is shown before you try, and a failure hurts.",
-	"Trials that can kill you are far more likely to. (Death chance x1.75)",
-	"The world has heard of you. Rewards are smaller, prices are higher, and nobody is pleased to see you. (Stones x0.6, costs x1.5)",
+	"Your Will can fail. The stronger it is, the likelier it holds; the chance is shown before you try, and a failure costs you Strain.",
+	"Trials that can kill you are far more likely to.",
+	"Push the world with your Will and it leans back harder.",
+	"Heaven is already counting. What you do against it weighs double, and you start in its debt.",
+	"The world has heard of you. Doors shut, prices climb, and nobody is pleased to see you.",
 }
-F.HARD_SHORT = "slower cultivation (Qi x0.6), breakthroughs that fail more and cost more, harder requirements (+1 realm, +60% attack), stronger enemies (+50%), fights you only get to lose once, a Will that can break, deadlier trials (x1.75), wars that end your life, and a world that has heard of you."
+F.HARD_SHORT = "a Will that can break, trials likelier to kill you, a Heaven that counts double against you, and a world that has heard of you."
 function F.hardList() local t = {}; for _, x in ipairs(F.HARD) do table.insert(t, "  •  " .. x) end; return "WHAT THE WORLD WILL DO:" .. NL .. table.concat(t, NL) end
 local WHITE_HARD = [[You wake up, which is the first surprise.
 
@@ -150,7 +145,7 @@ local function installRid(STEPS)
 	local t = ref.logText or ""
 	local i = t:find(endA, 1, true)
 	if i then t = t:sub(1, i - 1) end
-	ref.logText = t .. "It's dark by the time you come back up the stairs with the bag. The computer is on. You didn't leave it on.\n\nIn the middle of the desktop, where nothing has ever been, sits one icon: an ink mountain, and under it, PEAK MARTIAL. Installed. A notification in the corner says \"Thank you for your purchase!\"\n\nIt is, you can't help feeling, suspiciously in view."
+	ref.logText = t .. "It's dark by the time you come back up the stairs with the bag. The computer is on. You didn't leave it on.\n\nIn the middle of the desktop, where nothing has ever been, sits one icon: an ink mountain, and under it, PATH OF XIAN. Installed. A notification in the corner says \"Thank you for your purchase!\"\n\nIt is, you can't help feeling, suspiciously in view."
 	ref.desc = "The refund goes through. The game does not go anywhere."
 	ref.route = function(G) F.ridMax(G); return nil end
 	ref.choices = ridChoices(1)
@@ -232,109 +227,7 @@ local function isKill(c)
 	return false
 end
 F.isKill = isKill
--- how strong the one you are about to fight is, from who they are (a clerk is not an elder)
-local STRONG = { { 4, { "sovereign", "immortal", "ancestor", "god", "demon king", "dragon", "emperor", "empress", "hierophant", "patriarch", "matriarch", "sect master", "sect leader" } },
-	{ 2, { "elder", "general", "abbot", "warden", "master", "captain", "champion", "guardian", "beast king", "witch" } },
-	{ -2, { "clerk", "servant", "farmer", "beggar", "child", "boy", "girl", "merchant", "trader", "acolyte", "villager", "scribe", "innkeeper", "cook", "refugee", "prisoner" } } }
-local function strength(text)
-	text = tostring(text or ""):lower()
-	for _, s in ipairs(STRONG) do for _, w in ipairs(s[2]) do if text:find("%f[%a]" .. w .. "%f[%A]") then return s[1] end end end
-	return nil
-end
 local NPCNAME = { pebble = "Pebble", huo = "Old Huo", lan = "Lan Qiu", zhou = "Zhou the Third", monk = "Brother Nothing", ash = "Ash-Mother" }
--- v28 part 29: strength is never shown. Who they are gives clues, and some people are not what they look like: a mysterious old man
--- is more likely a hidden master than a fool, and a beggar may be either. The real number shows only after the fight.
-local MYST = { "old man", "old woman", "old sweeper", "old drunk", "hermit", "beggar", "blind", "sweeper", "drunk", "monk", "stranger", "child", "granny", "fisherman", "woodcutter", "cripple", "nun", "tea" }
-local function mystery(text) text = tostring(text or ""):lower(); for _, w in ipairs(MYST) do if text:find(w, 1, true) then return true end end return false end
--- v28 part 30: a fight with no named enemy used to take the arc's title ("Fight: The Ledger of Teeth"). Name them from what the choice says.
-local ROLEWORD = {
-	{ "grudge", "The One Who Wronged You" }, { "bandit", "A Road Bandit" }, { "thief", "The Thief" }, { "guard", "A Gate Guard" },
-	{ "assassin", "The Assassin" }, { "hunter", "The Hunter" }, { "beast", "A Wild Beast" }, { "wolf", "A Grey Wolf" }, { "elder", "The Elder" },
-	{ "disciple", "A Sect Disciple" }, { "young master", "The Young Master" }, { "merchant", "The Merchant's Guard" }, { "soldier", "A Soldier" },
-	{ "cultist", "A Cultist" }, { "demon", "A Lesser Demon" }, { "ghost", "The Ghost" }, { "corpse", "A Walking Corpse" }, { "monk", "The Monk" },
-	{ "rival", "Your Rival" }, { "champion", "The Champion" }, { "pirate", "A River Pirate" }, { "mercenar", "A Mercenary" }, { "slaver", "The Slaver" },
-}
-local STRANGER = { "A Hard-Faced Cultivator", "A Stranger With a Sword", "A Scarred Wanderer", "A Masked Fighter", "A Man Who Won't Give His Name", "A Woman in Grey" }
-function F.foeName(step, c)
-	local t = (tostring(c.title or "") .. " " .. tostring(c.desc or "")):lower()
-	for _, r in ipairs(ROLEWORD) do if t:find(r[1], 1, true) then return r[2] end end
-	return STRANGER[hash(tostring(step.id) .. tostring(c.title)) % #STRANGER + 1]
-end
-function F.foe(G, step, c)          -- who you would be fighting, and how strong they really are
-	local f = c.fight or {}
-	local name = f.name or (type(c.npc) == "table" and NPCNAME[c.npc.id]) or step.npcName or F.foeName(step, c)
-	local me = G.majorRealm or 0
-	local h = hash(tostring(step.id) .. tostring(c.title))
-	local blob = tostring(c.title) .. " " .. tostring(c.desc or "") .. " " .. tostring(f.name or "")
-	local off = f.realm or strength(blob)
-	local myst = mystery(f.name or c.title)
-	if off == nil and myst then          -- some quiet old people are the strongest thing on the mountain
-		local r = hash(tostring(name) .. tostring((G.world and G.world.seed) or 7)) % 20
-		off = (r < 7 and 5) or (r < 10 and 3) or (r < 12 and 0) or -3
-	end
-	off = off or ((h % 3) - 1)
-	if not f.realm and not myst then off += ((h // 11) % 3) - 1 end          -- nobody is exactly what their title says
-	local r = math.max(0, me + off)
-	return { name = name, realm = r, stage = (h // 7) % 9 + 1, myst = myst, gap = r - me }
-end
-function F.realmName(r)
-	local cx = ctx(); local R = cx and cx.MAJOR_REALMS
-	return (R and R[r + 1] and R[r + 1].name) or ("Realm " .. (r + 1))
-end
-local CLUE = {
-	far = { "The air around them is heavy, the way it is before a storm.", "Your instincts are screaming at you to run.", "Insects have gone silent for a hundred paces around them.", "They haven't even looked at you yet, and your knees want to bend." },
-	above = { "They stand like someone who has done this many times.", "There is no wasted movement in anything they do.", "Their weapon is old, well kept, and has been used.", "They are watching your feet, not your hands. That is a bad sign." },
-	even = { "You can't tell who would win. Neither can they.", "They look about as nervous as you feel.", "Their breathing is steady. So is yours. For now." },
-	below = { "Their stance is wrong, and they don't know it.", "Their hands are shaking, just slightly.", "They keep glancing at the way out." },
-	myst = { "They look frail. The birds nearby have stopped singing.", "Nothing about them should frighten you. Something does.", "They don't look worried. People who should be worried usually look worried.", "Their eyes are old and calm and very, very patient." },
-}
-function F.fightLine(G, step, c)
-	local f = F.foe(G, step, c)
-	local h = hash(tostring(f.name))
-	local set = f.myst and CLUE.myst or (f.gap >= 3 and CLUE.far) or (f.gap >= 1 and CLUE.above) or (f.gap <= -1 and CLUE.below) or CLUE.even
-	return ("STARTS A FIGHT:  %s.  %s"):format(f.name, set[h % #set + 1])
-end
-F.CLUE = CLUE
--- part 57: HARD. You went to war, and you lost. This life is over; the story begins again
-function F.dieInWar(S, who, what)
-	local cx = ctx()
-	S.addLog("You lost " .. tostring(what or "the war") .. ", and your life with it.")
-	pcall(function() require(RS.XianPanels).toast("YOU DIED.  " .. tostring(who) .. " took " .. tostring(what or "the war") .. ". Your story begins again.", Color3.fromRGB(255, 90, 80), 10) end)
-	task.defer(function() if F.onWarDeath then F.onWarDeath() elseif cx and cx.arcTestDeath then cx.arcTestDeath() end end)
-end
--- opens the battle; after(true) runs the choice when you win. Returns false if the battle screen is not available.
-function F.fight(S, step, c, after)
-	local cx = ctx(); if not cx or not cx.tabPanels then return false end
-	local G = S.G
-	if c.wound then          -- part 54: an old wound is fought as an old wound
-		local W = require(RS:WaitForChild("XianWounds"))
-		if type(G.flags.trauma) == "table" and G.flags.trauma[c.wound] then return W.fight(S, c.wound, function() after() end) end
-		return false
-	end
-	local ok, err = pcall(function()
-		local P, Core, B, XC = require(RS.XianPanels), require(RS.XianCore), require(RS.XianBattle), require(RS.XianCombat)
-		local f = F.foe(G, step, c)
-		local diff = math.clamp(1 + 0.4 * (f.realm - (G.majorRealm or 0)), 0.5, 2.5)          -- XianBattle adds HARD's half on top
-		local atk = math.max(5, XC.getPlayerAtk(G))
-		local hp = math.floor(atk * 6 * diff)
-		local npc = { name = f.name, maxHp = hp, currentHp = hp, atk = math.max(1, math.floor((G.hpMax or 50) * 0.11 * diff)) }
-		local real = F.realmName(f.realm) .. " stage " .. f.stage
-		B.open(cx, P, Core, { mission = true, id = "story_fight", name = "Fight:  " .. f.name .. "  (strength unknown)",
-			onWin = function() task.defer(function() after() end); return { "You win. They were " .. real .. ". What happens next is up to you." } end,
-			onLose = function()
-				local hard = F.hard(G)
-				if hard and type(c.fight) == "table" and c.fight.fatal then F.dieInWar(S, f.name, c.fight.what); return "You do not get up. This life ends here." end          -- part 57
-				if hard then
-					local st = math.floor((G.spiritStones or 0) * 0.2); G.spiritStones = math.max(0, (G.spiritStones or 0) - st); G.qi = math.floor((G.qi or 0) * 0.8)
-					S.addLog("They take " .. Core.fmt(st) .. " Spirit Stones off you, and a fifth of your Qi goes with them. That road is closed.")
-					pcall(function() local X = require(RS.XianStoryX); X.spend(G, step.id, c.title); task.defer(X.render, S) end)
-				end
-				local out = hard and "They leave you where you fell, and take what they like." or nil
-				S.addLog(f.name .. " beat you. They were " .. real .. ". You get away with your life, and the choice stays unmade."); pcall(function() require(RS.XianSoul).trauma(G, "defeat", "the day " .. f.name .. " beat you", { name = f.name, realm = f.realm }) end); pcall(S.saveG); return out end }, npc)
-	end)
-	if not ok then warn("XianFate.fight: " .. tostring(err)) end
-	return ok
-end
 local function installKills(STEPS)
 	local n = 0
 	for _, st in pairs(STEPS) do
@@ -397,207 +290,22 @@ local function installCameos(STEPS, A)
 				local n = G.npcs and G.npcs[id]
 				if not n or n.dead or not n.met then return false end
 				if not (TURNED[n.set or ""] or (n.stage or 1) >= 99) then return false end
-				return (G.majorRealm or 0) >= 2 and math.random() < 0.2          -- rare
+				return require(RS.XianCore).storyRealm(G) >= 2 and math.random() < 0.2          -- rare
 			end,
 			nodes = { { "1", cm[2], cm[4], choices = ch } } })
 	end
 end
 
--- ══════════════════════════════════════════════ 4. sects by alignment
-F.SECT_ALIGN = {
-	blood_devil = "evil", void_abyss = "neutral", slaughter_dao = "evil", devil_emperor = "evil", chaos_devil = "neutral", penitent_flame = "good",
-	iron_fang = "neutral", wild_hunt = "evil", primal_roar = "neutral", ancient_beast = "evil", heaven_beast = "good",
-	jade_heart = "good", heavenly_dao = "good", seven_stars = "neutral", mortal_saint = "good", iron_will = "neutral", hollow_crown = "evil",
-	void_array = "neutral", heaven_seal = "evil", grand_array = "neutral", dao_formation = "neutral", sky_pillar = "good",
-	fate_loom = "neutral", soul_tapestry = "evil", void_weaver = "evil", heaven_needle = "good", eternal_thread = "neutral",
-}
-F.NEW_SECTS = {
-	{ id = "penitent_flame", name = "Penitent Flame Sect", path = "demon", icon = "悔焰", lock = false,
-	  desc = "Demons who hold the hunger down. Qi x1.30, karma +0.5 per cultivate, Spirit Stone gain +10%.",
-	  buffs = { "Qi x1.30", "Karma +0.5 per cultivate", "Spirit Stone +10%" }, debuffs = { "ATK -5%" },
-	  qiMult = 1.30, karmaGain = 0.5, ssGainMult = 1.10, atkBoost = -0.05, rankMult = { 1.0, 1.3, 1.8, 2.4, 3.4 } },
-	{ id = "hollow_crown", name = "Hollow Crown Sect", path = "human", icon = "空冠", lock = false,
-	  desc = "Rule by any means. Qi x1.45, ATK +15%, karma -1 per cultivate.",
-	  buffs = { "Qi x1.45", "ATK +15%" }, debuffs = { "Karma -1 per cultivate" },
-	  qiMult = 1.45, atkBoost = 0.15, karmaDrain = 1, rankMult = { 1.0, 1.4, 1.9, 2.6, 3.8 } },
-}
-local LIMIT = { good = { join = function(a) return a >= 0 end, expel = function(a) return a <= -2 end, hunt = function(a) return a <= -4 end, need = "Neutral or better" },
-	evil = { join = function(a) return a <= 0 end, expel = function(a) return a >= 2 end, hunt = function(a) return a >= 4 end, need = "Neutral or darker" },
-	neutral = { join = function(a) return math.abs(a) <= 3 end, expel = function(a) return math.abs(a) >= 4 end, hunt = function(a) return math.abs(a) >= 6 end, need = "close to the middle road" } }
-F.LIMIT = LIMIT
-function F.sectTag(id) return F.SECT_ALIGN[id or ""] or "neutral" end
-local wrapped = false
-function F.installSects()
-	local cx = ctx()
-	local D = (cx and cx.XianData) or select(2, pcall(function() return require(RS.XianData) end))
-	if type(D) == "table" and type(D.SECTS) == "table" then
-		local have = {}; for _, s in ipairs(D.SECTS) do have[s.id] = true end
-		for _, s in ipairs(F.NEW_SECTS) do if not have[s.id] then table.insert(D.SECTS, table.clone(s)) end end
-		for _, s in ipairs(D.SECTS) do local t = F.sectTag(s.id); s.alignTag = (t == "good" and "Righteous sect" or t == "evil" and "Unorthodox sect" or "Neutral sect"); s.alignKind = t end
-	end
-	local Sy = cx and cx.XianSystems
-	if Sy and Sy.canJoinSect and not wrapped then
-		wrapped = true
-		local old = Sy.canJoinSect
-		Sy.canJoinSect = function(G, sect)
-			if G.flags and G.flags["expelled_" .. tostring(sect.id)] then return false, "They expelled you. They remember." end
-			local Core = require(RS.XianCore)
-			local a, t = Core.align(G.karma).rank, F.sectTag(sect.id)
-			if not LIMIT[t].join(a) then return false, "Needs alignment " .. LIMIT[t].need end
-			return old(G, sect)
-		end
-	end
-end
--- runs every couple of seconds: drift too far and the sect throws you out; much too far and it hunts you
-function F.sectTick(G, cx)
-	pcall(F.installSects)
-	if not G or not G.sect or not G.sect.id or G.sect.name == "None" then return end
-	local Core = require(RS.XianCore)
-	local a, t = Core.align(G.karma).rank, F.sectTag(G.sect.id)
-	local L = LIMIT[t]
-	if not L.expel(a) then return end
-	local id, name = G.sect.id, G.sect.name
-	G.flags = G.flags or {}
-	G.flags["expelled_" .. id] = true
-	G.sect = { name = "None", rank = 1, xp = 0, rankMultiplier = 1 }; G.sectDuties, G.sectMissions = nil, nil; G.sectLeaveAt = os.time() + 1800
-	local hunted = L.hunt(a)
-	if hunted then G.flags.huntedBy = id; G.flags.huntedName = name; G.flags["hunt_done_" .. id] = nil end
-	local P = require(RS.XianPanels)
-	local msg = hunted and ("The " .. name .. " has cast you out, and sent its elders after you.") or ("The " .. name .. " has expelled you. Your alignment no longer fits it.")
-	pcall(P.toast, msg, Color3.fromRGB(235, 95, 90), 6)
-	if cx then pcall(cx.addLog, msg); pcall(cx.recalcMult); pcall(cx.updateSidebar); pcall(cx.saveG) end
-end
-local function installHunt(STEPS, A)
-	build(STEPS, A, { id = "fate_hunt", title = "Hunted", loc = "road", prio = 6,
-		test = function(G) local h = G.flags and G.flags.huntedBy; return h ~= nil and not G.flags["hunt_done_" .. h] end,
-		nodes = {
-			{ "1", "They Found You", [[Three figures on the road ahead, in robes you used to wear. They don't hurry. They don't need to.
-
-"You know why we're here," says the eldest. "The sect does not forget the ones who shamed it. You can come quietly and kneel at the gate for a hundred days. Or you can not."]],
-				choices = {
-					{ "Fight them", "You were taught by these people. You remember their openings.", -4, "won", { fight = { name = "Sect elders", realm = 1 } } },
-					{ "Run, and keep running", "They will find you again. They always do.", 0, "ran" },
-					{ "Pay them to report you dead", "Every sect has a price. Theirs is high.", -2, "end", { fx = { stones = -3, flag = "hunt_paid" } } },
-					{ "Kneel at the gate for a hundred days", "Your knees will never forgive you. The sect might.", 8, "end", { fx = { insight = 4, flag = "hunt_knelt" } } } } },
-			{ "won", "Robes in the Dust", "The elders lie on the road. The sect will hear of it, and decide that you are not worth any more elders. For now.", quiet = true,
-				choices = { { "Walk on", "Lighter, and heavier.", 0, "end", { fx = { mastery = 5, flag = "hunt_won" } } } } },
-			{ "ran", "Still Running", "You lose them in the hills. For a while. Somewhere behind you, they are still walking.", quiet = true,
-				choices = { { "Keep moving", "Always moving.", 0, "end" } } },
-		} })
-	-- a finished hunt closes it for good; running reopens it later
-	for _, k in ipairs({ "fate_hunt_won", "fate_hunt_1" }) do
-		local s = STEPS[k]; if s then for _, c in ipairs(s.choices) do if c.leadsTo == "__return" then c.huntEnds = true end end end
-	end
-	local r = STEPS.fate_hunt_ran; if r then for _, c in ipairs(r.choices) do c.reopen = "fate_hunt" end end
-end
+-- ══════════════════════════════════════════════ 4. the Dragon Graveyard
 function F.afterChoice(G, step, c)
-	if c.huntEnds and G.flags.huntedBy then G.flags["hunt_done_" .. G.flags.huntedBy] = true end
 	if c.reopen and G.arcSeen then G.arcSeen[c.reopen] = nil end
 end
 
--- ══════════════════════════════════════════════ 5. constitutions come from the story
-F.DEATH = { Common = 0.03, Uncommon = 0.05, Rare = 0.09, Epic = 0.15, Legendary = 0.24, Mythic = 0.34, Divine = 0.45 }
-function F.deathChance(G, rarity, prep)
-	local p = (F.DEATH[rarity] or 0.1) * 0.88 ^ (G.majorRealm or 0)
-	if prep then p *= 0.7 end
-	if F.hard(G) then p *= 1.75 end
-	return math.clamp(p, 0.01, 0.9)
-end
-local NEWCON = { "dragon_bone", "Dragon Bone Body", "Legendary", "龍", "Your bones remember being enormous.", "Fuse a dragon's marrow in the Graveyard", { atk = 0.35, hp = 0.35, qi = 0.25 } }
-local RARITY_WORD = { Common = "a hard road", Uncommon = "a long road", Rare = "a road few walk", Epic = "a road that kills", Legendary = "a road out of legend", Mythic = "a road out of myth", Divine = "a road the heavens guard" }
--- part 63: more ways to be told, to begin and to come out of it, so that two trials in one life never read the same. They're dealt in order: your first trial gets the first, and so on
--- MORE_ASK takes how, name, line, rarity; MORE_SIT the name; WON the name and the line
-local MORE_ASK = {
-	"You fall asleep in somebody's hayloft, and dream about a queue. When you get to the front of it there's a clerk.\n\n\"%s,\" says the clerk, and stamps something. \"You're entitled to %s. '%s' It's %s. Sign here if you've understood.\" You say that you haven't. \"Nobody has,\" says the clerk.\n\nYou wake up with ink on your thumb. You know the way, as you'd know the way to your own kitchen.",
-	"There's a stone by the road with writing on it. You must have walked past a hundred of them. This one's still wet.\n\n\"To whoever it is,\" it says. \"%s. Good. Then %s is yours to try for. '%s' It is %s. I didn't manage it, but I did like the walk.\"\n\nThere's an arrow underneath. Whoever cut it had to have three goes at the point.",
-	"A tortoise is sitting in the middle of the path. You go round it. A bit further on it's there again.\n\n\"%s,\" says the tortoise, when you've done this four times. \"I've got a message, and I've come a long way with it, so don't be clever. %s. '%s' It is %s. That's the message.\"\n\nIt turns round, which takes a while. You're to follow it, it seems. You get there before it does.",
-	"The doctor holds your wrist for much longer than he needs to. He gets a book down. He blows on it.\n\n\"%s,\" he reads, and looks at you over the top. \"Well, that would do it. Your pulse has got a second one behind it. It wants to be %s. '%s' I should tell you that it's %s.\"\n\nHe writes down an address, where another man would have written down a medicine.",
-}
-local MORE_SIT = {
-	"It's a bath. It's an ordinary stone bath, out on a hillside, and it's full of something that isn't water and isn't quite light.\n\nThere's a stool to put your clothes on. If you come up again, you'll come up as %s. The stool has been worn quite smooth, and you try to work out whether that's a good sign.",
-	"You had been told to bring nothing, so you've brought nothing, and now you don't know what to do with your hands.\n\nThe floor of the cave's as warm as a stove. You lie down on it. That's all there is to it, for you. The rest will be done by %s, coming up through the rock, to see if you'll fit.",
-	"There's somebody here already. She's sitting with her back to you, very straight, and it's a while before you see that she's made of salt.\n\n\"Don't mind her,\" you tell yourself, out loud. You sit down next to her. She nearly had it: there's a look on her face like somebody about to sneeze. It's called %s. You shut your eyes.",
-	"It's just a tree. You put your back against it, as you've been told to, and you wait to feel foolish.\n\nThen the tree leans back.\n\nIt has done this before. It's going to push, and you're going to let it, and either there'll be %s standing here in the morning or there'll be a slightly taller tree.",
-}
-local WON = {
-	"It hurts in a way that has no edges. Then it stops, and you are different all the way through.\n\n%s: '%s'",
-	"There's a moment, about halfway, when you could still say no. It's very polite about it. It waits.\n\nYou get up in the morning, and your shadow's a beat behind you, catching up.\n\n%s: '%s'",
-	"You scream for a bit. Then you've finished screaming, and it's still going on, so you start to hum. You're on the third verse when you notice that you've stopped hurting.\n\n%s: '%s'",
-	"It takes you to pieces, and it's careful. It lays you out in order. You see that there's a bit left over at the end, and it looks at it, and throws it away.\n\nYou never do find out what that was. You don't miss it.\n\n%s: '%s'",
-	"Something in your chest goes *click*, like a door that's been painted shut for years.\n\nThat's all. You'd braced yourself for so much more that you fall over.\n\n%s: '%s'",
-	"You die, you think. It isn't for long. You're only just getting used to it when somebody breathes in, and it's you.\n\nThe air tastes of tin and apples.\n\n%s: '%s'",
-	"It asks you one question, over and over, all night, and it isn't in words. Towards dawn you understand that you've been answering it. You've been answering it by staying.\n\n%s: '%s'",
-	"You come out on your hands and knees. There's a beetle on the path. You can hear its feet.\n\nYou stay down there with it for a while, getting used to how much of everything there is.\n\n%s: '%s'",
-}
-local DEAD = {
-	"The change starts, and then it stops halfway, and you understand very clearly that it is not going to finish.\n\nWhite.\n\n\"Not that one,\" Xian says gently. \"Not yet.\" And sends you back, with something broken that does not quite heal.",
-	"It's going well. It's going so well that you think about what you'll tell people, and that's when you feel it change its mind.\n\nWhite.\n\nXian's sitting on the floor, next to you, which is new. \"It wasn't anything that you did,\" they say. You both know that this isn't quite true. You go back with a piece of you still missing.",
-	"You run out. It's as simple as that. You had a certain amount, and it needed a bit more.\n\nWhite.\n\n\"You were very close,\" says Xian. \"I don't suppose that helps.\" It doesn't. You wake with a pain in a place where you're nearly sure that you haven't got a place.",
-	"You hold on. You were told not to, and at the very worst moment you hold on, with both hands, to the person that you were.\n\nWhite.\n\n\"I'd have done the same,\" says Xian, after a time. They put you back as well as they can. It isn't perfect. One of your hands stays cold.",
-}
-local function dealt(G, aid)          -- how many other trials have come to you in this life
-	local n = (tonumber(G.reincarnations) or 0) * 3
-	for k in pairs(type(G.arcSeen) == "table" and G.arcSeen or {}) do if k ~= aid and tostring(k):sub(1, 3) == "cx_" then n += 1 end end
-	return n
-end
-local function trial(STEPS, A, c, oldTest)
-	local id, name, rar, line, how = c[1], c[2], c[3], c[5], c[6]
-	local ASK, SIT, LATER          -- filled in below, once the pages exist
-	local function deal(G)
-		if not ASK then return end
-		local n = dealt(G, "cx_" .. id)
-		local function put(k, t) local s = STEPS["cx_" .. id .. k]; if s and t then s.logText = t end end
-		local a, b = n % 8 + 1, n % 4 + 1
-		put("_1", (ASK[a] or MORE_ASK[a - 4]):format(how, name, line, RARITY_WORD[rar] or "a hard road")); put("_2", (SIT[a] or MORE_SIT[a - 4]):format(name)); put("_won", WON[a]:format(name, line)); put("_dead", DEAD[b]); put("_later", LATER[b])
-	end
-	local aid = "cx_" .. id
-	local roll = aid .. "_roll"
-	local function pct(G) return math.floor(F.deathChance(G, rar, G.flags and G.flags[aid .. "_prep"]) * 100 + 0.5) end
-	build(STEPS, A, { id = aid, title = "Trial: " .. name, loc = "cave", prio = 2,
-		need = function(G) if G.flags and G.flags["con_" .. id] then return false end local ok, v = pcall(oldTest, G); if ok and v == true then deal(G); return true end return false end,
-		test = function(G) if G.flags and G.flags["con_" .. id] then return false end local ok, v = pcall(oldTest, G); if ok and v == true then deal(G); return true end return false end,
-		nodes = {
-			{ "1", "A Body Calls", ((function(t) ASK = t; return t end)({ "A wandering elder stops you on the road and looks at you the way a smith looks at good iron.\n\n\"You have done it,\" they say. \"%s. Most never do. The body that follows is called %s: '%s' It is %s. Some who try it die.\"\n\nThey draw you a map on the back of your hand, in ink that will not wash off.",
-				"There's a letter for you at the inn. Nobody saw who left it.\n\n\"%s,\" it begins, without a good morning. \"We keep a list of the people who have. It's short. What comes next is called %s. '%s' It is %s, and we would be lying if we said that they all came back.\"\n\nThere's a map on the other side. It's been drawn by somebody who had to stop and rest in the middle.",
-				"The old woman who sells you your dumplings doesn't let go of the bowl.\n\n\"%s,\" she says. \"Don't look at me like that. It shows, in the wrists.\" She has got a scar that goes all the way up her arm and in at the collar. \"There's a body that goes with it. They call it %s. '%s' It is %s. I got halfway.\"\n\nShe tells you where to go. She won't take your money.",
-				"You're being followed by a boy with a lantern, in the middle of the day. When you turn round, he bows.\n\n\"My master's too old to walk,\" he says, and shuts his eyes to remember it properly. \"%s. So you may be told. It is called %s. '%s' It is %s. If you die of it my master is very sorry.\"\n\nHe gives you the lantern. The way to the place is painted on the paper, and you can only read it when it's lit." })[(function() local h = 0; for i = 1, #id do h += id:byte(i) * i end; return h end)() % 4 + 1]):format(how, name, line, RARITY_WORD[rar] or "a hard road"),
-				choices = {
-					{ "Go to the trial now", "Before you lose your nerve.", 0, "2" },
-					{ "Prepare for a season first", "Fewer people die who come ready.", 2, "2", { fx = { insight = 2, flag = aid .. "_prep" } } },
-					{ "Not yet", "The map will still be there.", 0, "later" } } },
-			{ "2", "The Trial of " .. name, ((function(t) SIT = t; return t end)({ "The place on the map is real. It always is.\n\nWhat waits there is simple to describe and hard to survive: you open yourself, and either your body becomes %s, or it doesn't, and you die. The elder's last words follow you in: \"Stronger cultivators live more often. That is all the advice there is.\"",
-				"It's further than it looked, and smaller. You'd walk past it if you weren't looking: a flat stone, and a hollow in the stone, the size of somebody sitting down.\n\nYou're to sit in it and stop holding yourself together. If it goes well, you'll get up again as %s. A good many people have sat here. The hollow's quite deep.",
-				"Somebody keeps the place swept. There's a broom, and a jug of water with a cloth over it, and a row of shoes along the wall. Some of the shoes are very old.\n\nYou take yours off, and put them at the end. It's called %s, what you came for. It'll come in when you let it, and then it will either have you or it won't.",
-				"You had thought that there would be a door. There's only a place where the birds stop.\n\nYou go in under the quiet, and stand there. You can feel it looking you over, for the join, for somewhere to start. All that you have to do is let it. By the evening there'll be %s, or there'll be a pair of boots." })[(function() local h = 0; for i = 1, #id do h += id:byte(i) * i end; return h end)() % 4 + 1]):format(name),
-				route = function(G)
-					deal(G)
-					local s = STEPS[aid .. "_2"]
-					if s and s.choices[1] then s.choices[1].title = ("Begin the trial  (death chance %d%%)"):format(pct(G)) end
-					return nil
-				end,
-				choices = {
-					{ "Begin the trial", "No going back from here.", 0, "roll", { major = true } },
-					{ "Turn back", "Alive is also a kind of strength.", 0, "later" } } },
-			{ "roll", "The Trial", "...", quiet = true, choices = {}, route = function(G)
-				local p = F.deathChance(G, rar, G.flags and G.flags[aid .. "_prep"])
-				return math.random() < p and (aid .. "_dead") or (aid .. "_won")
-			end },
-			{ "won", name, WON[1]:format(name, line), quiet = true, fx = { flag = "con_" .. id },
-				choices = { { "Walk out changed", "Your body is yours, and more.", 0, "end" } } },
-			{ "dead", "BAD ENDING: The Body Refused You", DEAD[1], quiet = true, bad = true,
-				fx = { story = -0.01, karma = -2, flag = aid .. "_died" },
-				choices = { { "Wake on the road", "Xian sends you back. Something stays broken.", 0, "end", { flag = "died_once" } } } },
-			{ "later", "Not Yet", (function(t) LATER = t; return t end)({ "You fold the map and put it away. The ink on your hand itches when you are strong enough to come back.", "Not today. You say it out loud, so as to have heard somebody say it.\n\nThe way there doesn't go anywhere. It only stops being the way that you're walking.", "You get as far as putting one foot over the line, and then you think about soup. You decide that it's a sign.\n\nIt'll be here. Things like this are very good at waiting.", "You turn round. You'd thought that you'd feel like a coward. What you feel is your own two knees, both of them, working.\n\nYou'll come back when you'd miss them less." })[(function() local h = 0; for i = 1, #id do h += id:byte(i) * i end; return h end)() % 4 + 1], quiet = true,
-				choices = { { "Walk on", "It will wait.", 0, "end" } } },
-		} })
-	for _, k in ipairs({ "_later", "_dead" }) do local s = STEPS[aid .. k]; if s then for _, ch in ipairs(s.choices) do ch.reopen = aid end end end          -- you can come back to it
-end
 local function installDragon(STEPS, A)
 	local aid = "fx_dragon"
-	local function pct(G) return math.floor(F.deathChance(G, "Legendary", G.flags and G.flags.dragon_prep) * 100 + 0.5) end
 	build(STEPS, A, { id = aid, title = "The Dragon Graveyard", loc = "ruin", prio = 5,
-		test = function(G) return (G.majorRealm or 0) >= 3 and not (G.flags and G.flags.con_dragon_bone) end,
-		need = function(G) return (G.majorRealm or 0) >= 3 and not (G.flags and G.flags.con_dragon_bone) end,
+		test = function(G) return require(RS.XianCore).storyRealm(G) >= 3 and not (G.flags and G.flags.con_dragon_bone) end,
+		need = function(G) return require(RS.XianCore).storyRealm(G) >= 3 and not (G.flags and G.flags.con_dragon_bone) end,
 		nodes = {
 			{ "1", "The Graveyard Opens", [[Once a century the sky over the northern wastes tears like wet paper, and behind it is a valley of bones.
 
@@ -620,11 +328,6 @@ Day two, and already the valley is full of fights. You pass a sect disciple sitt
 			{ "3", "The Marrow Chamber", [[Deep in the dragon's skull, where its brain would have been, there is a chamber of pale bone and in the middle of it a shard of marrow the length of your arm. It glows. It is warm. It is, quite clearly, alive in some way that has nothing to do with being alive.
 
 Someone has to try it. The cultivators who tried before you are lying around the edges of the chamber, and none of them got up.]],
-				route = function(G)
-					local s = STEPS[aid .. "_3"]
-					if s and s.choices[1] then s.choices[1].title = ("Fuse with the marrow now  (death chance %d%%)"):format(pct(G)) end
-					return nil
-				end,
 				choices = {
 					{ "Fuse with the marrow now", "Into the fire.", 0, "roll", { major = true } },
 					{ "Carry it out and prepare first", "Slower. Safer. Others will want it.", 2, "4", { fx = { flag = "dragon_prep" } } },
@@ -633,11 +336,6 @@ Someone has to try it. The cultivators who tried before you are lying around the
 			{ "4", "The Way Out", [[You wrap the shard in your outer robe and walk. It is heavy in a way that has nothing to do with weight.
 
 On the last day, at the edge of the tear, a group of masked cultivators is waiting at the exit, checking everyone who leaves.]],
-				route = function(G)
-					local s = STEPS[aid .. "_4"]
-					if s and s.choices[1] then s.choices[1].title = ("Fuse with it here, before they take it  (death chance %d%%)"):format(pct(G)) end
-					return nil
-				end,
 				choices = {
 					{ "Fuse with it here, before they take it", "Prepared enough. It will have to be.", 0, "roll", { major = true } },
 					{ "Fight your way past them", "They wanted it badly. You want it more.", -6, "4b", { fight = { name = "Masked cultivators", realm = 1 } } },
@@ -645,7 +343,7 @@ On the last day, at the edge of the tear, a group of masked cultivators is waiti
 			{ "4b", "Past the Masks", "They do not get up. The tear is closing behind you, and the shard is still warm under your robe.", quiet = true,
 				choices = { { "Fuse with it, out here in the snow", "Now.", 0, "roll", { major = true } } } },
 			{ "roll", "The Fusion", "...", quiet = true, choices = {}, route = function(G)
-				local p = F.deathChance(G, "Legendary", G.flags and G.flags.dragon_prep)
+				local p = G.flags and G.flags.dragon_prep and 0.1 or 0.3; if F.hard(G) then p *= 1.75 end
 				return math.random() < p and (aid .. "_dead") or (aid .. "_won")
 			end },
 			{ "won", "Dragon Bone Body", "The marrow goes into you like a river into the sea. Every bone you own cracks, all at once, and grows back longer, denser, older.\n\nWhen you stand up, the snow around you has melted in a circle. Your bones remember being enormous.", quiet = true, fx = { flag = "con_dragon_bone" },
@@ -655,25 +353,6 @@ On the last day, at the edge of the tear, a group of masked cultivators is waiti
 				choices = { { "Wake on the road", "Xian sends you back. Something stays broken.", 0, "end", { flag = "died_once" } } } },
 		} })
 	local s = STEPS[aid .. "_dead"]; if s then for _, ch in ipairs(s.choices) do ch.reopen = aid end end
-end
-local function installBodies(STEPS, A)
-	local ok, Life = pcall(function() return require(RS.XianLife) end)
-	if not ok or type(Life) ~= "table" or not Life.CON then return 0 end
-	if not Life.CONBY[NEWCON[1]] then
-		local c = table.clone(NEWCON); c[8] = function(G) return G.flags and G.flags.con_dragon_bone == true end
-		table.insert(Life.CON, c); Life.CONBY[c[1]] = c
-	end
-	local n = 0
-	for _, c in ipairs(Life.CON) do
-		if c[1] ~= NEWCON[1] then
-			local old = c.oldTest or c[8]; c.oldTest = old
-			local id = c[1]
-			c[8] = function(G) return G.flags and G.flags["con_" .. id] == true end          -- only the story gives a body now
-			trial(STEPS, A, c, old); n += 1
-		end
-	end
-	installDragon(STEPS, A)
-	return n
 end
 
 -- ══════════════════════════════════════════════ hand-written: Xian Addresses Your Nature (the fan the owner pointed at)
@@ -879,8 +558,7 @@ local function report(STEPS)
 			if type(id) == "table" then          -- v28: Studio only: set test fields on the save ({ flags = {...}, majorRealm = n, clan = {...} }), then id.go / id.seek
 				if not game:GetService("RunService"):IsStudio() then return end
 				local G = require(RS:WaitForChild("XianShared")).ctx.G
-				for k, v in pairs(id) do if k == "flags" then for f, x in pairs(v) do G.flags[f] = x end elseif k ~= "go" and k ~= "seek" then G[k] = v end end
-				if id.seek then pcall(function() require(RS:WaitForChild("XianBattle")).seek() end) end
+				for k, v in pairs(id) do if k == "flags" then for f, x in pairs(v) do G.flags[f] = x end elseif k ~= "go" then G[k] = v end end
 				id = id.go; if not id then return end
 			end
 			pcall(function() require(RS:WaitForChild("XianStoryX")).goArc({ id = "fate_test", title = "Test", start = id }) end)
@@ -897,16 +575,14 @@ function F.install(STEPS, A)
 	local aok, hand = pcall(function() return require(RS:WaitForChild("XianArcsB")).install(STEPS) end)          -- hand-written branches
 	if not aok then warn("XianArcsB: " .. tostring(hand)); hand = 0 end
 	installCameos(STEPS, A)
-	installHunt(STEPS, A)
-	local bodies = installBodies(STEPS, A)
+	installDragon(STEPS, A)
 	installHard(STEPS, A)
 	local kills = installKills(STEPS)
 	local bok, fans, braids = pcall(function() return require(RS:WaitForChild("XianBraid")).install(STEPS) end)          -- fans become three roads
 	if not bok then warn("XianBraid: " .. tostring(fans)); fans, braids = 0, 0 end
 	local webbed = installWeb(STEPS)
-	pcall(F.installSects)
 	local after, total = F.audit(STEPS)
-	F.stats = { kills = kills, bodies = bodies, hand = hand, fans = fans, braids = braids, webbed = webbed, singleBefore = before, singleAfter = after, steps = total }
+	F.stats = { kills = kills, hand = hand, fans = fans, braids = braids, webbed = webbed, singleBefore = before, singleAfter = after, steps = total }
 	pcall(report, STEPS)
 	return F.stats
 end

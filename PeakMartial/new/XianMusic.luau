@@ -3,6 +3,7 @@
 --   (grim, tense, chase, eerie, mystery, sorrow, tender, hope, triumph, heaven, calm: read from its own words), and then the place.
 -- Free Creator Store music, by id: { id, loudness measured in the game }, so every track sits at the same level.
 -- G.counters.musicPct (0 to 100) and G.counters.musicMute are kept with the save; both are in Settings.
+-- So are soundPct and soundMute, for the sounds of a fight (XianFightSound); they are only kept here, beside the music's.
 local RS, SS, Tween, Players = game:GetService("ReplicatedStorage"), game:GetService("SoundService"), game:GetService("TweenService"), game:GetService("Players")
 local M = {}
 M.TRACKS = {
@@ -35,9 +36,13 @@ M.TRACKS = {
 	epic = { { 9046674561, 123 }, { 9038214603, 190 }, { 9046414224, 92 }, { 1839772553, 229 }, { 1839526371, 293 }, { 91572314653289, 148 } },
 	won = { { 1837945639, 198 }, { 1843533344, 114 } },
 	ending = { { 94670318320622, 120 } },
+	-- the fights of XianFight: one piece for the bout, another when it is one round each
+	battle = { { 91628804945837, 137 }, { 74553068502659, 92 } },
+	last = { { 91572314653289, 148 } },
 }
+M.TRACKS.lost = M.TRACKS.sorrow          -- after a lost bout; a mood of its own, so it ends as soon as the fight is left
 -- how loud each mood should be beside the others
-M.LEVEL = { duel = 1.05, epic = 1.3, chase = 1.05, war = 0.95, won = 1, triumph = 1.05, grim = 0.9, tense = 0.8, eerie = 0.75, void = 0.7, deep = 0.7, calm = 0.75, tender = 0.8, sorrow = 0.85, mystery = 0.8, home = 0.75 }
+M.LEVEL = { battle = 1.05, last = 1.15, lost = 0.85, duel = 1.05, epic = 1.3, chase = 1.05, war = 0.95, won = 1, triumph = 1.05, grim = 0.9, tense = 0.8, eerie = 0.75, void = 0.7, deep = 0.7, calm = 0.75, tender = 0.8, sorrow = 0.85, mystery = 0.8, home = 0.75 }
 M.MAX = 0.45
 local FADE = 2.5
 -- what a chapter is about, from the words in it. Two of them, or one in the title, and its music leaves the place for the scene.
@@ -107,16 +112,19 @@ local function C(G) G.counters = type(G.counters) == "table" and G.counters or {
 function M.pct(G) return math.clamp(math.floor(tonumber(C(G).musicPct) or 60), 0, 100) end
 function M.muted(G) return (tonumber(C(G).musicMute) or 0) == 1 end
 function M.volume(G) return M.muted(G) and 0 or M.pct(G) / 100 * M.MAX end
+function M.soundPct(G) return math.clamp(math.floor(tonumber(C(G).soundPct) or 70), 0, 100) end
+function M.soundMuted(G) return (tonumber(C(G).soundMute) or 0) == 1 end
+function M.soundLevel(G) return M.soundMuted(G) and 0 or M.soundPct(G) / 100 end
 -- what should be playing now
 function M.mood(G, STEPS, gui)
+	local score = workspace:GetAttribute("XianFightScore")          -- XianFight says how the fight stands
+	if score then return score end
 	local bt = gui and gui:FindFirstChild("XBattle")
 	if bt then
 		local r = bt:GetAttribute("Result")
 		if r == "won" then return "won" elseif r then return "sorrow" end
 		return bt:GetAttribute("Extreme") and "epic" or "duel"
 	end
-	do local ok, at = pcall(function() return require(RS.XianMind).risenAt end)          -- a breakthrough, for as long as its scene is open
-		if ok and at and os.clock() - at < 180 and (os.clock() - at < 5 or gui and gui.Parent and gui.Parent:FindFirstChild("XianMindScene")) then return "rise" end end
 	local id = G.flags and G.flags.storyStep
 	local st = STEPS and STEPS[id or ""]
 	if G.path == nil or G.path == "none" and not (G.flags or {}).noPath then return "void" end
@@ -132,7 +140,7 @@ function M.mood(G, STEPS, gui)
 	return ok and M.TRACKS[r] and r or "road"
 end
 local function stop(s, t) if not s then return end; t = t or FADE; Tween:Create(s, TweenInfo.new(t), { Volume = 0 }):Play(); task.delay(t + 0.1, function() s:Destroy() end) end
-local FAST = { rise = true, duel = true, epic = true, won = true, chase = true }
+local FAST = { battle = true, last = true, lost = true, rise = true, duel = true, epic = true, won = true, chase = true }
 local function play(G, m)
 	local list = M.TRACKS[m]
 	turnOf[m] = (turnOf[m] or math.random(0, 7)) + 1
@@ -154,7 +162,13 @@ end
 function M.set(G, pct) C(G).musicPct = math.clamp(math.floor(pct + 0.5), 0, 100); M.apply(G) end
 function M.mute(G, on) C(G).musicMute = on and 1 or nil; listenAt = 0; M.apply(G) end
 function M.now() return mood, cur and cur.SoundId, cur and cur.IsLoaded, cur and cur.IsPlaying, group and group.Volume end
--- the row in Settings: the word mutes, the line beside it is the volume
+-- the two rows in Settings, music and sounds: the word mutes, the line beside it is the volume
+local MUSIC = { label = "Music", order = 4, pct = M.pct, muted = M.muted, mute = function(G, on) M.mute(G, on) end, set = function(G, p) if M.muted(G) then C(G).musicMute = nil; listenAt = 0 end; M.set(G, p) end }          -- moving the volume also unmutes
+local function sample(G)          -- a blow to judge the volume by
+	local S = require(RS:WaitForChild("XianFightSound")); S.load(); S.volume(M.soundLevel(G))
+	task.spawn(function() local t = os.clock(); while S.ready() == 0 and os.clock() - t < 3 do task.wait() end; S.play("fist", 0.26); S.play("heavy", 0.26) end)
+end
+local SOUND = { label = "Sounds", order = 5, pct = M.soundPct, muted = M.soundMuted, mute = function(G, on) C(G).soundMute = on and 1 or nil; if not on then sample(G) end end, set = function(G, p) C(G).soundMute = nil; C(G).soundPct = math.clamp(math.floor(p + 0.5), 0, 100) end, done = sample }
 local function addSwitch(top)
 	if not top:IsA("GuiObject") or top.Name ~= "Switches" or top:FindFirstChild("MusicRow") then return end
 	local root = top:FindFirstAncestor("XInkSettings"); if not root then return end
@@ -162,12 +176,13 @@ local function addSwitch(top)
 		local UIS = game:GetService("UserInputService")
 		local Ink = require(RS:WaitForChild("XianInk", 5)); local G = ctx.G
 		local function mk(c, par, p) local i = Instance.new(c); for k, v in pairs(p) do i[k] = v end; i.Parent = par; return i end
-		local row = mk("Frame", top, { Name = "MusicRow", BackgroundTransparency = 1, Size = UDim2.fromOffset(440, 46), LayoutOrder = 3 })
-		local function word() return M.muted(G) and "Muted" or "On" end
+		local function volume(o)
+		local row = mk("Frame", top, { Name = o.label == "Music" and "MusicRow" or "SoundRow", BackgroundTransparency = 1, Size = UDim2.fromOffset(440, 46), LayoutOrder = o.order })
+		local function word() return o.muted(G) and "Muted" or "On" end
 		local show
 		local w
-		w = Ink.word({ name = "Music", text = "Music", value = word(), size = 23, valueSize = 23, valueGap = 18, valueColor = Ink.C.gold, h = 46, parent = row, onClick = function()
-			M.mute(G, not M.muted(G)); show(); pcall(ctx.saveG); pcall(Ink.pulse, w.value)
+		w = Ink.word({ name = o.label, text = o.label, value = word(), size = 23, valueSize = 23, valueGap = 18, valueColor = Ink.C.gold, h = 46, parent = row, onClick = function()
+			o.mute(G, not o.muted(G)); show(); pcall(ctx.saveG); pcall(Ink.pulse, w.value)
 		end })
 		local hit = mk("TextButton", row, { Name = "Volume", Text = "", AutoButtonColor = false, BackgroundTransparency = 1, Position = UDim2.fromOffset(172, 0), Size = UDim2.fromOffset(180, 46) })
 		local bar = mk("Frame", hit, { Name = "Line", BackgroundColor3 = Color3.fromRGB(70, 74, 84), BorderSizePixel = 0, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, 0.5), Size = UDim2.new(1, 0, 0, 4) })
@@ -175,25 +190,21 @@ local function addSwitch(top)
 		local knob = mk("Frame", bar, { Name = "Knob", BackgroundColor3 = Ink.C.white, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(13, 13), Rotation = 45 })
 		local num = Ink.text({ name = "Percent", size = 19, color = Ink.C.dim, anchor = Vector2.new(0, 0.5), pos = UDim2.new(0, 372, 0.5, 0), parent = row })
 		function show()
-			local p, off = M.pct(G) / 100, M.muted(G)
-			w.set("Music", word()); num.Text = M.pct(G) .. "%"
+			local p, off = o.pct(G) / 100, o.muted(G)
+			w.set(o.label, word()); num.Text = o.pct(G) .. "%"
 			fill.Size = UDim2.fromScale(p, 1); knob.Position = UDim2.fromScale(p, 0.5)
 			fill.BackgroundTransparency = off and 0.7 or 0; knob.BackgroundTransparency = off and 0.6 or 0
 		end
-		local function at(x) if M.muted(G) then C(G).musicMute = nil; listenAt = 0 end; M.set(G, (x - bar.AbsolutePosition.X) / math.max(1, bar.AbsoluteSize.X) * 100); show() end          -- moving the volume also unmutes
+		local function at(x) o.set(G, (x - bar.AbsolutePosition.X) / math.max(1, bar.AbsoluteSize.X) * 100); show() end
 		local held
 		hit.InputBegan:Connect(function(io) if io.UserInputType == Enum.UserInputType.MouseButton1 or io.UserInputType == Enum.UserInputType.Touch then held = io; at(io.Position.X) end end)
 		local a = UIS.InputChanged:Connect(function(io) if held and (io == held or (held.UserInputType == Enum.UserInputType.MouseButton1 and io.UserInputType == Enum.UserInputType.MouseMovement)) then at(io.Position.X) end end)
-		local b = UIS.InputEnded:Connect(function(io) if held and (io == held or io.UserInputType == held.UserInputType) then held = nil; pcall(ctx.saveG) end end)
+		local b = UIS.InputEnded:Connect(function(io) if held and (io == held or io.UserInputType == held.UserInputType) then held = nil; if o.done then o.done(G) end; pcall(ctx.saveG) end end)
 		row.Destroying:Connect(function() a:Disconnect(); b:Disconnect() end)
-		-- the Auto Breakthrough pass can be rested; the switch is only there for those who have it
-		local function has() return type(G.gamepasses) == "table" and G.gamepasses.autoBreak and true or false end
-		local function st() return G.flags and G.flags.autoBreakOff and "Off" or "On" end
-		local ab
-		ab = Ink.word({ name = "AutoBreak", text = "Auto-breakthrough", value = st(), size = 23, valueSize = 23, valueGap = 18, valueColor = Ink.C.gold, order = 3, h = 46, parent = top, onClick = function()
-			G.flags = G.flags or {}; G.flags.autoBreakOff = not G.flags.autoBreakOff or nil
-			ab.set("Auto-breakthrough", st()); pcall(ctx.saveG); pcall(Ink.pulse, ab.value)
-		end })
+		show()
+		root:GetPropertyChangedSignal("Visible"):Connect(function() if root.Visible then show() end end)
+		end
+		volume(MUSIC); volume(SOUND)
 		-- part 56: on a phone the drawer covers the whole screen, so it needs its own way out, and seven rows have to fit
 		local page, sc = top.Parent, top:FindFirstChildOfClass("UIScale")
 		local shut = Ink.word({ name = "Close", text = "Close", size = 30, h = 60, anchor = Vector2.new(1, 0), z = 4, parent = page, onClick = function() require(RS:WaitForChild("XianInkShell")).settings.close() end })
@@ -208,8 +219,6 @@ local function addSwitch(top)
 		root:GetPropertyChangedSignal("Size"):Connect(function() task.defer(squeeze) end)
 		root:GetPropertyChangedSignal("Visible"):Connect(function() if root.Visible then task.defer(squeeze) end end)
 		task.defer(squeeze)
-		ab.button.Visible = has(); show()
-		root:GetPropertyChangedSignal("Visible"):Connect(function() if root.Visible then show(); ab.set("Auto-breakthrough", st()); ab.button.Visible = has() end end)
 	end)
 	if not ok then warn("XianMusic switch: " .. tostring(err)) end
 end

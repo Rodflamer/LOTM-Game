@@ -371,7 +371,7 @@ function M.drop(STEPS)
 	for k, l in pairs(M.LAND) do put(STEPS, "op_land_" .. k, l[1], l[2], l[3], l[4]) end
 end
 -- the White Room's door: one card, and it drops you
-M.GAME = "Peak Martial"          -- what the game in the story is called. Change it here and nowhere else
+M.GAME = "Path of Xi'an"          -- what the game in the story is called. Change it here and nowhere else
 function M.variants(VAR)
 	if type(VAR) ~= "table" then return end
 	for k, list in pairs(VAR) do

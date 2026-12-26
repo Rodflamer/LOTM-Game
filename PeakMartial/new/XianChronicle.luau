@@ -22,21 +22,8 @@ function Ch.draw(ctx, p)
 	wipe(p)
 	text(p, "Chronicle", 22, INK, BOLD)
 	text(p, "What the world remembers about this life. Everyone here can come back.", 13, DIM)
-	local Gen, Men = require(RS:WaitForChild("XianGen")), require(RS:WaitForChild("XianMenace"))
+	local Gen = require(RS:WaitForChild("XianGen"))
 	local w = Gen.world(G)
-	-- the menaces
-	local m = Men.state(G)
-	section(p, "Menaces", "They build up from how you live. At 10, one breaks loose and takes over your next chapter.")
-	for _, k in ipairs(Men.ORDER) do
-		local kind = Men.KINDS[k]
-		local v = m[k] or 0
-		local c = card(p, v >= 7 and kind.col or nil, 10)
-		kv(c, kind.name, ("%d / %d"):format(math.floor(v), Men.MAX), v >= 7 and kind.col or INK)
-		bar(c, kind.col, 7).Size = U(v / Men.MAX, 0, 1, 0)
-		text(c, kind.grows .. "  " .. kind.falls, 12, DIM)
-		local n = m.n[k] or 0
-		if n > 0 or m.bound[k] then text(c, (n > 0 and ("Broke loose %d time%s."):format(n, n > 1 and "s" or "") or "") .. (m.bound[k] and "  You let it in. It feeds slower now, because it is you." or ""), 12, kind.col) end
-	end
 	-- reputation
 	local rp = w.rep or {}
 	section(p, "Reputation", "Rises with what you do on the unwritten road, and fades with time.")
@@ -87,7 +74,7 @@ function Ch.draw(ctx, p)
 end
 
 function Ch.build(ctx)
-	local p = ctx.tabPanels.chronicle or require(RS:WaitForChild("XianHome")).page(ctx, "chronicle")
+	local p = ctx.tabPanels.chronicle
 	local function go() local ok, e = pcall(Ch.draw, ctx, p); if not ok then warn("XianChronicle: " .. tostring(e)) end end
 	P.rebuild.chronicle = go
 	p:GetPropertyChangedSignal("Visible"):Connect(function() if p.Visible then go() end end)

@@ -1,7 +1,6 @@
 -- XianDays (v28 part 61): the time between things.
 --   1. the first days: after the waking, before the first story picks you up, there is a night to get through and a world to learn
 --   2. on the road: short stories at new places, in the middle of a journey between two chapters. Each once a life, and each puts you back on the way to where you were going
---   3. feats: a mortal can't do what takes a cultivator. The choice is shown, shut, and says why
 -- Installed after XianOpening, before XianGates. Every chapter here is written by hand, so no padder touches it.
 local RS = game:GetService("ReplicatedStorage")
 local M = {}
@@ -234,28 +233,5 @@ end
 -- the line that puts you back on your own way
 function M.on(G, st) return fill(M.ON[tonumber(G.flags.rdOn) or 1] or M.ON[1], "", where(st.location)) end
 
--- ═════════════════════════════════════ 3. what a mortal can't do
-M.WHY = "You are still a mortal. It takes an Awakened Body (the second realm) to do that. Cultivate, and come back to it."
-local FEAT = { "with your qi", "your own qi", "own qi into", "your aura", "with a bare hand", "out of the air", "catch the arrow", "catch the blade", "catch the next", "stop the blade with", "yin qi" }
-function M.locked(c, n)
-	if c.gate or (type(c.req) == "table" and c.req.realm) or c.power then return false end
-	n = n or 1
-	c.gate = function(G) return (G.majorRealm or 0) >= n end
-	c.gateWhy = function(G) return M.WHY .. " You are at stage " .. ((G.minorRealm or 0) + 1) .. " of 10." end
-	c.feat = true
-	return true
-end
-function M.feats(STEPS)
-	local n = 0
-	for _, s in pairs(STEPS) do if type(s) == "table" and type(s.choices) == "table" and not s.ending and not s.crossroads then
-		local hit, rest = {}, 0
-		for _, c in ipairs(s.choices) do if type(c) == "table" and c.leadsTo then
-			local t, f = tostring(c.title):lower(), false
-			for _, w in ipairs(FEAT) do if t:find(w, 1, true) then f = true; break end end
-			if f and t:sub(1, 1) ~= "'" and t:sub(1, 1) ~= '"' then table.insert(hit, c) elseif not c.gate and not c.req and not c.power then rest += 1 end
-		end end
-		if rest > 0 then for _, c in ipairs(hit) do if M.locked(c) then n += 1 end end end
-	end end
-	return n
-end
+function M.feats() return 0 end          -- nothing is shut to a mortal now
 return M

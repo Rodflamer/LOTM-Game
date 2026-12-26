@@ -91,7 +91,7 @@ M.TRAUMA = {
 	heaven = { "The Sky Is Watching", { "heaven", "lightning", "tribulation", "the sky" }, "Every time the sky darkens you wait for it to strike." },
 	dark = { "What Was in the Dark", { "descend", "tunnel", "into the dark", "cave" }, "Dark places make your breath come short and fast." },
 }
-function M.trauma(G, kind, why, foe)          -- part 54: foe = { name, realm }, whoever did it, so that you can go back to them (XianWounds)
+function M.trauma(G, kind, why, foe)          -- part 54: foe = { name, realm }, whoever did it
 	local f = F(G); local T = M.TRAUMA[kind]; if not T then return end
 	f.trauma = type(f.trauma) == "table" and f.trauma or {}
 	if f.trauma[kind] then return end
@@ -439,7 +439,7 @@ function M.due(G, id, STEPS)
 		if hv < 4 and sin >= 55 then f.hvStage = 4; return "hv_chosen" end
 		if hv < 5 and sin >= 70 then f.hvStage = 5; return "hv_trib" end
 		if hv < 6 and sin >= 90 then f.hvStage = 6; return "hv_war" end
-		if not f.hvGiftSeen and (G.majorRealm or 0) >= 3 and sin < 30 then f.hvGiftSeen = true; return "hv_gift" end
+		if not f.hvGiftSeen and require(script.Parent:WaitForChild("XianCore")).storyRealm(G) >= 3 and sin < 30 then f.hvGiftSeen = true; return "hv_gift" end
 		if f.hvJudge == "Opposer" and N >= (f.hvStrikeN or 0) + 40 then          -- part 54: three strikes, each its own scene, and then Heaven has to think of something else
 			local n = tonumber(f.hvStrikes) or (f.hvStrikeN and 1 or 0)
 			if n < 3 then f.hvStrikeN = N; f.hvStrikes = n + 1; return ({ "hv_strike", "hv_strike2", "hv_strike3" })[n + 1] end

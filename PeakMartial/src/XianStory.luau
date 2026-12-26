@@ -1,6 +1,6 @@
 -- v116 (cache-bust: 2026-04-30)
 -- ═══════════════════════════════════════════════════════════════════════════════
--- XianStory — Main Story Module for Peak Martial (the god of this world is Xian)
+-- XianStory — Main Story Module for Path of Xian (the god of this world is Xian)
 -- All story steps, three karma variants (Neutral / Good / Evil), clan branches,
 -- realm-gated choices, and cultivation-aware branching.
 -- No endings are decided — only branching paths.
@@ -94,7 +94,7 @@ step{id="pregame",
 	title="An Ordinary Afternoon",
 	desc="You have some free time. You open your device looking for a game to play.",
 	logTitle="An ordinary afternoon",
-	logText="It is an off day. Work is done. You sit at your device with no particular plan."..NL..NL.."You open a games list and start scrolling. Nothing stands out — until a title catches your eye."..NL..NL.."Xian: Path of Cultivation."..NL..NL.."You have never heard of it. The description is sparse. The art is striking. On impulse, you click install.",
+	logText="It is an off day. Work is done. You sit at your device with no particular plan."..NL..NL.."You open a games list and start scrolling. Nothing stands out — until a title catches your eye."..NL..NL.."Path of Xian."..NL..NL.."You have never heard of it. The description is sparse. The art is striking. On impulse, you click install.",
 	nextStep="loading_screen", location="real_world",
 	loops={},
 	choices={

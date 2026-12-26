@@ -362,6 +362,7 @@ function M.nextDoor(a, b) for i in pairs(GROUND[a] or {}) do if GROUND[b] and GR
 function M.bridge(G, fromStep, st, how, near)
 	if type(st) ~= "table" or type(fromStep) ~= "table" then return nil end
 	if tostring(fromStep.id):match("^rd_") and fromStep.road and not st.road and not st.way then return require(game:GetService("ReplicatedStorage").XianDays).on(G, st) end          -- part 61: a story on the road puts you back on your own way
+	if fromStep.root and not st.way then return require(game:GetService("ReplicatedStorage").XianRoot).on(G, fromStep, st) end          -- part 77
 	if fromStep.past and not st.way then return require(game:GetService("ReplicatedStorage").XianPast).on(G, st) end          -- part 76
 	if fromStep.night and not st.way then return require(game:GetService("ReplicatedStorage").XianThreads).on(G, st) end          -- part 75
 	if fromStep.lastChapter and how ~= "return" then return nil end          -- part 70: a last chapter's own words carry you to the next one

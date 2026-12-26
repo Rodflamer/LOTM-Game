@@ -21,7 +21,7 @@ The bank app says 41.17. Rent is due in nine days.
 
 So, naturally, you spent 39.99 of it on a game.
 
-It's called Path of Xian. You saw one clip of it at two in the morning three weeks ago and you haven't stopped thinking about it since. It's an investment, you tell the cactus. In your mental health.
+It's called Path of Xi'an. You saw one clip of it at two in the morning three weeks ago and you haven't stopped thinking about it since. It's an investment, you tell the cactus. In your mental health.
 
 The cactus says nothing. It's that kind of cactus.]],
 choices = {
@@ -528,9 +528,8 @@ function E.install(STEPS, A)
 	-- safe to run again: XianGame installs once on the first render and again after the async story merge,
 	-- which puts the original pregame back. Everything below is idempotent.
 	for id, s in pairs(E.PRO) do s.id = id; s.branchName = s.branchName or s.title; s.logTitle = s.logTitle or s.title; s.loops = {}; s.bespoke = true; s.noInstants = true; STEPS[id] = s end
-	local okD, D = pcall(function() return require(RS:FindFirstChild("XianData")) end)
 	local blurb = {}
-	if okD and type(D) == "table" and type(D.PATHS) == "table" then for _, x in ipairs(D.PATHS) do blurb[x.id] = x.shortDesc or x.desc end end
+	for _, x in ipairs(require(RS:WaitForChild("XianLives")).PATHS) do blurb[x.id] = x.shortDesc end
 	local st = STEPS.pm_pro_stance; st.choices = {}
 	for _, p in ipairs(E.STANCE) do
 		local pid = p[1]
@@ -541,7 +540,7 @@ function E.install(STEPS, A)
 	if mx then mx.logText = E.MEET; mx.bespoke = true; for _, c in ipairs(mx.choices or {}) do if c.leadsTo == "bloodline_reveal" then c.leadsTo = "pm_pro_stance" end end end
 	local br = STEPS.bloodline_reveal
 	if br and type(br.logText) == "string" then br.logText = br.logText:gsub("'Before you choose a path,' Xian says", "'Before you walk it,' Xian says"):gsub("Most mortals do not know this%. Most never will%.", "It is asleep. Most mortals never wake theirs.") end
-	if br then for _, c in ipairs(br.choices or {}) do if c.flag == "asked_bloodline" then c.desc = "'Nothing, yet. It sleeps until you earn it. Cultivate, and one day it wakes. You will feel it when it does.'" end end end          -- part 38: a new save has no bloodline, so the text says it sleeps
+	if br then for _, c in ipairs(br.choices or {}) do if c.flag == "asked_bloodline" then c.desc = "'Nothing, yet. It sleeps. One day it may wake. You will feel it when it does.'" end end end          -- part 38: a new save has no bloodline, so the text says it sleeps
 	local ok1, a, b = pcall(E.arcs, STEPS, A)
 	local ok2, n = pcall(E.choices, STEPS)
 	local ok3, d = pcall(E.branch, STEPS)
@@ -550,7 +549,5 @@ function E.install(STEPS, A)
 	E.stats.side = ok4 and sd or tostring(sd)
 	local ok5, gd = pcall(function() return require(RS:WaitForChild("XianGen")).install(STEPS) end)          -- v4: the unwritten road (procedural side scenes)
 	E.stats.gen = ok5 and gd or tostring(gd)
-	local ok6, rl = pcall(function() return require(RS:WaitForChild("XianRealms")).install(STEPS) end)          -- part 42: realm-gated choices on the main road
-	E.stats.realms = ok6 and rl or tostring(rl)
 end
 return E

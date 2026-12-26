@@ -22,6 +22,36 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 77: Path of Xi'an: a weapon, real fights, learning to breathe, and an element (place v1034)
+
+### Added
+- The game is called Path of Xi'an now, everywhere the story says its name (XianOpening, XianExpand, XianFate, XianIntro).
+- You choose a weapon in the story: staff, bare hands, sword or twin daggers. There are eleven versions of the scene, so it fits where you landed: a rack behind a broom cupboard, a wolf's heap of dropped things, a hatch that issues tools, and so on (XianRoot, XianRootArm).
+- Every fight in the story is fought in the new fighting system, with the weapon you chose (XianDuel). That's 20,869 choices. Win, and the story goes on. Lose or leave, and you're still in the same chapter and can try again or choose another way. Each loss makes that opponent easier.
+- The name of whoever you're fighting is on the bar, and the same person always carries the same weapon.
+- You can't cultivate until someone, or something, has shown you how. There are thirteen scenes for it: from a sect, from a teacher, from a book, or by yourself. Breath & Vow opens when you've learned (XianRootLearn, XianNav).
+- Everyone has an element: fire, water, wood, metal, earth, wind or lightning. It's random for each person and it never changes. You find it at a sect, on your own, or later on the road if you put it off. It has no effect in fights yet.
+
+### Bugs
+- A Will choice now gives what the choice it stands for gives. Before this it would have given no weapon, and it would have skipped the fight (XianWill, XianStoryX, XianDuel).
+- Instant actions no longer offer to cultivate or meditate before you know how (XianStoryX).
+
+### Polish
+- The painter does the new chapters first, gets the scene's own words, and skips signposts that never show as a page (art/gen_v28e.py, art/gen_art.ps1).
+
+### Checked
+- Offline: every suite passes, plus new `test/root_check.luau`: every way into the world gets a weapon and learns to breathe, elements come out even, and Will choices pass on what they should.
+- Live on test saves (PMTEST160 and 161): a fight won with real key presses, one lost and one left; lives of 90 chapters on all five paths and in hard mode; 40 chapters from each of the seven wake-ups; an older save. In the long lives the fights were decided by the test, not played.
+
+### Watch out
+- **Save data: new flags on G.flags: weapon, armAt, armN, cult, cultAt, askAt, sect, element, elementKnown, elementBy, rootAt, rootOn, duels, duelLost, duelSaid, and arm_*, lrn_*, elm_* once each. No server change.** A save from before this that is 12 chapters in or more keeps its breathing, and is asked about a weapon at the next quiet moment.
+- The fighting system (XianFight*, XianInkSpar) was not touched. XianDuel only calls it from outside.
+- The title screen still says "Path of Xian". That line is in XianHub, which is Bonkierr's.
+- The story-only build of 2026-12-25 was not made here. Modules it removed from the game are now removed from this repo too, with the tests that only covered them. Some Studio-only scripts still have no copy here: XianInk*, XianHub, XianFight*, and the current XianGame, XianServer, XianSelf and XianPanels.
+- Not here yet: better weapons from the smith or merchant, and element effects in fights.
+
+---
+
 ## 2026-12-23  v28 part 76: past lives remembered, the end of the world, and a new way to begin (place v976)
 
 ### Added

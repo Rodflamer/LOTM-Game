@@ -146,15 +146,8 @@ function M.here(G, step, kind, place)
 	if step.isHub then take(lists[1]); take(lists[2]) elseif (h // 5) % 3 == 0 then if not take(lists[2]) then take(lists[1]) end else take(lists[1]) end
 	return out
 end
--- the small line under a "here and now" card: what it gives, in the player's words
-function M.gives(x)
-	if x.gives then return x.gives end
-	if x.go then return nil end
-	local t, fx = {}, x.fx or {}
-	if (fx.stones or 0) > 0 then table.insert(t, "Spirit Stones") end; if fx.qi then table.insert(t, "Qi") end; if fx.herbs then table.insert(t, "herbs") end; if fx.insight then table.insert(t, "Insight") end
-	if fx.hp then table.insert(t, "heals you") end; if fx.body then table.insert(t, "a stronger body") end; if fx.mastery then table.insert(t, "weapon mastery") end; if fx.harmony then table.insert(t, "harmony") end; if fx.rolls then table.insert(t, "a free roll") end
-	return #t > 0 and table.concat(t, ", ") or nil
-end
+-- the small line under a "here and now" card, where its writer gave it one
+function M.gives(x) return x.gives end
 
 -- ═════════════════════════════════════ 2. the sweep
 M.HOW = {          -- how you walk a road, when there is only the one. True in any scene.

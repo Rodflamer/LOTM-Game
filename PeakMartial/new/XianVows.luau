@@ -24,7 +24,7 @@ V.GAIN = { 1, 2, 3, 4 }                -- Will for each step
 V.LEN = 60
 V.JOLTS = { 13, 24, 34, 43, 51 }       -- something happens, and your breath jumps
 local B = {}; V.B = B
-function B.help(G) local e = math.max(1, tonumber(G.body and G.body.endurance) or 1); return (e - 1) / (e + 24) end          -- Endurance: 0 for a beginner, never quite 1
+function B.help() return 0 end
 function B.new(help) return { t = 0, ph = 0, r = 0.23, v = 0, calm = 1, help = help or 0, c = 0.23, w = 0.14, jolt = 0, k = 1, n = 0 } end
 function B.step(s, dt, held, rnd)          -- returns true while you are still sitting
 	dt = math.min(dt, 0.1)

@@ -25,7 +25,6 @@ X.install(STEPS)
 
 local acts, total, faults = {}, 0, {}
 local function bad(kind, what) faults[kind] = faults[kind] or {}; table.insert(faults[kind], what) end
-local P = env.require(inst("XianPower"))
 local into = { a16_entry = true }          -- XianGame adds the road into Act 16 when the game starts
 for id, s in STEPS do
 	if type(id) == "string" and type(s) == "table" then
@@ -41,7 +40,6 @@ for id, s in STEPS do
 		if #(s.choices or {}) == 0 and not s.nextStep and not s.route and not s.ending and not s.badEnding and not s.isVariantNode then bad("no way on", id) end
 		if n >= 1 then
 			for _, c in s.choices do if c.leadsTo and road[c.leadsTo] and not c.lockFlag then bad("shortcut past a locked road", id .. ": " .. c.title) end end
-			for _, c in P.extra({ majorRealm = 99, flags = {}, karma = 0 }, s) do if road[c.leadsTo] then bad("shortcut past a locked road", id .. ": " .. c.title) end end
 		end
 		local t = type(s.logText) == "string" and s.logText or type(s.desc) == "string" and s.desc or ""
 		if t == "" and id ~= "xian_path_reveal" and not s.route and not s.text then bad("no story text", id) end

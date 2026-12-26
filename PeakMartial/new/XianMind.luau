@@ -431,8 +431,8 @@ function M.otherVoice(G, step)
 	local isStory = false; for _, n in ipairs(NAMED) do if n == who then isStory = true end end          -- v28 part 25: a real fight; win it and they are dead
 	return { title = "THE OTHER VOICE: \"" .. line:sub(1, 1):upper() .. line:sub(2) .. "\"", otherVoice = true, voiceWho = who, voiceId = named and named.id, voiceStory = isStory, karma = -8, tone = "cruel", tag = "ruthless", leadsTo = base.leadsTo,
 		fight = { name = who and (who:sub(1, 1):upper() .. who:sub(2)) or "Whoever spoke last", realm = isStory and 1 or (story and 0 or -1) },
-		desc = story and ("Go for " .. who .. ". You will have to win the fight. If you do, " .. who .. " is dead, for good, and any story that needed them dies with them. Lose, and nothing happens but the voice laughing.")
-			or "Do what it wants. You will have to win the fight. Afterwards you will not quite remember the face. The voice will be quiet. Satisfied. For now." }
+		desc = story and ("Go for " .. who .. ". If you do, " .. who .. " is dead, for good, and any story that needed them dies with them.")
+			or "Do what it wants. Afterwards you will not quite remember the face. The voice will be quiet. Satisfied. For now." }
 end
 function M.onChoice(G, c, step, S)
 	if c.otherVoice then          -- v28 part 24: listening feeds the madness; a named person now fears and hates you
@@ -580,7 +580,7 @@ function M.quizInk(S, onDone)
 		for _, x in ipairs(T.calm) do table.insert(calm, M.TONE_NAME[x]) end
 		for _, x in ipairs(T.harm) do table.insert(harm, M.TONE_NAME[x]) end
 		local short = T.name:gsub("^The ", "")
-		say(hard and (short .. ".") or ("Ah. The " .. short .. ". That settles a bet."), WHO, function()
+		say(hard and (short .. ".") or ("Ah. The " .. short .. ". That settles an argument."), WHO, function()
 			V.clear(left)
 			local name = Ink.text({ text = T.name, size = 44, order = 1, parent = left })
 			local b1 = V.para({ text = T.blurb, width = 620, size = 21, color = IC.white, order = 2, parent = left })
@@ -663,7 +663,7 @@ function M.quizClassic(S, onDone)          -- part 38: onDone runs after "Go on"
 		for _, ch in ipairs(list:GetChildren()) do if ch:IsA("GuiObject") then ch:Destroy() end end
 		local T = M.TYPES[id]
 		who.Text = hard and "THE WORLD HAS MEASURED YOU" or "XIAN NODS"
-		q.Text = (hard and "\"" or "\"Ah. ") .. T.name:gsub("^The ", "") .. ".\" " .. (hard and "" or "Xian smiles as if that settles a bet.")
+		q.Text = (hard and "\"" or "\"Ah. ") .. T.name:gsub("^The ", "") .. ".\" " .. (hard and "" or "Xian smiles as if that settles an argument.")
 		local b = mk("TextLabel", list, { Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Font = Enum.Font.Garamond, TextSize = 22, TextWrapped = true, TextColor3 = fg,
 			Text = T.name .. "\n\n" .. T.blurb .. "\n\n" .. M.feels(id) .. "\nThere is a little of " .. M.TYPES[second].name:gsub("^The ", "the ") .. " in you too." })
 		local go = mk("TextButton", list, { Size = U(1, 0, 0, 44), BackgroundColor3 = hard and C3(60, 30, 34) or C3(60, 52, 82), Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = C3(250, 245, 255), Text = "Go on" }); corner(go, 10)
@@ -808,69 +808,6 @@ function M.breakdown(S)
 		end },
 	})
 end
--- each major breakthrough: a tribulation scene (v28 part 19). The sky tests the body, the inner demon tests the dao heart.
--- Tier by realm, a line for your path, an inner demon shaped by Righteous / Unhinged / karma, and one small choice that nudges the drift.
-local TRIB = {
-	{ "The clouds gather low and grey over the place where you sit, like a lid being lowered. The first bolt is small, almost polite: a test. It goes down your spine and out through your heels, and the earth under you turns to glass.",
-	  "The air goes still. Birds stop. Then the sky clears its throat, and lightning finds you as if it had your address. It hurts the way growing hurts: everywhere, and in the right direction." },
-	{ "Nine bolts. You count them, because counting is the only thing that keeps you whole. By the fifth your meridians are singing like plucked wire. By the ninth you are not sure you have a body, only a shape the lightning keeps walking through.",
-	  "The tribulation cloud is a mile wide and purple at the heart. It does not strike at once. It waits, the way a cat waits, and when it falls it falls all together, and for a long moment you are the brightest thing for a hundred miles." },
-	{ "This time the sky does not send lightning. It sends weight: the whole heaven pressing down, asking one question in a voice like a mountain settling. Why should you be allowed? You answer with the only thing you have, which is that you are still here.",
-	  "The clouds turn the colour of iron and begin, very slowly, to rotate. Mortals in villages a day away look up and shut their doors. Heaven is not angry. Heaven is checking its accounts, and you are an entry it did not expect." },
-	{ "There is no storm. There is silence so complete it rings. The world steps back from you the way a crowd steps back from a fire, and in the hush you hear the Dao itself breathing, slow and huge, deciding whether to let you any closer.",
-	  "The tribulation comes from inside the sky, not from it: a seam opening, white and soundless, and through it a pressure that is not hostile, only enormous. Few have stood here. Fewer kept their names." },
-}
-local PATHL = {
-	demon = "The hunger in you drinks the lightning and asks for more.", beast = "Something in your blood howls back at the sky, and the sky, oddly, seems to respect it.",
-	human = "You hold on the way your kind always has: stubbornly, one breath at a time.", architect = "You feel the tribulation's shape the way you feel a load in stone, and you lean into the weak point.",
-	weaver = "For a heartbeat you see the threads of the storm, and which one, if pulled, would make it miss.", none = "Nobody gave you a road. You walk through the storm anyway, on foot.",
-}
-local DEMON = {
-	righteous = { "When the light fades, your inner demon sits across from you. It wears the face of someone you could not save. It does not accuse you. It only asks, gently, whether you are sure you tried hard enough.",
-		"Your inner demon comes as a judge in white, with a ledger of everyone you were kind to. It reads the list aloud. Then it asks how many of them you helped for your own sake." },
-	unhinged = { "Your inner demon arrives smiling. It has your face, and it is laughing at a joke you have not heard yet. It holds out its hand to shake. The worst part is how much you want to.",
-		"The inner demon does not come to fight. It sits down beside you, puts an arm round your shoulders like an old friend, and whispers that the storm was the funniest thing it has ever seen." },
-	good = { "In the quiet afterwards an inner demon rises, made of doubt: how many paid for your purity without knowing? It is a fair question. That is what makes it dangerous.",
-		"Your inner demon is small and tired, and asks only whether mercy was ever anything more than pride with better manners." },
-	evil = { "The inner demon rises from your own hunger, and it is not a voice so much as a direction. More. It points. It is already looking for the next one.",
-		"Your inner demon wears the faces of the people you stepped on, all at once, like a crowd pressed into one mask. None of them look angry. They look patient." },
-	none = { "Your inner demon is the strangest of all: it looks like you, standing in your old room, asking whether any of this is real.",
-		"In the hush after the storm, the inner demon arrives as a simple thought: you are stronger, and nothing is different. It sits with you, and waits to see if that is enough." },
-}
-function M.tribulation(G, maj, realmName)
-	local tier = maj >= 20 and 4 or maj >= 10 and 3 or maj >= 4 and 2 or 1
-	local t = TRIB[tier]; local open = t[(maj % #t) + 1]
-	local st = M.state(G); local k = G.karma or 0
-	local key = st == "righteous" and "righteous" or st == "unhinged" and "unhinged" or (k >= 30 and "good") or (k <= -30 and "evil") or "none"
-	local d = DEMON[key]; local demon = d[(maj % #d) + 1]
-	local pl = PATHL[G.path or "none"] or PATHL.none
-	local tail = (realmName and realmName ~= "") and ("\n\nWhen it is over you sit in the ash and the glass, and you have reached " .. realmName .. ".") or ""
-	return open .. " " .. pl .. "\n\n" .. demon .. tail, key
-end
-function M.breakthrough(ctx, maj)
-	local G = ctx.G
-	M.risenAt = os.clock()          -- part 54: the music hears this
-	local rn = ctx.MAJOR_REALMS and (ctx.MAJOR_REALMS[maj + 1] or {}).name or ""
-	-- part 54: every realm has its own breakthrough, and its three choices do something (XianBreak)
-	local B = require(RS:WaitForChild("XianBreak"))
-	if M.type(G) then local f = F(G); f.mindStrain = math.max(0, M.strain(G) - 10) end
-	if G._autoBroke then          -- the Auto Breakthrough pass spends it the way you spent the last one
-		G._autoBroke = nil
-		local way = B.tally(G).last or "heart"; local _, gain = B.take(G, maj, way, ctx)
-		task.delay(2.6, function() pcall(function() require(RS.XianPanels).toast(rn .. ": " .. gain, GOLD, 6) end) end)
-		return
-	end
-	local line = B.scene(G, maj, rn)
-
-	local okA, RA = pcall(function() return require(RS:WaitForChild("XianRealmArt")) end)
-	local pic = okA and RA.IMG and RA.IMG[math.clamp(maj, 0, 30)] or nil          -- the realm just reached
-	local opts = {}
-	for i, way in ipairs(B.WAYS) do table.insert(opts, { B.R[math.clamp(maj, 1, 30)][i + 1][1], function()
-		local said, gain = B.take(G, maj, way, ctx)
-		task.delay(0.45, function() scene(rn, said .. "\n\n" .. gain .. ".", GOLD, { { "Go on", function() end } }, pic) end)
-	end, B.GAIN[way] }) end
-	task.delay(2.6, function() scene(B.STORM[maj] and "TRIBULATION" or rn, line, GOLD, opts, pic) end)
-end
 
 -- ─────────────────────────────────────────────── the Cultivator tab section
 function M.card(p, ctx, rebuild)
@@ -880,7 +817,6 @@ function M.card(p, ctx, rebuild)
 	mk("UIListLayout", f, { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
 	local function t(s, size, col, font) return mk("TextLabel", f, { Size = U(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Font = font or Enum.Font.Gotham, TextSize = size, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = col, Text = s }) end
 	pcall(function() local look = require(RS:WaitForChild("XianDepth")).look(G); t("How you look", 16, INK, Enum.Font.GothamBold); t(look, 13, DIM) end)          -- v28 phase C
-	pcall(function() local B = require(RS:WaitForChild("XianBreak")).look(G); if B then t("How you broke through", 16, INK, Enum.Font.GothamBold); t(B, 13, DIM) end end)          -- part 54
 	t("Who you are", 16, INK, Enum.Font.GothamBold)
 	local id = M.type(G)
 	if not id then
@@ -893,7 +829,6 @@ function M.card(p, ctx, rebuild)
 	local function names(l) local o = {}; for _, x in ipairs(l) do table.insert(o, M.TONE_NAME[x]) end; return table.concat(o, ", ") end
 	t("Steadied by: " .. names(T.calm), 13, GREEN)
 	t("Strained by: " .. names(T.harm), 13, RED)
-	t("Gift: choices of " .. M.TONE_NAME[T.incl] .. " cost you a quarter fewer Spirit Stones.", 13, INK)
 	if F(G).mindSecond and M.TYPES[F(G).mindSecond] then t("A little of " .. M.TYPES[F(G).mindSecond].name:gsub("^The ", "the ") .. " in you too.", 12, DIM) end
 	local barBg = mk("Frame", f, { Size = U(1, 0, 0, 14), BackgroundColor3 = C3(40, 34, 52), BorderSizePixel = 0 }); corner(barBg, 7)
 	local col = s >= 75 and RED or s >= 50 and C3(240, 180, 110) or C3(120, 180, 230)
