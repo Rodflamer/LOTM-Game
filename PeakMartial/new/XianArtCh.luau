@@ -445,4 +445,8 @@ return {
 	yx_trial_sold = 136362728803832, yx_trial_sold_way = 134149414127352, yx_trial_sold_way_bd1 = 74031948192066, yx_trial_sold_way_bd2 = 88648608340872,
 	yx_trial_sold_way_bg1 = 113878962678956, yx_trial_sold_way_bg2 = 116173494718365, yx_trial_sold_way_bm1 = 120681714279985, yx_trial_sold_way_bm2 = 129816638280854,
 	hz_demon_weaver_still = 92039094790884, hz_demon_weaver_end_pow = 91773182474656, hz_demon_weaver_reckon = 120291004148990, hz_demon_weaver_end_uni = 114221501534360, hz_demon_weaver_both = 92674392288345, hz_demon_weaver_rise = 134424496398988, hz_demon_weaver_wake = 80386408200018, hz_architect_demon_human_end_pow = 75623511650529, arr_ferry = 81491305757227,          -- v28 part 59: the clean repaints
+	second_archive_begins_bd1 = 76979520117240, second_archive_begins_bg1 = 86223641324215, second_archive_begins_bm1 = 103370006135232, second_archive_begins_bd2 = 96617444497902, second_archive_begins_bg2 = 78687264480461, second_archive_begins_bm2 = 83039372785143,
+	throne_road_decision = 100605517631520, dm_heretic = 102665706566664, a16_entry = 112929644136242, way_ar_ironveil_arrive = 103066975627575, way_wv_sage_encounter = 80287116525407, way_dm_demon_market_path = 111754567173728, way_dm_ravine_arrive = 108287777195166,
+	way_hm_ironveil_arrive = 140125563016684, way_hm_temple_arrive = 130624678486270, way_hy_outskirts_wander = 140021613255923, way_hy_ravine_arrive = 78246256990892, way_nn_ahead_crossroads = 140534593462123, way_nn_ahead_outskirts_wander = 101594715696610,
+	way_nn_ahead_sage_encounter = 125290981465532, way_nn_outskirts_wander = 117619537204640, way_self_body_reforge = 109243909355215, way_self_outskirts_hunt = 105587991518574,          -- v28 part 77: 23 scenes that shared a picture
 }

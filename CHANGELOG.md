@@ -22,6 +22,22 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 78: 23 scenes get their own painting (place v1035)
+
+### Added
+- 23 new paintings, each for a scene that used to share its picture with another: six openings of the Second Archive, the throne road decision, the heretic, the start of Act 16, and fourteen scenes on the roads (XianArtCh).
+
+### Checked
+- All 23 passed Roblox moderation and load.
+- In a live playtest on a test save, each of the 23 scenes was opened and showed its own painting. One was also checked by screenshot.
+- The chapter art list has 1,803 paintings and none is used twice. All 24 offline test suites pass.
+
+### Watch out
+- Four paintings from the same batch were left out, because nothing in the game would show them: three for the old title screen (home_realm_0 to 2) and one for a signpost page the player never sees (op_home).
+- way_ar_ironveil_arrive and way_hm_ironveil_arrive are different paintings, but both show a lake.
+
+---
+
 ## 2026-12-26  v28 part 77: Path of Xi'an: a weapon, real fights, learning to breathe, and an element (place v1034)
 
 ### Added
