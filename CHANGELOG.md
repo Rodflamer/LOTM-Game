@@ -22,6 +22,27 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 94: long in the evening, and a longer Act 20 (place v1055)
+
+### Added
+- The sixth main story grown from a small one: "The Shadow Peddler" goes on for 12 more chapters after he comes back for his interest. The cart breaks, a hundred shadows get loose, and your own one turns out to have a room, a plant and friends, and no wish to come back. It has a new ending, "Long in the Evening" (XianMain6). The ending changes with thirteen different choices and shows up to four of them. New endings of this kind: 6 of the 15 or more that are planned.
+- Act 20: two chapters on the first day out on the hill (the goat, the man on the top step), and two in the five weeks before you leave (a wall with two sides, and how Xian got across the hall).
+
+### Bugs
+- All four choices when the peddler comes back used to drop the shadows and go to an unrelated story. They stay with it now.
+- The Shadow Peddler and Act 20 no longer go through general side scenes that did not fit (a stranger's silver, a farmer's field, a cliff path). They are still in the files, but these roads do not lead there.
+
+### Checked
+- All 30 story checks pass.
+- Live on a test save: a test script opened all 16 new chapters, the joins lead where they should, 12,042 choice results and none told twice inside a chapter, no errors from the game. The last three chapters were played by clicking up to the ending, the choices were remembered, and the second of the two ending choices was clicked and led on to another story. The story was not played from its first chapter by hand.
+
+### Watch out
+- No save data changed.
+- The new chapters have no paintings yet, so they show the general picture for their place.
+- A player who refuses to sell at the very start still leaves for a different story, as before.
+
+---
+
 ## 2026-12-26  v28 part 93: second post, and a longer Act 19 (place v1054)
 
 ### Added
