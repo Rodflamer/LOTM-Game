@@ -5,7 +5,7 @@
 local RS = game:GetService("ReplicatedStorage")
 local M = { END = {} }
 local NL = "\n"
-for _, n in ipairs({ "XianEndsA", "XianEndsA2", "XianEndsB", "XianEndsC", "XianEndsC2", "XianEndsK" }) do
+for _, n in ipairs({ "XianEndsA", "XianEndsA2", "XianEndsB", "XianEndsC", "XianEndsC2", "XianEndsK", "XianEndsM" }) do
 	local ok, t = pcall(function() return require(RS:WaitForChild(n, 10)) end)
 	if ok and type(t) == "table" then for id, e in pairs(t) do if id == "DECIDE" then M.DECIDE = e else M.END[id] = e end end else warn("XianEnds, " .. n .. ": " .. tostring(t)) end
 end

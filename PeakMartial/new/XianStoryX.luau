@@ -1160,6 +1160,7 @@ function X.install(STEPS)
 	do local kok, ke = pcall(function() return require(RS:WaitForChild("XianKin", 10)).install(STEPS) end); if not kok then warn("XianKin: " .. tostring(ke)) end end          -- part 81: a dragon, a phoenix, a tiger, a fox
 	do local pok, pe = pcall(function() return require(RS:WaitForChild("XianPast", 10)).install(STEPS) end); if not pok then warn("XianPast: " .. tostring(pe)) end end          -- part 76: past lives, and the end of the world
 	do local tok, te = pcall(function() return require(RS:WaitForChild("XianThreads", 10)).install(STEPS) end); if not tok then warn("XianThreads: " .. tostring(te)) end end          -- part 75: nights on the road, keepsakes, daily life
+	do local mok, me = pcall(function() return require(RS:WaitForChild("XianMains", 10)).install(STEPS) end); if not mok then warn("XianMains: " .. tostring(me)) end end          -- part 88: small stories grown into main ones
 	do local ook, oe = pcall(function() return require(RS:WaitForChild("XianOaths", 10)).install(STEPS) end); if not ook then warn("XianOaths: " .. tostring(oe)) end end          -- part 63: easy power, and your word
 	do local eok, ee = pcall(function() return require(RS:WaitForChild("XianExpand", 10)).sweep(STEPS) end); if not eok then warn("XianExpand.sweep: " .. tostring(ee)) end end          -- part 61
 	do local nok, ne = pcall(function() return require(RS:WaitForChild("XianEnds", 10)).install(STEPS) end); if not nok then warn("XianEnds: " .. tostring(ne)) end end          -- part 70: every ending is the last chapter of its own telling

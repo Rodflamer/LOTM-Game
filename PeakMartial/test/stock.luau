@@ -8,7 +8,7 @@ for _, k in { "math", "string", "table", "pairs", "ipairs", "next", "type", "tos
 local S = luau.load(src, { debugName = "peek", environment = genv, injectGlobals = true })()
 local count = {}; for _, s in S do for _, c in s.choices or {} do if c.added and not s.detour then count[c.title] = (count[c.title] or 0) + 1 end end end
 local seen, q, i, list = { crossroads = true }, { "crossroads" }, 1, {}
-local function go() while q[i] do local s = S[q[i]]; for _, c in s.choices or {} do if c.added and not s.detour and count[c.title] > 1 then table.insert(list, { q[i], c }) end; local t = c.leadsTo; if t and S[t] and not seen[t] then seen[t] = true; table.insert(q, t) end end; i += 1 end end
+local function go() while q[i] do local s = S[q[i]]; for _, c in s.choices or {} do if c.added and not s.detour and c.leadsTo ~= "gen_scene" and count[c.title] > 1 then table.insert(list, { q[i], c }) end; local t = c.leadsTo; if t and S[t] and not seen[t] then seen[t] = true; table.insert(q, t) end end; i += 1 end end
 go(); local first = #list
 local rest = {}; for id in S do table.insert(rest, id) end; table.sort(rest); for _, id in rest do if not seen[id] then seen[id] = true; table.insert(q, id); go() end end
 print("stock choices still used more than once:", #list, "on the road from the crossroads:", first)

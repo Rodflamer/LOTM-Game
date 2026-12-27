@@ -335,7 +335,7 @@ local function outside(X, l) return l and not OFF[l] and X.place(l) ~= "between"
 local function plainStep(s) return s and not (s.opening or s.way or s.ending or s.arcTitle or s.crossroads or s.npc or s.life or s.skipDetour or s.arrival or s.returning or s.wound or s.gateAct or s.isVariantNode or s.badEnding) end
 -- the places on the long road where the story leaves room for a night: where you're coming from, where you're going. "open" is a place with no trees, "last" is the night before the end of it
 T.SEAMS = {
-	eastern_road_day1 = { "^stonegate_departure" }, eastern_road_day2 = { "^eastern_road_village$" }, a17_entry = { "^a16_exit" }, a22_entry = { "^a21_exit" }, a23_entry = { "^a22_exit" }, a24_entry = { "^a23_exit", "open" },
+	eastern_road_day1 = { "^stonegate_departure" }, eastern_road_day2 = { "^eastern_road_village$" }, a17_entry = { "^mn_a16_3$" }, a22_entry = { "^a21_exit" }, a23_entry = { "^mn_a22_3$" }, a24_entry = { "^a23_exit", "open" },
 	a32_entry = { "^pm_rest_a31", "last", "^a31_exit" },
 }
 local OPEN = { birthday = true, list = true, map = true }

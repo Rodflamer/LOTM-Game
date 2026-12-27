@@ -22,6 +22,30 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 88: the one who listened, and longer roads (place v1048)
+
+### Added
+- A main story grown from a small one: the long night on the Throne, 13 chapters, with a new ending, "The One Who Listened" (XianMain1). Endings of this kind: 1 of the 15 or more that are planned.
+- Act 16: three chapters down the river before the war (the old man who shut his door, the tile that asks what's for supper, the barges with no lights).
+- Act 22: three chapters down the north face (the giant steps, the tidy camp in the cloud, Dawei at the camels), and a side scene told by hand, "A Coat, a Bit Big".
+- XianMains puts these stories into the game, and XianEndsM hands their last chapters to XianEnds. A new story is a new XianMainN file.
+
+### Bugs
+- "Tell the Warden what you heard" on the one-night road used to jump over about 37 chapters, to people the player had never met. It now goes to a chapter of its own and then the main road (XianMain1).
+- "Listen until dawn" used to lead to a village scene in the middle of the night on the Throne (XianMain1).
+- Dawei said they were going only as far as the camels, and was then still there after the desert. It's explained now.
+
+### Checked
+- All 30 story checks pass. The road pairs in test/threads.luau were changed to the new chapters.
+- New helper: test/roads.luau measures how long each main road is.
+- Live on a test save, by a test script: every new chapter opened, the joins lead where they should, 11,779 choice results and none told twice inside a chapter, no errors. The ending was opened from the script, not reached by playing a whole life.
+
+### Watch out
+- No save data changed. Six old side chapters after "Listen until dawn" can't be reached any more, but they're still there for anyone saved in one.
+- The new chapters have no paintings yet.
+
+---
+
 ## 2026-12-26  v28 part 87: side roads told by hand (place v1047)
 
 ### Added

@@ -196,6 +196,24 @@ You laugh. You can't help it. She doesn't mind.
 
 "Eleven years," says the old woman. "Don't tell the king. He'd be so upset."]]
 
+B.a22_exit_way = [[She drops back, and you drop back, and by and by there's nobody else to hear.
+
+"It isn't my feet," says Wei Lan.
+
+You say that you'd thought it mightn't be.
+
+"I've been doing this for a very long time, dear. I buy a thing here, and I sell it there, and what I'm really selling is that I always know." She's going down sideways, with her skirt in one hand, putting each foot where the last one was. "There's a kind of person who can walk into a room full of people that they've done something to. And they'll smile, and ask after the children. I'm very good at it. I've had people thank me."
+
+The snow's got thin up here. There are bits of stone coming through it, like elbows.
+
+"I woke up at three o'clock," she says, "and I was thinking about a coat. It was a good coat. It was a bit big. I'd said, 'You'll grow into it.'"
+
+You wait. It's a trick that you've learned from Amah. It works on most people.
+
+It doesn't work on Wei Lan. She looks at you, and you can see her see what you're doing, and she very nearly laughs. "Oh, no," she says. "No, you can ask me that at the bottom. You can ask me when I've got to look at it." She's got her knitting out. She's doing it walking. It's something small, and grey, with sleeves.
+
+"And don't be kind to me in front of Dawei," says Wei Lan. "I'd have to push one of you off."]]
+
 B._side = {
 	a16_baifeng_spared_way = { "Somebody At The Window",
 		{ "Take a turn in the chair", "He won't have it. In the end you fetch the bench over, and there are two of you against it, and by the morning you can't feel your shoulders at all. Nuan steps over your feet to get to the kettle.", 5 },
@@ -245,6 +263,10 @@ B._side = {
 		{ "Offer to read the labels for her", "\"What for?\" she says. She tells you all of them, right along the row, with the weather. But she lets you carry the bottom shelf, because of her knees.", 4 },
 		{ "Ask how she knew that Tarrow was right", "\"He'd stopped breathing,\" says the old woman. \"They all do it. You can tell when it's a tent-pole; they get excited.\"", 2 },
 		{ "Think what the king would give you to know that", "You only think it. She turns her face to you, and waits, just as she'd do with a star. \"No,\" she says, after a bit. \"That's a moth.\"", -3 } },
+	a22_exit_way = { "A Coat, a Bit Big",
+		{ "Carry the knitting-bag for her", "She lets you have it. It weighs about as much as a cat. She walks a good deal faster without it, and then she slows down, so as not to have got there.", 5 },
+		{ "Say that you'll ask her at the bottom, then", "\"Do,\" says Wei Lan. \"I shall be extremely cross.\" She counts her stitches. She's counted the same ones twice.", 3 },
+		{ "Tell her that you could find out from somebody else", "\"You could,\" she says. She isn't angry. She looks at you with her head on one side, as if you'd held up something in a shop, and she knew to a penny what it had cost.", -4 } },
 }
 
 return B
