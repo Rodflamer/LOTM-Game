@@ -22,6 +22,28 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 98: the fourth road of the fork, away in the night (place v1061)
+
+### Added
+- Road 4 of the Act 21 fork, which finishes it: everybody gets up in the night and goes, with the lamps left lit and a goat ringing the bell. The way in is at the inner gate, or in the talks with Corrin Ash. Six chapters together (a bath on runners, a crown for each pilgrim handed in, villages that wake up as you go by, Corrin Ash chasing you one careful night behind, a line that keeps getting longer), and then it splits in four at the sea (XianFork7, XianFork8).
+- Four new endings: "The Good Ship Bath", "A Light at the Back", "At the Pace of the Slowest" and "The Green Door". 22 new endings now, 16 of them from this one siege.
+- One choice on it is only open if you told the pilgrims, before the siege, to pack light and run.
+- Five late lines from Acts 20 and 21: holding the thread up like washing, Burr's wall, the question by the stream, the wall you built alone, and "look at me instead".
+- Each of the four has its own three days in the life afterwards, and Xian remembers each one in your next life (XianMains, XianPast, XianPastT).
+
+### Checked
+- All 31 story checks pass: eight ways in, 74 chapters, 16 fork endings that can all be reached, 24 things that come back, and no two roads meet.
+- Live on a test save: road 4 was played from the start to all four endings, three times from the gate and once from the talks. The three days after "The Green Door" and the door to another story were played too. No errors from the game. A test script ran the same functions that a click runs.
+- 12,257 choice results, none told twice inside a chapter.
+- The pack-light choice was checked by the story checks only, not played live.
+- **Not looked at on screen:** the PC was locked, so there were no real clicks and no screenshots of roads 2, 3 and 4. The gate now has nine choices; the list scrolls.
+
+### Watch out
+- No old save data is changed. **The new road adds its own marks to a save (names starting with mf_s, and mf_night).**
+- The new chapters have no paintings yet, so they show the general picture for their place.
+
+---
+
 ## 2026-12-27  v28 part 97: the third road of the fork, living under Ironwood (place v1060)
 
 ### Added

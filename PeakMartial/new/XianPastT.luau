@@ -1,6 +1,10 @@
 -- XianPastT (part 76): what Xian says when you come back. Read by XianPast
 local M = {}
 M.MEM = {
+	mf_sw_end = "\"You put to sea in a bath,\" says Xian, \"last time, with two thousand people, and a cow.\" It's standing with its feet rather far apart. \"I was only ill for the first eleven years. I should like you to know that I would do it again. I would bring a bucket.\"",
+	mf_sh_end = "\"You lit a candle,\" says Xian, \"every night, for thirty-eight years, and you did not know if there was anybody. I was four miles off. I had one too. I could not say so. It was against the rules.\" It looks at its hands. \"There was,\" it says.",
+	mf_st_end = "\"You had a town, last time,\" says Xian, \"and it walked. You were in front, as you were the slowest. I have been trying to explain it to people.\" It does one step, and has a rest. \"They ask me where it was,\" says Xian.",
+	mf_sl_end = "\"You were first,\" says Xian, \"last time.\" It's got a boot under its arm. You don't know whose it is. \"I am not cross. I have only come to walk next to you, before you get going. I find that it is easier from the start.\"",
 	mf_lj_end = "\"You knitted it into jumpers,\" says Xian. \"Everybody who ever was. And then you gave yours to a girl who had only come to ask the way.\" It's got one sock on. It doesn't seem to have noticed. \"I kept mine,\" it says. \"I hope that was allowed.\"",
 	mf_lo_end = "\"You were very kind,\" says Xian, \"last time. It is on a plate.\" It's looking at your hands. \"You had a pair of scissors. I should like it if, this time, you were a little less careful with things.\"",
 	mf_ll_end = "\"You had a man to stay,\" says Xian. \"He mended your chair. I have looked at a great many wars, and I had not known that they could be stopped with stuffing.\" It thinks. \"I should like a hook,\" says Xian. \"When we get to where there are hooks.\"",
