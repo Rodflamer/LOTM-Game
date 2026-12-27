@@ -22,6 +22,26 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 99: 528 new chapter paintings (place v1063)
+
+### Added
+- 528 new chapter paintings are in the game, mostly Acts 16 to 22 and the side stories around them (XianArtCh). The list now holds 2,455 paintings. The first 100 went in at v1062, the rest at v1063.
+
+### Checked
+- Every painting was looked at against its scene and the Roblox rules before it was sent.
+- They were uploaded 20 at a time, and each group was approved by Roblox before the next was sent. 528 of 528 approved.
+- The 428 added at v1063 were all loaded in Studio without an error. Of the first 100, three were loaded as a sample.
+- Every name belongs to a real chapter, no name is in the list twice, and the painting Roblox removed is not in it.
+- All 31 story checks pass.
+- Not playtested: nobody has clicked through the chapters to see the new paintings in place.
+
+### Watch out
+- No save data is changed.
+- The uploaded pictures are called "Story painting N" on Roblox, because the text filter blanked out some chapter names.
+- 16 repaints, the new `bt_alpha` and the chapters of the new roads are not uploaded. The repaints and the roads wait for the painter, which has hit its usage limit.
+
+---
+
 ## 2026-12-27  Art: 546 finished paintings reviewed (no place change)
 
 **Polish**
