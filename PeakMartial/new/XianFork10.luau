@@ -174,7 +174,7 @@ You've got up. You couldn't sleep for being let off.]],
 It's a nice one. You take your tea out. There's a path in it that goes a little way in front of you, and stops for you to catch up, and it's got the look of something that would like to show you what it's found.]],
 		[[You've put your boots on, and there's a star in the left one. You've told them and told them.
 
-You take it out by the scruff, and put it on the shelf, to cool. It's a good light to shave by.]],
+You take it out by the scruff, and put it on the shelf, to cool. It's a good light to read by.]],
 		[[You've had a knock. It's Xian. It's got its hat in its hands.
 
 "I have not got anything to tell you," says Xian. "I always knew what came next, before. It was a great part of the work." It looks behind it, at the road. The road's gone. "I have no idea whatever," it says. It comes in, and it sits down, and you see that it's trying very hard not to look as pleased as it is.]] },

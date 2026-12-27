@@ -22,6 +22,29 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 102: the second road from the Throne, somebody is in (place v1068)
+
+### Added
+- **The second road from the Empty Throne: you tell a lie.** Ask "What if there isn't a chair?", then "We could say that there's somebody in it". You hang your coat on the chair, light a lamp in the window, and tell the world that somebody's in. It works (XianFork11, XianFork12).
+- 18 new chapters, with four new endings: The Light at the Top of the Road, Somebody, Rule Nine, and It Might Be You.
+- One of the five choices at the split only opens if you gave the letters on the step to whoever came up it next, two chapters earlier.
+- Twelve things you did on the way to the Throne come back on this road. None of them is one the first road uses at the same place.
+- Three days of afterwards for each ending, and Xian remembers each of them in your next life (XianPast, XianPastT).
+
+### Polish
+- Two lines on the first road took the player for a man (a "man on the door", a light to shave by). Both reworded (XianFork9, XianFork10).
+
+### Checked
+- All 31 story checks pass. The fork check now covers 10 ways in, 110 chapters, 24 endings and 48 things that come back.
+- Played live on a test save, by script and not by hand: all four roads to their endings, both choices at each ending, the letters choice with and without what it needs, the days after and side stories starting from them, turning back from the question, and the way into the first road. No errors on the server or the client.
+- Not looked at on screen, and there are no paintings for these chapters yet.
+
+### Watch out
+- **Save data: new flags starting mf_e_.** Old saves are fine. This road sets throne_left, like the first, so it shuts the road through the Acts for that life.
+- Two more roads are meant to start from the same question.
+
+---
+
 ## 2026-12-27  v28 part 101: the second fork, taking the Throne apart (place v1066)
 
 ### Added

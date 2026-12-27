@@ -1,6 +1,10 @@
 -- XianPastT (part 76): what Xian says when you come back. Read by XianPast
 local M = {}
 M.MEM = {
+	mf_eb_end = "\"You told them that there was somebody in,\" says Xian, \"last time, and there was nobody. And then you let them see, and after that there was.\" It's holding a can of oil. It's got it by the wrong end. \"I had a Tuesday,\" says Xian. \"I trimmed it on the slant.\"",
+	mf_ec_end = "\"You had a coat, last time,\" says Xian, \"and it was worn so long that it had learnt the way.\" It does up your top button, and it stops, and it undoes it again. \"I shall call you by your name,\" it says. \"I will do it quite often. You must not mind.\"",
+	mf_ed_end = "\"There was an office,\" says Xian. It's got a leaflet. It's folded it into a boat. \"You used to go in and ask a coat what it thought. I was under the chair. I did say. I said, what do you think.\" It sighs. \"You were very cross with me.\"",
+	mf_ee_end = "\"You said that they had gone out,\" says Xian, \"and that they might be anybody.\" It gets up, and it gives you its chair. \"I do not suppose for one moment that it is you,\" it says. It's looking at you sideways. \"Might be,\" says Xian.",
 	mf_tc_end = "\"You gave it to somebody good,\" says Xian, \"last time. She caught everything.\" It's got a plate. It holds it out, at arm's length, and it looks at you, and it lets go. You both listen to it. \"There,\" says Xian. \"I have been wanting to do that.\"",
 	mf_ts_end = "\"There was a chair,\" says Xian, \"and you cut it up so small that everybody had some. I had some.\" It feels in its hatband. \"I expect that it is still there. I find that I lean, about dinner-time. I do not know what against.\"",
 	mf_tl_end = "\"You burnt it,\" says Xian, \"and nothing held the world up, and it stayed.\" It's looking at the floor as if it had been introduced to it. \"I had always told people that it would not. I have had to write some letters.\"",

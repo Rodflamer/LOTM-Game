@@ -185,7 +185,7 @@ You bring her soup. She drinks it with her eyes half shut. She's smiling.
 
 "It was his mother's." She looks thinner. She looks very happy. "I thought that it'd be heavy," she says. "It isn't. It's only that there's such a lot of it. I keep wanting to tell somebody; and then there's something else wants doing."
 
-They've put up a rail, so that people can't touch her. It was only sensible. There were some who'd come and hang on her hands. They've taken off the barn, and built something better, with pillars. It's got a man on the door. It's you.
+They've put up a rail, so that people can't touch her. It was only sensible. There were some who'd come and hang on her hands. They've taken off the barn, and built something better, with pillars. It's got somebody on the door. It's you.
 
 They bring the baby on Sundays. She's walking. She's got hold of the rail, with both fists, and she's bouncing. "Up," she says. "Up. Up."
 
