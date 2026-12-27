@@ -22,6 +22,30 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 105: an early fork, and the enquiry at Stonegate (place v1077)
+
+### Added
+- **The first real fork early in the story (Act 4, leaving Stonegate).** Stop on the road and look back, and you ask: everybody who ever heard of the mountain went up it, so has nobody tried anything else? (XianFork17, XianFork18)
+- **Its first road: the enquiry.** The road east is "closed until it's been looked into", and in 61 years nobody has looked. So you do. 17 chapters after the question, with four endings: Visiting Hours; Closed, With Reasons; Until When; The Correct Height for a Collar.
+- It answers something the story had left open: who pays the sects to pretend there's no mountain.
+- One of the five findings only opens if you asked Edda what it said when she left.
+- Fourteen things you said or did in Stonegate come back on this road. Two answers on the road out come back at the Empty Throne, if you go on and climb.
+- Three days of afterwards for each ending, and Xian remembers each one in your next life (XianPast, XianPastT).
+- **Will choices written for the scene** on all of this road, and at the Throne question, where "Do not bow" and "I only wondered" didn't suit it (XianWillS).
+- A script that prints the main road through any acts (test/road.luau).
+
+### Checked
+- All 31 story checks pass. The fork check covers 13 ways in, 160 chapters, 36 endings and 88 things that come back.
+- Played live on a test save, by script: the way in from Stonegate, both ways of going on, all four endings by two different routes each, the hidden choice with and without what it needs. No errors on the server or the client.
+- Looked at on screen with real clicks: one chapter of the new road and its choices.
+- No paintings for these chapters yet. A painting of the place stands in.
+
+### Watch out
+- **Save data: new flags starting mf_i_, and stone_left, which shuts the main road behind you.** Old saves are fine.
+- Three more roads from this question are still to be written.
+
+---
+
 ## 2026-12-27  v28 part 104: the last road from the Throne, going home (place v1075)
 
 ### Added

@@ -1,6 +1,10 @@
 -- XianPastT (part 76): what Xian says when you come back. Read by XianPast
 local M = {}
 M.MEM = {
+	mf_ib_end = "\"You wrote four letters, last time,\" says Xian, \"and there was a queue up a mountain.\" It has got a goat's bell. It rings it. \"I am told that I should ask how long you can stop,\" it says. It looks at the white, all the way along. \"I have put out some chairs. I did not know how many.\"",
+	mf_ic_end = "\"You sat in a gate, last time,\" says Xian, \"for thirty years, and you told everybody why.\" It thinks about that. \"I have often been asked for the reason. I had not known that one could simply give it to them.\" It clears its throat. \"There is soup,\" it says.",
+	mf_id_end = "\"It is still going on,\" says Xian. \"Your enquiry. They have got to the letter G.\" It has got a sheet of paper, and it's holding it so that you can't see. \"They wrote to ask if I would come and be a witness,\" it says. \"I have put Thursday.\"",
+	mf_ie_end = "\"You had a beard, last time,\" says Xian. \"It hooked on.\" It isn't smiling. It's got a spoon, only the one, and it's been rubbing it on its sleeve. \"It did ask you to go on not saying,\" it says. \"I do not think that it can have meant for so long.\"",
 	mf_nb_end = "\"You went home, last time,\" says Xian, \"and then you went back.\" It's got a scrubbing brush. \"She has asked me to say that the corners are holding up.\" It looks at the white all round it, where there aren't any corners. \"I have done these,\" says Xian. \"I had to guess.\"",
 	mf_nc_end = "\"You had a table, last time,\" says Xian. \"It went round a bend.\" There's a place laid, on the white, with nothing under it. There's a spoon. \"I did not like to sit down until you came,\" it says. \"It is only that I do not know what I would lean on.\"",
 	mf_nd_end = "\"You signed for it,\" says Xian, \"and it was all made straight. And then there was a cellar.\" It opens its hand, and there's a marble. It puts it down on the white; and you both of you watch. It goes a very little to the left. \"There,\" Xian whispers. \"I have never told them.\"",
