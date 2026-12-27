@@ -1,0 +1,164 @@
+!map - Send=Send
+@sd_ghost_3
+=Sleep a full day first|Sit down in the cabbages, and wait with them|You put the chair down. He moves over to make room, though he doesn't take any up. Neither of them says a word until it gets dark. It's been three hundred years. You suppose that they're allowed to be shy.
+@sd_name_3
+=Sleep a full day first|Go out by the kitchen, for one day|You sleep in a hay barn, and nobody brings you anything to bless. When you go back there are twice as many of them on the hill. Somebody has started selling cushions.
+@re_other_bow
+=Test the ground|Hold the bow until your back hurts|You stay down there. Somebody coughs. A long way off a man puts his sword away, and it's so quiet that everybody hears it go in.
+@re_other_spared
+=Let someone else speak|Ask her how long she's been practising that|"Two lives," she says. "I used to do it in front of a mirror." She's rather pleased that you asked.
+=Go on, whatever|Don't let go of the hand yet|He lets you. It's got mud on it, and you both look at it as if it might know what to do next.
+=Stop, and say thank you|Say thank you|"Don't," he says. "I'd only made up my mind this morning."
+@re_other_won
+=Study the Qi|Stay there until the field's empty|They go home by twos and threes. Nobody tells you to move. Towards evening an old soldier puts a blanket down next to you, and doesn't say who it's for.
+=Go on, and don't make|Find out his name, and keep it|You ask until somebody can tell you. It's quite a short name. You say it over, so as to have it right.
+=Go on, one foot|Walk off the field by the way that he came|There's a line of footprints. They're very even. He hadn't been in any doubt at all, until the end.
+@world_crisis_response
+=Let the stray dog|Leave some food out on the next hill, where they'll find it|The Scout thinks that it's a waste of rice. In the morning the bowl's been washed, and there's a stone in it, to stop it blowing away. "Well," says the Scout. "It isn't an army."
+@pm_east_evac
+=Sell what you learned|"No. It's somebody much more important."|She looks relieved, and so do you, and it's the wrong sort of relieved. She tells the goose. You hear about this important person all the way to the next bridge.
+@pm_abyss_bargain
+=Watch a while longer|Try to ask it what it's called|You point to yourself, and you say your name. It leans, very politely, a little bit in every direction. You don't think that it's got one. You think that nobody had ever asked.
+=Go on, one foot|Sit on with it until the sun's up|There isn't anything left to say, so neither of you says it. The owl goes home. It's quite hard to get up.
+=Go on, and be first|Tell the Warden that nothing happened|"Then I'll put that it was quiet," says the Warden. It isn't a lie. You go off down the road rather fast, so as to be the only one who knows.
+@second_archive_begins
+=Take what you can|Break a bit off somebody's doorstep, for luck|It comes away in your hand. It's got a dip in it, from feet. You carry it for a mile, and it gets heavier, and you can't very well go back.
+=Watch a while longer|Ask the Archivist about the bridge|It had nine arches, and there was a man on it who sold eels. It goes on for two days, and by the end of it you're really quite sorry about the bridge.
+=Go on, and count|Walk round the lake, and look for the bridge|There's one arch left. It comes up out of the reeds, and it doesn't go anywhere. The Archivist asks if you'd mind standing on it for a minute.
+=Go on, and let somebody|Tell them at home about the doorstep|You send it down the thread. It takes a moment to get there. "What sort of doorstep?" says somebody.
+@nv_ash_one
+=Ask one more|Try to see the face|You try for a whole night. There's the lamp, and the step, and the hand. You can have as much of the hand as you like.
+=Go on, whatever|Leave the door as it is, a bit open|You stop pulling at it. It's a good deal easier to look at, after that.
+=Stop, and say thank you|Say thank you to the hand|You say it out loud, in a ruin, to nobody. It seems to be the right size for the place.
+@nv_ash_none
+=Break something|Decide that you never owed anybody anything|It's wonderfully restful. You do notice that you keep looking over your shoulder, to see who it is that you're telling.
+=Go on, and don't thank|Take the first name that you come to|It's on a broken signpost. It's half of somebody else's, and you put it on like a coat off a hook.
+=Hold the way open|Sweep the place out before you go|There's a bit of a broom. You do the step as well. Somebody might want it.
+@nv_ash_wind
+=Trust your gut|Go back for one last lullaby|It's the third house along. She can't sing, and she's got the words wrong, and you know every one of them by now.
+=Look back once|Blow on your hands, to see if they're there|They are. There's flour on them.
+=Go on, with a lie|Keep the list of who's in love with whom|You'd never use it. You only go over it now and then, to be sure that you've still got it all.
+@wx_master_guard
+=Test the ground|Learn to stop it yourself|If it's going to do that, you'd sooner be doing it as well. You spend a week bringing it down, as hard as you can, and not hitting a melon.
+=Go on, and see|Ask him to put the knife down|"What knife?" he says. You both look at his boot. He puts it down.
+@wx_master_win
+=Write down everything|Say good night to it anyway|It doesn't say anything. You do it the next night as well.
+=Go on, whatever|Look for something that it can't beat|It takes you a month. It's an old woman with a broom. The weapon goes perfectly quiet in your hand, and you could almost think that it was listening.
+=Stop, and say thank you|Clean it, and put it away for a day|It lets you. There's nothing at all in the way that it lies there. You'd got used to there being something.
+@wx_master_both
+=Breathe until|Watch the sun come up with it across your knees|There's a blackbird. The thing's still warm, all the way along, from being used.
+=Go slowly|Do the last form again, the one that you got wrong|You get it wrong again, in the same place. You've an idea that it was only being kind, before.
+=Go on, and let nobody|Tell everybody that you won|"Who against?" they say.
+@rx_echo_cloak
+=Take what you can|Go through the pockets|There's a button, and half a letter. You read the half. It wasn't to you. It was to the one who wore this, and you've begun to lose track of whether that counts.
+=Go on, and don't thank|Tell the ferryman that it was always yours|He looks at you for a moment longer than he needs to. "Suits you," he says.
+=Hold the way open|Mend the tear in it|You've got the needle from one childhood, and you know how to use it from the other.
+@rx_echo_ended
+=Study the Qi|Ask him what the window looked like|He has to think. "Blue," he says. "It wanted painting." You're glad that you asked. You couldn't have said why.
+=Take a breath|Help him with the pole|He lets you have the other side of it. It's no good at all with two. It takes a great deal longer, and that seems to suit you both.
+=Go on, and remember|Ask who started the fire|"What would you do about it?" he says. "They'll all be gone as well." But he tells you the name, since you've asked, and you put it away somewhere.
+@rx_echo_gave
+=Test the ground|Look back from the end of the dock|He's got the hood up. It comes down to his chin. He walks into a post, and bows to it.
+=Go gently|Show him how to pin it up|You use the pin off your own collar. He stands very still for it, like a horse.
+=Go on, and keep your eyes|Ask him his name|He tells you. He asks for yours. It won't be any use to either of you, where you're going. It's only polite.
+@seventh_recruitment
+=Make sure they remember|Tell them how hard they were to find|"I know," they say. "I was there." They put the rug over their head. You wish that you'd said something else, and you can't get the Warden to look at you.
+=Go on, with a lie|"It doesn't hurt at all."|They've turned their head, and they're looking at you. They've been lied to by something a good deal older than you are. "Don't do that again," they say, quite kindly.
+@a16_xian_resolve
+=Learn their weakness|Ask what it would've said if you'd been angry|"Oh, that was much the best part," says Xian. "I'd have had to sit down." It tells you some of it. You find that you're keeping it, in case you're ever angry.
+=Go on, and count|Ask to hear the middle|It looks at you, to see if you mean it. Then it gets out the thing that isn't there, and unfolds it again. It's rather good. It goes on a bit.
+@a16_carry_records
+=Make sure they remember|Undo one of them, once he's gone|You'd only meant to look at the knot. It says, on the first page, that it's been raining. You do it up again, and it isn't the same knot.
+=Go on, and trust|Write BUTTONS on the lids|Mu looks at it for some time. "They'd have laughed," he says. He doesn't say that he's laughing.
+=Go on, and keep your word|Promise that you'll bring them back|"Don't," says Mu. "You don't know that." Then he says, "You could write, though, when she's seen the river." So you promise that.
+@a16_seal_temple
+=Promise anything|Tell them all that it'll hold for ever|There's a cheer. Old Peng doesn't join in. He's looking at you from under his hat, as he'd look at a line that was out by a hair.
+=Look back once|Scratch your initials on the doorpost|You do it low down, where it won't show. There are some there already. One lot of them is Mu's, from when he was about six.
+=Go on, with a lie|Let them think that it was mostly you|The butcher looks at his hands. Nobody puts it right. It's that sort of town, and you can feel them not saying it, all the way down the hill.
+@a16_baifeng_spared
+=Learn their weakness|Ask if she couldn't tell you just a bit of it|She could. You can see her begin to listen for it. "No," you say, "no, don't," and you have to say it twice, and her father gets up and shuts the window.
+=Go on, and let somebody|Get the plate out from under her cheek|You do it with two fingers. Her father's holding his breath. There's a noodle on her ear, and you both decide to leave it.
+=Eat something|Help her father with the washing-up|He washes, and you dry. He doesn't say thank you. He gives you the good cloth.
+@a16_road_scout
+=Break something|Turn the milestone round|It says how far it is to Lanqiao, and now it says it to the wrong people. It'd slow down anybody who was coming after you. It'd slow down anybody at all.
+=Look back once|Get the sheep out of the spring|It takes an hour, and you have to hold your nose. By the time that you've washed it's running nearly clear. Somebody will be glad of that.
+=Go on, with a lie|Practise looking like somebody who isn't worth robbing|You try it on the bird. It looks at your pockets, and it isn't taken in for a moment.
+@a16_baifeng_after
+=Learn their weakness|Ask her what it says when it's being you|She tells you. It says that it's proud of her. You'd been going to say that, later on, and now you can't, and you both walk along not mentioning it.
+=Go on, and leave it|Fold the map so that it won't crease her line|She watches you do it. "It's only a bill for some tin," she says. You put it in the inside pocket.
+=Count to ten|See her all the way to her door|Her dad's on the step. "WHAT?" he says, when you say good evening. "See?" says Nuan. "He's perfect."
+@a16_exit
+=Leave no one behind|Put it about that you went the other way|You tell a man with a barge that you're off east, to be a cook. He wishes you luck. He's got a cousin in the east, and he writes down her name for you, so that you'll know somebody.
+=Get it over with|Follow the core|It bobs along in front. It goes round the wrong side of a post, and you go round the right side, and you meet up again lower down.
+=Go on, thinking of yourself|Eat her half of the fish as well|She'd left it on the seat, wrapped up. She'd only forgotten it. You explain to her, all the way to the next bend, that it wouldn't have kept.
+@archive_the_farmer
+=Promise anything|"He ought to have written it down."|"Yes," says the Archivist, "that's what they said." It hums a bit more of the tune. Then it stops in the middle, where nobody knows the rest, and looks at you.
+=Say "Hm"|Ask what happened to the goat|"She had her foot in a gate," it says, delighted. "It's a very good story. How long have you got?"
+@northern_threat_response
+=Feed on the fear|Hope that the other two are frightened as well|It's an ugly little thought, and it's surprisingly warming. Bracken looks at you across the lamp, as though you'd said it.
+=Go on, and keep|Don't mention that it counted you|They'd only worry. You go down with it by yourself, like a stone in your shoe, and at every turn of the stair you wonder if it's still adding.
+@northern_shuren_alternative
+=Let them think|Nod, as if you'd understood the drawing|You've no idea what the third house is for. "You see it, then," says Shuren, and their whole face lights up. You'd give a good deal to be able to take it back.
+=Shrug|"I hadn't. I still haven't."|"No," says Shuren. They look at you with something like relief. "It's a rotten thing to have to be sure about, isn't it?"
+@northern_resolution
+=Sell what you learned|Ask them what the speech was going to be|You only want to know what they'd got on you. They tell you all of it, sitting on the floor, in the same voice as you'd read out a bill. It's fair. You rather wish that you hadn't asked.
+=Say what you see|"You're tired."|"I'm so tired," says Shuren.
+@a20_yuen_confession
+=Study the Qi|Ask him if anybody kept the apron|He looks up. "The innkeeper's wife," he says. "She had it on a nail." He's never told that bit. You can see him wonder where it's been.
+=Only nod|Sharpen the pencil for him|It gives you something to look at. When you hand it back he holds it for a while before he uses it.
+@mechanism_deactivation
+=Study the Qi|Sit down where you are|Everybody does, more or less at once. The floor's quite warm. Nobody says that it's over, in case it's listening.
+=Go on, and trust|Look for Bracken's hand|It's there. It's as big as a plate, and it's shaking. He's got hold of yours before you've got hold of his.
+=Go on, and keep|Don't tell them how near you came|There was a moment in the fifth hour when you'd let go. You'd caught it again before anybody felt it. You're nearly sure of that.
+@mechanism_last_moment
+=Count the exits|Go to the privy|There's a queue. Ninglu says that if anyone ever writes this down they're to leave that out.
+=Go on, and keep|Don't tell them that you've no idea what to say|You put on a face as though you'd thought of it, and decided against it. Ketta isn't fooled. She gives the string a tug.
+=Go first|Take the end that's nearest the machine|Bracken had been going to stand there. He looks at you, and he moves over, one place, and doesn't say a word about it.
+@ninth_thread_activation
+=Write down everything|Ask the boy what he's called|"Oh," he says, "it's Tam," and you can hear that he's grinning; and then he has to run.
+=Make up your mind|Breathe out|You'd been holding it for all of them. It goes, and there's room.
+=Go on, and trust|Hold on to your own name with both hands|There are such a lot of them going by. You say it, and say it. One or two of them are kind enough to go round.
+@a21_weilan_why
+=Feed on the fear|"What if he's right?"|You'd only said it to see Dawei jump. Dawei doesn't jump. They get up, very quietly, and go and stand outside, and Wei Lan looks at you over her glasses.
+=Answer a different|Pick up the wool that she's dropped|It's rolled right under the table. When you come up with it she's got her face straight again. "Thank you, dear," she says.
+@a22_anchor
+=Watch a while longer|Leave the window open, in case there's one more|It lets the snow in. Burr says a word that she got off the carters. Nobody shuts it.
+=Say that it isn't|Go and see what the army's doing instead|You climb up as far as the bend. There's only the road, with a lot of feet on it, going the other way. You find that you've come out without your hat.
+=Say it more gently|Ask Su what tune it was, that her mum whistled|She has to try it four times. It's got a gap in it, where the teeth weren't.
+@a22_conduit
+=Keep your face still|Put the kettle on, since she's asked|You make it just as you always make it. She has a sip. "Lovely," she says. "You are good. Whose house is this?"
+=Ask if they've eaten|Tell her that her name's Su|"Is it?" she says. "That's pretty." She tries it, once or twice. She's being nice about it.
+=Say it back|Say yes. Say that it was good, and it was her|You don't know if she's still there to hear it. You say it again, in case she's only on the stairs.
+@a22_confession
+=Trust your gut|Work out what you'd have sung|It'd have been about as long as a hymn. You go through all the ones that you know, and you can't pick, and Dawei waits for you.
+=Say that it isn't|"I wish you'd left it out."|"So do I," says Dawei. They move the axe, so that it isn't between you. "I did try."
+@a22_dawei_spare
+=Go on, and don't thank|Listen at the door for a bit before you go in|There's nothing to hear. You'd thought that they might say it to the log. It isn't nice of you, and you know that it isn't.
+=Hold the way open|Take them out a pair of gloves|There's the left hand of one pair, and the left hand of another. "Perfect," says Dawei. The next one splits.
+@a22_cutlosses
+=Write down everything|Count how many of them there are to a pile|You do it going down the road, on your fingers. Lu's doing it too. You can see his lips. Neither of you gets the same number twice.
+=Say that you'll do|Go back up, and do one|You run. It's only the one pile. She doesn't look round, and she passes you the flat ones. You catch the others up at the ford, and nobody asks you where you've been.
+=Say that you'll sleep|Don't look back again|You keep your eyes on the back of Burr's neck. It's a perfectly good neck. It doesn't turn round either.
+@a22_exit
+=Sell what you learned|Ask Wei Lan what's the matter, in front of everybody|You'd noticed that she had a secret, and you'd wanted them to notice that you'd noticed. "My feet, dear," says Wei Lan. Nobody believes her. She walks at the back, after that.
+=Tie your bootlace|Put on a stone for Xian|"Do I count?" says Xian. It opens one eye. It goes and picks one out for itself, and takes a long time about it.
+@a23_decode
+=Let someone else speak|Lie there until it gets light|The stars go out from the bottom up. You hadn't known that. Nobody wants to be the one to fold up the blankets.
+=Go gently|Ask Osk what he's going to put|He thinks. He's got the pen out. "I'm going to put that you looked at the sky," says Osk. "It's true."
+=Go on, and keep|Rub out your own slate|There were two bad stars on it, and a tent-pole. The old woman takes it off you before you've finished. "We keep those," she says. "Those are the useful ones."
+@a23_free
+=Study the Qi|Go back for the man with the chisel|He's sitting on his ladder. He hadn't known that they could talk. "I did her eyelashes," he says. You bring him up as well.
+=Go gently|Let the slowest one set the pace|It's a boy who's been running for sixty years, and his knees won't do anything else now but bend. You go up at a boy's idea of a walk.
+=Go on, and keep|Put the studs in your pocket|It's so that nobody can tie anything on to them again. They rattle. By the top you've eight people walking in step to it, and you have to wrap them in a sock.
+@a23_favored
+=Breathe until|Tell the man with the chisel that he's got you too wide|"They all say that," he says, and he shows you the marks on his stick. You've come out the same as somebody called Aunt.
+=Go on, thinking|Have a look at your niche|It's a good one. It's got the morning light. You stand in it for a second, just to see, and it's so comfortable that you get out rather fast.
+=Go on, and leave it|Give Osk the seal to hold|He holds it as though it was hot. "I'm to write down that you gave it to me," he says. He doesn't write anything.
+@a23_steal
+=Count the exits|Drop back, and ride next to Wei Lan|She doesn't say anything for four miles. Then she says, "She used to talk all the time, you know. You couldn't shut her up."
+=Eat something|Eat one of the king's figs|It's a very good fig. You've got nine more of them. You find that you can't look at the box.
+=Push past|Tell Duan to put it away|He folds it once more. It's about as big as a stamp by now. "I only thought that you'd like to see it," says Duan.
+@a23_exit
+=Feed on the fear|Tell Dawei that whatever it hid from must be dead by now|You say it very cheerfully. Then you think of what else you know that's six hundred years old and was meant to be dead. You wish that you hadn't seen Dawei think of it too.
+=Go on, and leave it|Ask Tarrow what it is he's humming|"Was I?" says Tarrow. He stops. A mile further on it's started again, and it's you.
+=Count to ten|Ride over to the well with Wei Lan|It's a mile out of your way. She lets you carry the knitting. "That's quite far enough," she says, at the well, and she does up your top button.

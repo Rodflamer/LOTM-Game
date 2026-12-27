@@ -22,6 +22,26 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 87: side roads told by hand (place v1047)
+
+### Added
+- Twelve new side scenes told by hand (XianBeats56), each following from the choice that leads there: Nuan's deaf father minding the window, the couple misled by the milestone you turned round, Old Peng's hair-line crack, the cook who was never coming, a name for the Abyss, what the war was about, a light under a door, the blue window, the boy in your cloak, Mwen's goat, the one voice with nothing to say, and a moth seen very exactly.
+- 113 choices written for their own scene, in 45 chapters, in place of stock ones such as "Feed on the fear in the room" (XianBeats52, made from recast/z87_own.txt).
+
+### Polish
+- A side road told by hand always plays and goes back to the main road. The generic ones are still skipped indoors (XianStoryX, XianExpand).
+- recast/recast.luau: files named zNN_ go into a module of their own, so a new batch leaves the others alone.
+
+### Checked
+- All 30 story checks pass, one of them new: test/sides.luau (each side road is reached, has its own text and rejoins the road). New helpers: test/stock.luau lists the stock choices still left, test/dump.luau compares two versions.
+- Live on a test save, by a test script: all 12 side roads lead where they should, 113 of 117 new choices are in the running game, 19 chapters opened, no errors. The other 4 (second_archive_begins) are unused: in the running game that chapter has other roads instead of stock choices.
+
+### Watch out
+- No save data changed.
+- 342 choices in the offline check are still stock lines shared by more than one chapter.
+
+---
+
 ## 2026-12-26  v28 part 86: leaving the palace once (place v1046)
 
 ### Bugs

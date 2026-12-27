@@ -479,7 +479,7 @@ function E.step(G, id, STEPS)
 	G.flags = G.flags or {}
 	for _ = 1, 3 do
 		local s = STEPS[id]; if not s or not s.sideOf then return id end
-		local open = E.isOpen(s.location) and E.travels(STEPS, s)
+		local open = s.ownSide or E.isOpen(s.location) and E.travels(STEPS, s)          -- part 87: a side road told by hand belongs just there
 		G.flags.wayT = type(G.flags.wayT) == "table" and G.flags.wayT or {}
 		local was = G.flags.wayT[s.sideOf]
 		if open and (not was or was == id) then G.flags.wayT[s.sideOf] = id; return id end
