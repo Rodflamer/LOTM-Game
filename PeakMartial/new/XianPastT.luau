@@ -1,6 +1,10 @@
 -- XianPastT (part 76): what Xian says when you come back. Read by XianPast
 local M = {}
 M.MEM = {
+	mf_tc_end = "\"You gave it to somebody good,\" says Xian, \"last time. She caught everything.\" It's got a plate. It holds it out, at arm's length, and it looks at you, and it lets go. You both listen to it. \"There,\" says Xian. \"I have been wanting to do that.\"",
+	mf_ts_end = "\"There was a chair,\" says Xian, \"and you cut it up so small that everybody had some. I had some.\" It feels in its hatband. \"I expect that it is still there. I find that I lean, about dinner-time. I do not know what against.\"",
+	mf_tl_end = "\"You burnt it,\" says Xian, \"and nothing held the world up, and it stayed.\" It's looking at the floor as if it had been introduced to it. \"I had always told people that it would not. I have had to write some letters.\"",
+	mf_tr_end = "\"You went round,\" says Xian. \"A hundred and twelve doors, forty-one times. You used to say, how has it been.\" It sits down across from you. It doesn't say anything else. It looks at the shelf; and it gives you time.",
 	mf_sw_end = "\"You put to sea in a bath,\" says Xian, \"last time, with two thousand people, and a cow.\" It's standing with its feet rather far apart. \"I was only ill for the first eleven years. I should like you to know that I would do it again. I would bring a bucket.\"",
 	mf_sh_end = "\"You lit a candle,\" says Xian, \"every night, for thirty-eight years, and you did not know if there was anybody. I was four miles off. I had one too. I could not say so. It was against the rules.\" It looks at its hands. \"There was,\" it says.",
 	mf_st_end = "\"You had a town, last time,\" says Xian, \"and it walked. You were in front, as you were the slowest. I have been trying to explain it to people.\" It does one step, and has a rest. \"They ask me where it was,\" says Xian.",

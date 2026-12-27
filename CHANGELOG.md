@@ -22,6 +22,34 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 101: the second fork, taking the Throne apart (place v1066)
+
+### Added
+- **A second fork, at the Empty Throne.** Until now every choice there was about who should sit in the chair. You can now ask "What if there isn't a chair?" (XianFork9, XianFork10).
+- **The first road of it:** you take the chair to bits. It's a hundred and twelve pieces, one for everybody who ever sat there, and you give them away to ordinary people. 19 new chapters, and four new endings: Somebody Good, A Splinter Each, Nobody's Holding It, and The Round.
+- One of the five choices at the split only opens if you put up a string at Nether Sallow two chapters earlier.
+- Twelve things you did on the way to the Throne come back on this road (what you told the gate, what you asked the Warden, the terms you set).
+- Three days of afterwards for each ending, and Xian remembers each of them in your next life (XianPast, XianPastT).
+
+### Bugs
+- Nothing cuts in between the Throne's last chapters any more. A "you arrive at the palace" scene could land in the middle of the new conversation (XianStoryX).
+
+### Polish
+- Any big moment can have a fork now. The lock was written for Act 21 only (XianMains).
+
+### Checked
+- All 31 story checks pass. The fork check now covers both forks: 9 ways in, 92 chapters, 20 endings, 36 things that come back.
+- Played live on a test save, by script and not by hand: all four roads from the Throne to their endings, the days after, turning back from the question, the old way to the chair, and one way into the Act 21 fork. No errors.
+- The string choice was picked live, and is hidden without it in the check.
+- Not looked at on screen, and there are no paintings for these chapters yet.
+
+### Watch out
+- **Save data: new flags starting mf_t_ and tq_, and throne_left.** Old saves are fine. Taking the chair apart shuts the road through the Acts for that life, as the other fork does.
+- Each place offers the question once: at the deliberation, and again at the chapter after it.
+- Three more roads are meant to start from the same question.
+
+---
+
 ## 2026-12-27  v28 part 100: the new wolf painting (place v1064)
 
 ### Added

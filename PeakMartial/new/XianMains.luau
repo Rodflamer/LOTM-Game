@@ -2,7 +2,7 @@
 -- The words are in XianMain1, XianMain2 and so on (the shape is explained at the top of XianMain1). Installed after XianThreads, so nothing pads them.
 local RS = game:GetService("ReplicatedStorage")
 local M = { ENDS = {} }
-local FILES = { "XianMain1", "XianMain2", "XianMain3", "XianMain4", "XianMain5", "XianMain6", "XianFork1", "XianFork2", "XianFork3", "XianFork4", "XianFork5", "XianFork6", "XianFork7", "XianFork8" }
+local FILES = { "XianMain1", "XianMain2", "XianMain3", "XianMain4", "XianMain5", "XianMain6", "XianFork1", "XianFork2", "XianFork3", "XianFork4", "XianFork5", "XianFork6", "XianFork7", "XianFork8", "XianFork9", "XianFork10" }
 local parts = {}
 for _, n in ipairs(FILES) do local ok, t = pcall(function() return require(RS:WaitForChild(n, 10)) end); if ok and type(t) == "table" then table.insert(parts, t); for id, e in pairs(t.ends or {}) do M.ENDS[id] = e end else warn("XianMains, " .. n .. ": " .. tostring(t)) end end
 local function put(STEPS, id, title, loc, text, choices, more)
@@ -70,9 +70,9 @@ function M.install(STEPS)
 		end
 		for _, j in ipairs(P.join) do for id, s in pairs(STEPS) do if id == j[1] or id:sub(1, #j[1] + 1) == j[1] .. "_" then for _, c in ipairs(s.choices or {}) do if c.leadsTo == j[2] then c.leadsTo = j[3] end end; if s.nextStep == j[2] then s.nextStep = j[3] end end end end
 		for _, t in ipairs(P.turn) do for _, c in ipairs(STEPS[t[1]] and STEPS[t[1]].choices or {}) do if type(c.title) == "string" and c.title:sub(1, #t[2]) == t[2] then c.leadsTo, c.recap, c.told = t[3], t[4], true end end end
-		for _, a in ipairs(P.add or {}) do local s, c = STEPS[a[1]], a[2]; if s then          -- part 95: a way on to another road
+		for _, a in ipairs(P.add or {}) do local s, c = STEPS[a[1]], a[2]; if s then          -- part 95: a way on to another road. part 101: the third thing is what it shuts behind you (a21_left if it isn't said; false: nothing)
 			local fx = {}; for k, v in pairs(c[5] or {}) do fx[k] = v end
-			table.insert(s.choices, { title = c[1], desc = "", recap = c[2], told = true, rulesDesc = true, leadsTo = c[3], karma = c[4] or 0, fx = fx, flag = a[1] .. "_" .. c[3], req = c[6], major = true, lockFlag = "a21_left" })
+			table.insert(s.choices, { title = c[1], desc = "", recap = c[2], told = true, rulesDesc = true, leadsTo = c[3], karma = c[4] or 0, fx = fx, flag = a[1] .. "_" .. c[3], req = c[6], major = a[3] ~= false or nil, lockFlag = a[3] == nil and "a21_left" or a[3] or nil })
 		end end
 		for _, l in ipairs(P.late or {}) do M.late(STEPS[l[1]], l) end
 		if P.after then M.hub = P.after; M.afterwards(STEPS, P.after) end
