@@ -22,6 +22,20 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 100: the new wolf painting (place v1064)
+
+### Added
+- A new painting for "The Grey King Falls" (`bt_alpha`, XianArtCh), in place of the one Roblox removed. Calm wolves in snow, with the old king walking away.
+
+### Checked
+- Roblox held it for review for a few minutes, then approved it. It went into the game only after that.
+- It loads in Studio, and all 31 story checks pass. Not looked at inside the chapter itself.
+
+### Watch out
+- No save data is changed. Never put the removed picture back.
+
+---
+
 ## 2026-12-27  v28 part 99: 528 new chapter paintings (place v1063)
 
 ### Added
