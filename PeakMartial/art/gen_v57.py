@@ -68,6 +68,8 @@ SCENE = {
  'pm_pro_rid3': 'A completely emptied, freshly swept white room with nothing in it but a bare desk; the person, tiny in the far corner with a broom, looks back at the one thing standing in the exact middle of the desk: a small toy-like farm boy made of light, waving.',
  'pm_pro_rid8': 'Midnight on an old iron bridge, seen from far below at the water: a tiny figure leans over the rail high above with empty hands, and a laptop is in the air halfway down, its open screen the only light, its reflection rising through black water to meet it.',
  'pm_pro_rid9': 'An oil drum in a wet car park behind a block of flats, a tall straight column of green and blue fire rising out of it into the night although the bin bags and washing lines around it are blown sideways by wind; the person stands well back with an arm across their brow.',
+ 'pm_pro_creepy_looked': "Extreme close-up over a mouse: the person's hand has jumped back from it, fingers spread, blurred in front; filling the rest of the picture is a glowing screen with a painted ink hill on it, and high on the hill a small farm boy in a wide straw hat and patched peasant clothes (the one old-fashioned thing in the picture) sits on a rock with a stick across his knees, looking straight out at the viewer with polite interest.",
+ 'pm_pro_rid10': 'Seen from the wet car park outside at night: a long low roadside motel with a blank buzzing neon tube sign, every window dark except one; in that window the person sits upright on the edge of a bed, wide awake, lit by a television that is showing a large ink mountain.',
  'loading_screen': 'Close on an old laptop in a dark flat; for a moment, reflected in the glass, a stranger stands behind the person in the hoodie.',
 }
 for k, v in c.items():
