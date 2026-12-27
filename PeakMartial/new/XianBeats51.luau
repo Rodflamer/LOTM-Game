@@ -1,6 +1,18 @@
 -- XianBeats51 (part 79): nobody walks with you. Every place has its own people, met there and left there. Made by recast/recast.luau from recast/*.txt: change those, not this
 local B = {}
 
+B.archivist_fate = [["We stop," it says. "Then we're everywhere. It's hard to put."
+
+"Is that dying?" says Oswin.
+
+"We've had eleven opinions about that, for a very long time." It sits down on the edge of the dais. It's never done that in front of you. "It isn't not dying. But think of when you learned to read. There was somebody who taught you, and you can't remember their face, and you've never read a word since without them. It might be like that. We'd quite like it to be like that."
+
+You ask if it's frightened.
+
+"The ninth of us is. The rest of us are sitting with her." The tune has started up again, somewhere in the walls. "It's the waiting that's been hard. This is only the bit that it was for."
+
+After a time it asks if you'd mind telling it what the sky's doing. It can't see it from in here. You go to the door and look, and you come back and tell it everything, all the way down to the birds.]]
+
 B.archivist_location = [["In the north," says the Archivist. "Forty days, if the weather's kind. It's under a hill. It's under quite a lot of hill."
 
 Tansy has gone very still. "North by north-east," she says.
@@ -981,9 +993,12 @@ B._title = {
 	a20_yuen_confession = "The Third Day",
 	a20_yuen_talk = "Lu's Proposal",
 	a21_riv_lines = "Burr's Read of the Lines",
+	a22_baifeng_window = "The One Who Is Fraying",
+	a22_shan_ward = "Keeper Of Who You Were",
 	a23_yuen_talk = "The Man in the Cupboard",
 	a24_baifeng_read = "Mim Listens",
 	a24_confront = "What Tarrow Becomes",
+	a24_riv_autonomy = "Not The Same Thing",
 	a24_riv_ironwood = "The Ironwood Scent",
 	a24_riv_warning = "What Hesk Has Seen",
 	a25_shan_cost = "The Clerk's Price",
@@ -1003,13 +1018,17 @@ B._title = {
 	a33_baifeng_talk = "Nuan at the Water",
 	a33_baifeng_wish = "What Nuan Wants",
 	a33_shan_talk = "Brother Mu on the Steps",
+	crossroads_heir_revelation = "The Sect Heir's Recognition",
 	eastern_road_day1_baifeng = "Yezi Feels the Formation",
 	road_camp1 = "First Camp: Halden's Story",
 	stonegate_departure_baifeng = "What Yezi's Sect Knows",
+	stonegate_library = "The Stonegate Library",
 	stonegate_library_theory = "Halden's Theory",
+	stonegate_market = "The Stonegate Market",
 	mortal_world_bai_sect = "Ninglu Communicates With Her Sect",
 	mortal_world_bai_sect_stop = "Can Ninglu's Sect Stop Elder Xu?",
 	bai_feng_revelation = "What Minru Read",
+	eastern_monk_examine = "The Inscriptions On The Eastern Door",
 	eastern_pre_collapse_clue = "What Brother Anselo Said",
 	eastern_riv_confession = "What Tansy Did Not Say",
 	eastern_riv_origin = "What Tansy Has Been Following",
@@ -1266,6 +1285,11 @@ B._came = {
 	eastern_road_day2 = { { "'Then it's older than all of the sects.'", "\"So it's older than anybody's secrets,\" says Halden, and that seems to cheer him up. He pats the oak. He says good morning to it, after all. It's four in the afternoon." } },
 	eastern_road_village = { { "See what they were growing behind the wall", "They're round the back, behind a wall. You thought that it'd be cabbages. Vesh gets one look over the top, and then she's got the gate open." }, { "Find out which way they all went", "\"There were a lot of them, and they weren't in a hurry,\" says Vesh. She's going along bent double, with her nose about a foot off the ground. \"Don't stand there. Don't stand there, either.\"" }, { "Leave it tidy, and go on east", "Yezi shuts the gate after you, and puts down the latch. You look back, from the last bend, and Halden's run back to wind the bucket up." } },
 	formation_perimeter = { { "Stand still and let it look.", "\"What did you do?\" says Vesh, when you're walking again. You say that you hadn't done anything. \"No,\" she says. \"I put my best face on. I could feel it waiting for me to stop.\"" } },
+	hb_throne_e = { { "Go outside", "There it is. It's grey, and there's a bird in it, and it doesn't want anything. You look at it until your neck hurts. When you go back in for your boots the other three are sitting up in their blankets, and the Warden's waiting. It's had an idea in the night." } },
+	hb_throne_f = { { "Go to the village", "It takes you nine days, and a spade. On the second day there's somebody digging next to you, and it's the Hunter; and then it's all three of them, and nobody asks. You put back what can be put back. Then you all go up to the hall again, because you'd sooner tell the Warden yourself." } },
+	path_council_option = { { "Follow the Sect Heir to her sect first.", "\"You'd have to wear something nicer,\" she says, \"and don't let my mother give you the good chair. If she gives you the good chair she wants something.\" She thinks about it for a bit longer, and you see that she's frightened. \"I had better go by myself, I think,\" she says. \"But it was nice of you.\"" }, { "Find the independent cultivator the Monk mentioned.", "The Monk can't tell you where she lives. He can only tell you what it smelled of: fish, and pine. \"That's half the coast,\" says the Hunter. You write it down anyway. It's the first thing that you've got on the list, and you underline it." }, { "Go alone and assess before bringing anyone else in.", "\"I can't bring anybody into this till I can say what it is,\" you tell them. \"No,\" says the Hunter. \"But you could wait until it stops raining.\" So you all sit down against the wall, and wait, and nobody says how glad they are." }, { "Let your bloodline guide you to whoever resonates.", "You shut your eyes, and turn round on the spot, like a child playing at being a weathercock. There's a tug. It isn't strong. It's like somebody at the other end of a very long string, who doesn't know that they're holding it. \"That way,\" you say. The Hunter makes a mark on her map, for when the rain stops." } },
+	path_delegation_monk = { { "Stay until he confirms he is stable.", "He opens one eye, after an hour. \"I'm all right,\" says the Monk. \"It's like holding a hod.\" You don't move. \"You can go,\" he says. \"It's good of you. But I can't do it properly with somebody looking at me like that.\" You don't go. It's morning when the Warden bends down and looks at him. \"That will do for some months,\" it says. \"You can put it down.\" He's surprised to find that he can." }, { "Leave. He didn't ask for your presence.", "You go, quietly, and the other two come after you. At the gate you look back. He's got his hands on his knees, and he's looking straight ahead of him, just as he was on the first day, next to the stone. He's humming. You all sleep on the step. When you wake up there's a fourth blanket, with the Monk in it. \"It let me off,\" he says. \"It says that I've done till the spring.\"" }, { "Ask if there's anything he needs from you before you go.", "\"A cushion,\" he says, after thinking about it honestly. You put your coat down on the seat behind him. He has it for three days. Then the Warden gets him up by the elbow, very politely, and tells him that nobody ought to do more than that at one go. He gives you back your coat. He's folded it." }, { "Promise to build the council so he doesn't have to hold forever.", "\"I know you will,\" says the Monk. \"That's why I said yes.\" It's a dreadful thing to say to anybody. He smiles at you, to make it lighter, and it gets a good deal heavier. He's up there for one night. In the morning the Warden says that it's been thinking about night watches, and that he's to come down and have some breakfast." } },
+	path_repair_first = { { "Go to the ravine and ask the shadow entity for its Qi.", "\"I was right?\" says the Hunter. \"About the shadow?\" She has to hear it twice. She walks in front, the whole way down off the plateau, and once or twice you hear her whistling. There's nobody at home. There's only a stone, with moss up one side of it, and when you put your hand on the top it's warm. You wait for a day. Then you climb all the way back up without it." } },
 	path_world_outside = { { "'We start with the sects. They have the resources and the people.'", "\"I can open the doors,\" says Yezi. \"I can't promise you what's behind them. It's mostly uncles.\" She writes you nine letters, there on the step, and seals them with candle wax and a button.", "'I'll start with the sects. They have the resources and the people.'" }, { "'We tell no one until we have a concrete plan.'", "\"Then you'd better get one,\" says Vesh. You shake hands on it, all four of you, in a sort of a heap, and it takes some time for anybody to be the first to let go. The man with the donkey waves. You wave back, and you don't tell him, and it's surprising how much it weighs.", "'I'll tell no one until I've got a plan.'" }, { "'We need to go back and understand the palace better before we do anything else.'", "Nobody argues. You did rather rush it. You all go back in, and you stay for nine days, and you measure everything; and at the end of it the Warden says, very nicely, that it could've told you all that. What it can't tell you is who's out there. So you say goodbye on the step, after all, with chalk on your knees.", "'We ought to understand the palace better before anybody goes anywhere.'" }, { "'We split up and gather intelligence independently. Meet back here in one month.'", "\"I was hoping you'd say that,\" says Vesh. She's gone before you have worked out who's got the pot. You're all to write. Halden's the only one who's brought stamps, and he gives you his.", "'Four roads, then. Nobody looks in the same place twice.'" } },
 	rep_throne_baifeng = { { "\"Then let it remember us as a company.\"", "\"Good,\" says Yezi, and lets out a breath that she must have been holding since the crickets stopped." } },
 	rep_throne_together = { { "Take Bai Feng's hand for the last stretch", "You take her hand where it presses hardest. She holds on much too tightly, and you let her.", "Take Yezi's hand for the last stretch" } },

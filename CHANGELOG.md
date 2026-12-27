@@ -22,6 +22,26 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 86: leaving the palace once (place v1046)
+
+### Bugs
+- "The Council Begins" had you leave the palace in the rain and part ways, and one choice covered a month of searching. The next page then sent all four of you out of the palace again. You now wait in the gate for the rain to stop, and the parting happens once (XianBeats50, XianBeats51).
+- If you asked the Monk to take the Throne, the next page had him in the doorway doing up his sandal. Each choice there now tells how the Warden lets him up.
+- Two ends of the "one night on the Throne" scene walked out alone and were then sent out again with the others. Both now say how you come back to the hall.
+- The walk to the ravine to ask the shadow for its Qi was never finished. Now nobody is at home, there's a warm stone, and you climb back up.
+- 11 chapters wrote an old name (Shan, Riv, Bai Feng) into the player's story log or title. A chapter's new title now goes into the log as well (XianStoryX, one line).
+
+### Checked
+- Read four more roads through the first journey, only the chapters not read last time. Not every choice has been read.
+- All 29 story checks pass, one of them new: test/old_names.luau (the three old names are in no title, log title, text, choice or result, in 39,317 chapters).
+- Live on a test save: 20 chapters opened in the running game by a test script, with every new line in the five rewritten chapters checked, no errors. In the running game no chapter's title, log title or text has an old name.
+- The three changed scripts in the place match the repo.
+
+### Watch out
+- No save data changed. Lines already in a player's story log keep the old titles.
+
+---
+
 ## 2026-12-26  v28 part 85: names, the watch and the last holder (place v1045)
 
 ### Polish

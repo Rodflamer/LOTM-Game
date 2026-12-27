@@ -42,7 +42,8 @@ for _, f in files do
 		local was = tostring(s.branchName or s.title)          -- the title a player sees
 		local ti = e and e.title or was; if not (e and e.title) then for _, m in map do ti = word(ti, m[1], m[2]) end end
 		if s.npc then local w = s.npc; for _, m in map do w = word(w, m[1], m[2]) end; if w ~= s.npc then table.insert(npcs, "\t" .. id .. " = " .. q(w)) end end          -- who you spoke with
-		if ti ~= was then table.insert(titles, "\t" .. id .. " = " .. q(ti)) end end end
+		local old = false; for _, k in { "title", "logTitle" } do for _, m in map do if type(s[k]) == "string" and word(s[k], m[1], m[2]) ~= s[k] then old = true end end end          -- part 86: the name the story log keeps
+		if ti ~= was or old then table.insert(titles, "\t" .. id .. " = " .. q(ti)) end end end
 local HEAD = "-- XianBeats%d (part 79): nobody walks with you. Every place has its own people, met there and left there. Made by recast/recast.luau from recast/*.txt: change those, not this\nlocal B = {}\n\n"
 local tail = "B._title = {\n" .. table.concat(titles, ",\n") .. ",\n}\n\nB._npc = {\n" .. table.concat(npcs, ",\n") .. ",\n}\n\nB._came = {\n" .. table.concat(came, ",\n") .. ",\n}\n"
 local parts, cur = {}, { 0 }; local size = 0

@@ -537,6 +537,22 @@ And then it isn't looking any more, and the air's only air. Vesh puts her foot d
 
 "Well," says Halden, after a bit, and has to clear his throat. "I hope that it was all right."]]
 
+B.path_council_option = [[It's raining outside. You'd forgotten about rain. The four of you stand in under the edge of the gate, and look at it.
+
+"Right," says the Hunter. She's got her hood up, and she's looking down the road that you came by, and the two others that you didn't. "Seven people. Six months. Where do you even start?"
+
+"With my family," says the Sect Heir, as if it was a tooth that had to come out. "Four generations of us have been drawing the thing. Somebody at home has got to know more than they've told me. They always do."
+
+"There was a woman that the Monk talked about," you say. "The one who wouldn't join a sect. She said they were all asking the wrong question."
+
+"What's the right one?"
+
+"She wouldn't tell him that, either."
+
+The Hunter laughs. It's the first time that you've heard it, a short bark, and she looks round as though somebody else had done it.
+
+Three roads. Seven people. It's not hard as arithmetic. Behind you, in the white wall, the door's still standing open by about a hand, and you can hear the Warden breathing. Once. You all find that you're waiting for the next one.]]
+
 B.path_world_outside = [[In the end it's the Warden who sends you out.
 
 "The seal has taken a breath," it says. "It will hold that one for some months. If the chair wants sitting in, we will manage it by turns, like a night watch. But nobody ever mended this from inside the room. Go and find the rest of you."
@@ -1660,17 +1676,5 @@ B.archivist_collapse = [[It doesn't want to tell you this one. The light goes do
 You wait.
 
 "We miss them," says the Archivist. "We've checked. We aren't built for it, and there's no other word that fits."]]
-
-B.archivist_fate = [["We stop," it says. "Then we're everywhere. It's hard to put."
-
-"Is that dying?" says Oswin.
-
-"We've had eleven opinions about that, for a very long time." It sits down on the edge of the dais. It's never done that in front of you. "It isn't not dying. But think of when you learned to read. There was somebody who taught you, and you can't remember their face, and you've never read a word since without them. It might be like that. We'd quite like it to be like that."
-
-You ask if it's frightened.
-
-"The ninth of us is. The rest of us are sitting with her." The tune has started up again, somewhere in the walls. "It's the waiting that's been hard. This is only the bit that it was for."
-
-After a time it asks if you'd mind telling it what the sky's doing. It can't see it from in here. You go to the door and look, and you come back and tell it everything, all the way down to the birds.]]
 
 return B
