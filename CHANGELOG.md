@@ -22,6 +22,15 @@ Rules:
 
 ---
 
+## 2026-12-27  Art: 546 finished paintings reviewed (no place change)
+
+**Polish**
+- Looked at every finished painting that isn't in the game yet, against its scene and the Roblox rules. 527 passed. 17 were pulled and get safer scenes (`art/gen_v28e.py`, `SAFER`), one belongs to a chapter that no longer exists, and `bt_alpha` has already been repainted without anything violent.
+- The painter now does the repaints first, then the chapters of the new roads.
+
+**Watch out**
+- Nothing from this batch has been uploaded. The pulled paintings are in `art/out/pulled`.
+
 ## 2026-12-27  v28 part 98: the fourth road of the fork, away in the night (place v1061)
 
 ### Added
