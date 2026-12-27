@@ -22,6 +22,28 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 97: the third road of the fork, living under Ironwood (place v1060)
+
+### Added
+- Road 3 of the Act 21 fork: you let Ironwood in, and you go on living there. The way in is at the inner gate, or in the talks with Corrin Ash. Six chapters together (nine thousand people wiping their feet, the bell that isn't allowed, hot taps, a soldier called Garrow billeted on you, the soft wool being wound off so that everyone slowly forgets how to be kind), and then it splits in four (XianFork5, XianFork6).
+- Four new endings: "Three Hundred and Nine Jumpers", "Very Kind", "The Lodger" and "Six O'Clock". 18 now, past the 15 that were planned.
+- One choice on it is only open if you went first, that night by the stream with the man with the kettle.
+- Five late lines from Acts 20 and 21: telling the pilgrims to run, the two who argue over the wall, the old man's rug, Nin's "There's a step", and the cellar.
+- Each of the four has its own three days in the life afterwards, and Xian remembers each one in your next life (XianMains, XianPast, XianPastT).
+
+### Checked
+- All 31 story checks pass: six ways in, 56 chapters, 12 fork endings that can all be reached, 19 things that come back, and no two roads meet.
+- Live on a test save: roads 2 and 3 were played from the gate to all eight endings. The three days after "Six O'Clock", the door to another story, and the way in from the talks were played too. No errors from the game. A test script ran the same functions that a click runs.
+- 12,203 choice results, none told twice inside a chapter.
+- **Not looked at on screen:** the PC was locked, so there were no real clicks and no screenshots of these two roads. The gate now has eight choices; the list scrolls.
+
+### Watch out
+- No old save data is changed. **The new road adds its own marks to a save (names starting with mf_l, and mf_gate).**
+- The new chapters have no paintings yet, so they show the general picture for their place.
+- Road 4 of this fork (slip away at night) is not written yet.
+
+---
+
 ## 2026-12-27  v28 part 96: the second road of the fork, holding the wall (place v1059)
 
 ### Added

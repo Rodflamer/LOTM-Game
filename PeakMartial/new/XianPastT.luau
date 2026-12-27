@@ -1,6 +1,10 @@
 -- XianPastT (part 76): what Xian says when you come back. Read by XianPast
 local M = {}
 M.MEM = {
+	mf_lj_end = "\"You knitted it into jumpers,\" says Xian. \"Everybody who ever was. And then you gave yours to a girl who had only come to ask the way.\" It's got one sock on. It doesn't seem to have noticed. \"I kept mine,\" it says. \"I hope that was allowed.\"",
+	mf_lo_end = "\"You were very kind,\" says Xian, \"last time. It is on a plate.\" It's looking at your hands. \"You had a pair of scissors. I should like it if, this time, you were a little less careful with things.\"",
+	mf_ll_end = "\"You had a man to stay,\" says Xian. \"He mended your chair. I have looked at a great many wars, and I had not known that they could be stopped with stuffing.\" It thinks. \"I should like a hook,\" says Xian. \"When we get to where there are hooks.\"",
+	mf_ls_end = "\"You rang a bell,\" says Xian, \"and they put you on an island, and you did it with a spoon.\" It puts out one finger, and it taps on whatever's nearest, six times. It's not very even. \"I have been practising,\" it says.",
 	mf_ws_end = "\"You held a wall, last time,\" says Xian. \"It was mostly bath. You held it for forty-four years against people who had brought you a cake. I was a baker. I have never been so happy, and I should be obliged if you did not tell anyone.\"",
 	mf_wl_end = "\"You took nine thousand left boots,\" says Xian, \"and then you gave them back. One at a time. I sat on the barrow. I have thought about it since, and I believe that anybody can do the first part.\"",
 	mf_wn_end = "\"You said that it was only the one town,\" says Xian. It's got its sleeve pulled down, over something that's written there. \"I am not going to say how many. I should just like you to notice, this time, when somebody asks you to come.\"",

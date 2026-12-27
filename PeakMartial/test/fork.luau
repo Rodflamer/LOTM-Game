@@ -8,7 +8,7 @@ local S, X = luau.load(src, { debugName = "peek", environment = genv, injectGlob
 X.STEPS = S
 local bad = 0; local function no(w) bad += 1; print("BAD", w) end
 local ways, tall, n, ends, seen = 0, 0, 0, {}, {}
-local ROADS = { { at = { "a21_crossroads", "a21_parley_purpose" }, first = "mf_gc_1", ends = 4 }, { at = { "a21_crossroads", "a21_parley_dawei" }, first = "mf_wa_1", ends = 4 } }
+local ROADS = { { at = { "a21_crossroads", "a21_parley_purpose" }, first = "mf_gc_1", ends = 4 }, { at = { "a21_crossroads", "a21_parley_dawei" }, first = "mf_wa_1", ends = 4 }, { at = { "a21_crossroads", "a21_parley_dawei" }, first = "mf_la_1", ends = 4 } }
 for _, R in ROADS do
 	for _, at in R.at do local hit = false; for _, c in S[at].choices do if c.leadsTo == R.first then hit = true; if c.lockFlag == nil or not c.flag then no(at .. " does not lock") end end end; if hit then ways += 1 else no(at .. " has no way in to " .. R.first) end end
 	local mine, q, e = { [R.first] = 1 }, { R.first }, 0
@@ -32,9 +32,10 @@ for id in ends do local g = G({ crossroads = true, [id] = true }); local d = S.m
 	if S.ongoing_cultivation.route(G({ crossroads = true, [id] = true })) ~= "mf_days" then no("the old road is open") end end
 if S.ongoing_cultivation.route(G({ crossroads = true })) ~= nil then no("other lives are touched") end
 local late = 0
-for _, l in { { "mf_gc_3", "a21_kettle_bun" }, { "mf_gc_4", "a21_cult_fight" }, { "a24_ironwood_contact", "a21_chose_turn" }, { "a24_ironwood_contact", "a21_chose_shield" }, { "a24_ironwood_contact", "a21_chose_drown" }, { "a31_council", "a21_chose_turn" }, { "a31_council", "a21_chose_shield" }, { "a31_council", "a21_chose_drown" }, { "a31_council", "a21_kettle_ask" }, { "mf_wa_1", "a21_cult_fight" }, { "mf_wa_2", "mn_a20_1_3" }, { "mf_wa_4", "mn_a20_2_1" }, { "mf_wa_4", "mn_a20_2_2" }, { "mf_wd_1", "mn_a20_1_1" } } do
+for _, l in { { "mf_gc_3", "a21_kettle_bun" }, { "mf_gc_4", "a21_cult_fight" }, { "a24_ironwood_contact", "a21_chose_turn" }, { "a24_ironwood_contact", "a21_chose_shield" }, { "a24_ironwood_contact", "a21_chose_drown" }, { "a31_council", "a21_chose_turn" }, { "a31_council", "a21_chose_shield" }, { "a31_council", "a21_chose_drown" }, { "a31_council", "a21_kettle_ask" }, { "mf_wa_1", "a21_cult_fight" }, { "mf_wa_2", "mn_a20_1_3" }, { "mf_wa_4", "mn_a20_2_1" }, { "mf_wa_4", "mn_a20_2_2" }, { "mf_wd_1", "mn_a20_1_1" }, { "mf_la_1", "a21_cult_flee" }, { "mf_la_2", "mn_a20_3_1" }, { "mf_la_3", "mn_a20_2_3" }, { "mf_la_4", "mn_a20_4_1" }, { "mf_la_6", "mn_a20_1_2" } } do
 	local s = S[l[1]]; s.regen(G()); local a = s.logText; s.regen(G(nil, { [l[2]] = true })); local b = s.logText; s.regen(G()); if #b <= #a then no("nothing comes back at " .. l[1] .. " for " .. l[2]) else late += 1 end; if s.logText ~= a then no(l[1] .. " remembers another life") end end
 local c4 = S.mf_gc_6.choices[4]; if X.check(G(), c4.req) or not X.check(G(nil, { a21_kettle_ask = true }), c4.req) then no("the stream choice") end
 local c5 = S.mf_wa_6.choices[4]; if X.check(G(), c5.req) or not X.check(G(nil, { a21_kettle_bun = true }), c5.req) then no("the bun choice") end
+local c6 = S.mf_la_6.choices[5]; if X.check(G(), c6.req) or not X.check(G(nil, { a21_kettle_first = true }), c6.req) then no("the going first choice") end
 print("ways in " .. ways .. ", chapters " .. tall .. ", endings " .. n .. ", things that come back " .. late .. ", bad " .. bad)
 if bad > 0 then require("@lune/process").exit(1) end
