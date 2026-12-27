@@ -22,6 +22,34 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 108: the road that won't have you (place v1086)
+
+### Added
+- **A third road out of Stonegate (Act 4): the road that won't have you.** You go on ahead by yourself, and the road up turns you round. It lets the other three past. You stay at the bend until it will let you by. (XianFork21, XianFork22)
+- 14 chapters after the question, with four endings: Fair, Later; Nobody Here Knows How; An Ordinary Cold; In the Autumn (the dark one).
+- What you are decides what you can do. One chapter is about your element, one about the weapon you picked (you only see your own), and one asks who taught you to breathe.
+- Each ending costs you something: your shape, your turn, your cultivation, or everybody you knew.
+- Saying nothing is one of the choices, and it is remembered.
+- 14 lines that remember what you did before, seven of them about what you said you wanted on the fourth night.
+- Three days of afterwards for each ending, and Xian remembers each one in your next life. (XianPast, XianPastT)
+- A Will choice written for each of the 14 chapters. (XianWillS)
+
+### Polish
+- A story choice can now be shown only to the person it is for. (XianMains)
+
+### Checked
+- All 32 story checks pass. The fork check covers 15 ways in, 195 chapters, 44 endings and 112 things that come back, plus every element, weapon and teacher on this road.
+- Played live on a test save, by script: all four endings by two different routes each, and the three days after. No errors on the server or the client.
+- The choices not taken on those eight routes, and the lines that come back, were checked by the story checks, not live.
+- One chapter looked at on screen, with the locked choices greyed out.
+- No paintings for these chapters yet. A painting of the place stands in.
+
+### Watch out
+- **Save data: new flags starting mf_r_.** Old saves are fine.
+- One more road from this question is still to be written.
+
+---
+
 ## 2026-12-27  v28 part 107: what do you want? (place v1084)
 
 ### Added

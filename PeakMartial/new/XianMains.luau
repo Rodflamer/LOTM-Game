@@ -2,7 +2,7 @@
 -- The words are in XianMain1, XianMain2 and so on (the shape is explained at the top of XianMain1). Installed after XianThreads, so nothing pads them.
 local RS = game:GetService("ReplicatedStorage")
 local M = { ENDS = {} }
-local FILES = { "XianMain1", "XianMain2", "XianMain3", "XianMain4", "XianMain5", "XianMain6", "XianFork1", "XianFork2", "XianFork3", "XianFork4", "XianFork5", "XianFork6", "XianFork7", "XianFork8", "XianFork9", "XianFork10", "XianFork11", "XianFork12", "XianFork13", "XianFork14", "XianFork15", "XianFork16", "XianFork17", "XianFork18", "XianFork19", "XianFork20", "XianMain7", "XianMain8" }
+local FILES = { "XianMain1", "XianMain2", "XianMain3", "XianMain4", "XianMain5", "XianMain6", "XianFork1", "XianFork2", "XianFork3", "XianFork4", "XianFork5", "XianFork6", "XianFork7", "XianFork8", "XianFork9", "XianFork10", "XianFork11", "XianFork12", "XianFork13", "XianFork14", "XianFork15", "XianFork16", "XianFork17", "XianFork18", "XianFork19", "XianFork20", "XianFork21", "XianFork22", "XianMain7", "XianMain8" }
 local parts = {}
 for _, n in ipairs(FILES) do local ok, t = pcall(function() return require(RS:WaitForChild(n, 10)) end); if ok and type(t) == "table" then table.insert(parts, t); for id, e in pairs(t.ends or {}) do M.ENDS[id] = e end else warn("XianMains, " .. n .. ": " .. tostring(t)) end end
 local function put(STEPS, id, title, loc, text, choices, more)
@@ -61,7 +61,7 @@ function M.install(STEPS)
 			local cs = {}
 			for i, c in ipairs(r[5]) do
 				local fx = {}; for k, v in pairs(c[5] or {}) do fx[k] = v end
-				cs[i] = { title = c[1], desc = "", recap = c[2], told = true, rulesDesc = true, leadsTo = c[3], karma = c[4] or 0, fx = next(fx) and fx or nil, flag = r[1] .. "_" .. i, req = not (c[6] and c[6].can) and c[6] or nil, gate = c[6] and c[6].can, gateWhy = c[6] and c[6].can and function() return c[6].why end or nil }
+				cs[i] = { title = c[1], desc = "", recap = c[2], told = true, rulesDesc = true, leadsTo = c[3], karma = c[4] or 0, fx = next(fx) and fx or nil, flag = r[1] .. "_" .. i, req = not (c[6] and c[6].can) and c[6] or nil, gate = c[6] and c[6].can, gateWhy = c[6] and c[6].can and function() return c[6].why end or nil, hidden = c[6] and c[6].can and not c[6].why or nil }
 			end
 			put(STEPS, r[1], r[2], r[3], r[4], cs, { arcTitle = arc(r[1]), apart = P.apart and r[1]:sub(1, #P.apart) == P.apart or nil }); n += 1
 		end
