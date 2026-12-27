@@ -22,6 +22,27 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 92: the loose end, and a longer Act 18 (place v1052)
+
+### Added
+- The fourth main story grown from a small one: "The Ghost Bride" goes on for 12 more chapters after the wedding, following the red thread to its other end, and has a new ending, "The Loose End" (XianMain4). The ending changes with ten different choices and shows up to three of them. New endings of this kind: 4 of the 15 or more that are planned.
+- Act 18: two chapters between the drowned towers and Mire's Rest (the room with six chairs, the night with the string), and two in the hall before the wall opens (the umbrella, what you'd ask it).
+
+### Bugs
+- All three choices after the Ghost Bride's wedding used to drop the red thread and go to an unrelated story. They follow the thread now.
+- "Learn their weakness" at the bottom of the lake used to lead to a valley and a village. It stays in the hall now.
+
+### Checked
+- All 30 story checks pass.
+- Live on a test save: a test script opened all 16 new chapters, the joins lead where they should, 11,941 choice results and none told twice inside a chapter, no errors from the game. The last five chapters were played by clicking up to the ending, and the choices were remembered. The two ending choices were not clicked; both were seen to lead back to the road. The story was not played from its first chapter by hand.
+
+### Watch out
+- No save data changed.
+- The new chapters have no paintings yet, so they show the general picture for their place.
+- The umbrella (flag a18_umbrella) is not picked up again yet; Act 19 should do that.
+
+---
+
 ## 2026-12-26  v28 part 91: a hundred new chapter paintings (place v1051)
 
 ### Added
