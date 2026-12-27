@@ -7,16 +7,21 @@ for _, k in { "math", "string", "table", "pairs", "ipairs", "next", "type", "tos
 local S, X = luau.load(src, { debugName = "peek", environment = genv, injectGlobals = true })()
 X.STEPS = S
 local bad = 0; local function no(w) bad += 1; print("BAD", w) end
-local ways = 0
-for _, at in { "a21_crossroads", "a21_parley_purpose" } do local hit = false; for _, c in S[at].choices do if c.leadsTo == "mf_gc_1" then hit = true; if c.lockFlag == nil or not c.flag then no(at .. " does not lock") end end end; if hit then ways += 1 else no(at .. " has no way in") end end
-local seen, q, ends = { mf_gc_1 = 1 }, { "mf_gc_1" }, {}
-local i = 1; while q[i] do local s = S[q[i]]
-	if s.ending then ends[q[i]] = seen[q[i]] end
-	for _, c in s.choices do local to = c.leadsTo; if not S[to] then no(q[i] .. " > " .. tostring(to)) elseif not to:match("^mf_") then no(q[i] .. " leaves the fork for " .. to) elseif not seen[to] then seen[to] = seen[q[i]] + 1; table.insert(q, to) end
-		if not c.flag or #tostring(c.recap) < 20 then no(q[i] .. " a choice with no result") end end
-	i += 1 end
-local n = 0; for id, d in ends do n += 1; print("ending", id, "after", d - 1, "chapters") end
-if n ~= 4 then no("endings " .. n) end
+local ways, tall, n, ends, seen = 0, 0, 0, {}, {}
+local ROADS = { { at = { "a21_crossroads", "a21_parley_purpose" }, first = "mf_gc_1", ends = 4 }, { at = { "a21_crossroads", "a21_parley_dawei" }, first = "mf_wa_1", ends = 4 } }
+for _, R in ROADS do
+	for _, at in R.at do local hit = false; for _, c in S[at].choices do if c.leadsTo == R.first then hit = true; if c.lockFlag == nil or not c.flag then no(at .. " does not lock") end end end; if hit then ways += 1 else no(at .. " has no way in to " .. R.first) end end
+	local mine, q, e = { [R.first] = 1 }, { R.first }, 0
+	local i = 1; while q[i] do local s = S[q[i]]
+		if s.ending then ends[q[i]] = mine[q[i]]; e += 1; print("ending", q[i], "after", mine[q[i]] - 1, "chapters") end
+		if not s.apart and not s.ending and q[i] ~= "mf_days_go" then no(q[i] .. " is not a road of its own") end
+		for _, c in s.choices do local to = c.leadsTo; if not S[to] then no(q[i] .. " > " .. tostring(to)) elseif not to:match("^mf_") then no(q[i] .. " leaves the fork for " .. to) elseif not mine[to] then mine[to] = mine[q[i]] + 1; table.insert(q, to) end
+			if not c.flag or #tostring(c.recap) < 20 then no(q[i] .. " a choice with no result") end end
+		if seen[q[i]] and not q[i]:match("^mf_days") then no("two roads meet at " .. q[i]) end
+		if not seen[q[i]] then tall += 1 end; seen[q[i]] = true
+		i += 1 end
+	if e ~= R.ends then no(R.first .. " endings " .. e) end; n += e
+end
 for id in S do if id:match("^mf_") and not seen[id] then no("nobody can get to " .. id) end end
 local function G(v, f) return { flags = f or {}, storyFlow = { visited = v or {} }, deeds = {}, karma = 0, path = "none", world = {} } end
 for id in ends do local g = G({ crossroads = true, [id] = true }); local d = S.mf_days; local got = {}
@@ -27,8 +32,9 @@ for id in ends do local g = G({ crossroads = true, [id] = true }); local d = S.m
 	if S.ongoing_cultivation.route(G({ crossroads = true, [id] = true })) ~= "mf_days" then no("the old road is open") end end
 if S.ongoing_cultivation.route(G({ crossroads = true })) ~= nil then no("other lives are touched") end
 local late = 0
-for _, l in { { "mf_gc_3", "a21_kettle_bun" }, { "mf_gc_4", "a21_cult_fight" }, { "a24_ironwood_contact", "a21_chose_turn" }, { "a24_ironwood_contact", "a21_chose_shield" }, { "a24_ironwood_contact", "a21_chose_drown" }, { "a31_council", "a21_chose_turn" }, { "a31_council", "a21_chose_shield" }, { "a31_council", "a21_chose_drown" }, { "a31_council", "a21_kettle_ask" } } do
+for _, l in { { "mf_gc_3", "a21_kettle_bun" }, { "mf_gc_4", "a21_cult_fight" }, { "a24_ironwood_contact", "a21_chose_turn" }, { "a24_ironwood_contact", "a21_chose_shield" }, { "a24_ironwood_contact", "a21_chose_drown" }, { "a31_council", "a21_chose_turn" }, { "a31_council", "a21_chose_shield" }, { "a31_council", "a21_chose_drown" }, { "a31_council", "a21_kettle_ask" }, { "mf_wa_1", "a21_cult_fight" }, { "mf_wa_2", "mn_a20_1_3" }, { "mf_wa_4", "mn_a20_2_1" }, { "mf_wa_4", "mn_a20_2_2" }, { "mf_wd_1", "mn_a20_1_1" } } do
 	local s = S[l[1]]; s.regen(G()); local a = s.logText; s.regen(G(nil, { [l[2]] = true })); local b = s.logText; s.regen(G()); if #b <= #a then no("nothing comes back at " .. l[1] .. " for " .. l[2]) else late += 1 end; if s.logText ~= a then no(l[1] .. " remembers another life") end end
 local c4 = S.mf_gc_6.choices[4]; if X.check(G(), c4.req) or not X.check(G(nil, { a21_kettle_ask = true }), c4.req) then no("the stream choice") end
-print("ways in " .. ways .. ", chapters " .. #q .. ", endings " .. n .. ", things that come back " .. late .. ", bad " .. bad)
+local c5 = S.mf_wa_6.choices[4]; if X.check(G(), c5.req) or not X.check(G(nil, { a21_kettle_bun = true }), c5.req) then no("the bun choice") end
+print("ways in " .. ways .. ", chapters " .. tall .. ", endings " .. n .. ", things that come back " .. late .. ", bad " .. bad)
 if bad > 0 then require("@lune/process").exit(1) end

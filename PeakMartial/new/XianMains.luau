@@ -2,7 +2,7 @@
 -- The words are in XianMain1, XianMain2 and so on (the shape is explained at the top of XianMain1). Installed after XianThreads, so nothing pads them.
 local RS = game:GetService("ReplicatedStorage")
 local M = { ENDS = {} }
-local FILES = { "XianMain1", "XianMain2", "XianMain3", "XianMain4", "XianMain5", "XianMain6", "XianFork1", "XianFork2" }
+local FILES = { "XianMain1", "XianMain2", "XianMain3", "XianMain4", "XianMain5", "XianMain6", "XianFork1", "XianFork2", "XianFork3", "XianFork4" }
 local parts = {}
 for _, n in ipairs(FILES) do local ok, t = pcall(function() return require(RS:WaitForChild(n, 10)) end); if ok and type(t) == "table" then table.insert(parts, t); for id, e in pairs(t.ends or {}) do M.ENDS[id] = e end else warn("XianMains, " .. n .. ": " .. tostring(t)) end end
 local function put(STEPS, id, title, loc, text, choices, more)
@@ -32,7 +32,7 @@ function M.afterwards(STEPS, A)
 	local day, go = STEPS[A.id], STEPS[A.go]
 	if not day then return end
 	local function which(G) local v = G.storyFlow and G.storyFlow.visited or {}; for id in pairs(A.first) do if v[id] then return id end end end
-	local function text(G) local n = tonumber(G.flags.forkDay) or 1; return n <= 1 and A.first[which(G) or ""] or A.days[n - 1] or A.rest end
+	local function text(G) local n = tonumber(G.flags.forkDay) or 1; local w = A.first[which(G) or ""]; if type(w) == "table" then return w[math.max(1, n)] or A.rest end; return n <= 1 and w or A.days[n - 1] or A.rest end
 	day.life = true          -- the same two ways to spend a day, every day
 	day.route = function(G) G.flags.forkDay = (tonumber(G.flags.forkDay) or 0) + 1; return nil end
 	day.regen = function(G) if G.flags.again == A.id then G.flags.again = nil end; day.logText = text(G) end
@@ -75,7 +75,8 @@ function M.install(STEPS)
 			table.insert(s.choices, { title = c[1], desc = "", recap = c[2], told = true, rulesDesc = true, leadsTo = c[3], karma = c[4] or 0, fx = fx, flag = a[1] .. "_" .. c[3], req = c[6], major = true, lockFlag = "a21_left" })
 		end end
 		for _, l in ipairs(P.late or {}) do M.late(STEPS[l[1]], l) end
-		if P.after then M.afterwards(STEPS, P.after) end
+		if P.after then M.hub = P.after; M.afterwards(STEPS, P.after) end
+		for id, t in pairs(P.first or {}) do M.hub.first[id] = t end          -- part 96: another road that ends in the same life afterwards; a list has a text for every day
 	end
 	return n
 end

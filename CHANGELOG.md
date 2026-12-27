@@ -22,6 +22,27 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 96: the second road of the fork, holding the wall (place v1059)
+
+### Added
+- Road 2 of the Act 21 fork: you stay and hold the wall. At the inner gate, or when you leave the parley with Dawei, you can now shut the gate and stay behind it. Six chapters of siege together (the wall made of somebody's bath, nineteen days of food, the goat's hole that turns into a shop, the warm dark under the hill, Madam Oake and the stream, forty thousand on the way), and then it splits in three (XianFork3, XianFork4).
+- Four new endings: "The Longest Siege in the World", "Left Boots", "A Man Shaving" and "Somebody's In". 14 of the 15 or more that are planned.
+- One choice on it is only open if you threw the man with the kettle a bun, the night before.
+- Five late lines: what you did with the goat queue, the old man on the top step and the faithful in Acts 20 and 21 comes back during the siege.
+- Each of the four has its own three days in the life afterwards, and Xian remembers each one in your next life (XianMains, XianPast, XianPastT).
+
+### Checked
+- All 31 story checks pass. The fork check now covers both roads: four ways in, 38 chapters, eight endings that can all be reached, 14 things that come back, and the two roads never meet.
+- Live on a test save: a test script opened all 17 new chapters, the links lead where they should, 12,150 choice results and none told twice inside a chapter, all five late lines showed up when switched on, no errors from the game.
+- **Not done yet: clicking the road through by hand.** The PC was locked during the test, so Studio took no clicks and no screenshots. Road 1 uses the same screens and was clicked through in part 95.
+
+### Watch out
+- No old save data is changed. **The new road adds its own marks to a save (names starting with mf_w).**
+- The new chapters have no paintings yet, so they show the general picture for their place.
+- Roads 3 and 4 of this fork (live under Ironwood, slip away at night) are not written yet.
+
+---
+
 ## 2026-12-27  v28 part 95: the first real fork, the grey coat (place v1057)
 
 ### Added

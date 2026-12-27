@@ -1,6 +1,10 @@
 -- XianPastT (part 76): what Xian says when you come back. Read by XianPast
 local M = {}
 M.MEM = {
+	mf_ws_end = "\"You held a wall, last time,\" says Xian. \"It was mostly bath. You held it for forty-four years against people who had brought you a cake. I was a baker. I have never been so happy, and I should be obliged if you did not tell anyone.\"",
+	mf_wl_end = "\"You took nine thousand left boots,\" says Xian, \"and then you gave them back. One at a time. I sat on the barrow. I have thought about it since, and I believe that anybody can do the first part.\"",
+	mf_wn_end = "\"You said that it was only the one town,\" says Xian. It's got its sleeve pulled down, over something that's written there. \"I am not going to say how many. I should just like you to notice, this time, when somebody asks you to come.\"",
+	mf_wi_end = "\"You sat behind a door,\" says Xian, \"for seventy-two years, and I told you what day it was. I got quite good at hair.\" It looks at yours. \"It is Monday,\" it says. \"In case you had been wondering.\"",
 	mf_gh_end = "\"You wore a grey coat, last time,\" says Xian, \"and you sat in a chair, and felt every stubbed toe in the world. I was in there with you. I still have a bruise that belongs to a man in the salt towns.\"",
 	mf_gr_end = "\"You had a desk,\" says Xian. It's not looking at you. \"It got the sun. There was a book, with a column for how hard. I should like you to know that I have hidden all the pins.\"",
 	mf_ga_end = "\"You carried him out,\" says Xian. \"All that way, in the dark, with nine hundred people asking you nicely to stop. I never told you what I thought of it. I thought a good deal of it.\"",
