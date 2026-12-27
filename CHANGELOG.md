@@ -22,6 +22,27 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 93: second post, and a longer Act 19 (place v1054)
+
+### Added
+- The fifth main story grown from a small one: "The Mountain God's Offering" goes on for 12 more chapters after the peach, to find out why the river stopped writing to the mountain, and has a new ending, "Second Post" (XianMain5). The ending changes with eleven different choices and shows up to three of them. New endings of this kind: 5 of the 15 or more that are planned.
+- Act 19: two chapters in the archive before the Hall of Kept Voices (where Mr Hu lives, the nail with nothing on it), and two on the way up out of it (six hundred steps, something on the stair). The umbrella from Act 18 is picked up again here.
+
+### Bugs
+- The last three choices of The Mountain God's Offering, and running away from the shrine, used to drop the mountain and go to an unrelated story. They stay with it now.
+- Act 19 no longer goes through general side scenes that did not fit an underground archive (a farewell to a village, a wrong turn, a rainstorm, a patrol). They are still in the files, but this road does not lead there.
+
+### Checked
+- All 30 story checks pass.
+- Live on a test save: a test script opened all 16 new chapters, the joins lead where they should, 11,991 choice results and none told twice inside a chapter, no errors from the game. The last four chapters were played by clicking up to the ending, the choices were remembered, and the first of the two ending choices was clicked and led on to another story. The story was not played from its first chapter by hand.
+
+### Watch out
+- No save data changed.
+- The new chapters have no paintings yet, so they show the general picture for their place.
+- Act 19 talks about the umbrella whether or not the player picked it up in Act 18; the text is written to fit both.
+
+---
+
 ## 2026-12-26  v28 part 92: the loose end, and a longer Act 18 (place v1052)
 
 ### Added
