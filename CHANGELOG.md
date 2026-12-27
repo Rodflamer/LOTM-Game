@@ -22,6 +22,26 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 84: the right reply to every choice (place v1044)
+
+### Bugs
+- 72 choices showed the reply that belonged to the choice next to them. "Break something they will need later" got a polite answer about a different plan. Results are attached by flag, and the added choices borrow a neighbour's flag; they now keep their own line (XianStoryX). Old bug, seen since at least part 76.
+- Two hand-written detours had another scene's choices. Sitting at a stranger's fire, you were asked about a farmer's cart. This came in with part 77, when one detour was removed and all the later ones moved up by one. The two are now fixed in place (XianExpand).
+- 19 places in the first journey could name a person before anybody had said who they were. Each now has a word of introduction (recast/j2, j3, j4).
+- On some routes through the Archive, the others were suddenly there and nobody had sent for them. Now you send word and they come over the ridge.
+- "You left Fate for a while, for Fate" is gone (XianWeb).
+
+### Checked
+- All 27 story checks pass, two of them new: test/intro.luau (nobody is named before they're introduced) and test/same_result.luau (no two choices in a chapter tell the same result).
+- **Correction to parts 81, 82 and 83:** those entries said that all 25 checks passed. One of them, came_check, was printing FAIL. The runner only looked at exit codes. It now counts a printed FAIL as a failure (test/runall.sh).
+- Live on a test save: 22 changed chapters opened in the running game by a test script, with no errors. The running game holds 11,712 choice results, and no two in one chapter are the same. They were not played through as a single life.
+- Every changed script in the place matches the repo.
+
+### Watch out
+- The added choices now show their own short line, which is general rather than written for the scene.
+
+---
+
 ## 2026-12-26  v28 part 83: the first journey has its own people (place v1043)
 
 ### Added
@@ -38,7 +58,7 @@ Rules:
 - The chapter history could name the wrong person you spoke with in acts 16 to 33. It now names the local one (XianStoryX).
 
 ### Checked
-- All 25 story checks pass. The two that still used the old names (threads, dead_check) were updated, and dead_check now covers nine of the new people.
+- All 25 story checks pass. The two that still used the old names (threads, dead_check) were updated, and dead_check now covers nine of the new people. **Correction (part 84): came_check was in fact printing FAIL; 24 passed.**
 - Every changed script in the place matches the repo.
 - Live on a test save: 40 chapters from all legs were opened in the running game by a test script. No errors, and none of the old names. They were opened one by one, not played through as a single life.
 
@@ -58,7 +78,7 @@ Rules:
 - The painter's old bloodline prompt no longer asks for a drop of blood.
 
 ### Checked
-- All 25 story checks pass, and every changed script in the place matches the repo.
+- All 25 story checks pass, and every changed script in the place matches the repo. **Correction (part 84): came_check was in fact printing FAIL; 24 passed.**
 - Live on a test save: 26 pages (24 of which lost a picture) were opened in the running game by a test script. Each still shows a picture, with no errors.
 - The game's scripts now use no picture that was not looked at.
 
@@ -86,7 +106,7 @@ Rules:
 - The wolf-only side stories no longer open for other beasts (XianArcs7, XianArcs8).
 
 ### Checked
-- All 25 story checks pass.
+- All 25 story checks pass. **Correction (part 84): came_check was in fact printing FAIL; 24 passed.**
 - Live on a test save: every new page (71) was opened in the running game by a test script, with no errors or warnings. Every script in the place matches the repo.
 - Live with real clicks: the dragon's landing, its first chapter and its list of questions. The save keeps the beast.
 - Simulated only: the chapters from beginning to end, all endings, and the odds.

@@ -41,6 +41,21 @@
 +Ninglu has copied it out twice, and now she's holding it up to the lamp.
 @arrival_scholar
 -It's where Harrow keeps the onions.
-+It's where Ivo keeps the onions.
++It's where the onions are kept.
 @ongoing_world
-=Go and see who's knocking||You've got your pack on before you've finished the dumpling. You get as far as the bottom of the hill, and there's Harrow, sitting on the wall. "I'm not coming," she says. "It's my week for the firewood. I give it three weeks before you know what you're even looking for." She's quite right. She's put a pie in your hood.
+=Go and see who's knocking||You've got your pack on before you've finished the dumpling. You get as far as the bottom of the hill, and there's the Scout, sitting on the wall. "I'm not coming," she says. "It's my week for the firewood. I give it three weeks before you know what you're even looking for." She's quite right. She's put a pie in your hood.
+@ongoing_cultivation
+='Let's go and find||The Scout's boots are already by the door. She says that they just happened to be there.
+@architects_remaining_work
+-"Three what?" says Harrow.
++"Three what?" says the Scout.
+@council_assembly_2
+-It's nearly dark when the Scout ducks in
++It's nearly dark when the Scout, who's on loan from the Hunter, ducks in
+@unknown_cultivator
+='Are you working for the Abyss?'||They look quite put out. "You can't work for it," they say. "It hasn't got any pockets." Behind you, very quietly, somebody takes an arrow off a string.
+@pm_nosect_trail
+="You wouldn't know||They know a ravine. On the way there's a letter from Greymantle, to say that she's got the builders' one, off a ladder, and that makes six. The Scout, who's on loan from the Hunter, has got there first. She's up a tree, with half a pie. She has been talking to another tree. "They'll see you," she tells you. "Just you."
+@the_world_rebuilt
+-The Scout says "Where did I leave my,"
++The Scout, the one the Hunter sent you, says "Where did I leave my,"

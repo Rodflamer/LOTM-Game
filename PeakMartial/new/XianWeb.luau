@@ -102,7 +102,7 @@ function W.install(STEPS, arcs)
 				desc = "A crossing into another story. " .. hook .. "When it ends, you come back here.",
 				leadsTo = b.start, web = { arc = b.id, back = at, tone = v[2] }, hidden = true,
 				gate = function(G) return W.can(G, tgt) end,
-				recap = "You left " .. a.title .. " for a while, for " .. b.title .. ".",
+				recap = a.title == b.title and "You turned off, by a road you hadn't noticed before." or "You left " .. a.title .. " for a while, for " .. b.title .. ".",
 			})
 			made += 1
 		end

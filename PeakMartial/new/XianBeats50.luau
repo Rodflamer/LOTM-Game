@@ -773,7 +773,7 @@ B.architects_remaining_work = [["There were three," says the Warden.
 
 You've all got your spoons halfway. It does this. It waits until everyone's sitting down.
 
-"Three what?" says Harrow.
+"Three what?" says the Scout.
 
 "Archives. I thought that I had said. You have been to the one with the machine. They put how it works in that one." It moves the salt over. "There's a second. It's got nothing in it that's any use at all. It is who they were. What they had for breakfast, and who wasn't speaking to whom." It moves the pepper, and puts it a good way off. "It's south. It is where the sea used to stop."
 
@@ -791,7 +791,7 @@ B.arrival_scholar = [[He's talking before you've sat down.
 
 "There's a room on the north side with no windows, isn't there? About so big. It's got a hum in it. Don't tell me. No, do."
 
-You say that there is. It's where Ivo keeps the onions.
+You say that there is. It's where the onions are kept.
 
 "I knew it," says Scholar Yuen, and he sits down on a rock all of a sudden, and puts the back of his wrist against his eyes. There's a smear of ink there now to go with the others. "I've been on that hill for two years. I've done it all from outside. You can hear it, if you've got the right sort of bowls. I had it down as nine threads in the spring. And I counted, and there were only eight, and I thought, well, that's my whole life wrong. And then it was nine."
 
@@ -851,7 +851,7 @@ It's the seventh who won't be found. Greymantle's got four pages on them. They w
 
 It'd be easier if you had longer. The sects have noticed. They've held a meeting about it, all of them, in the same room, and nobody was stabbed. They don't know what's wrong with the east, but they've bought a lot of maps, and the Copyist thinks that it'll take them three weeks.
 
-It's nearly dark when the Scout ducks in under the blanket that you use for a door. She hasn't been seen for a fortnight. She's got a new scar on her chin, and she looks quite cheerful.
+It's nearly dark when the Scout, who's on loan from the Hunter, ducks in under the blanket that you use for a door. She hasn't been seen for a fortnight. She's got a new scar on her chin, and she looks quite cheerful.
 
 "I found your seventh," she says. "They're not hard to talk to. They're hard to start talking to. They'll meet you in the ravine. Just you." She helps herself to a bean. "They said that they'd know if it wasn't."]]
 
@@ -1509,7 +1509,7 @@ You look round at the seven circles, and the six faces.
 
 B.the_world_rebuilt = [[There's a noise in the palace, and it takes you all day to work out what it is. It isn't echoing.
 
-It used to. You'd drop a spoon and hear about it for a minute afterwards. Now it's like a house with the carpets down. There's somebody in all the corners. The Scout says "Where did I leave my," and stops, and goes straight to it, and then she stands there holding a boot, looking at the wall.
+It used to. You'd drop a spoon and hear about it for a minute afterwards. Now it's like a house with the carpets down. There's somebody in all the corners. The Scout, the one the Hunter sent you, says "Where did I leave my," and stops, and goes straight to it, and then she stands there holding a boot, looking at the wall.
 
 "That is them," says the Warden. "They remember where things go. They remember everything. You could ask how to cure a fever, or where the fourth moon went. I asked for a pudding. It has eleven different ways of being made, and they had a vote."
 
@@ -1561,7 +1561,7 @@ The beasts are moving again. They aren't running this time. They're walking, a b
 
 "This was always there," says the Warden. "I have looked at that valley for three thousand years. I have never seen it. I believe that you have cleaned the window."
 
-Ninglu has a map out, naturally. She puts a cup on each of the villages, and one on the camp. She looks at the four cups. Then she moves them all aside, and there's the eastern valley, right in the middle, with nothing written on it. It's the only blank bit on the whole map. It's got a ring on it, now, from the tea.]]
+Ninglu, the Copyist, has a map out, naturally. She puts a cup on each of the villages, and one on the camp. She looks at the four cups. Then she moves them all aside, and there's the eastern valley, right in the middle, with nothing written on it. It's the only blank bit on the whole map. It's got a ring on it, now, from the tea.]]
 
 B.archive_case_of_mistaken = [["We think there's been a mistake," you say.
 
@@ -1587,7 +1587,7 @@ It's two years, near enough, if nobody does anything. After that the machine in 
 
 "I asked them," says Tansy. "They said they were, a bit. They said that wasn't why."
 
-Ren Shu's got their teacher's book open, at a page with nothing on it. The mint seller has made tea for twelve. Ninglu has come with her rulers, and she's got a list with two columns. She's drawn the line down the middle very straight, and that's as far as she has got.
+Ren Shu's got their teacher's book open, at a page with nothing on it. The mint seller has made tea for twelve. Ninglu, the Copyist, has come with her rulers, and she's got a list with two columns. She's drawn the line down the middle very straight, and that's as far as she has got.
 
 In the doorway the Archivist's pretending to dust. There isn't any dust. It wants to know so badly that the whole step is lit up, and every one of you has got a shadow.]]
 
@@ -1611,13 +1611,13 @@ You learn how a thread is held without gripping it. You learn why your left side
 
 "You're right," it says. "We've had that wrong the whole time." You've never seen anyone so happy.]]
 
-B.archive_preparation = [[It has made you a map. It's made eight, so that nobody needs to share. Oswin and Tansy and Minru are stopping here, to see to the door. They've done the colouring in.
+B.archive_preparation = [[It has made you a map. It's made eight, so that nobody needs to share. Everybody's here. You'd sent word down the thread, and they've come over the ridge in ones and twos, and there are wet coats all along the shelves. Ninglu's packed her rulers. Bracken's come, who does roofs, and who says that a cave's only a roof from underneath. Oswin and Tansy and Minru are stopping behind, to see to the door. They've done the colouring in.
 
 "Three levels," says the Archivist. "The first one's just a cave. The second is ours, and it's been damaged. The machine's at the bottom. You go in together, you stop it, and you don't let go of one another. I'll do my part from here." It doesn't say what that is. "It will take six hours. You'll want to eat something first."
 
 There's a small cross on level two, in red. Under it, it has written AVOID, and under that, PLEASE.
 
-"What do I do with this?" says Ketta. That's her road, up there, and she's said that she'll walk you in. She's holding up a ball of wool.
+"What do I do with this?" says Ketta. She's the carter, the one with the handcart. That's her road, up there, and she's said that she'll walk you in. She's holding up a ball of wool.
 
 "It's string," says the Archivist. "It's for finding your way back. We read about it." It looks from one of you to the next. "Is it the wrong kind?"
 
@@ -1672,15 +1672,5 @@ You ask if it's frightened.
 "The ninth of us is. The rest of us are sitting with her." The tune has started up again, somewhere in the walls. "It's the waiting that's been hard. This is only the bit that it was for."
 
 After a time it asks if you'd mind telling it what the sky's doing. It can't see it from in here. You go to the door and look, and you come back and tell it everything, all the way down to the birds.]]
-
-B.archivist_location = [["In the north," says the Archivist. "Forty days, if the weather's kind. It's under a hill. It's under quite a lot of hill."
-
-Tansy has gone very still. "North by north-east," she says.
-
-"Yes."
-
-"I've been waking up facing that way. Since the spring. I thought it was the pillow."
-
-"It wasn't the pillow," says the Archivist, gently. It draws the way for you on the air: a road, and a river, and a place where the trees have been left blank. "It'll feel wrong before you get there. The Qi will be pulling three ways. The animals can't help it, so please be kind to them." It gets as far as the hill, and stops. "We know every step of it, all the way down. We could tell you how many. But we can't come. We're the building."]]
 
 return B

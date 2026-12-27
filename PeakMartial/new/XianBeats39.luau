@@ -171,7 +171,6 @@ B._came = {
 		{ "Warn the palace", "\"What with?\" says the Warden, when you tell it to look to its defences. You can hear it looking round. \"There's a broom,\" it says. So you go out to meet them instead." },
 		{ "Let the Hunter track them", "She's off again before the bowl's dry. You get a week of the seal, and quiet. Then there's an arrow in the gatepost, with a bit of grass tied on it, and you know what that means by now: come and look, and don't bring anybody loud." },
 		{ "announce yourselves", "You put it out along the Qi, like putting a lamp in a window. We're here, it says. We're in. A long way to the east somebody stops, on top of a hill, and turns right round. After that you don't have to look for them. They come straight on." },
-		{ "Study the hunters", "You watch how the Hunter stands. She's got her weight on the back foot, and she's put herself between you and the door, and you don't think that she knows. She isn't afraid of whoever's coming. She's afraid that you'll be nice to them." },
 	},
 	unknown_cultivator = {
 		{ "Tell them everything", "It takes till the stars come out. They listen with their chin on the staff. They don't look surprised at any of it, or sorry, until you get to the chair. \"So it was real,\" they say. \"I used to wonder if they'd only been ill.\"" },

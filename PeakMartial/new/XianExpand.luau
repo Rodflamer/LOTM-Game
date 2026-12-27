@@ -392,6 +392,8 @@ end
 -- if it has any) turns off into a detour scene that rejoins further on. Some detours are two scenes long, and
 -- where the next chapter carries no flags or rewards a detour may cut straight past it. Flags on a turned choice
 -- are kept (a flag is set by the choice, wherever it leads).
+-- part 84: a detour told by hand keeps its own scene. In turn alone, every scene after a removed one moves up by one and gets a stranger's choices
+E.PIN = { ongoing_world_way = 1, council_assembly_2_way = 2 }
 E.DETOUR = {
 	{ "The Long Way Round", "The direct road is watched, or flooded, or simply wrong in a way you can feel in your teeth. You take the long way. It winds through country nobody bothers to name, and every turn of it is a small decision of its own.", { "Help the farmer whose cart is stuck", "It costs you an hour and a clean robe." }, { "Read the land as you go", "You learn more from the long way than the short one ever taught." }, { "Take the toll road and skip the toll", "The keeper is asleep. You don't wake him." } },
 	{ "A Stranger at the Fire", "Someone has made camp where you meant to rest. They are travel-worn, armed, and pretend not to be watching you. There is room at the fire for two, if you want it.", { "Share your food and sit", "They tell you which roads are safe this season." }, { "Sit apart and listen", "They talk in their sleep. Useful things." }, { "Take their place by the fire", "They leave without a word. They leave their pack too." } },
@@ -503,7 +505,7 @@ function E.branch(STEPS)
 					if not turn then for i = #s.choices, 1, -1 do local c = s.choices[i]; if c.leadsTo == N and not c.setPath and not c.major then turn = c break end end end
 					if turn then
 						local did = id .. "_way"
-						local sc = E.DETOUR[made % #E.DETOUR + 1]          -- part 55: in turn, not by chance; two neighbours had the same two detours
+						local sc = E.DETOUR[E.PIN[did] or made % #E.DETOUR + 1]          -- part 55: in turn, not by chance; two neighbours had the same two detours
 						local toTitle = NS.branchName or NS.title or N
 						if h % 4 == 0 then          -- a two-scene detour
 							local d2 = id .. "_way2"

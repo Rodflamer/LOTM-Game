@@ -280,8 +280,7 @@ B._came = {
 	formation_perimeter = same(
 		{ "Stand still and let it look", "\"What did you do?\" says Riv, when you're walking again. You say that you hadn't done anything. \"No,\" she says. \"I put my best face on. I could feel it waiting for me to stop.\"" },
 		{ "Open your Qi fully", "You just let go of it, all of it, the good and the dreadful, like tipping a drawer out on a bed. It's surprisingly restful. It goes through the lot. You've an idea that it liked the bit with the plant.", "Turn out your pockets, and show it all of it" },
-		{ "Maintain your ordinary", "You think about your feet, since they hurt. You think that you could do with something to eat. You get the strangest feeling that you'd made somebody smile.", "Just go on being tired and hungry" },
-		{ "Let it count your stars", "You let the lamps along your arm come up, one after another. It goes along them. It stops at the fourth, and goes back, and does that one again." }),
+		{ "Maintain your ordinary", "You think about your feet, since they hurt. You think that you could do with something to eat. You get the strangest feeling that you'd made somebody smile.", "Just go on being tired and hungry" }),
 	ongoing_world = same(
 		{ "Go to the east", "You've got your pack on before you've finished the dumpling. You get as far as the bottom of the hill, and there's Riv, sitting on hers. \"I give it three weeks before we know what we're even looking for,\" she says. She's quite right.", "Go and see who's knocking" },
 		{ "Send word to the seven", "You write six letters. You're not sure where to send the one for the Returned, so you give it to a crow. They all write back. They've all heard it.", "Write to the others first" },

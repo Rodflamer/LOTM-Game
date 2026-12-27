@@ -439,20 +439,6 @@ He puts down his brush. He looks round for somewhere that you could sit, and the
 
 "I'd begun to think that nobody was coming," says the old man. "I've had to do all of the sweeping."]]
 
-B.council_assembly_way = [[It's four days to the palace if you go straight there, and you don't, because the bridge is out.
-
-So it's the long way. It goes up through some fields that people have given up on, and through a wood, and into a village with one well. They've all got opinions about the well. They tell you them.
-
-It's a road that keeps changing its mind. You go left round a hill, and then, a bit later on, you go left round it again.
-
-You get there on the seventh day. You don't go in. You kneel down on the plateau and put your ear on the ground, next to the white wall.
-
-It's there. It's slower than it was. There's a breath, and then there's a gap, and you find that you've been counting on your fingers, and that you've run out.
-
-"Fifty-one," says the Warden, through the wall. "I thought you would want it to be exact."
-
-You write it on your hand. And then you've got to go all the way back; and here's the village again, and a farmer with his cart in the ditch, and a small girl sitting on the well, who tells you that it's twelve feet deep, and that nobody ever asks her.]]
-
 B.council_assembly_2_way = [["Me?" says Ren Shu.
 
 They go off up the road with their blanket roll. They look back twice. You go along behind, as far as the last hill, because you'd said that you wouldn't and then you couldn't stand it.
@@ -515,10 +501,6 @@ B._came = {
 		{ "Go back to the palace and check the seal", "\"You counted it on Tuesday,\" says the Sect Heir. You say that you'd like to count it again. Nobody argues. Greymantle ties up some cheese for you in a page that she says was wrong anyway." }),
 	council_assembly_2 = same(
 		{ "Send someone else first", "\"They're from down there as well,\" you say. \"You might have something to talk about.\" The Hunter looks at you. She doesn't say that it's a bad idea. She says that she'll keep some beans warm." }),
-	council_assembly_way = same(
-		{ "Help the farmer whose cart is stuck", "You get in behind it. It comes out all at once, and you don't. \"You've got a bit on you,\" says the farmer. He gives you a lift as far as the turning, sitting on some straw." },
-		{ "Read the land as you go", "You walk back with your head down, looking at it. The streams have all moved over, by about a foot, and it's the same way every time. Everything's leaning a little bit to the north. You hadn't noticed from the road." },
-		{ "Take the toll road and skip the toll", "The man's asleep on the bar with his hat over his face. You go under. You get about a hundred yards, and then you go back and put a copper in the hat." }),
 	council_assembly_2_way = same(
 		{ "Share your food and sit", "You've got an onion. It makes all the difference to the beans. They scrape out the pot and give you the burnt bit, which is the best bit, and in the morning they've gone." },
 		{ "Sit apart and listen", "They talk in their sleep. It's nearly all about a dog. You put another stick on for them before you go down." },
@@ -623,7 +605,6 @@ B._came = {
 		{ "'You could have done that a week ago", "He stops with his sandal half on. Nobody says a thing. \"Yes,\" says the old man. \"I could. I was waiting to see who'd come.\" He looks along the mats, at all of them, one at a time. \"Thank you,\" he says. He takes the bucket out of your hand. He's still carrying water a week later when you go; and he tells you about a town in the north where they could do with somebody rude." },
 		{ "'What is it worth to you", "\"Ah,\" he says. He goes through his pockets. He gives you eleven stones and a brass seal with a crane on it, and he does it without any fuss, like someone paying for a cabbage. \"It was the crane that I couldn't get rid of,\" he says. \"You'll find it's heavy.\" You're out on the east road with it before you see what he means. Everybody who catches sight of it bows." }),
 	beast_spring = same(
-		{ "Let them see a few of your stars", "You turn up your sleeve, and you let the lights come on, all along your arm, just for one breath. The finches go \"Oh.\" The stag looks at it, and he looks at the sky, to see if there are any missing. Then he shifts along. You leave when the moon does." },
 		{ "Drink, and lower your head", "You put your head down and have a drink. It's the hardest thing, not looking to see where the tiger is. You can hear it breathing. When you've finished it leans over, and it wipes your chin for you with its tongue, and that's you done. They let you go off down the stream in the morning." },
 		{ "Wait until the weakest has drunk", "You sit down and wait. The deer goes, and the finches. There's a hare with three legs, and it takes its time. Nobody hurries it. You're the last. When you get up the stag is right beside you, and he gives you a push in the back with his nose, down through the ferns, as if there was something there that you ought to see." },
 		{ "Sit among them until morning", "There's a gap between the wolf and the deer, so you sit in that. They're both warm. About midnight somebody puts their head on your knee, and you don't look to see who. You think: it's only till the morning. You think that they must all be thinking it. You go off down the stream when it gets light, and you don't look at any of their faces." },
