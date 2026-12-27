@@ -22,6 +22,26 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 90: every chair taken, and a longer Act 17 (place v1050)
+
+### Added
+- The third main story grown from a small one: "A Dead Man's Name" now has 12 more chapters after his enemies arrive, and a new ending, "Every Chair Taken" (XianMain3). The ending changes with what you said in the chair and with three other choices. New endings of this kind: 3 of the 15 or more that are planned.
+- Act 17: three chapters between the ridge and Heshan Gate (the burnt village, the two sentries under one tree, the queue at the gate), and one on the way out to the salt, where you meet Bo and the mules.
+- Abel Rudd's grandson Jory, who was only talked about in Act 16, is met in Act 17.
+
+### Bugs
+- "Take the offering coins" at the shrine in Act 17 used to skip the start of Act 18. It goes on with the road now.
+
+### Checked
+- All 30 story checks pass.
+- Live on a test save: a test script opened all 17 new chapters, the joins lead where they should, 11,891 choice results and none told twice inside a chapter, no errors. The last three chapters and the ending were played by clicking; the choices were remembered and the ending went back to the road. The story was not played from its first chapter by hand.
+
+### Watch out
+- No save data changed.
+- The new chapters have no paintings yet.
+
+---
+
 ## 2026-12-26  v28 part 89: the pig who walked up, and longer roads (place v1049)
 
 ### Added
