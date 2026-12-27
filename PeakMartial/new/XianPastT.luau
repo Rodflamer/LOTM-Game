@@ -1,6 +1,10 @@
 -- XianPastT (part 76): what Xian says when you come back. Read by XianPast
 local M = {}
 M.MEM = {
+	mf_gh_end = "\"You wore a grey coat, last time,\" says Xian, \"and you sat in a chair, and felt every stubbed toe in the world. I was in there with you. I still have a bruise that belongs to a man in the salt towns.\"",
+	mf_gr_end = "\"You had a desk,\" says Xian. It's not looking at you. \"It got the sun. There was a book, with a column for how hard. I should like you to know that I have hidden all the pins.\"",
+	mf_ga_end = "\"You carried him out,\" says Xian. \"All that way, in the dark, with nine hundred people asking you nicely to stop. I never told you what I thought of it. I thought a good deal of it.\"",
+	mf_gs_end = "\"You sat down in a road,\" says Xian. \"It was raining. Nine thousand people sat down after you. I have seen empires end, and that is the only one that I ever saw do it so as to have a rest.\"",
 	a33_end_tend = "\"You kept the door,\" says Xian. \"I went by it, some evenings, after you had stopped being the one inside. Somebody has kept it since. They still put twigs in the jug.\"",
 	a33_end_ascend = "\"You went up,\" says Xian. \"It was very well done. There was a lamp in that window every night, until there was nobody left who knew what it was for.\"",
 	a33_end_layd = "\"You put it all down, and you let me go,\" says Xian. \"I had a shadow. I had knees. I had eleven years of plums. I came back to this because somebody ought to be here when you came in.\"",

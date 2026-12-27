@@ -386,7 +386,7 @@ function T.step(G, fromId, id, STEPS)
 	local a, b = STEPS[fromId or ""], STEPS[id]
 	if type(f.thLife) ~= "table" then f.thLife = lifeNow(G) end
 	f.thHad = type(f.thHad) == "table" and f.thHad or {}; for _, x in ipairs(T.has(G)) do f.thHad[x[1]] = f.thHad[x[1]] or f.thN end          -- a thing has to have been yours for a while before you've "still" got it
-	if a and a.night then return nil end
+	if a and a.night or b and b.apart then return nil end          -- part 95: nobody from the long road walks on a road of its own
 	if type(f.lastIds) == "string" and table.find(string.split(f.lastIds, "|"), id) then return nil end          -- a chapter you're only coming back to isn't read out again, and nor would this be
 	if not a or not b or a == b or not plainStep(b) or f.again == id or f.arcReturn or tostring(id):match("^wl_") or f.thN - (tonumber(f.thAt) or -99) < 4 then return nil end
 	if G.path == "beast" and not f.btShape then return nil end          -- four legs, and no pockets

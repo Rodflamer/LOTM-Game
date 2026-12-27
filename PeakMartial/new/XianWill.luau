@@ -308,6 +308,7 @@ local function forceable(G, c, step)
 end
 W.TRAIN = require(RS:WaitForChild("XianWillT", 10))          -- part 54
 function W.trainAt(G, step)
+	if step.apart then return nil end          -- part 95: nowhere near a tiger
 	local f = F(G); local N = tonumber(f.lifeN) or 0
 	if N < 4 or N - (tonumber(f.wlTrainAt) or -99) < W.TRAIN.EVERY or N - (tonumber(f.wlSideAt) or -99) < W.TRAIN.EVERY then return nil end
 	if tostring(step.location) == "first_archive" then return nil end          -- part 72: there isn't a book in it to read

@@ -383,7 +383,7 @@ local function go(S, id, why)
 		end end
 	do local cok, cid = pcall(function() return not rooted and require(RS.XianCross).due(G, id) end); if cok and cid and S.STEPS[cid] then G.flags.arcReturn = id; id = cid end end          -- v19: a crossroads takes over the chapter it guards, once
 	local calm = asked == "__return" and tostring(fromId):match("^wl_") ~= nil or asked ~= "__return" and X.midAct(id)
-	do local a, b = S.STEPS[fromId], S.STEPS[id]; if (a and (a.opening or a.way)) or (b and b.opening) then calm = true end end          -- part 57: nothing cuts into the fall, the landing, or the end of a journey
+	do local a, b = S.STEPS[fromId], S.STEPS[id]; if (a and (a.opening or a.way or a.apart)) or (b and (b.opening or b.apart)) then calm = true end end          -- part 57: nothing cuts into the fall, the landing, or the end of a journey
 	if asked ~= "__return" and not G.flags.arcReturn then local tok, tid = pcall(function() local Th = require(RS.XianThreads); return Th.seam(fromId, id) and Th.due(G, id, S.STEPS, fromId, false) end); if not tok then warn("XianThreads.seam: " .. tostring(tid)) elseif tid and S.STEPS[tid] then id = tid; calm = true; G.flags.cutN = -1 end end          -- part 75: where the story leaves room for a night, the night comes first and nothing else cuts in
 	calm = calm or rooted
 	local beforeCut = id
@@ -983,7 +983,7 @@ local function render0(S)
 					if to and to ~= "__return" and not c.ret and not c.side and not c.web then to = X.forward(G, S.STEPS, step, to) end          -- part 54
 					if c.sagaExit then local N = tonumber(G.flags.lifeN) or 0; if N - (tonumber(G.flags.sagaAt) or 0) < 30 then to = "__return" else G.flags.sagaAt = N end end          -- part 54: not every small story turns into a long one straight away
 					local joined = c.told and to and S.STEPS[to] and S.STEPS[to].novel and true or false          -- part 74: a written result runs straight on into its chapter; no saga begins in between, and none before the first act is over
-					if to and to ~= "__return" and not step.way and not step.opening and not (S.STEPS[to] and S.STEPS[to].way) and not step.arcTitle and not c.ret and not c.major and not step.crossroads and not joined and G.storyFlow.visited and G.storyFlow.visited.crossroads then local arc = X.nextArc(G, to); if arc then to = arc end end
+					if to and to ~= "__return" and not step.way and not step.opening and not (S.STEPS[to] and S.STEPS[to].way) and not step.arcTitle and not step.apart and not c.ret and not c.major and not step.crossroads and not joined and G.storyFlow.visited and G.storyFlow.visited.crossroads then local arc = X.nextArc(G, to); if arc then to = arc end end
 					do local sk = {}          -- v28 part 26: what you walked past here may follow you
 						for _, i in ipairs(X.instants(G, step)) do if not prog.inst[i.id or i.title] and not i.mindQuiz and not i.echo and not i.fu and not i.scene then table.insert(sk, i) end end
 						if #sk > 0 and not joined and (G.flags.cutN or 9) >= X.CUT and not X.here(step, S.STEPS[to]) then local dok, det = pcall(function() return require(RS.XianScene).skipDetour(G, step, sk, to) end); if dok and det and S.STEPS[det] then to = det; G.flags.cutN = 0 end end

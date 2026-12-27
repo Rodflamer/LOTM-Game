@@ -22,6 +22,29 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 95: the first real fork, the grey coat (place v1057)
+
+### Added
+- The first real fork. At the inner gate in Act 21 you can ask Ironwood for a grey coat, or offer to come and hold the lamp when you parley. That is a road of its own: six chapters together, and then it splits into three, with four endings: "By Way of One", "The Thin End", "The Good Pan" and "Nine Thousand Pairs of Boots" (XianFork1, XianFork2). It never comes back to the long road in that life. Road 1 of the 4 planned for this siege; 10 new endings of the 15 or more that are planned.
+- One choice on it is only open if you asked Corrin Ash a certain question the night before, at the stream.
+- A life after each ending: the first day depends on the ending, and after that somebody comes to the door with another saga.
+- Late consequences: nine lines that only appear if you did a certain thing earlier. What you did at the gate in Act 21 comes round again in Act 24 and in Act 31.
+- Xian remembers each of the four endings in your next life (XianPast, XianPastT).
+
+### Bugs
+- On the new road the game could still offer a Will training place that did not fit (a tiger, in a village of cabbages) or cut in with an unrelated story. Neither happens there now (XianWill, XianStoryX).
+
+### Checked
+- All 31 story checks pass. One is new (test/fork.luau): the ways in, every ending can be reached, nothing leads back to the old road.
+- Live on two test saves: a test script opened every new chapter, 12,101 choice results and none told twice inside a chapter, no errors from the game. Clicked by hand: the way in from the gate, then one whole road from "The Grey Coat" to "Nine Thousand Pairs of Boots", two days of the life after it, and the door, which led to another saga. The last chapters of "By Way of One" were clicked too. "The Thin End" and "The Good Pan" were opened by the script, not clicked through. Three of the nine late lines were switched on live and showed up.
+
+### Watch out
+- No old save data is changed. **The new road adds its own marks to a save (names starting with mf_, and forkDay).**
+- The new chapters have no paintings yet, so they show the general picture for their place.
+- Roads 2 to 4 of this fork (hold the wall, live under Ironwood, slip away at night) are not written yet.
+
+---
+
 ## 2026-12-26  v28 part 94: long in the evening, and a longer Act 20 (place v1055)
 
 ### Added

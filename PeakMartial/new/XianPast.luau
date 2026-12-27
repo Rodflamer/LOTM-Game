@@ -20,8 +20,8 @@ end
 function M.last(G) local l = type(F(G).lives) == "table" and F(G).lives.log; return type(l) == "table" and l[#l] or nil end
 
 -- ═════════════════════════════════════ how a life is remembered
-M.PRIO = { "a33_end_wreck", "a33_end_tend", "a33_end_ascend", "a33_end_layd", "a33_end_seek", "rb_wreck" }
-M.WEIGHT = { a33_end_tend = 3, a33_end_layd = 1, a33_end_ascend = -1, dm_end_sovereign = -3, dm_end_idol = -1, dm_end_lanterns = 2, wv_end_spider = -2, wv_end_mended = 2, bt_end_truce = 2, dr_end_river = 2, dr_end_price = -2, ph_end_kiln = 2, ph_end_brown = 2, tg_end_open = 2, tg_end_banner = -3, fo_end_one = 2, fo_end_nine = -2, bt_end_feral = -1, hm_end_people = 2, hm_end_master = -1, ar_end_city = 1, wl_crown_end = 1, wl_famine_end = 2 }
+M.PRIO = { "a33_end_wreck", "a33_end_tend", "a33_end_ascend", "a33_end_layd", "a33_end_seek", "rb_wreck", "mf_gh_end", "mf_gr_end", "mf_ga_end", "mf_gs_end" }
+M.WEIGHT = { mf_gh_end = 3, mf_gr_end = -4, mf_ga_end = 2, mf_gs_end = 2, a33_end_tend = 3, a33_end_layd = 1, a33_end_ascend = -1, dm_end_sovereign = -3, dm_end_idol = -1, dm_end_lanterns = 2, wv_end_spider = -2, wv_end_mended = 2, bt_end_truce = 2, dr_end_river = 2, dr_end_price = -2, ph_end_kiln = 2, ph_end_brown = 2, tg_end_open = 2, tg_end_banner = -3, fo_end_one = 2, fo_end_nine = -2, bt_end_feral = -1, hm_end_people = 2, hm_end_master = -1, ar_end_city = 1, wl_crown_end = 1, wl_famine_end = 2 }
 function M.ending(G)
 	local v = G.storyFlow and G.storyFlow.visited or {}
 	for _, id in ipairs(M.PRIO) do if v[id] then return id end end
