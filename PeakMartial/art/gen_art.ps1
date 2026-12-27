@@ -10,11 +10,12 @@ $hard = (Get-Content .\style_hard.txt -Raw).Trim()
 $share = 'C:\Users\tyren\OneDrive\Documents\RobloxAssets\PeakMartialArt\New'
 function Copy-Share($f) { $to = Join-Path $share ($f -replace '^out[\\/]', ''); New-Item -ItemType Directory -Force (Split-Path $to) | Out-Null; Copy-Item $f $to -Force }
 New-Item -ItemType Directory -Force out\chapters, out\hard, out\home, out\modern, out\drop, out\market | Out-Null
-foreach ($set in @(@('jobs_v28e.json', $regular), @('jobs_hard.json', $hard), @('jobs_v57.json', ''))) {
+foreach ($set in @(@('jobs_v57.json', '', 'modern|drop'), @('jobs_hard.json', $hard, '.'), @('jobs_v57.json', '', '.'), @('jobs_v28e.json', $regular, '.'))) {
   $style = $set[1]
   $jobs = Get-Content $set[0] -Raw -Encoding UTF8 | ConvertFrom-Json
   foreach ($p in $jobs.PSObject.Properties) {
     $f = $p.Name
+    if ($f -notmatch $set[2]) { continue }          # 2026-12-27: the opening pages come before everything else
     if (Test-Path $f) { continue }
     $tries = 0
     while ($true) {

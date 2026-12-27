@@ -22,6 +22,27 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 109: 163 paintings, and the painter starts from page one (place v1087)
+
+### Added
+- **163 new story paintings in the game**, one chapter each: the first 76 chapters of the newer main stories, the first 60 fork chapters, and 27 others. Roblox approved every one. (XianArtCh)
+
+### Polish
+- The painter now works from the first page of the story outwards and skips nothing. The opening pages come first, then every road in order, then the generated side scenes. No scene will share a picture. (gen_art.ps1, gen_v28e.py)
+- Two finished paintings were held back because they came too close to Roblox's rule on violence, and are queued to be painted again without weapons pointed at anyone: sq_pupil_o1 and dm_coup.
+
+### Checked
+- All 163 looked at before uploading.
+- The game's list holds 2,619 chapter paintings and no two chapters share one. Live on a test save, every one is handed to its own chapter.
+- The 138 paintings for the newer main stories and forks were loaded one by one in Studio. One of them was seen on its story page. No errors on the server or the client.
+- All 32 story checks pass.
+
+### Watch out
+- Most chapters still have no painting of their own yet, so a painting of the place, the act or the story stands in until theirs is done.
+- The new opening paintings (in art/out/modern) are painted but not uploaded.
+
+---
+
 ## 2026-12-27  v28 part 108: the road that won't have you (place v1086)
 
 ### Added
