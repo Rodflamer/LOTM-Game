@@ -22,6 +22,29 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 106: the road west, after Yulan (place v1080)
+
+### Added
+- **A second road out of Stonegate (Act 4): the road west, after Yulan.** She went up the mountain at twenty-two and came down a month later at eighty, and nobody thought to go after her. Now you can. (XianFork19, XianFork20)
+- 13 chapters after the question, with four endings: Over the Lane; Next Door; The Long Afternoon; Yours Ever (the dark one).
+- One of the five choices at the split only opens if you helped her brother with the roof.
+- Ten things you said or did on the way to Stonegate come back on this road.
+- Three days of afterwards for each ending, and Xian remembers each one in your next life (XianPast, XianPastT).
+- A Will choice written for the scene in each of the 13 chapters (XianWillS).
+
+### Checked
+- All 31 story checks pass. The fork check covers 14 ways in, 177 chapters, 40 endings and 98 things that come back.
+- Played live on a test save, by script: all four endings by two different routes each, the hidden choice with and without what it needs, all ten lines that come back, and the three days after each ending. No errors on the server or the client.
+- That the ten lines stay hidden when you haven't earned them was checked by the story checks, not live.
+- Looked at on screen: two chapters, one with its choices and the locked one greyed out.
+- No paintings for these chapters yet. A painting of the place stands in.
+
+### Watch out
+- **Save data: new flags starting mf_y_.** Old saves are fine.
+- Two more roads from this question are still to be written.
+
+---
+
 ## 2026-12-27  v28 part 105: an early fork, and the enquiry at Stonegate (place v1077)
 
 ### Added

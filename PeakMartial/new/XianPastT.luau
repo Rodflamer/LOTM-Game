@@ -1,6 +1,10 @@
 -- XianPastT (part 76): what Xian says when you come back. Read by XianPast
 local M = {}
 M.MEM = {
+	mf_yb_end = "\"You told her, last time,\" says Xian. \"It was nine words.\" It's laying a table, on the white, and there are a great many places. \"I had always thought that it was kinder not to say.\" It stops, with a fork. \"I have some things that I must tell you, presently,\" it says. \"I am only getting up to it.\"",
+	mf_yc_end = "\"You had something behind your teeth, last time,\" says Xian, \"for nineteen years. And so had she.\" It looks at you. It looks away. \"I expect that you have noticed that I have, too,\" says Xian. \"I do not mind if you know. I should only like us both to go on having ham.\"",
+	mf_yd_end = "\"You waited on a step, last time,\" says Xian, \"for an afternoon.\" It's got chalk on its sleeves. There's a face, on the white, and it's yours; and there's another, and another, going off as far as you can see. \"I was afraid that I should lose it,\" it says. \"The first ones are very like.\"",
+	mf_ye_end = "\"I had a letter from you, last time,\" says Xian. \"I had several. You were very well. You had a goose.\" It has got them there, in a ribbon. It turns one over. \"I did write on the backs,\" it says. \"I do not think that you can have got to them.\"",
 	mf_ib_end = "\"You wrote four letters, last time,\" says Xian, \"and there was a queue up a mountain.\" It has got a goat's bell. It rings it. \"I am told that I should ask how long you can stop,\" it says. It looks at the white, all the way along. \"I have put out some chairs. I did not know how many.\"",
 	mf_ic_end = "\"You sat in a gate, last time,\" says Xian, \"for thirty years, and you told everybody why.\" It thinks about that. \"I have often been asked for the reason. I had not known that one could simply give it to them.\" It clears its throat. \"There is soup,\" it says.",
 	mf_id_end = "\"It is still going on,\" says Xian. \"Your enquiry. They have got to the letter G.\" It has got a sheet of paper, and it's holding it so that you can't see. \"They wrote to ask if I would come and be a witness,\" it says. \"I have put Thursday.\"",
