@@ -215,12 +215,19 @@ end
 
 -- ───────────────────────────── arcs: the road bends according to who walks it
 -- v26: every time the story leaves the drawn road (into a side arc and back), the map gets a line for it
+-- v28 part 111: any step the story takes that no choice has written down, so the map can hang the scene where it happened
+function X.written(st, to)
+	if not st then return true end
+	if st.nextStep == to then return true end
+	for _, l in ipairs({ st.choices or {}, st.instants or {} }) do for _, c in ipairs(l) do if c.leadsTo == to and not c.side then return true end end end
+	return false
+end
 function X.markJump(G, from, to)
-	if not from or not to or from == to then return end
+	if not from or not to or from == to or from == "gen_scene" or to == "gen_scene" then return end
 	G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.jumps = G.storyFlow.jumps or {}
 	local J = G.storyFlow.jumps
 	for _, j in ipairs(J) do if j[1] == from and j[2] == to then return end end
-	table.insert(J, { from, to }); while #J > 120 do table.remove(J, 1) end
+	table.insert(J, { from, to }); while #J > 400 do table.remove(J, 1) end
 end
 X.CUT = 4          -- part 54: chapters of your own road between one interruption and the next, whoever is interrupting
 -- part 54: a choice you have made is made. It is not offered again in this life, and a fight you have won stays won
@@ -370,7 +377,6 @@ local function go(S, id, why)
 		local from = G.flags.storyStep
 		local wb; pcall(function() wb = require(RS.XianWeb).pop(G) end)          -- v28: a crossing brings you back to the arc you left
 		if wb and S.STEPS[wb] then id = wb else id = X.popRet(G) or X.mainNext(G, S.STEPS) or "ongoing_cultivation" end
-		X.markJump(G, from, id)          -- v26: the way back from a side arc is drawn on the map
 	end
 	for _ = 1, 3 do local r = S.STEPS[id]; if not (r and r.route) then break end; local ok, to = pcall(r.route, G); if ok and to and to ~= id and S.STEPS[to] then id = to; if tostring(asked):match("^rd_go") or tostring(asked):match("^fd_to_") then asked = id end else break end end          -- v12: a person's story picks the chapter that fits where you are with them
 	if not S.STEPS[id] then S.addLog("The road there is not written yet."); return end
@@ -419,6 +425,7 @@ local function go(S, id, why)
 		if w.cur and w.cur.met then w.last = nil; Gen.advance(G) end
 		if w.cur then w.cur.met = true end
 	end) end
+	if why ~= "test" and S.STEPS[fromId or ""] and not X.written(S.STEPS[fromId], id) then X.markJump(G, fromId, id) end
 	G.flags.storyStep = id
 	-- v26: the karma reset at the start of a life's opening chapter is gone. It often fired right after a breakthrough and wiped karma players had earned.
 	do local en = S.STEPS[id]; if en and en.ending then G.world = type(G.world) == "table" and G.world or {}; G.world.endings = G.world.endings or {}; if not G.world.endings[id] then G.world.endings[id] = os.time(); S.addLog("ENDING: " .. en.ending .. ". Every ending is a true one.") end end end          -- v20: endings are remembered

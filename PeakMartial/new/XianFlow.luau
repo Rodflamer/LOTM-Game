@@ -1,4 +1,4 @@
--- XianFlow v14: the whole story as ONE flow. Every chapter hangs from the road it grows out of; arcs leave the main road and come back
+-- XianFlow v15: the whole story as ONE flow. Every chapter hangs from the road it grows out of; arcs leave the main road and come back
 -- to it; curves are roads that rejoin. Your road is lit, the rest waits in the dark.
 local RS, UIS = game:GetService("ReplicatedStorage"), game:GetService("UserInputService")
 local X, P = require(RS:WaitForChild("XianStoryX")), require(RS:WaitForChild("XianPanels"))
@@ -16,7 +16,7 @@ local DX, DY = 84, 34
 function F.edges(STEPS, VAR, id)
 	local s = STEPS[id]; if not s then return {} end
 	local out, seen = {}, {}
-	local function add(to, label) if type(to) == "string" and STEPS[to] and not seen[to] and to ~= id then seen[to] = true; table.insert(out, { to = to, label = label }) end end
+	local function add(to, label) if to ~= "rd_go" and type(to) == "string" and STEPS[to] and not seen[to] and to ~= id then seen[to] = true; table.insert(out, { to = to, label = label }) end end
 	if s.isVariantNode then
 		local ks = {}; for k in pairs(VAR or {}) do table.insert(ks, k) end; table.sort(ks)
 		for _, k in ipairs(ks) do for _, v in ipairs(VAR[k]) do add(v.nextStep, v.title) end end
@@ -26,12 +26,30 @@ function F.edges(STEPS, VAR, id)
 	for _, cid in ipairs(s.crossOut or {}) do add(cid, "Crossroads") end          -- v19
 	if s.crossroads and s.crossAt then add(s.crossAt, "Freeze") end
 	add(s.nextStep, nil)
+	if s.dayTo then add("fd_" .. (tostring(s.dayTo):match("^(%a+)_") or "") .. "_1", s.title) end          -- v28 part 111: the first day comes between waking and the road you chose
 	return out
 end
+-- v28 part 111: the scenes nobody's choice points at, each hung where it really happens. from: chapter -> the chapters it grows out of
+local function bare(s) return s.dayTo or tostring(s.id or ""):match("^op_land") end
+local function wanders(s) return (s.way == true or s.road or s.root or s.arrival or s.returning) and not s.arcTitle end          -- it finds you on the road, wherever the road happens to be
+function F.slotted(STEPS, id)
+	local b = id:match("^(.+)_b[gmd]1$") or id:match("^(.+_way)2$"); if b and STEPS[b] then return b end
+	if id:match("^op_land_") and STEPS.op_land then return "op_land" end
+	if id:match("^elm_") and id ~= "elm_go" and STEPS.elm_go then return "elm_go" end
+end
+-- a scene that hands you back to the road
+local function handsBack(s) for _, c in ipairs(s.choices or {}) do if c.leadsTo == "__return" and not c.side or c.leadsTo == "rd_go" then return true end end return false end
 -- one graph: every arc is hung on the chapter it grows out of (what you did, else where it happens), so nothing floats alone
-function F.graph(STEPS, VAR, ARCS)
+function F.graph(STEPS, VAR, ARCS, jumps)
 	local ids = {}; for id in pairs(STEPS) do table.insert(ids, id) end; table.sort(ids)
 	local out = {}; for _, id in ipairs(ids) do out[id] = F.edges(STEPS, VAR, id) end
+	local function link(a, b, kind) if a == b or not out[a] or not STEPS[b] then return false end; for _, e in ipairs(out[a]) do if e.to == b then return false end end; table.insert(out[a], { to = b, label = STEPS[b].title, kind = kind }); return true end
+	local fed = {}; local function feed() fed = {}; for _, id in ipairs(ids) do for _, e in ipairs(out[id]) do fed[e.to] = true end end end
+	for _, j in ipairs(jumps or {}) do if not (STEPS[j[1]] and STEPS[j[1]].stub) then link(j[1], j[2]) end end          -- part 111: the way you really went, whoever wrote it
+	feed()
+	for _, id in ipairs(ids) do local b = not fed[id] and F.slotted(STEPS, id); if b then link(b, id) end end
+	for _, id in ipairs(ids) do local k = id:match("^fd_(%a+)_%d+$"); if k and handsBack(STEPS[id]) then for _, t in ipairs(ids) do local s = STEPS[t]; if s.dayTo and s.dayTo:match("^(%a+)_") == k then link(id, s.dayTo) end end end end
+	feed()
 	local root = STEPS.pregame and "pregame" or STEPS.enter_world and "enter_world" or ids[1]
 	local depth = {}
 	local function flood(from, d0)
@@ -41,6 +59,24 @@ function F.graph(STEPS, VAR, ARCS)
 	end
 	flood(root, 0)
 	local world = STEPS.enter_world and depth.enter_world and "enter_world" or root
+	-- part 111: a scene with no way in hangs from a chapter in the same place, as near as can be to its own part of the story. Only what has no place at all hangs from the start
+	do
+		local at = {}; for _, id in ipairs(ids) do local s = STEPS[id]; if depth[id] and not s.arcTitle and not s.stub and not wanders(s) and id ~= root then local l = s.location or "?"; at[l] = at[l] or {}; table.insert(at[l], id) end end
+		local used, before = {}, {}
+		for _, id in ipairs(ids) do if depth[id] and not STEPS[id].arcTitle and not wanders(STEPS[id]) then for _, e in ipairs(out[id]) do if not before[e.to] then before[e.to] = id end end end end
+		for _, id in ipairs(ids) do local s = STEPS[id]
+			if not depth[id] and not s.arcTitle and not fed[id] then
+				local best, bs
+				for _, e in ipairs(out[id]) do if not best and depth[e.to] and not wanders(STEPS[e.to]) then best = before[e.to] end end          -- an older save knows only where it let you go
+				if not best then
+				for _, c in ipairs(at[s.location or "?"] or {}) do
+					local a, b = tonumber(STEPS[c].act), tonumber(s.act); local sc = (used[c] or 0) * 3 + (a and b and math.abs(a - b) * 10 or 0) + depth[c] * 0.01 + #out[c] * 0.5
+					if not bs or sc < bs then best, bs = c, sc end
+				end end
+				if best then used[best] = (used[best] or 0) + 1; link(best, id); flood(id, depth[best] + 1) end
+			end
+		end
+	end
 	local pointed = {}; for _, id in ipairs(ids) do for _, e in ipairs(out[id]) do pointed[e.to] = true end end
 	for pass = 1, 2 do for _, id in ipairs(ids) do if not depth[id] and not STEPS[id].arcTitle and (pass == 2 or not pointed[id]) then table.insert(out[world], { to = id, label = STEPS[id].title, kind = "arc" }); flood(id, 2) end end end
 	local main = {}; for _, id in ipairs(ids) do if depth[id] and not STEPS[id].arcTitle then table.insert(main, id) end end
@@ -95,10 +131,25 @@ function F.graph(STEPS, VAR, ARCS)
 			break
 		end end end
 	end
+	do          -- part 111: and so does a scene that hands you back: it runs on to the chapter that follows the one it grew out of
+		local from = {}; for _, id in ipairs(ids) do for _, e in ipairs(out[id]) do if e.kind ~= "home" and not from[e.to] then from[e.to] = id end end end
+		for _, id in ipairs(ids) do local s = STEPS[id]
+			if #out[id] == 0 and not s.arcTitle and not s.stub and handsBack(s) then
+				local at, n = from[id], 0
+				while at and n < 12 and not STEPS[at].arcTitle and (wanders(STEPS[at]) or handsBack(STEPS[at]) or #out[at] < 2) do at = from[at]; n += 1 end
+				if at then for _, e in ipairs(out[at]) do local t = STEPS[e.to]; if e.to ~= id and e.kind ~= "arc" and e.kind ~= "home" and not t.arcTitle and not wanders(t) then link(id, e.to, "home") break end end end
+			end
+		end
+	end
 	return { out = out, root = root, anchor = anchor, arcOf = arcOf }
 end
-function F.layout(STEPS, VAR, ARCS)
-	local g = F.graph(STEPS, VAR, ARCS)
+-- part 111: a story you haven't lived is as long on the map as it is in the telling: 0 to 10 small steps before its diamond
+function F.tail(s)
+	local n = s and s.folded or 0; if n < 2 then return 0 end
+	return math.clamp(math.floor(math.log(n, 2) * 1.4 + 0.5), 1, 10)
+end
+function F.layout(STEPS, VAR, ARCS, jumps)
+	local g = F.graph(STEPS, VAR, ARCS, jumps)
 	local out, root = g.out, g.root
 	-- order without loops: an edge back to a chapter still open on the way here is a return
 	local state, topo, back = {}, {}, {}
@@ -122,7 +173,7 @@ function F.layout(STEPS, VAR, ARCS)
 			local o = out[cur]
 			if #o == 1 and not back[cur .. ">" .. o[1].to] and not o[1].kind and indeg[o[1].to] == 1 and not g.arcOf[o[1].to] then table.insert(chain, cur); cur = o[1].to; eaten[cur] = true else break end
 		end
-		local n = { id = cur, chain = chain, kids = {}, outs = {}, backs = {}, x = 0, arc = g.arcOf[id], det = STEPS[cur] and STEPS[cur].detour == true }
+		local n = { id = cur, chain = chain, kids = {}, outs = {}, backs = {}, x = 0, arc = g.arcOf[id], det = STEPS[cur] and STEPS[cur].detour == true, tail = F.tail(STEPS[cur]) }
 		for _, c in ipairs(chain) do at[c] = n end
 		at[cur] = n; table.insert(nodes, n)
 	end end
@@ -133,7 +184,7 @@ function F.layout(STEPS, VAR, ARCS)
 	for _, n in ipairs(nodes) do
 		width = math.max(width, n.x)
 		for _, o in ipairs(n.outs) do          -- v15: x is one step past the LATEST way in; the parent is the main road when there is one, so a detour sits beside it as a fork that rejoins
-			local t = o.to; local nx = n.x + DX + #t.chain * 18
+			local t = o.to; local nx = n.x + DX + (#t.chain + t.tail) * 18
 			if nx > t.x then t.x = nx end
 			if not t.parent or (t.parent.det and not n.det) or (t.parent.det == n.det and nx > (t.px or 0)) then t.parent = n; t.px = nx end
 		end
@@ -198,6 +249,8 @@ function F.view(STEPS, VAR, ARCS, o)
 		end
 		local add = {}
 		for id in pairs(S) do if id == o.here or not o.calm then for _, e in ipairs(F.edges(STEPS, VAR, id)) do if not S[e.to] and (id == o.here or (STEPS[id].isVariantNode == nil)) then add[e.to] = true end end end end
+		if add.op_land then for id in pairs(S) do if tostring(id):match("^op_land_") then add.op_land = nil break end end end          -- part 111: a turning you have already come through isn't a road you left
+		for id in pairs(add) do if STEPS[id].dayTo and seen(STEPS[id].dayTo) then add[id] = nil end end
 		for id in pairs(add) do S[id] = STEPS[id] end
 		for _, a in ipairs(ARCS or {}) do if S[a.start] then table.insert(A, a) end end
 		-- a stub has no edges of its own, so the road stops one step past you
@@ -222,6 +275,37 @@ function F.view(STEPS, VAR, ARCS, o)
 			if not lived[a.title] then
 				S[a.start] = { id = a.start, title = a.title, branchName = a.title, location = s.location, arcTitle = a.title, choices = { { leadsTo = "__return", title = "back" } }, instants = flg[a.title] or {}, stub = true, folded = cnt[a.title] or 0 }
 			end
+		end
+	end
+	-- part 111: a chapter whose every way in belongs to somebody else's life isn't on your map, and what can find you anywhere is one bundle on the road
+	do
+		local has, into, kin = {}, {}, {}
+		for id, s in pairs(STEPS) do if type(s) == "table" and not rawget(s, "deep") then for _, e in ipairs(F.edges(STEPS, VAR, id)) do has[e.to] = true; kin[e.to] = kin[e.to] or {}; table.insert(kin[e.to], id) end end end
+		for _, a in ipairs(A) do into[a.start] = true end
+		local gone, n, n0 = {}, 0, 0
+		local again = true
+		while again do again = false
+			for id, s in pairs(S) do
+				if not into[id] and not s.arcTitle and not s.stub and not s.ending and id ~= "pregame" and id ~= "enter_world" and not seen(id) then
+					local alive, wan = false, wanders(s) and not has[id]
+					for _, k in ipairs(kin[id] or {}) do if S[k] then alive = true break elseif gone[k] == 2 then wan = true end end
+					if not has[id] then
+						local b = F.slotted(STEPS, id)
+						if b == "elm_go" then wan = true          -- one of these thirty is yours; the rest are other people's
+						elseif b then alive = S[b] ~= nil
+							if not alive and gone[b] == 2 then wan = true end
+							if alive and bare(s) then alive = false; for _, e in ipairs(F.edges(STEPS, VAR, id)) do if S[e.to] then alive = true end end end
+						else alive = not wanders(s) and not id:match("_way$") and id ~= "rd_go" end
+					elseif id == "elm_go" then wan = true end
+					if not alive then S[id] = nil; gone[id] = wan and 2 or 1; if wan then n += 1 end; again = true end
+				end
+			end
+		end
+		S.rd_go = nil
+		local hub = S.crossroads and "crossroads" or S.enter_world and "enter_world"
+		if n > 0 and hub then
+			S.zz_road = { id = "zz_road", title = "On the road", branchName = "On the road", arcTitle = "On the road", choices = {}, stub = true, folded = n }
+			table.insert(A, { id = "zz_road", start = "zz_road", title = "On the road", who = "any", at = hub, req = {} })
 		end
 	end
 	return S, A
@@ -265,7 +349,7 @@ function F.build(ctx, Shared)
 				key = k
 				pcall(function() require(game:GetService("ReplicatedStorage").XianOrigins).apply(X.VARIANTS) end)          -- v20
 				local S, A = F.view(X.STEPS, X.VARIANTS, F.arcs(X), { mode = mode, all = allPaths, seen = vis, here = here(), kind = X.kind(G), hy = G.hybridPath, reinc = G.reincarnations, nirvana = G.nirvanas })
-				map = F.layout(S, X.VARIANTS, A); map.S = S
+				map = F.layout(S, X.VARIANTS, A, G.storyFlow and G.storyFlow.jumps); map.S = S
 			end
 		end
 		local n, tot = 0, 0; for id in pairs(X.STEPS) do tot += 1; if seen(id) then n += 1 end end
@@ -297,6 +381,7 @@ function F.build(ctx, Shared)
 			c.AnchorPoint = V2(right and 0 or 1, below and 0 or 1); c.Position = U(0, Z(nd.x) + (right and 18 or -18), 0, Z(nd.y + 30) + (below and 10 or -10))
 			local function add(t, size, col, f) local l = text(c, t, size, col, f); l.ZIndex = 21 return l end
 			local fo = map.S[id] and map.S[id].folded
+			if nd and fo and id == "zz_road" then add("On the road", 14, C3(230, 190, 120), BOLD); add(fo .. " chapters that have no fixed place. They find you while you travel, and then they stand on the map where they happened.", 12, DIM, REG) return end
 			if not known and fo then add("A life within the life", 14, C3(230, 190, 120), BOLD); add(fo .. " chapters. It finds you when you are who it is looking for.", 12, DIM, REG) return end
 			if not known and s and s.crossroads then add("A CROSSROADS", 14, RED, BOLD); add("Ten seconds, one extreme choice, and the whole road bends. Its roads skip years of the story.", 12, DIM, REG) return end
 			if not known and s and s.ending then add("AN ENDING: " .. s.ending, 14, GOLD, BOLD); add("One of many endings. There is no main story, so every ending is a true one.", 12, DIM, REG) return end          -- v20
@@ -366,6 +451,9 @@ function F.build(ctx, Shared)
 				if c == here() then line(bb, GOLD, 3); table.insert(g, text(sheet, title(c), 11, GOLD, BOLD, { Position = U(0, Z(nd.x - DX * 0.42 - (nc - i) * 18) - 60, 0, Z(y) - 30), Size = U(0, 220, 0, 16), AutomaticSize = Enum.AutomaticSize.None, TextWrapped = false, ZIndex = 9 })) end
 				table.insert(g, bb); bb.MouseButton1Click:Connect(function() pick(c, { x = nd.x - DX * 0.42 - (nc - i) * 18, y = nd.y }) end)
 			end
+			for i = 1, nd.tail do          -- part 111: how long the story is
+				table.insert(g, round(mk("Frame", sheet, { AnchorPoint = V2(0.5, 0.5), Position = U(0, Z(nd.x - 14 - (nd.tail - i + 0.5) * 18), 0, Z(y)), Size = U(0, 9 * zoom, 0, 9 * zoom), BackgroundColor3 = dim(base):Lerp(Color3.new(1, 1, 1), 0.18), BorderSizePixel = 0, ZIndex = 5 }), 8))
+			end
 			local me, known = here() == nd.id, seen(nd.id)
 			local d = (#nd.outs + #nd.backs > 1 and 22 or 16) * zoom
 			local bb = round(mk("TextButton", sheet, { AnchorPoint = V2(0.5, 0.5), Position = U(0, Z(nd.x), 0, Z(y)), Size = U(0, d, 0, d), BackgroundColor3 = known and C3(245, 243, 250) or C3(58, 54, 72), BorderSizePixel = 0, Text = "", AutoButtonColor = false, ZIndex = 7 }), 30)
@@ -408,10 +496,6 @@ function F.build(ctx, Shared)
 			end)
 			return ok and { p } or {}
 		end
-		for _, j in ipairs(G.storyFlow and G.storyFlow.jumps or {}) do          -- v26: side arcs you were taken into get a line, so nothing jumps
-			local a, c = map.at[j[1]], map.at[j[2]]
-			if a and c and a ~= c then local dup = false; for _, m in ipairs(map.merges) do if (m.a == a and m.b == c) then dup = true break end end; if not dup then table.insert(map.merges, { a = a, b = c, jump = true }) end end
-		end
 		local live, last = {}, V2(-1e9, 0)
 		for _, m in ipairs(map.merges) do m.x0, m.x1, m.y0, m.y1 = math.min(m.a.x, m.b.x), math.max(m.a.x, m.b.x), math.min(m.a.y, m.b.y) + 30, math.max(m.a.y, m.b.y) + 30; m.long = m.back and not m.jump and m.x1 - m.x0 > 1400 end
 		local function refresh(force)
@@ -424,7 +508,7 @@ function F.build(ctx, Shared)
 				local px, py = nd.parent and nd.parent.x or 0, nd.parent and nd.parent.y or nd.y
 				swap(nd, nd.x + 60 > x0 and px < x1 and math.max(nd.y, py) + 30 > y0 and math.min(nd.y, py) < y1, draw)
 			end
-			for _, m in ipairs(map.merges) do local want = m.jump or (lit(m.a) and lit(m.b)) or (sel and (m.a.id == sel or m.b.id == sel)) or (mode == "road" and not m.back) or (not m.back and not m.home and m.x1 - m.x0 < 420 and m.y1 - m.y0 < 360) or (m.home and m.x1 - m.x0 < 300 and m.y1 - m.y0 < 260)
+			for _, m in ipairs(map.merges) do local want = m.jump or (lit(m.a) and lit(m.b)) or (sel and (m.a.id == sel or m.b.id == sel)) or (mode == "road" and not m.back) or (not m.home and m.x1 - m.x0 < 420 and m.y1 - m.y0 < 360) or (m.home and m.x1 - m.x0 < 300 and m.y1 - m.y0 < 260)
 				swap(m, want and not m.long and m.x1 > x0 and m.x0 < x1 and m.y1 > y0 and m.y0 < y1, curve) end
 		end
 		refreshMap = function() if ticket == my then refresh(true) end end
