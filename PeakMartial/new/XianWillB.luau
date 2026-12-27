@@ -567,7 +567,7 @@ It's a small room with a lamp. There's nobody in it. There's a chair, still warm
 You smooth out another one. There are hundreds. They've all got *no* on them.]],
 		"Make a fresh cup of tea, and leave it", "You find the kettle. You don't write anything. When you look back from the door there's steam coming off it, and the lamp has gone a bit brighter.",
 		"Sit down in the chair", "It fits. You pick up the pen. It's only when you've written three lines that you notice that somebody, down there, has stopped in the road, with one foot in the air.",
-		"Put your own *no* on the pile", "You take the ending that you like least, and scrawl it across the middle, hard enough to go through the paper. In the morning, two hands have done it. Yours, and another one, right beside it." },
+		"Put your own 'no' on the pile", "You take the ending that you like least, and scrawl it across the middle, hard enough to go through the paper. In the morning, two hands have done it. Yours, and another one, right beside it." },
 	{ "Why There's Always a Throne", [[You ask the Warden, because it's been in more of these than anyone.
 
 "It's where they always end," it says. "Have you not noticed? Every road. They come up that stair, and say something fine, and I've got to look surprised." It lowers itself on to the step. "I do try to mean it."

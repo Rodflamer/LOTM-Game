@@ -22,6 +22,30 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 103: the third road from the Throne, asking the Abyss (place v1072)
+
+### Added
+- **The third road from the Empty Throne: you ask the Abyss what it wants.** Nobody ever has. Ask "What if there isn't a chair?", then "Has anybody ever asked them what they're pushing for?", and go down the back stairs. It comes back up with you, in your shadow (XianFork13, XianFork14).
+- 16 new chapters, with four new endings: Tuesdays, Shove Up, Ten Minutes, and Wish You Were Here.
+- One of the five choices at the split only opens if you went back to bed and left the boy and the thing under it to talk, two chapters earlier.
+- Twelve things you did on the way to the Throne come back on this road.
+- Three days of afterwards for each ending, and Xian remembers each of them in your next life (XianPast, XianPastT).
+
+### Bugs
+- Two old buttons showed stars around a word, as in "Say *valour*". Fixed, and a check now looks for it on every button in the story (XianOaths, XianWillB).
+
+### Checked
+- All 31 story checks pass. The fork check now covers 11 ways in, 126 chapters, 28 endings and 60 things that come back.
+- Played live on a test save, by script and not by hand: all four roads to their endings, both choices at each ending, the boy's choice with and without what it needs, the days after and side stories starting from them, the way into the other two roads, and turning back. No errors on the server or the client.
+- The three button titles were changed after that run. They pass the checks, but were not played again.
+- Not looked at on screen, and there are no paintings for these chapters yet.
+
+### Watch out
+- **Save data: new flags starting mf_k_.** Old saves are fine. This road sets throne_left, like the other two, so it shuts the road through the Acts for that life.
+- One more road is meant to start from the same question.
+
+---
+
 ## 2026-12-27  v28 part 102: the second road from the Throne, somebody is in (place v1068)
 
 ### Added

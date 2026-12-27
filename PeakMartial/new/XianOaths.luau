@@ -269,7 +269,7 @@ You had something ready. It's got the word *honour* in it twice. It'd do you a g
 You've stood up. You've opened your mouth. And you find that you're thinking about a hat.]],
 	{ "\"There was this goose,\" you say", "Nobody breathes. You do the voices. You do the *hat*. There's a dreadful silence, and then the old general makes a noise like a kettle, and puts his head down on the table, and his shoulders shake. \"What was his name?\" somebody asks, when they can. You tell them. They all say it.", 10, { story = 0.004 } },
 	{ "Say the fine thing. Then tell it to the kitchen, afterwards", "They nod at you, in there. In the kitchen there's a cook, and two boys, and a girl with a tray, and you get up on a stool for the roof. The girl laughs so much that she has to put the tray down. You'll never know who else they told. It was all over the district by the new year.", 7, { insight = 3 } },
-	{ "Say *valour*. Sit down", "It goes over very well. An elder presses your hand. All through the pudding you've got a goose in your head, and it won't get down off the roof.", -5, { stones = 5 } } } },
+	{ "Say 'valour'. Sit down", "It goes over very well. An elder presses your hand. All through the pudding you've got a goose in your head, and it won't get down off the roof.", -5, { stones = 5 } } } },
 { "book", { "archive" }, "The night librarian", "Give the book back when it's asked for, even if you haven't finished", { "On Loan", [["You can't take it out," says the night librarian. "Nobody can take it out. It's the only one."
 
 She looks at the book, and she looks at you. You've been reading it since they lit the lamps. You're still standing up. You've got your coat half on.

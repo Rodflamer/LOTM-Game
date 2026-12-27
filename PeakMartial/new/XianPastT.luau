@@ -1,6 +1,10 @@
 -- XianPastT (part 76): what Xian says when you come back. Read by XianPast
 local M = {}
 M.MEM = {
+	mf_kb_end = "\"You used to go down and sit with it, last time,\" says Xian, \"on a Tuesday.\" It's got a cushion under its arm. \"It still has you. You are next to the dog.\" It thinks. \"You were telling it about a drain,\" says Xian. \"It was a very good drain.\"",
+	mf_kc_end = "\"There is a cupboard,\" says Xian. It's pointing. There's nothing there but white. \"I kept my bit. From last time. I have never told anybody that I was allowed one.\" It opens something, and it's dark in there, and there's a mop. \"Shove up,\" says somebody.",
+	mf_kd_end = "\"You said a minute, last time,\" says Xian, \"and it was eleven years.\" It's holding a small clock with a hen on it. \"You did go back. I have told it that you would, this time, too.\" It winds the hen. \"I did not say when,\" it says. \"I have learnt that.\"",
+	mf_ke_end = "\"There was a postcard,\" says Xian. It's black, and there's no picture. It holds it up to your ear. There's a great deal of wind; and there's somebody a long way off, laughing, and a bucket goes clank. \"It says that they have got the hang of it,\" says Xian.",
 	mf_eb_end = "\"You told them that there was somebody in,\" says Xian, \"last time, and there was nobody. And then you let them see, and after that there was.\" It's holding a can of oil. It's got it by the wrong end. \"I had a Tuesday,\" says Xian. \"I trimmed it on the slant.\"",
 	mf_ec_end = "\"You had a coat, last time,\" says Xian, \"and it was worn so long that it had learnt the way.\" It does up your top button, and it stops, and it undoes it again. \"I shall call you by your name,\" it says. \"I will do it quite often. You must not mind.\"",
 	mf_ed_end = "\"There was an office,\" says Xian. It's got a leaflet. It's folded it into a boat. \"You used to go in and ask a coat what it thought. I was under the chair. I did say. I said, what do you think.\" It sighs. \"You were very cross with me.\"",
