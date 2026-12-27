@@ -123,8 +123,8 @@ A.ARCS = {          -- v28: one painting per personal arc and trial (arc title -
 -- the prologue scenes for the cinema screen (XianCinema reads these as Cin.ART.steps), and the cold open (XianIntro)
 A.STEPS = {
 	bt_wake = 108037042348994, dm_wake = 72976618335894, hm_wake = 135373793094173, hy_wake = 72746003439494, meet_xian = 86753173034099,
-	nn_wake = 121817392416896, pregame = 117926369195345, pm_pro_doorway = 120837428267883, pm_pro_fall = 86044773365200,
-	pm_pro_rid_angry = 126082290475930, pm_pro_stance = 120397714800737, pm_pro_unplug = 81439979720357, pm_pro_white = 78246882941545,
+	nn_wake = 121817392416896, pregame = 87235488593927, pm_pro_doorway = 120837428267883, pm_pro_fall = 98777220009918,
+	pm_pro_rid_angry = 126082290475930, pm_pro_stance = 120397714800737, pm_pro_unplug = 127706145560078, pm_pro_white = 78246882941545,
 	pm_pro_white_hard = 140631812096141,
 	hard_rain = 140139413469498,          -- v28 part 41: hard mode's first own painting
 }

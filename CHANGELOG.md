@@ -22,6 +22,24 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 110: the opening pages, painted one by one (place v1093)
+
+### Added
+- **All 44 opening pages now have their own painting**: the room and the laptop, every attempt to get rid of the game, the White Room floor opening, the fall, and one landing for each kind of life. 32 had no painting of their own before, and 12 older ones were replaced. (XianArtCh, XianArt)
+
+### Polish
+- Five landings looked like the same falling figure, so each was painted again as its own scene: the wolf den, the weaver's loom, the ring of lanterns, the net between four towers, and the ditch by the road. The laptop in the river is now the laptop back in the fridge. (gen_v57.py)
+
+### Checked
+- All 44 looked at before uploading, and Roblox approved every one (Story painting 693 to 736).
+- Live on a test save: all 44 load, every chapter with its own painting is handed the right one, and no two share a picture. Three were seen on their story pages. No errors on the server or the client.
+- All 32 story checks pass.
+
+### Watch out
+- 2,651 chapters now have a painting in the chapter list. The rest still show a stand-in until theirs is painted.
+
+---
+
 ## 2026-12-27  v28 part 109: 163 paintings, and the painter starts from page one (place v1087)
 
 ### Added
