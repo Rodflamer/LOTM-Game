@@ -2,7 +2,7 @@
 -- The words are in XianMain1, XianMain2 and so on (the shape is explained at the top of XianMain1). Installed after XianThreads, so nothing pads them.
 local RS = game:GetService("ReplicatedStorage")
 local M = { ENDS = {} }
-local FILES = { "XianMain1", "XianMain2", "XianMain3", "XianMain4", "XianMain5", "XianMain6", "XianFork1", "XianFork2", "XianFork3", "XianFork4", "XianFork5", "XianFork6", "XianFork7", "XianFork8", "XianFork9", "XianFork10", "XianFork11", "XianFork12", "XianFork13", "XianFork14", "XianFork15", "XianFork16", "XianFork17", "XianFork18", "XianFork19", "XianFork20" }
+local FILES = { "XianMain1", "XianMain2", "XianMain3", "XianMain4", "XianMain5", "XianMain6", "XianFork1", "XianFork2", "XianFork3", "XianFork4", "XianFork5", "XianFork6", "XianFork7", "XianFork8", "XianFork9", "XianFork10", "XianFork11", "XianFork12", "XianFork13", "XianFork14", "XianFork15", "XianFork16", "XianFork17", "XianFork18", "XianFork19", "XianFork20", "XianMain7", "XianMain8" }
 local parts = {}
 for _, n in ipairs(FILES) do local ok, t = pcall(function() return require(RS:WaitForChild(n, 10)) end); if ok and type(t) == "table" then table.insert(parts, t); for id, e in pairs(t.ends or {}) do M.ENDS[id] = e end else warn("XianMains, " .. n .. ": " .. tostring(t)) end end
 local function put(STEPS, id, title, loc, text, choices, more)
@@ -12,6 +12,7 @@ local function put(STEPS, id, title, loc, text, choices, more)
 	STEPS[id] = s; return s
 end
 -- part 95: what you did a long way back is still there when you get here. Each line goes in front of the words it names, and only if it's true of you
+local function has(G, w) for f in w:gmatch("[^+]+") do if not (G and G.flags and G.flags[f]) then return false end end return true end          -- part 107: "a+b" is both of them
 function M.late(s, l)
 	if not s then return end
 	if not s.lateLines then
@@ -20,7 +21,7 @@ function M.late(s, l)
 			if old then old(G); base = s.logText end
 			local t = base
 			for _, x in ipairs(s.lateLines) do
-				if G and G.flags and G.flags[x[2]] then local i = t:find(x[3], 1, true); if i then t = t:sub(1, i - 1) .. x[4] .. "\n\n" .. t:sub(i) end end
+				if has(G, x[2]) then local i = t:find(x[3], 1, true); if i then t = t:sub(1, i - 1) .. x[4] .. "\n\n" .. t:sub(i) end end
 			end
 			s.logText = t
 		end
@@ -60,7 +61,7 @@ function M.install(STEPS)
 			local cs = {}
 			for i, c in ipairs(r[5]) do
 				local fx = {}; for k, v in pairs(c[5] or {}) do fx[k] = v end
-				cs[i] = { title = c[1], desc = "", recap = c[2], told = true, rulesDesc = true, leadsTo = c[3], karma = c[4] or 0, fx = next(fx) and fx or nil, flag = r[1] .. "_" .. i, req = c[6] }
+				cs[i] = { title = c[1], desc = "", recap = c[2], told = true, rulesDesc = true, leadsTo = c[3], karma = c[4] or 0, fx = next(fx) and fx or nil, flag = r[1] .. "_" .. i, req = not (c[6] and c[6].can) and c[6] or nil, gate = c[6] and c[6].can, gateWhy = c[6] and c[6].can and function() return c[6].why end or nil }
 			end
 			put(STEPS, r[1], r[2], r[3], r[4], cs, { arcTitle = arc(r[1]), apart = P.apart and r[1]:sub(1, #P.apart) == P.apart or nil }); n += 1
 		end
@@ -72,8 +73,14 @@ function M.install(STEPS)
 		for _, t in ipairs(P.turn) do for _, c in ipairs(STEPS[t[1]] and STEPS[t[1]].choices or {}) do if type(c.title) == "string" and c.title:sub(1, #t[2]) == t[2] then c.leadsTo, c.recap, c.told = t[3], t[4], true end end end
 		for _, a in ipairs(P.add or {}) do local s, c = STEPS[a[1]], a[2]; if s then          -- part 95: a way on to another road. part 101: the third thing is what it shuts behind you (a21_left if it isn't said; false: nothing)
 			local fx = {}; for k, v in pairs(c[5] or {}) do fx[k] = v end
-			table.insert(s.choices, { title = c[1], desc = "", recap = c[2], told = true, rulesDesc = true, leadsTo = c[3], karma = c[4] or 0, fx = fx, flag = a[1] .. "_" .. c[3], req = c[6], major = a[3] ~= false or nil, lockFlag = a[3] == nil and "a21_left" or a[3] or nil })
+			table.insert(s.choices, { title = c[1], desc = "", recap = c[2], told = true, rulesDesc = true, leadsTo = c[3], karma = c[4] or 0, fx = fx, flag = a[1] .. "_" .. c[3], req = not (c[6] and c[6].can) and c[6] or nil, gate = c[6] and c[6].can, hidden = c[6] and c[6].can and true or nil, major = a[3] ~= false or (c[6] and c[6].can and true) or nil, lockFlag = a[3] == nil and "a21_left" or a[3] or nil })
 		end end
+		for id, f in pairs(P.route or {}) do if STEPS[id] then STEPS[id].route = f end end          -- part 107: a chapter that's a different one for each person
+		for _, x in ipairs(P.shut or {}) do for _, c in ipairs(STEPS[x[1]] and STEPS[x[1]].choices or {}) do if c.leadsTo == x[2] and not c.will then          -- part 107: what you did a long way back has shut this
+			local g, w = c.gate, c.gateWhy
+			c.gate = function(G) return not has(G, x[3]) and (not g or g(G)) end
+			c.gateWhy = function(G) if has(G, x[3]) then return x[4] end; return w and w(G) or nil end
+		end end end
 		for _, l in ipairs(P.late or {}) do M.late(STEPS[l[1]], l) end
 		if P.after then M.hub = P.after; M.afterwards(STEPS, P.after) end
 		for id, t in pairs(P.first or {}) do M.hub.first[id] = t end          -- part 96: another road that ends in the same life afterwards; a list has a text for every day

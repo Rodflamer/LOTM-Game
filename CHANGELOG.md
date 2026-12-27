@@ -22,6 +22,34 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 107: what do you want? (place v1084)
+
+### Added
+- **What do you want?** On the fourth night, by the fire, you are asked once and nobody hears the answer: to be strong, to go home, to know why it was you, for somebody to notice you'd gone, or you don't know. (XianMain7)
+- **An offer in Act 16.** Each answer meets its own chapter on the river, where you can have it now, for a price. You can pay, hold on, let it go, or earn it another way. The last one needs who taught you to breathe, your element, or your bare hands.
+- **A price that shuts a door.** What you paid with is gone. One choice in Act 25, 32 or 33 stays shut because of it, and says why.
+- **The you who got it (Act 29).** You meet yourself with the thing you wanted, and decide if you still want it.
+- **Five new endings** from the High Room, one for each answer, open only if you carried it there: The Floor; The Kettle; Would Keep On Asking; All There; No Particular Reason. (XianMain8)
+- 18 lines in Acts 4, 22 and 33 that remember your answer and what you did about it.
+- Three days of afterwards for each ending, and Xian remembers each one in your next life. (XianPast, XianPastT)
+- A Will choice written for each of the 11 chapters. (XianWillS)
+
+### Bugs
+- The new way out of the High Room was folded away under "More paths". It now stands with the other endings. (XianMains)
+
+### Checked
+- 32 story checks pass, one of them new: 189 things about this storyline.
+- Played live on a test save, by script: all five answers, earned and paid, from the fire to the ending and the three days after, plus holding on and letting go for each. No errors on the server or the client.
+- The High Room fix was checked with real clicks for one ending (All There).
+- A life that was never asked goes straight on, so old saves are not stopped.
+- Measured again: main road choices still mostly rejoin within two chapters. This round adds later consequences, it does not change that.
+- No paintings for these chapters yet. A painting of the place stands in.
+
+### Watch out
+- **Save data: new flags starting want_ and wt_.** Old saves are fine. A save already past the fourth night will not be asked in this life.
+
+---
+
 ## 2026-12-27  v28 part 106: the road west, after Yulan (place v1080)
 
 ### Added
