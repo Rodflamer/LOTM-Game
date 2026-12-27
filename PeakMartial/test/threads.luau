@@ -52,7 +52,7 @@ print(#order, "chapters", #nights, "nights", lines, "lines"); print(table.concat
 do
 	local g = { path = "human", karma = 5, flags = { lifeN = 1 }, storyFlow = { visited = { road_day1 = true }, choices = {} } }
 	local got = {}
-	for _, p in { { "stonegate_departure_baifeng", "eastern_road_day1" }, { "eastern_road_village", "eastern_road_day2" }, { "mn_a16_3", "a17_entry" }, { "a21_exit", "a22_entry" }, { "mn_a22_3", "a23_entry" }, { "a23_exit", "a24_entry" }, { "pm_rest_a31_scene", "a32_entry" } } do
+	for _, p in { { "stonegate_departure_baifeng", "eastern_road_day1" }, { "eastern_road_village", "eastern_road_day2" }, { "mn_a16_3", "a17_entry" }, { "mn_a21_3", "a22_entry" }, { "mn_a22_3", "a23_entry" }, { "a23_exit", "a24_entry" }, { "pm_rest_a31_scene", "a32_entry" } } do
 		local real; for _, c in S[p[1]].choices do if c.leadsTo == p[2] then real = true end end; if not real then no("no such step " .. p[1] .. " > " .. p[2]) end
 		g.flags.lifeN += 4; local d = T.due(g, p[2], S, p[1], false); table.insert(got, tostring(d)); if not d then no("no night at " .. p[2]) end
 		if p[2] == "a24_entry" and not (d == "nt_birthday" or d == "nt_map" or d == "nt_list") then no("trees on the glass: " .. tostring(d)) end

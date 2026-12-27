@@ -22,6 +22,28 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 89: the pig who walked up, and longer roads (place v1049)
+
+### Added
+- The second main story grown from a small one: "The Pig That Would Be a Dragon" now has 12 more chapters after the Dragon Gate and a new ending, "The Pig Who Walked Up" (XianMain2). The ending changes with the last choice and with two earlier ones. New endings of this kind: 2 of the 15 or more that are planned.
+- Act 21: three chapters on the river road after the siege (what they had in their pockets, the village that's shut, the soldier who sat down).
+- Act 26: two chapters on the nine days south, following Shuren to the house in the valley.
+- Act 30: two chapters in the Gray before the reckoning (every day seen from where Xian stood, and walking behind Xian for once).
+- A main story can now be a side story: it keeps its own name in the story log, and its ending goes back to your own road (XianMains, XianEndsM).
+
+### Bugs
+- All three choices at the Dragon Gate used to drop the pig and go to a saga about somebody else. They go on with the pig now. That saga is still reached from the two earlier pig chapters.
+
+### Checked
+- All 30 story checks pass. One road pair in test/threads.luau was changed to the new chapter.
+- Live on a test save: a test script opened all 20 new chapters, the joins lead where they should, 11,839 choice results and none told twice inside a chapter, no errors. The ending showed the right paragraphs for the choices made, and clicking its first choice went back to the main road. The story was not played from its first chapter by hand.
+
+### Watch out
+- No save data changed.
+- The new chapters have no paintings yet.
+
+---
+
 ## 2026-12-26  v28 part 88: the one who listened, and longer roads (place v1048)
 
 ### Added
