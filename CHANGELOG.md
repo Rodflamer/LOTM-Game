@@ -22,6 +22,27 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 85: names, the watch and the last holder (place v1045)
+
+### Polish
+- Vesh, Yezi and Halden tell you their names on the palace step. After that the story kept going back to "the Hunter", "the Sect Heir" and "the Monk". It now uses the names in every later chapter (XianBeats50, XianBeats51).
+
+### Bugs
+- Ren Shu's teacher had sat in the chair for sixteen years, but the Warden says that nobody has sat in it for two hundred. The teacher is now the last holder, the one who stood up and spent two hundred years writing down what they should've done. The Warden's "it was somebody I liked" and the Returned's story both fit.
+- Everybody went home after the palace, and yet somebody was still holding the seal. Halden now sends monks up from his temple, two at a time, to take the watch, and later chapters say it's them.
+- The sects were three weeks away, and then took more than three months to arrive. The Copyist now says three months.
+
+### Checked
+- Read the first journey as one road, from the crossroads to the First Archive: 51 chapters, one choice in each. The other roads through it were not read this way.
+- All 28 story checks pass, one of them new: test/called.luau (nobody goes back to a title after the name). It fails on the old text, as it should. test/journey.luau prints one road through the story in order, for reading.
+- Live on a test save: 20 chapters opened in the running game by a test script, 10 of them the changed ones with every new line checked, no errors.
+- The two changed scripts in the place match the repo.
+
+### Watch out
+- No save data changed.
+
+---
+
 ## 2026-12-26  v28 part 84: the right reply to every choice (place v1044)
 
 ### Bugs

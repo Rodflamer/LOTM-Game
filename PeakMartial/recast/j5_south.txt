@@ -1,5 +1,13 @@
 !map - Send=Send
+@world_crisis_1
+-"Whoever has the watch is leaning on it as hard as they can. That has a limit.
++"There are two monks on the watch, and they are leaning on it as hard as they can. That has a limit.
+=Go into the palace and add||You run the last mile. The two monks on the watch don't open their eyes; they only move over. You get your shoulder in next to theirs. It's like getting hold of the other end of a table that somebody has been trying to carry through a door on their own.
+@world_aftermath_1
+=Return to the Sealed Palace||It's a long way to go to look at a chair. They're all right. There are two of Halden's monks on the watch. One's asleep sitting up, with the thread round his wrist, and the Warden puts its finger to its lips. You leave them some of the beans.
 @world_aftermath_2
+-The Sect Heir's letter gets to you two days later.
++Yezi's letter gets to you two days later.
 =Send word to the Monk and Hunter|Send word ahead of you before moving|You write two letters, and they're both the same letter: it's early, send whoever you're sending. You pay a boy to run with one of them. He looks at your face, and gives you back half the money, and runs.
 @second_archive_begins
 -and by the third week Shan's walking along in his vest, with his robe on his head.

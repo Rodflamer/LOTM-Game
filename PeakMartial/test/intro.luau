@@ -8,7 +8,7 @@ local S = luau.load(src, { debugName = "peek", environment = genv, injectGlobals
 -- name -> words that count as saying who they are, in the same chapter
 local WHO = { Halden = { "Halden, the monk", "only Halden" }, Vesh = { "Vesh Carrow", "Vesh doesn't walk" }, Yezi = { '"Yezi," says the Sect Heir', "Yezi is three steps" },
 	Ivo = { "That's the Cook", "who does the cooking", "in from the kitchen" }, Harrow = { "Harrow's the Scout", "meant to be scouting" }, Ninglu = { "who's the Copyist", "Ninglu, the Copyist", "copied it out" },
-	Scout = { "The Hunter sent her", "the Hunter sent you", "on loan from the Hunter", "who isn't one of them" }, Copyist = { "the Sect Heir's cousin", "asked not to be guessed at" }, Cook = { "from the Monk's temple", "That's the Cook" },
+	Scout = { "Vesh sent her", "who finds things for all of you", "on loan from Vesh", "who isn't one of them" }, Copyist = { "Yezi's cousin", "asked not to be guessed at" }, Cook = { "from Halden's temple", "That's the Cook" },
 	Oswin = { "lay brother" }, Tansy = { "ratcatcher", "catches rats" }, Minru = { "gravestones" }, Bracken = { "who does roofs" }, Ketta = { "handcart", "carter called Ketta" } }
 local START = { "crossroads" }
 local names = {}; for n in WHO do table.insert(names, n) end; table.sort(names)

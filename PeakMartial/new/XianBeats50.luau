@@ -563,7 +563,7 @@ He's having an argument with it, and he's losing.
 
 "I'm going home," says Yezi. She's got to the bottom of her page. "There's somebody there who knows more than they've told me, and they'll only say it to my face. I'll send you my cousin. She's got the same great-grandmother, and a better ruler."
 
-"I'd be no good either," says Vesh. "Not sitting round a floor. I'll send you somebody who can carry things." Halden says that he's got a temple to go and apologise to. There's a cook there, he says, who's wasted on monks.
+"I'd be no good either," says Vesh. "Not sitting round a floor. I'll send you somebody who can carry things." Halden says that he's got a temple to go and apologise to. There are forty people in it who've been sitting still for years, and never had a reason. He'll send them up here two at a time, to take the watch with the Warden. And there's a cook, he says, who's wasted on monks.
 
 So that's that. You'd got used to the noise that they make. There are three roads down off this hill, and then there's yours.
 
@@ -835,7 +835,7 @@ B.council_assembly = [[Greymantle reads the scroll for six hours, with her nose 
 
 "Here's where they all went wrong," she says at last, and her eyes are red. "Everyone who tried this went and got the seven strongest people they could find. It isn't a tug of war. It wants three who lean to Heaven, two who lean to the ground, and two who've got the Abyss in them. It's not how hard they hold. It's what they are."
 
-So you count. There's you. There's Ren Shu, asleep under your table with the staff in their arms. There's the Cook, who walked up from the Monk's temple with a ladle, and who's about as much on the ground as anyone could be. There's the Copyist, who has asked not to be guessed at.
+So you count. There's you. There's Ren Shu, asleep under your table with the staff in their arms. There's the Cook, who walked up from Halden's temple with a ladle, and who's about as much on the ground as anyone could be. There's the Copyist, who has asked not to be guessed at.
 
 "That's four," you say.
 
@@ -849,9 +849,9 @@ B.council_assembly_2 = [[By the eighth week there are six of you, and you can't 
 
 It's the seventh who won't be found. Greymantle's got four pages on them. They walked out of the Abyss, thirty years ago, at a place where there isn't a way out, asked a shepherd what year it was, thanked him, and haven't stayed anywhere for more than a month since. "You wouldn't trust people either," she says, "if you'd had to come back up past what they had to come back up past."
 
-It'd be easier if you had longer. The sects have noticed. They've held a meeting about it, all of them, in the same room, and nobody was stabbed. They don't know what's wrong with the east, but they've bought a lot of maps, and the Copyist thinks that it'll take them three weeks.
+It'd be easier if you had longer. The sects have noticed. They've held a meeting about it, all of them, in the same room, and nobody was stabbed. They don't know what's wrong with the east, but they've bought a lot of maps, and the Copyist thinks that it'll take them three months.
 
-It's nearly dark when the Scout, who's on loan from the Hunter, ducks in under the blanket that you use for a door. She hasn't been seen for a fortnight. She's got a new scar on her chin, and she looks quite cheerful.
+It's nearly dark when the Scout, who's on loan from Vesh, ducks in under the blanket that you use for a door. She hasn't been seen for a fortnight. She's got a new scar on her chin, and she looks quite cheerful.
 
 "I found your seventh," she says. "They're not hard to talk to. They're hard to start talking to. They'll meet you in the ravine. Just you." She helps herself to a bean. "They said that they'd know if it wasn't."]]
 
@@ -1509,7 +1509,7 @@ You look round at the seven circles, and the six faces.
 
 B.the_world_rebuilt = [[There's a noise in the palace, and it takes you all day to work out what it is. It isn't echoing.
 
-It used to. You'd drop a spoon and hear about it for a minute afterwards. Now it's like a house with the carpets down. There's somebody in all the corners. The Scout, the one the Hunter sent you, says "Where did I leave my," and stops, and goes straight to it, and then she stands there holding a boot, looking at the wall.
+It used to. You'd drop a spoon and hear about it for a minute afterwards. Now it's like a house with the carpets down. There's somebody in all the corners. The Scout, who finds things for all of you, says "Where did I leave my," and stops, and goes straight to it, and then she stands there holding a boot, looking at the wall.
 
 "That is them," says the Warden. "They remember where things go. They remember everything. You could ask how to cure a fever, or where the fourth moon went. I asked for a pudding. It has eleven different ways of being made, and they had a vote."
 
@@ -1527,11 +1527,11 @@ They hold it out to you with both hands.
 
 It's circles. Seven of them, joined up. Three different people have written in the margins, and gone over each other's sums, and in one place somebody's just put NO, underlined twice.
 
-Somebody has come up behind you. It's the Sect Heir's cousin, who got here on Tuesday with eleven rulers, and who everybody's calling the Copyist. You hear her stop breathing.
+Somebody has come up behind you. It's Yezi's cousin, who got here on Tuesday with eleven rulers, and who everybody's calling the Copyist. You hear her stop breathing.
 
 "That's ours," she says. "That's my great-grandmother's dream. Only it's finished."
 
-"My teacher sat in the chair for sixteen years," says Ren Shu. "Then they got up, and spent sixty more writing down what they should've done." They look at it, over the top of the scroll, upside down. "It all works. I checked it. There's only one thing missing."
+"My teacher was the last one in the chair," says Ren Shu. "They're the one who stood up. They spent two hundred years after that writing down what they should've done." They look at it, over the top of the scroll, upside down. "It all works. I checked it. There's only one thing missing."
 
 "What?"
 
@@ -1547,7 +1547,7 @@ It isn't mended. It isn't even as good as it was a month ago. But that night the
 
 "I used to know things like that." A pause. "Weeks."
 
-You're eating cold rice on the step when the Scout comes in off the hill. The Hunter sent her. She can carry things, the note said, and she can't sit still, and that's all that anybody's been told. She's been gone for four days. She takes the bowl out of your hand and finishes it, standing up.
+You're eating cold rice on the step when the Scout comes in off the hill. Vesh sent her. She can carry things, the note said, and she can't sit still, and that's all that anybody's been told. She's been gone for four days. She takes the bowl out of your hand and finishes it, standing up.
 
 "There's somebody else," she says. "Out east. On foot, alone. They go up to a hill, and they stand on it with their eyes shut, and then they go up to the next one. They're looking for this place. They're about a week off being good at it."
 
