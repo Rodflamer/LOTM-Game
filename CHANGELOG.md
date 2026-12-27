@@ -29,6 +29,7 @@ Rules:
 
 ### Polish
 - The painter now works from the first page of the story outwards and skips nothing. The opening pages come first, then every road in order, then the generated side scenes. No scene will share a picture. (gen_art.ps1, gen_v28e.py)
+- Thirteen opening pages (the flat, before the fall) now each have their own picture idea. Six of the first ones painted looked too much alike, so they are being painted again. (gen_v57.py)
 - Two finished paintings were held back because they came too close to Roblox's rule on violence, and are queued to be painted again without weapons pointed at anyone: sq_pupil_o1 and dm_coup.
 
 ### Checked
