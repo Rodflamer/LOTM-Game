@@ -22,6 +22,23 @@ Rules:
 
 ---
 
+## 2026-12-26  v28 part 91: a hundred new chapter paintings (place v1051)
+
+### Added
+- 100 chapter paintings, each on its own chapter: the dragon, fox, phoenix and tiger lives, the elements, the roads to the crossroads, and others (XianArtCh). Uploaded in five batches of 20, each batch approved by Roblox before the next.
+
+### Checked
+- All 30 story checks pass.
+- Live on a test save: all 100 pictures load, and each one shows on its own chapter. No errors.
+- Every painting was looked at first: no blood, bodies or wounds.
+
+### Watch out
+- No save data changed.
+- op_home was left out: that screen's picture is no longer shown anywhere.
+- 247 more finished paintings have no id yet and still need to be looked at.
+
+---
+
 ## 2026-12-26  v28 part 90: every chair taken, and a longer Act 17 (place v1050)
 
 ### Added
