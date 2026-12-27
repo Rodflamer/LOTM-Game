@@ -1,6 +1,10 @@
 -- XianPastT (part 76): what Xian says when you come back. Read by XianPast
 local M = {}
 M.MEM = {
+	mf_nb_end = "\"You went home, last time,\" says Xian, \"and then you went back.\" It's got a scrubbing brush. \"She has asked me to say that the corners are holding up.\" It looks at the white all round it, where there aren't any corners. \"I have done these,\" says Xian. \"I had to guess.\"",
+	mf_nc_end = "\"You had a table, last time,\" says Xian. \"It went round a bend.\" There's a place laid, on the white, with nothing under it. There's a spoon. \"I did not like to sit down until you came,\" it says. \"It is only that I do not know what I would lean on.\"",
+	mf_nd_end = "\"You signed for it,\" says Xian, \"and it was all made straight. And then there was a cellar.\" It opens its hand, and there's a marble. It puts it down on the white; and you both of you watch. It goes a very little to the left. \"There,\" Xian whispers. \"I have never told them.\"",
+	mf_ne_end = "\"You ran for three years,\" says Xian, \"with the whole world behind you, and it only wanted to give you your clock.\" It's got the clock. It's got a dent. \"It is still following you,\" says Xian. \"I have told it that it may. It is sitting on my foot.\"",
 	mf_kb_end = "\"You used to go down and sit with it, last time,\" says Xian, \"on a Tuesday.\" It's got a cushion under its arm. \"It still has you. You are next to the dog.\" It thinks. \"You were telling it about a drain,\" says Xian. \"It was a very good drain.\"",
 	mf_kc_end = "\"There is a cupboard,\" says Xian. It's pointing. There's nothing there but white. \"I kept my bit. From last time. I have never told anybody that I was allowed one.\" It opens something, and it's dark in there, and there's a mop. \"Shove up,\" says somebody.",
 	mf_kd_end = "\"You said a minute, last time,\" says Xian, \"and it was eleven years.\" It's holding a small clock with a hen on it. \"You did go back. I have told it that you would, this time, too.\" It winds the hen. \"I did not say when,\" it says. \"I have learnt that.\"",

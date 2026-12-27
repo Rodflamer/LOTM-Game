@@ -22,6 +22,32 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 104: the last road from the Throne, going home (place v1075)
+
+### Added
+- **The fourth and last road from the Empty Throne: you go home.** Ask "What if there isn't a chair?", then "Couldn't we just go home?". The four of you and the Warden take a small house on Pump Lane, and the weight of the world comes after you and gets into the kitchen table (XianFork15, XianFork16).
+- 17 new chapters, with four new endings: A Good Front Door, The Long Table, Not Straight at All, and Stay.
+- One of the five choices at the split only opens if you asked next door about the pictures, three chapters earlier.
+- Eleven things you did on the way to the Throne come back on this road, and so does the key, if you took it.
+- Three days of afterwards for each ending, and Xian remembers each of them in your next life (XianPast, XianPastT).
+- **The Empty Throne fork is finished:** four roads, 16 endings. With the Act 21 fork that makes 32 endings on eight roads.
+- A script that measures how much the choices really diverge (test/idea.luau).
+
+### Checked
+- All 31 story checks pass. The fork check now covers 12 ways in, 143 chapters, 32 endings and 72 things that come back.
+- Played live on a test save, by script: all four new roads to their endings, both choices at each ending, the neighbours' choice with and without what it needs, the days after, all six answers to the question. No errors on the server or the client.
+- **Looked at on screen, with real clicks:** the title screen, the question chapter, its eight choices (they fit), and the first chapter of the new road.
+- No paintings for these chapters yet. A painting of the place stands in.
+
+### Measured
+- 376 choice points on the main road through the Acts. 305 of them go different ways. 274 of those (90%) are back on the same road within two chapters.
+
+### Watch out
+- **Save data: new flags starting mf_n_.** Old saves are fine. This road sets throne_left, like the other three.
+- The Will choices on both forks are general ones. On screen some of them don't suit the scene.
+
+---
+
 ## 2026-12-27  v28 part 103: the third road from the Throne, asking the Abyss (place v1072)
 
 ### Added
