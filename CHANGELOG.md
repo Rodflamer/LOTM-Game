@@ -22,6 +22,34 @@ Rules:
 
 ---
 
+## 2026-12-27  v28 part 111: the Story map branches outward (place v1096)
+
+### Bugs
+- **The Story map no longer has a long column of one-dot branches.** Every scene that no choice pointed at used to be pinned to the start: 405 branches, 217 of them a single dot. Now fewer than ten branches leave the start. (XianFlow)
+- A story you had lived part of used to unfold all its other chapters onto the start as well. They are now one branch after the last chapter you lived. (XianFlow)
+
+### Added
+- **Scenes hang where they really happened in your life.** The game notes any step the story takes that no choice had written down, wandering scenes included. (XianStoryX)
+- Side scenes run on to the chapter where you rejoin the story. (XianFlow)
+- **Stories you haven't lived show how long they are**: up to ten small steps before the diamond, with nothing given away. (XianFlow)
+- "On the road": travel scenes with no fixed place are one branch until you meet them. (XianFlow)
+- A lasting check for the map, with a real life of 289 chapters in it. (test/map_check.luau, test/map_life.json)
+
+### Polish
+- "Every road" leaves out chapters that only another kind of life can reach, and old side scenes nothing leads to any more.
+
+### Checked
+- All 33 story checks pass, the new map check among them.
+- Live by script on two test saves: a human life of 289 chapters and a beast life of 304. The first one found the unfolding bug, which was then fixed. On the second, every lived chapter was on the map, all 146 noted steps were drawn, 4 branches left the start under "Every road", and there were no errors on the server or the client.
+- "My road" and "Every road" both looked at on screen, zoomed in and out.
+- Not tested on a phone, and older saves were only tried in the offline check.
+
+### Watch out
+- **Save data: `storyFlow.jumps` now holds up to 400 steps instead of 120, and there is a new small field, `storyFlow.genFrom`.** Older saves work without them; the map works out the place from where a scene let you go.
+- "Every road" takes about 0.7 of a second to draw after a long life.
+
+---
+
 ## 2026-12-27  v28 part 110: the opening pages, painted one by one (place v1093)
 
 ### Added

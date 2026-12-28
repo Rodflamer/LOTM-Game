@@ -112,6 +112,8 @@ function F.graph(STEPS, VAR, ARCS, jumps)
 	local function walk(from) local q, h = { from }, 1; ok[from] = true; while q[h] do for _, e in ipairs(out[q[h]]) do if not ok[e.to] then ok[e.to] = true; table.insert(q, e.to) end end; h += 1 end end
 	walk(root)
 	for _, a in ipairs(list) do if STEPS[a.start] and not ok[a.start] then anchor[a.start] = world; table.insert(out[world], { to = a.start, label = a.title, kind = "arc" }); walk(a.start) end end
+	local kin = {}; for _, id in ipairs(ids) do local t = STEPS[id].arcTitle; if t and ok[id] and not STEPS[id].stub and not kin[t] then kin[t] = id end end          -- part 111: beside the rest of its own story, if any of that is on the map
+	for _, id in ipairs(ids) do local k = kin[STEPS[id].arcTitle or ""]; if not ok[id] and k then table.insert(out[k], { to = id, label = STEPS[id].title, kind = "arc" }); walk(id) end end
 	for _, id in ipairs(ids) do if not ok[id] then table.insert(out[world], { to = id, label = STEPS[id].title, kind = "arc" }); walk(id) end end
 	-- an arc gives you back to the road: its endings flow into the chapter that follows the one it grew out of
 	local owner = {}
@@ -277,6 +279,21 @@ function F.view(STEPS, VAR, ARCS, o)
 			end
 		end
 	end
+	-- part 111: of a story you're in the middle of, you see what you lived and where it can go from there. The rest of it is one branch after the last chapter you lived
+	do
+		local by = {}; for id, s in pairs(S) do local t = s.arcTitle; if t and lived[t] then by[t] = by[t] or {}; table.insert(by[t], id) end end
+		local when = {}; for i, j in ipairs(o.jumps or {}) do when[j[1]] = i; when[j[2]] = i end
+		for t, l in pairs(by) do table.sort(l)
+			local ok, q, h, last = {}, {}, 1, nil
+			for _, id in ipairs(l) do if seen(id) then ok[id] = true; table.insert(q, id); if not last or (when[id] or 0) >= (when[last] or 0) then last = id end end end
+			while q[h] do for _, e in ipairs(F.edges(STEPS, VAR, q[h])) do if not ok[e.to] and STEPS[e.to].arcTitle == t then ok[e.to] = true; table.insert(q, e.to) end end; h += 1 end
+			local n = 0; for _, id in ipairs(l) do if not ok[id] then S[id] = nil; n += 1 end end
+			if n > 0 and last then local id = "zz_rest_" .. last
+				S[id] = { id = id, title = t, branchName = t, location = STEPS[last].location, arcTitle = t, choices = { { leadsTo = "__return", title = "back" } }, stub = true, folded = n }
+				table.insert(A, { id = id, start = id, title = "The rest of " .. t, who = "any", at = last, req = {} })
+			end
+		end
+	end
 	-- part 111: a chapter whose every way in belongs to somebody else's life isn't on your map, and what can find you anywhere is one bundle on the road
 	do
 		local has, into, kin = {}, {}, {}
@@ -348,7 +365,7 @@ function F.build(ctx, Shared)
 			if k ~= key then
 				key = k
 				pcall(function() require(game:GetService("ReplicatedStorage").XianOrigins).apply(X.VARIANTS) end)          -- v20
-				local S, A = F.view(X.STEPS, X.VARIANTS, F.arcs(X), { mode = mode, all = allPaths, seen = vis, here = here(), kind = X.kind(G), hy = G.hybridPath, reinc = G.reincarnations, nirvana = G.nirvanas })
+				local S, A = F.view(X.STEPS, X.VARIANTS, F.arcs(X), { mode = mode, all = allPaths, seen = vis, here = here(), kind = X.kind(G), hy = G.hybridPath, reinc = G.reincarnations, nirvana = G.nirvanas, jumps = G.storyFlow and G.storyFlow.jumps })
 				map = F.layout(S, X.VARIANTS, A, G.storyFlow and G.storyFlow.jumps); map.S = S
 			end
 		end

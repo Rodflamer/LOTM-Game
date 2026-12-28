@@ -66,4 +66,12 @@ for _, md in { "road", "all" } do
 	for id in seen do assert(m.at[id], "a chapter you lived is not on the map: " .. id) end
 	for i = 1, #jumps do local j = jumps[i]; if (STEPS[j[2]].road or STEPS[j[2]].root) and STEPS[j[2]] then local ok = false; for _, e in m.out[j[1]] do if e.to == j[2] then ok = true end end; assert(ok, j[2] .. " is not hung where it happened") end end
 end
+-- a real life of 289 chapters, played in the game on 2026-12-27
+local L = require("@lune/serde").decode("json", require("@lune/fs").readFile("test/map_life.json"))
+local was = {} for _, id in L.log do was[id] = true end
+for _, md in { "road", "all" } do
+	local S, A = F.view(STEPS, VAR, F.arcs(X), { mode = md, seen = was, here = "a25_hub", kind = "human", jumps = L.jumps }); local m = F.layout(S, VAR, A, L.jumps)
+	for id in was do assert(m.at[id] or not STEPS[id], "a chapter you lived is not on the map: " .. id) end
+	assert(#m.at.enter_world.kids <= 12, "after a long life " .. #m.at.enter_world.kids .. " roads leave the start (" .. md .. ")")
+end
 print("OK the map: every branch goes somewhere")

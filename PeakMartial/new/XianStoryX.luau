@@ -223,10 +223,10 @@ function X.written(st, to)
 	return false
 end
 function X.markJump(G, from, to)
-	if not from or not to or from == to or from == "gen_scene" or to == "gen_scene" then return end
+	if not from or not to or from == to or from == "gen_scene" then return end
 	G.storyFlow = G.storyFlow or { visited = {}, revealed = {} }; G.storyFlow.jumps = G.storyFlow.jumps or {}
 	local J = G.storyFlow.jumps
-	for _, j in ipairs(J) do if j[1] == from and j[2] == to then return end end
+	for _, j in ipairs(J) do if j[2] == to and (j[1] == from or to == "gen_scene") then return end end          -- the unwritten road is one dot, where it first found you
 	table.insert(J, { from, to }); while #J > 400 do table.remove(J, 1) end
 end
 X.CUT = 4          -- part 54: chapters of your own road between one interruption and the next, whoever is interrupting
@@ -425,7 +425,8 @@ local function go(S, id, why)
 		if w.cur and w.cur.met then w.last = nil; Gen.advance(G) end
 		if w.cur then w.cur.met = true end
 	end) end
-	if why ~= "test" and S.STEPS[fromId or ""] and not X.written(S.STEPS[fromId], id) then X.markJump(G, fromId, id) end
+	do local sf, src = G.storyFlow, fromId; if type(sf) == "table" then if fromId == "gen_scene" then src = sf.genFrom elseif id == "gen_scene" then sf.genFrom = fromId end end
+		if why ~= "test" and S.STEPS[src or ""] and not X.written(S.STEPS[src], id) then X.markJump(G, src, id) end end
 	G.flags.storyStep = id
 	-- v26: the karma reset at the start of a life's opening chapter is gone. It often fired right after a breakthrough and wiped karma players had earned.
 	do local en = S.STEPS[id]; if en and en.ending then G.world = type(G.world) == "table" and G.world or {}; G.world.endings = G.world.endings or {}; if not G.world.endings[id] then G.world.endings[id] = os.time(); S.addLog("ENDING: " .. en.ending .. ". Every ending is a true one.") end end end          -- v20: endings are remembered
